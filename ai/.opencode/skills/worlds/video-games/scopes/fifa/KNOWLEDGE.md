@@ -5678,6 +5678,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754777042-7d9c9794b224.webp",
             "pageUrl": "https://www.fut.gg/players/20801-c-ronaldo-dos-santos-aveiro/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835528305-97ac4a6f6e9c.webp",
+            "pageUrl": "https://www.fut.gg/players/20801-c-ronaldo-dos-santos-aveiro/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -5713,6 +5718,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754777978-2a67258f9895.webp",
+            "pageUrl": "https://www.fut.gg/players/20801-c-ronaldo-dos-santos-aveiro/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835570135-aa9cba0fdcd2.webp",
             "pageUrl": "https://www.fut.gg/players/20801-c-ronaldo-dos-santos-aveiro/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -5752,6 +5762,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754778884-9cd239d55bdd.webp",
             "pageUrl": "https://www.fut.gg/players/20801-c-ronaldo-dos-santos-aveiro/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835611926-8f38887fbc19.webp",
+            "pageUrl": "https://www.fut.gg/players/20801-c-ronaldo-dos-santos-aveiro/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -5787,6 +5802,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754779754-5301ba5a88a5.webp",
+            "pageUrl": "https://www.fut.gg/players/158023-lionel-messi/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835369160-3cf2cec7615c.webp",
             "pageUrl": "https://www.fut.gg/players/158023-lionel-messi/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -5826,6 +5846,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754780856-538605aa5a3a.webp",
             "pageUrl": "https://www.fut.gg/players/158023-lionel-messi/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835415847-56f937d45ce3.webp",
+            "pageUrl": "https://www.fut.gg/players/158023-lionel-messi/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -5861,6 +5886,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754783588-9fd6e7e139d1.webp",
+            "pageUrl": "https://www.fut.gg/players/158023-lionel-messi/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835483731-20e7c918bebd.webp",
             "pageUrl": "https://www.fut.gg/players/158023-lionel-messi/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -5900,6 +5930,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754787090-63339836c13c.webp",
             "pageUrl": "https://www.fut.gg/players/190871-neymar-da-silva-santos-jr/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835528895-0cc114e7a9b9.webp",
+            "pageUrl": "https://www.fut.gg/players/190871-neymar-da-silva-santos-jr/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -5935,6 +5970,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754788871-918f6a9279db.webp",
+            "pageUrl": "https://www.fut.gg/players/190871-neymar-da-silva-santos-jr/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835570737-3f12bfc3d147.webp",
             "pageUrl": "https://www.fut.gg/players/190871-neymar-da-silva-santos-jr/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -5974,6 +6014,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754789758-98c0b077da47.webp",
             "pageUrl": "https://www.fut.gg/players/190871-neymar-da-silva-santos-jr/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835612500-ca6bb864833c.webp",
+            "pageUrl": "https://www.fut.gg/players/190871-neymar-da-silva-santos-jr/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -6009,6 +6054,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754790599-00de11b17eb6.webp",
+            "pageUrl": "https://www.fut.gg/players/231747-kylian-mbappe/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835369721-3515b2c1d5df.webp",
             "pageUrl": "https://www.fut.gg/players/231747-kylian-mbappe/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -6048,6 +6098,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754791474-43c76fe268bd.webp",
             "pageUrl": "https://www.fut.gg/players/231747-kylian-mbappe/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835416652-3a6b09ecf611.webp",
+            "pageUrl": "https://www.fut.gg/players/231747-kylian-mbappe/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -6083,6 +6138,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754792304-797ae7a1d0ed.webp",
+            "pageUrl": "https://www.fut.gg/players/231747-kylian-mbappe/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835484746-53859f69b2a2.webp",
             "pageUrl": "https://www.fut.gg/players/231747-kylian-mbappe/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -6122,6 +6182,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754796550-88d29f8e83ca.webp",
             "pageUrl": "https://www.fut.gg/players/209331-mohamed-salah/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835529665-c33de205ef6c.webp",
+            "pageUrl": "https://www.fut.gg/players/209331-mohamed-salah/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -6157,6 +6222,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754797395-160d24260fe9.webp",
+            "pageUrl": "https://www.fut.gg/players/209331-mohamed-salah/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835571441-e140a05d3c02.webp",
             "pageUrl": "https://www.fut.gg/players/209331-mohamed-salah/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -6196,6 +6266,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754798233-93cdce52efed.webp",
             "pageUrl": "https://www.fut.gg/players/209331-mohamed-salah/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835613081-905aa00d3186.webp",
+            "pageUrl": "https://www.fut.gg/players/209331-mohamed-salah/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -6231,6 +6306,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754799868-d6c66623438d.webp",
+            "pageUrl": "https://www.fut.gg/players/239085-erling-haaland/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835370328-5181f93ed76c.webp",
             "pageUrl": "https://www.fut.gg/players/239085-erling-haaland/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -6270,6 +6350,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754802490-d9486dbd27fe.webp",
             "pageUrl": "https://www.fut.gg/players/165153-karim-benzema/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835417768-43b6e7f9ff44.webp",
+            "pageUrl": "https://www.fut.gg/players/165153-karim-benzema/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -6305,6 +6390,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754804204-c6af5268e825.webp",
+            "pageUrl": "https://www.fut.gg/players/165153-karim-benzema/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835485733-414f55f5ca59.webp",
             "pageUrl": "https://www.fut.gg/players/165153-karim-benzema/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -6344,6 +6434,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754805870-a01700b96612.webp",
             "pageUrl": "https://www.fut.gg/players/165153-karim-benzema/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835530282-4129529ac940.webp",
+            "pageUrl": "https://www.fut.gg/players/165153-karim-benzema/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -6379,6 +6474,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754806718-84e803bd0a00.webp",
+            "pageUrl": "https://www.fut.gg/players/177003-luka-modric/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835572022-29f60cd6c6fe.webp",
             "pageUrl": "https://www.fut.gg/players/177003-luka-modric/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -6418,6 +6518,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754808457-fa4e45349f22.webp",
             "pageUrl": "https://www.fut.gg/players/177003-luka-modric/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835613672-991973a96428.webp",
+            "pageUrl": "https://www.fut.gg/players/177003-luka-modric/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -6453,6 +6558,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754810167-e50e9c1149b3.webp",
+            "pageUrl": "https://www.fut.gg/players/177003-luka-modric/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835370947-ccd54a47b29d.webp",
             "pageUrl": "https://www.fut.gg/players/177003-luka-modric/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -6492,6 +6602,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754811886-c8ee992ede3a.webp",
             "pageUrl": "https://www.fut.gg/players/155862-sergio-ramos-garcia/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835418729-d785490f6ae6.webp",
+            "pageUrl": "https://www.fut.gg/players/155862-sergio-ramos-garcia/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -6527,6 +6642,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754813590-228ce974f8a6.webp",
+            "pageUrl": "https://www.fut.gg/players/155862-sergio-ramos-garcia/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835486759-e3b7b55511c8.webp",
             "pageUrl": "https://www.fut.gg/players/155862-sergio-ramos-garcia/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -6566,6 +6686,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754814437-3591102f36fb.webp",
             "pageUrl": "https://www.fut.gg/players/155862-sergio-ramos-garcia/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835530924-80d17926949c.webp",
+            "pageUrl": "https://www.fut.gg/players/155862-sergio-ramos-garcia/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -6601,6 +6726,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754818679-1f4e9def7992.webp",
+            "pageUrl": "https://www.fut.gg/players/192985-kevin-de-bruyne/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835572615-c87edca72530.webp",
             "pageUrl": "https://www.fut.gg/players/192985-kevin-de-bruyne/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -6640,6 +6770,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754819555-7c826dacef48.webp",
             "pageUrl": "https://www.fut.gg/players/192985-kevin-de-bruyne/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835614850-7dc52d13ed14.webp",
+            "pageUrl": "https://www.fut.gg/players/192985-kevin-de-bruyne/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -6675,6 +6810,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754820446-45679e897053.webp",
+            "pageUrl": "https://www.fut.gg/players/192985-kevin-de-bruyne/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835371690-81f3afdf9e56.webp",
             "pageUrl": "https://www.fut.gg/players/192985-kevin-de-bruyne/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -6714,6 +6854,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754823789-3a7bd825251a.webp",
             "pageUrl": "https://www.fut.gg/players/188545-robert-lewandowski/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835419733-032e3c7d707a.webp",
+            "pageUrl": "https://www.fut.gg/players/188545-robert-lewandowski/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -6749,6 +6894,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754824595-a4a809f4d43f.webp",
+            "pageUrl": "https://www.fut.gg/players/188545-robert-lewandowski/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835487826-7eddf00df2c4.webp",
             "pageUrl": "https://www.fut.gg/players/188545-robert-lewandowski/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -6788,6 +6938,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754826361-c5ac7d08315a.webp",
             "pageUrl": "https://www.fut.gg/players/188545-robert-lewandowski/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835531743-e16dd7d1fd7f.webp",
+            "pageUrl": "https://www.fut.gg/players/188545-robert-lewandowski/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -6823,6 +6978,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754827209-a1d825e40311.webp",
+            "pageUrl": "https://www.fut.gg/players/176580-luis-suarez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835573222-d0c2ff5fcf59.webp",
             "pageUrl": "https://www.fut.gg/players/176580-luis-suarez/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -6862,6 +7022,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754828064-e3b3c57132a3.webp",
             "pageUrl": "https://www.fut.gg/players/176580-luis-suarez/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835615636-228780daf19b.webp",
+            "pageUrl": "https://www.fut.gg/players/176580-luis-suarez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -6897,6 +7062,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754829771-da8380aee09c.webp",
+            "pageUrl": "https://www.fut.gg/players/176580-luis-suarez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835372274-708355d7d075.webp",
             "pageUrl": "https://www.fut.gg/players/176580-luis-suarez/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -6936,6 +7106,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754832477-a33806eb367c.webp",
             "pageUrl": "https://www.fut.gg/players/182521-toni-kroos/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835420714-f89644c54d10.webp",
+            "pageUrl": "https://www.fut.gg/players/182521-toni-kroos/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -6971,6 +7146,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754833371-d7170f1f23da.webp",
+            "pageUrl": "https://www.fut.gg/players/182521-toni-kroos/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835488730-c3f4c66b97b8.webp",
             "pageUrl": "https://www.fut.gg/players/182521-toni-kroos/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -7010,6 +7190,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754835081-36185a13b0fe.webp",
             "pageUrl": "https://www.fut.gg/players/182521-toni-kroos/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835532409-e26b1b18bd02.webp",
+            "pageUrl": "https://www.fut.gg/players/182521-toni-kroos/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -7045,6 +7230,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754840447-caeef6a60ecc.webp",
+            "pageUrl": "https://www.fut.gg/players/183277-eden-hazard/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835573892-16929907db16.webp",
             "pageUrl": "https://www.fut.gg/players/183277-eden-hazard/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -7084,6 +7274,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754841280-51fa582b6c6c.webp",
             "pageUrl": "https://www.fut.gg/players/183277-eden-hazard/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835616291-f28bc4c12b00.webp",
+            "pageUrl": "https://www.fut.gg/players/183277-eden-hazard/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -7119,6 +7314,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754842299-416c6f3690ea.webp",
+            "pageUrl": "https://www.fut.gg/players/183277-eden-hazard/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835372860-7e2ede6b88b7.webp",
             "pageUrl": "https://www.fut.gg/players/183277-eden-hazard/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -7158,6 +7358,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754844028-7e8d54eb1add.webp",
             "pageUrl": "https://www.fut.gg/players/195864-paul-pogba/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835421852-7c53c5e6ea0d.webp",
+            "pageUrl": "https://www.fut.gg/players/195864-paul-pogba/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -7193,6 +7398,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754845676-132b02f5135f.webp",
+            "pageUrl": "https://www.fut.gg/players/195864-paul-pogba/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835489741-7a939639a1dd.webp",
             "pageUrl": "https://www.fut.gg/players/195864-paul-pogba/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -7232,6 +7442,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754846612-b3af8918ef21.webp",
             "pageUrl": "https://www.fut.gg/players/195864-paul-pogba/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835533049-7bd1d1c2c814.webp",
+            "pageUrl": "https://www.fut.gg/players/195864-paul-pogba/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -7267,6 +7482,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754848319-da8b353d7982.webp",
+            "pageUrl": "https://www.fut.gg/players/41236-zlatan-ibrahimovic/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835574470-61cb2ee1018a.webp",
             "pageUrl": "https://www.fut.gg/players/41236-zlatan-ibrahimovic/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -7306,6 +7526,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754850012-92c72c535455.webp",
             "pageUrl": "https://www.fut.gg/players/41236-zlatan-ibrahimovic/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835616854-92cd67567e03.webp",
+            "pageUrl": "https://www.fut.gg/players/41236-zlatan-ibrahimovic/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -7341,6 +7566,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754850882-0966e0de60e3.webp",
+            "pageUrl": "https://www.fut.gg/players/41236-zlatan-ibrahimovic/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835373548-1dcde0ba4ef2.webp",
             "pageUrl": "https://www.fut.gg/players/41236-zlatan-ibrahimovic/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -7380,6 +7610,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754856200-fdaa58ae1b30.webp",
             "pageUrl": "https://www.fut.gg/players/173731-gareth-bale/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835422698-653f03edbadb.webp",
+            "pageUrl": "https://www.fut.gg/players/173731-gareth-bale/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -7415,6 +7650,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754857080-ca40349299fb.webp",
+            "pageUrl": "https://www.fut.gg/players/173731-gareth-bale/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835490692-95239427da9a.webp",
             "pageUrl": "https://www.fut.gg/players/173731-gareth-bale/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -7454,6 +7694,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754857890-849cee7596a0.webp",
             "pageUrl": "https://www.fut.gg/players/173731-gareth-bale/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835533628-2fa5d3f9d430.webp",
+            "pageUrl": "https://www.fut.gg/players/173731-gareth-bale/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -7489,6 +7734,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754858689-26418bffdd14.webp",
+            "pageUrl": "https://www.fut.gg/players/194765-antoine-griezmann/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835575132-9b0fd76196d8.webp",
             "pageUrl": "https://www.fut.gg/players/194765-antoine-griezmann/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -7528,6 +7778,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754859595-9afb24a25978.webp",
             "pageUrl": "https://www.fut.gg/players/194765-antoine-griezmann/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835617477-d88af57becb6.webp",
+            "pageUrl": "https://www.fut.gg/players/194765-antoine-griezmann/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -7563,6 +7818,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754860448-1b96c857dc4e.webp",
+            "pageUrl": "https://www.fut.gg/players/194765-antoine-griezmann/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835374106-4d48d4c25844.webp",
             "pageUrl": "https://www.fut.gg/players/194765-antoine-griezmann/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -7602,6 +7862,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754865162-bcd0e99d4285.webp",
             "pageUrl": "https://www.fut.gg/players/215914-ngolo-kante/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835423721-e29389aab80a.webp",
+            "pageUrl": "https://www.fut.gg/players/215914-ngolo-kante/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -7637,6 +7902,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754866001-6960c889547f.webp",
+            "pageUrl": "https://www.fut.gg/players/215914-ngolo-kante/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835491746-1b253f11e5a5.webp",
             "pageUrl": "https://www.fut.gg/players/215914-ngolo-kante/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -7676,6 +7946,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754866888-20d338be7f5b.webp",
             "pageUrl": "https://www.fut.gg/players/215914-ngolo-kante/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835534217-ab77cfae60b2.webp",
+            "pageUrl": "https://www.fut.gg/players/215914-ngolo-kante/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -7711,6 +7986,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754869359-5024cc6c68ec.webp",
+            "pageUrl": "https://www.fut.gg/players/203376-virgil-van-dijk/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835575697-6bbef4058770.webp",
             "pageUrl": "https://www.fut.gg/players/203376-virgil-van-dijk/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -7750,6 +8030,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754871181-2b26e8edc64d.webp",
             "pageUrl": "https://www.fut.gg/players/203376-virgil-van-dijk/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835618076-e45b6489482a.webp",
+            "pageUrl": "https://www.fut.gg/players/203376-virgil-van-dijk/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -7785,6 +8070,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754872001-52e86d28dcc3.webp",
+            "pageUrl": "https://www.fut.gg/players/203376-virgil-van-dijk/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835374741-0dedc15c38ec.webp",
             "pageUrl": "https://www.fut.gg/players/203376-virgil-van-dijk/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -7824,6 +8114,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754872879-8b3b90f091a0.webp",
             "pageUrl": "https://www.fut.gg/players/208722-sadio-mane/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835424743-d65cb45a1fb9.webp",
+            "pageUrl": "https://www.fut.gg/players/208722-sadio-mane/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -7859,6 +8154,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754874794-f061e95bbd62.webp",
+            "pageUrl": "https://www.fut.gg/players/208722-sadio-mane/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835492746-d057b8f5ce0b.webp",
             "pageUrl": "https://www.fut.gg/players/208722-sadio-mane/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -7898,6 +8198,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754875784-f607a5b0eea0.webp",
             "pageUrl": "https://www.fut.gg/players/208722-sadio-mane/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835534900-d1aa96628235.webp",
+            "pageUrl": "https://www.fut.gg/players/208722-sadio-mane/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -7933,6 +8238,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754880268-c5d945d714c5.webp",
+            "pageUrl": "https://www.fut.gg/players/202126-harry-kane/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835576342-881a8d352c45.webp",
             "pageUrl": "https://www.fut.gg/players/202126-harry-kane/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -7972,6 +8282,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754881214-f29c4fa57688.webp",
             "pageUrl": "https://www.fut.gg/players/202126-harry-kane/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835618647-3e4e56ebde13.webp",
+            "pageUrl": "https://www.fut.gg/players/202126-harry-kane/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -8007,6 +8322,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754882078-4ee9538ab18f.webp",
+            "pageUrl": "https://www.fut.gg/players/202126-harry-kane/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835375306-205909e5ea41.webp",
             "pageUrl": "https://www.fut.gg/players/202126-harry-kane/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -8046,6 +8366,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754884657-b4e28a6cd486.webp",
             "pageUrl": "https://www.fut.gg/players/202652-raheem-sterling/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835425715-6bd58b32d411.webp",
+            "pageUrl": "https://www.fut.gg/players/202652-raheem-sterling/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -8081,6 +8406,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754885585-8487e1f69f71.webp",
+            "pageUrl": "https://www.fut.gg/players/202652-raheem-sterling/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835493426-45c2933cba05.webp",
             "pageUrl": "https://www.fut.gg/players/202652-raheem-sterling/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -8120,6 +8450,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754886482-1f275325cd50.webp",
             "pageUrl": "https://www.fut.gg/players/202652-raheem-sterling/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835535437-09b740230f5e.webp",
+            "pageUrl": "https://www.fut.gg/players/202652-raheem-sterling/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -8155,6 +8490,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754890086-ba1b06a853a2.webp",
+            "pageUrl": "https://www.fut.gg/players/176676-marcelo-vieira-da-silva/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835577802-1618f4152409.webp",
             "pageUrl": "https://www.fut.gg/players/176676-marcelo-vieira-da-silva/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -8194,6 +8534,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754890919-ac3f3980a1ec.webp",
             "pageUrl": "https://www.fut.gg/players/176676-marcelo-vieira-da-silva/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835619231-51ca9595955b.webp",
+            "pageUrl": "https://www.fut.gg/players/176676-marcelo-vieira-da-silva/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -8229,6 +8574,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754891780-fe6999bc6949.webp",
+            "pageUrl": "https://www.fut.gg/players/176676-marcelo-vieira-da-silva/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835375885-cfa6f4a101e8.webp",
             "pageUrl": "https://www.fut.gg/players/176676-marcelo-vieira-da-silva/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -8268,6 +8618,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754894461-11d8c6f7544a.webp",
             "pageUrl": "https://www.fut.gg/players/152729-gerard-pique-bernabeu/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835426740-db77a22ff7f8.webp",
+            "pageUrl": "https://www.fut.gg/players/152729-gerard-pique-bernabeu/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -8303,6 +8658,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754895378-8ea1f0dcda33.webp",
+            "pageUrl": "https://www.fut.gg/players/152729-gerard-pique-bernabeu/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835494015-b98367f781e0.webp",
             "pageUrl": "https://www.fut.gg/players/152729-gerard-pique-bernabeu/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -8342,6 +8702,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754897085-eef43fb9a1a9.webp",
             "pageUrl": "https://www.fut.gg/players/152729-gerard-pique-bernabeu/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835536018-4875ff57d514.webp",
+            "pageUrl": "https://www.fut.gg/players/152729-gerard-pique-bernabeu/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -8377,6 +8742,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754901494-21eca67c9627.webp",
+            "pageUrl": "https://www.fut.gg/players/41-andres-iniesta-lujan/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835578368-1183445c998d.webp",
             "pageUrl": "https://www.fut.gg/players/41-andres-iniesta-lujan/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -8416,6 +8786,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754902400-7d300dc0c412.webp",
             "pageUrl": "https://www.fut.gg/players/41-andres-iniesta-lujan/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835619871-10d97c541397.webp",
+            "pageUrl": "https://www.fut.gg/players/41-andres-iniesta-lujan/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -8451,6 +8826,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754903213-f1d16424f9ab.webp",
+            "pageUrl": "https://www.fut.gg/players/41-andres-iniesta-lujan/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835376435-61438e94bd95.webp",
             "pageUrl": "https://www.fut.gg/players/41-andres-iniesta-lujan/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -8490,6 +8870,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754904443-611e692d5fd8.webp",
             "pageUrl": "https://www.fut.gg/players/153079-sergio-aguero/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835427996-301329fa4102.webp",
+            "pageUrl": "https://www.fut.gg/players/153079-sergio-aguero/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -8525,6 +8910,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754908485-9c1d62c67e2d.webp",
+            "pageUrl": "https://www.fut.gg/players/153079-sergio-aguero/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835494819-be5b9db4b867.webp",
             "pageUrl": "https://www.fut.gg/players/153079-sergio-aguero/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -8564,6 +8954,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754909306-9566be43edd7.webp",
             "pageUrl": "https://www.fut.gg/players/153079-sergio-aguero/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835536614-1be9a4c0184a.webp",
+            "pageUrl": "https://www.fut.gg/players/153079-sergio-aguero/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -8599,6 +8994,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754910979-136e41a5d3b3.webp",
+            "pageUrl": "https://www.fut.gg/players/176635-mesut-ozil/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835579000-81d5f56af0ca.webp",
             "pageUrl": "https://www.fut.gg/players/176635-mesut-ozil/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -8638,6 +9038,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754912688-a68cae6c9e57.webp",
             "pageUrl": "https://www.fut.gg/players/176635-mesut-ozil/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835620470-2f56c01142cc.webp",
+            "pageUrl": "https://www.fut.gg/players/176635-mesut-ozil/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -8673,6 +9078,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754913633-6eee7d48fbc3.webp",
+            "pageUrl": "https://www.fut.gg/players/176635-mesut-ozil/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835377094-060cc3fd4f8b.webp",
             "pageUrl": "https://www.fut.gg/players/176635-mesut-ozil/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -8712,6 +9122,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754915312-a0297c737447.webp",
             "pageUrl": "https://www.fut.gg/players/54050-wayne-rooney/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835428748-192347395241.webp",
+            "pageUrl": "https://www.fut.gg/players/54050-wayne-rooney/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -8747,6 +9162,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754917026-4c336390acb5.webp",
+            "pageUrl": "https://www.fut.gg/players/54050-wayne-rooney/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835495402-68817991baa2.webp",
             "pageUrl": "https://www.fut.gg/players/54050-wayne-rooney/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -8786,6 +9206,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754918804-d9cf23c0ad3c.webp",
             "pageUrl": "https://www.fut.gg/players/9014-arjen-robben/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835537178-24639e5af7a5.webp",
+            "pageUrl": "https://www.fut.gg/players/9014-arjen-robben/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -8821,6 +9246,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754921423-9ccb088b41dc.webp",
+            "pageUrl": "https://www.fut.gg/players/9014-arjen-robben/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835579568-9af54054330b.webp",
             "pageUrl": "https://www.fut.gg/players/9014-arjen-robben/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -8860,6 +9290,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754922248-f1cd9796631d.webp",
             "pageUrl": "https://www.fut.gg/players/9014-arjen-robben/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835621050-e8e4d7a9f3a3.webp",
+            "pageUrl": "https://www.fut.gg/players/9014-arjen-robben/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -8895,6 +9330,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754923900-8b1e3f08e93f.webp",
+            "pageUrl": "https://www.fut.gg/players/189242-philippe-coutinho-correia/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835377661-74b8e35b20d6.webp",
             "pageUrl": "https://www.fut.gg/players/189242-philippe-coutinho-correia/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -8934,6 +9374,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754924872-df5db26a244a.webp",
             "pageUrl": "https://www.fut.gg/players/189242-philippe-coutinho-correia/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835429771-bc373c597d8c.webp",
+            "pageUrl": "https://www.fut.gg/players/189242-philippe-coutinho-correia/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -8969,6 +9414,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754927486-6ffc0b974235.webp",
+            "pageUrl": "https://www.fut.gg/players/189242-philippe-coutinho-correia/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835495963-17d3bc095678.webp",
             "pageUrl": "https://www.fut.gg/players/189242-philippe-coutinho-correia/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -9008,6 +9458,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754930280-a07925fd449e.webp",
             "pageUrl": "https://www.fut.gg/players/211110-paulo-dybala/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835537881-a7b7a8845840.webp",
+            "pageUrl": "https://www.fut.gg/players/211110-paulo-dybala/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -9043,6 +9498,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754931132-3a33ea605c48.webp",
+            "pageUrl": "https://www.fut.gg/players/211110-paulo-dybala/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835580213-06b31899fe8b.webp",
             "pageUrl": "https://www.fut.gg/players/211110-paulo-dybala/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -9082,6 +9542,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754932919-aa305522a877.webp",
             "pageUrl": "https://www.fut.gg/players/211110-paulo-dybala/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835621889-bba2c05f0e68.webp",
+            "pageUrl": "https://www.fut.gg/players/211110-paulo-dybala/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -9117,6 +9582,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754935578-cf3c66c5ab49.webp",
+            "pageUrl": "https://www.fut.gg/players/204485-riyad-mahrez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835378292-d9017deab7da.webp",
             "pageUrl": "https://www.fut.gg/players/204485-riyad-mahrez/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -9156,6 +9626,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754936478-40031bd22206.webp",
             "pageUrl": "https://www.fut.gg/players/204485-riyad-mahrez/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835430756-13fa139692ab.webp",
+            "pageUrl": "https://www.fut.gg/players/204485-riyad-mahrez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -9191,6 +9666,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754937308-73f56b5a373f.webp",
+            "pageUrl": "https://www.fut.gg/players/204485-riyad-mahrez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835496531-fe8cf74751a7.webp",
             "pageUrl": "https://www.fut.gg/players/204485-riyad-mahrez/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -9230,6 +9710,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754941726-de6462353be7.webp",
             "pageUrl": "https://www.fut.gg/players/201942-roberto-firmino-barbosa-de-oliveira/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835538594-c4901a6f70e5.webp",
+            "pageUrl": "https://www.fut.gg/players/201942-roberto-firmino-barbosa-de-oliveira/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -9265,6 +9750,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754942647-284f262bea7b.webp",
+            "pageUrl": "https://www.fut.gg/players/201942-roberto-firmino-barbosa-de-oliveira/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835580810-0c2dc763e216.webp",
             "pageUrl": "https://www.fut.gg/players/201942-roberto-firmino-barbosa-de-oliveira/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -9304,6 +9794,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754943487-e30246b3014d.webp",
             "pageUrl": "https://www.fut.gg/players/201942-roberto-firmino-barbosa-de-oliveira/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835622497-bd9079f147aa.webp",
+            "pageUrl": "https://www.fut.gg/players/201942-roberto-firmino-barbosa-de-oliveira/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -9339,6 +9834,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754944333-ffb89c5e6db4.webp",
+            "pageUrl": "https://www.fut.gg/players/200104-heung-min-son/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835378871-d44214923032.webp",
             "pageUrl": "https://www.fut.gg/players/200104-heung-min-son/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -9378,6 +9878,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754945182-2db64cec76f6.webp",
             "pageUrl": "https://www.fut.gg/players/200104-heung-min-son/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835431776-470ab6e81bb8.webp",
+            "pageUrl": "https://www.fut.gg/players/200104-heung-min-son/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -9413,6 +9918,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754947820-c26408b1cb13.webp",
+            "pageUrl": "https://www.fut.gg/players/200104-heung-min-son/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835497094-5e8f6e8a4cc5.webp",
             "pageUrl": "https://www.fut.gg/players/200104-heung-min-son/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -9452,6 +9962,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754949575-5bf6f653c3f0.webp",
             "pageUrl": "https://www.fut.gg/players/189596-thomas-muller/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835539203-c7754e6a9b94.webp",
+            "pageUrl": "https://www.fut.gg/players/189596-thomas-muller/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -9487,6 +10002,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754950686-410b3ebbb238.webp",
+            "pageUrl": "https://www.fut.gg/players/189596-thomas-muller/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835581377-6e8dd1acf798.webp",
             "pageUrl": "https://www.fut.gg/players/189596-thomas-muller/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -9526,6 +10046,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754952469-4fe968495ff3.webp",
             "pageUrl": "https://www.fut.gg/players/189596-thomas-muller/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835623156-4afe14ec13e5.webp",
+            "pageUrl": "https://www.fut.gg/players/189596-thomas-muller/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -9561,6 +10086,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754954219-4ecebe91a5a5.webp",
+            "pageUrl": "https://www.fut.gg/players/198710-james-rodriguez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835379439-3caad2fb939f.webp",
             "pageUrl": "https://www.fut.gg/players/198710-james-rodriguez/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -9600,6 +10130,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754955977-8b19c16034f9.webp",
             "pageUrl": "https://www.fut.gg/players/198710-james-rodriguez/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835432740-1d9dac37ce8f.webp",
+            "pageUrl": "https://www.fut.gg/players/198710-james-rodriguez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -9635,6 +10170,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754956871-546042e69f9d.webp",
+            "pageUrl": "https://www.fut.gg/players/198710-james-rodriguez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835497688-f32383c3a632.webp",
             "pageUrl": "https://www.fut.gg/players/198710-james-rodriguez/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -9674,6 +10214,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754961455-1cc1bfd81647.webp",
             "pageUrl": "https://www.fut.gg/players/183898-angel-di-maria/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835539784-8c15d7fbe717.webp",
+            "pageUrl": "https://www.fut.gg/players/183898-angel-di-maria/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -9709,6 +10254,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754963281-604120ebca8a.webp",
+            "pageUrl": "https://www.fut.gg/players/183898-angel-di-maria/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835581941-62c2faba3abd.webp",
             "pageUrl": "https://www.fut.gg/players/183898-angel-di-maria/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -9748,6 +10298,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754964184-4ce681f611a7.webp",
             "pageUrl": "https://www.fut.gg/players/183898-angel-di-maria/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835623733-67babb71274a.webp",
+            "pageUrl": "https://www.fut.gg/players/183898-angel-di-maria/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -9783,6 +10338,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754965964-c49ef0c2204f.webp",
+            "pageUrl": "https://www.fut.gg/players/156616-franck-ribery/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835380030-c34a8b2a618e.webp",
             "pageUrl": "https://www.fut.gg/players/156616-franck-ribery/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -9822,6 +10382,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754967742-8a548deafc34.webp",
             "pageUrl": "https://www.fut.gg/players/156616-franck-ribery/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835433880-81f9d168b316.webp",
+            "pageUrl": "https://www.fut.gg/players/156616-franck-ribery/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -9857,6 +10422,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754968613-adc2707224fe.webp",
+            "pageUrl": "https://www.fut.gg/players/156616-franck-ribery/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835498249-e59272e79214.webp",
             "pageUrl": "https://www.fut.gg/players/156616-franck-ribery/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -14341,7 +14911,17 @@ reliable gameplay evidence when needed.
             "غاريث بيل",
             "جاريث بيل",
             "قاريث بيل"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835317403-f00ddc5bcb91.webp",
+            "pageUrl": "https://www.fut.gg/players/173731-gareth-bale/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835380641-888fd53f1461.webp",
+            "pageUrl": "https://www.fut.gg/players/173731-gareth-bale/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "toni-kroos-fifa-20-ultimate-scream",
@@ -14368,7 +14948,17 @@ reliable gameplay evidence when needed.
             "Toni Kroos",
             "كروس",
             "توني كروس"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835434752-47c0d7c6ec9d.webp",
+            "pageUrl": "https://www.fut.gg/players/182521-toni-kroos/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835498917-7cfd7bca1342.webp",
+            "pageUrl": "https://www.fut.gg/players/182521-toni-kroos/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "mohamed-salah-fifa-18-record-breaker",
@@ -14396,7 +14986,17 @@ reliable gameplay evidence when needed.
             "صلاح",
             "محمد صلاح",
             "مو صلاح"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835540919-8df037536dc5.webp",
+            "pageUrl": "https://www.fut.gg/players/209331-mohamed-salah/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835583221-42be381bbe55.webp",
+            "pageUrl": "https://www.fut.gg/players/209331-mohamed-salah/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "neymar-fifa-18-ones-to-watch",
@@ -14423,7 +15023,17 @@ reliable gameplay evidence when needed.
             "Neymar Jr",
             "نيمار",
             "نيمار جونيور"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835318516-30e2e4537c0f.webp",
+            "pageUrl": "https://www.fut.gg/players/190871-neymar-da-silva-santos-jr/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835381198-336864243e58.webp",
+            "pageUrl": "https://www.fut.gg/players/190871-neymar-da-silva-santos-jr/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "cristiano-ronaldo-fifa-19-ones-to-watch",
@@ -14453,7 +15063,17 @@ reliable gameplay evidence when needed.
             "كريستيانو رونالدو",
             "كريستيانو",
             "الدون"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835435725-1def5a281569.webp",
+            "pageUrl": "https://www.fut.gg/players/20801-c-ronaldo-dos-santos-aveiro/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835499599-169846a121e4.webp",
+            "pageUrl": "https://www.fut.gg/players/20801-c-ronaldo-dos-santos-aveiro/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "harry-kane-fifa-23-world-cup",
@@ -14480,7 +15100,17 @@ reliable gameplay evidence when needed.
             "Harry Kane",
             "كين",
             "هاري كين"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835541513-5c07cb323e3c.webp",
+            "pageUrl": "https://www.fut.gg/players/202126-harry-kane/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835583761-cb51a1e624fa.webp",
+            "pageUrl": "https://www.fut.gg/players/202126-harry-kane/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "kevin-de-bruyne-fifa-20-toty",
@@ -14510,7 +15140,17 @@ reliable gameplay evidence when needed.
             "دي بروين",
             "ديبروين",
             "دي بروينه"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835319303-8b8a0f6773fa.webp",
+            "pageUrl": "https://www.fut.gg/players/192985-kevin-de-bruyne/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835381848-0ffea2c4f676.webp",
+            "pageUrl": "https://www.fut.gg/players/192985-kevin-de-bruyne/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "arjen-robben-fifa-15-toty",
@@ -14539,7 +15179,17 @@ reliable gameplay evidence when needed.
             "آريين روبن",
             "روبين",
             "اريان روبن"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835436742-51dd3a8ce7e8.webp",
+            "pageUrl": "https://www.fut.gg/players/9014-arjen-robben/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835500164-c3c0a131accd.webp",
+            "pageUrl": "https://www.fut.gg/players/9014-arjen-robben/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "lionel-messi-fifa-21-toty",
@@ -14567,7 +15217,17 @@ reliable gameplay evidence when needed.
             "ميسي",
             "ليونيل ميسي",
             "ليو ميسي"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835542166-d12693e05712.webp",
+            "pageUrl": "https://www.fut.gg/players/158023-lionel-messi/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835584371-e32ef3ab892f.webp",
+            "pageUrl": "https://www.fut.gg/players/158023-lionel-messi/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "robert-lewandowski-fifa-22-toty",
@@ -14597,7 +15257,17 @@ reliable gameplay evidence when needed.
             "ليفا",
             "لفندوفسكي",
             "ليواندوفسكي"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835339197-92cac95ba125.webp",
+            "pageUrl": "https://www.fut.gg/players/188545-robert-lewandowski/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835382564-ec186398d0d0.webp",
+            "pageUrl": "https://www.fut.gg/players/188545-robert-lewandowski/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "karim-benzema-fifa-23-toty",
@@ -14625,7 +15295,17 @@ reliable gameplay evidence when needed.
             "بنزيما",
             "كريم بنزيما",
             "بنزيمه"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835437784-b5dfbbecc270.webp",
+            "pageUrl": "https://www.fut.gg/players/165153-karim-benzema/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835500743-8325f25397d1.webp",
+            "pageUrl": "https://www.fut.gg/players/165153-karim-benzema/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "angel-di-maria-fifa-15-toty",
@@ -14653,7 +15333,17 @@ reliable gameplay evidence when needed.
             "دي ماريا",
             "أنخيل دي ماريا",
             "ديماريا"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835542757-8b9aa81a574d.webp",
+            "pageUrl": "https://www.fut.gg/players/183898-angel-di-maria/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835584938-0887fd8b8b32.webp",
+            "pageUrl": "https://www.fut.gg/players/183898-angel-di-maria/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "kylian-mbappe-fifa-20-toty",
@@ -14682,7 +15372,17 @@ reliable gameplay evidence when needed.
             "كيليان مبابي",
             "امبابي",
             "مبابيه"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835340090-2d43eebb65ca.webp",
+            "pageUrl": "https://www.fut.gg/players/231747-kylian-mbappe/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835383155-04024770fc74.webp",
+            "pageUrl": "https://www.fut.gg/players/231747-kylian-mbappe/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "erling-haaland-fifa-23-toty",
@@ -14711,7 +15411,17 @@ reliable gameplay evidence when needed.
             "ايرلينغ هالاند",
             "هالند",
             "ارلينق هالاند"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835438727-d4f7c0ec6334.webp",
+            "pageUrl": "https://www.fut.gg/players/239085-erling-haaland/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835501328-b9d1532d4ed7.webp",
+            "pageUrl": "https://www.fut.gg/players/239085-erling-haaland/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "ngolo-kante-fifa-22-toty",
@@ -14740,7 +15450,17 @@ reliable gameplay evidence when needed.
             "نغولو كانتي",
             "نقولو كانتي",
             "انغولو كانتي"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835543480-5c998999c4a2.webp",
+            "pageUrl": "https://www.fut.gg/players/215914-ngolo-kante/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835585522-63603c7e7ba3.webp",
+            "pageUrl": "https://www.fut.gg/players/215914-ngolo-kante/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "virgil-van-dijk-fifa-21-toty",
@@ -14771,7 +15491,17 @@ reliable gameplay evidence when needed.
             "فاندايك",
             "فيرجيل",
             "فان ديك"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835340814-29b3c8e7db27.webp",
+            "pageUrl": "https://www.fut.gg/players/203376-virgil-van-dijk/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835383763-f86650591a60.webp",
+            "pageUrl": "https://www.fut.gg/players/203376-virgil-van-dijk/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "sadio-mane-fifa-20-toty",
@@ -14799,7 +15529,17 @@ reliable gameplay evidence when needed.
             "ماني",
             "ساديو ماني",
             "مانيه"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835439870-8b0871296ab5.webp",
+            "pageUrl": "https://www.fut.gg/players/208722-sadio-mane/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835501957-75c6acc96165.webp",
+            "pageUrl": "https://www.fut.gg/players/208722-sadio-mane/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "paulo-dybala-fifa-18-tots",
@@ -14827,7 +15567,17 @@ reliable gameplay evidence when needed.
             "ديبالا",
             "باولو ديبالا",
             "دبالا"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835544069-1f160e4b0f9b.webp",
+            "pageUrl": "https://www.fut.gg/players/211110-paulo-dybala/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835586143-4f631e4e5bac.webp",
+            "pageUrl": "https://www.fut.gg/players/211110-paulo-dybala/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "james-rodriguez-fifa-15-tots",
@@ -14858,7 +15608,17 @@ reliable gameplay evidence when needed.
             "رودريغيز",
             "جيمس رودريغيز",
             "جيمس"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835341485-5b7ff1b594f7.webp",
+            "pageUrl": "https://www.fut.gg/players/198710-james-rodriguez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835384325-2ca6755f4bda.webp",
+            "pageUrl": "https://www.fut.gg/players/198710-james-rodriguez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "roberto-firmino-fifa-18-tots",
@@ -14886,7 +15646,17 @@ reliable gameplay evidence when needed.
             "فيرمينو",
             "روبرتو فيرمينو",
             "فرمينو"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835440772-4288033a0778.webp",
+            "pageUrl": "https://www.fut.gg/players/201942-roberto-firmino-barbosa-de-oliveira/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835502565-2dd998df9ecb.webp",
+            "pageUrl": "https://www.fut.gg/players/201942-roberto-firmino-barbosa-de-oliveira/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "zlatan-ibrahimovic-fifa-16-tots",
@@ -14917,7 +15687,17 @@ reliable gameplay evidence when needed.
             "زلاتان",
             "إبرا",
             "ابراهيموفتش"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835544645-0982bfaccda0.webp",
+            "pageUrl": "https://www.fut.gg/players/41236-zlatan-ibrahimovic/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835586723-a5f61758b88e.webp",
+            "pageUrl": "https://www.fut.gg/players/41236-zlatan-ibrahimovic/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "sergio-aguero-fifa-15-tots",
@@ -14948,7 +15728,17 @@ reliable gameplay evidence when needed.
             "كون أغويرو",
             "اقويرو",
             "اجويرو"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835342064-1bcd0c966421.webp",
+            "pageUrl": "https://www.fut.gg/players/153079-sergio-aguero/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835384872-82c4f1727072.webp",
+            "pageUrl": "https://www.fut.gg/players/153079-sergio-aguero/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "franck-ribery-fifa-15-team-of-the-week",
@@ -14976,7 +15766,17 @@ reliable gameplay evidence when needed.
             "ريبيري",
             "فرانك ريبيري",
             "ريبري"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835441676-c45952c0461c.webp",
+            "pageUrl": "https://www.fut.gg/players/156616-franck-ribery/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835503121-c16e398ca672.webp",
+            "pageUrl": "https://www.fut.gg/players/156616-franck-ribery/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "edinson-cavani-fifa-21-flashback",
@@ -15004,7 +15804,17 @@ reliable gameplay evidence when needed.
             "Cavani",
             "إدينسون كافاني",
             "كفاني"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835545293-c49b9afdeb12.webp",
+            "pageUrl": "https://www.fut.gg/players/179813-edinson-cavani/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835587389-1b272f252c7c.webp",
+            "pageUrl": "https://www.fut.gg/players/179813-edinson-cavani/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "romelu-lukaku-fifa-20-tots",
@@ -15031,7 +15841,17 @@ reliable gameplay evidence when needed.
             "لوكاكو",
             "Lukaku",
             "روميلو لوكاكو"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835343208-fe017e03287f.webp",
+            "pageUrl": "https://www.fut.gg/players/192505-romelu-lukaku/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835385460-72b9d3414c48.webp",
+            "pageUrl": "https://www.fut.gg/players/192505-romelu-lukaku/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "alexis-sanchez-fifa-17-tots",
@@ -15061,7 +15881,17 @@ reliable gameplay evidence when needed.
             "سانشيز",
             "اليكسيس",
             "سانشيس"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835442948-c7d53a017cf6.webp",
+            "pageUrl": "https://www.fut.gg/players/184941-alexis-sanchez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835503801-00158895eaf2.webp",
+            "pageUrl": "https://www.fut.gg/players/184941-alexis-sanchez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "christian-eriksen-fifa-19-tots",
@@ -15089,7 +15919,17 @@ reliable gameplay evidence when needed.
             "Eriksen",
             "كريستيان إريكسن",
             "اريكسين"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835545937-5e8459c035a9.webp",
+            "pageUrl": "https://www.fut.gg/players/190460-christian-eriksen/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835588040-d7af8216ca3e.webp",
+            "pageUrl": "https://www.fut.gg/players/190460-christian-eriksen/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "achraf-hakimi-fifa-23-toty",
@@ -15116,7 +15956,17 @@ reliable gameplay evidence when needed.
             "أشرف حكيمي",
             "Hakimi",
             "حكيمي"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835343840-6f61b127f68b.webp",
+            "pageUrl": "https://www.fut.gg/players/235212-achraf-hakimi/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835386079-0d3c9a3a92c2.webp",
+            "pageUrl": "https://www.fut.gg/players/235212-achraf-hakimi/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "kalidou-koulibaly-fifa-19-tots",
@@ -15144,7 +15994,17 @@ reliable gameplay evidence when needed.
             "Koulibaly",
             "كاليدو كوليبالي",
             "كولبالي"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835444770-4347ab2fbc03.webp",
+            "pageUrl": "https://www.fut.gg/players/201024-kalidou-koulibaly/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835504584-853bd493dd9d.webp",
+            "pageUrl": "https://www.fut.gg/players/201024-kalidou-koulibaly/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "pierre-emerick-aubameyang-fifa-19-tots",
@@ -15175,7 +16035,17 @@ reliable gameplay evidence when needed.
             "اوباميانق",
             "اوباميانج",
             "أوبا"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835546496-000ec0a99be9.webp",
+            "pageUrl": "https://www.fut.gg/players/188567-pierre-emerick-aubameyang/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835588705-b76af844b48e.webp",
+            "pageUrl": "https://www.fut.gg/players/188567-pierre-emerick-aubameyang/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "hakim-ziyech-fifa-20-tots",
@@ -15202,7 +16072,17 @@ reliable gameplay evidence when needed.
             "حكيم زياش",
             "Ziyech",
             "زياش"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835344689-53b6db87482e.webp",
+            "pageUrl": "https://www.fut.gg/players/208670-hakim-ziyech/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835386691-aee56a2389c2.webp",
+            "pageUrl": "https://www.fut.gg/players/208670-hakim-ziyech/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "alphonso-davies-fifa-21-toty",
@@ -15230,7 +16110,17 @@ reliable gameplay evidence when needed.
             "Davies",
             "ديفيز",
             "ديفيس"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835445877-ee7241059eec.webp",
+            "pageUrl": "https://www.fut.gg/players/234396-alphonso-davies/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835505326-8e9865c291ee.webp",
+            "pageUrl": "https://www.fut.gg/players/234396-alphonso-davies/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "andrew-robertson-fifa-20-toty",
@@ -15259,7 +16149,17 @@ reliable gameplay evidence when needed.
             "Andy Robertson",
             "أندرو روبرتسون",
             "اندي روبرتسون"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835547118-75811f6b2810.webp",
+            "pageUrl": "https://www.fut.gg/players/216267-andrew-robertson/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835589314-00f91f2b5ea6.webp",
+            "pageUrl": "https://www.fut.gg/players/216267-andrew-robertson/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "trent-alexander-arnold-fifa-20-toty",
@@ -15290,7 +16190,17 @@ reliable gameplay evidence when needed.
             "ترينت ألكسندر أرنولد",
             "أرنولد",
             "ترنت"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835345324-35562618d27f.webp",
+            "pageUrl": "https://www.fut.gg/players/231281-trent-alexander-arnold/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835387281-9ef0bd040f80.webp",
+            "pageUrl": "https://www.fut.gg/players/231281-trent-alexander-arnold/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "bruno-fernandes-fifa-21-toty",
@@ -15320,7 +16230,17 @@ reliable gameplay evidence when needed.
             "برونو",
             "فيرنانديز",
             "فرنانديز"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835446774-4d0e8e192098.webp",
+            "pageUrl": "https://www.fut.gg/players/212198-bruno-miguel-borges-fernandes/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835506036-1be9f778547e.webp",
+            "pageUrl": "https://www.fut.gg/players/212198-bruno-miguel-borges-fernandes/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "gonzalo-higuain-fifa-16-tots",
@@ -15349,7 +16269,17 @@ reliable gameplay evidence when needed.
             "غونزالو هيغواين",
             "هيقواين",
             "هيجواين"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835547715-b8d7e5804cb0.webp",
+            "pageUrl": "https://www.fut.gg/players/167664-gonzalo-higuain/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835589899-f6a05ee38f7a.webp",
+            "pageUrl": "https://www.fut.gg/players/167664-gonzalo-higuain/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "victor-osimhen-fifa-23-tots",
@@ -15378,7 +16308,17 @@ reliable gameplay evidence when needed.
             "فيكتور أوسيمين",
             "اوسيمهين",
             "اوسمين"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835345949-5b3662fcfdc0.webp",
+            "pageUrl": "https://www.fut.gg/players/232293-victor-osimhen/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835387986-7987c443865e.webp",
+            "pageUrl": "https://www.fut.gg/players/232293-victor-osimhen/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "ciro-immobile-fifa-20-tots",
@@ -15406,7 +16346,17 @@ reliable gameplay evidence when needed.
             "Immobile",
             "تشيرو إيموبيلي",
             "اموبيلي"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835447765-fe62d837bd0a.webp",
+            "pageUrl": "https://www.fut.gg/players/192387-ciro-immobile/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835506647-4e3020287df2.webp",
+            "pageUrl": "https://www.fut.gg/players/192387-ciro-immobile/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "jamie-vardy-fifa-20-tots",
@@ -15433,7 +16383,17 @@ reliable gameplay evidence when needed.
             "فاردي",
             "Vardy",
             "جيمي فاردي"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835548342-fc1afbec220a.webp",
+            "pageUrl": "https://www.fut.gg/players/208830-jamie-vardy/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835590477-5d0e0220b024.webp",
+            "pageUrl": "https://www.fut.gg/players/208830-jamie-vardy/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "lorenzo-insigne-fifa-18-tots",
@@ -15462,7 +16422,17 @@ reliable gameplay evidence when needed.
             "لورينزو إنسيني",
             "انسينيي",
             "انسيجني"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835346646-29a45c93cc80.webp",
+            "pageUrl": "https://www.fut.gg/players/198219-lorenzo-insigne/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835388642-74b43657c5c5.webp",
+            "pageUrl": "https://www.fut.gg/players/198219-lorenzo-insigne/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "dries-mertens-fifa-18-tots",
@@ -15491,7 +16461,17 @@ reliable gameplay evidence when needed.
             "دريس ميرتنز",
             "مرتنز",
             "ميرتينز"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835448788-8a0c4c1d1681.webp",
+            "pageUrl": "https://www.fut.gg/players/175943-dries-mertens/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835507215-5ba31a193888.webp",
+            "pageUrl": "https://www.fut.gg/players/175943-dries-mertens/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "joshua-kimmich-fifa-19-tots",
@@ -15520,7 +16500,17 @@ reliable gameplay evidence when needed.
             "جوشوا كيميتش",
             "كيميش",
             "كيمتش"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835549037-9f6f48779463.webp",
+            "pageUrl": "https://www.fut.gg/players/212622-joshua-kimmich/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835591079-96c8ac0bd950.webp",
+            "pageUrl": "https://www.fut.gg/players/212622-joshua-kimmich/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "jude-bellingham-fifa-23-toty",
@@ -15551,7 +16541,17 @@ reliable gameplay evidence when needed.
             "بيلينقهام",
             "بيلينجهام",
             "جود"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835347507-b6e36ce75152.webp",
+            "pageUrl": "https://www.fut.gg/players/252371-jude-bellingham/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835389231-c033f898937c.webp",
+            "pageUrl": "https://www.fut.gg/players/252371-jude-bellingham/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "theo-hernandez-fifa-23-toty",
@@ -15582,7 +16582,17 @@ reliable gameplay evidence when needed.
             "تيو هيرنانديز",
             "هيرنانديز",
             "تيو"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835449707-465da9c2664a.webp",
+            "pageUrl": "https://www.fut.gg/players/232656-theo-hernandez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835507786-e2fb9075e36c.webp",
+            "pageUrl": "https://www.fut.gg/players/232656-theo-hernandez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "casemiro-fifa-17-tots",
@@ -15609,7 +16619,17 @@ reliable gameplay evidence when needed.
             "كاسيميرو",
             "كازيميرو",
             "كاسميرو"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835549729-3ff15d7e6e18.webp",
+            "pageUrl": "https://www.fut.gg/players/200145-carlos-henrique-venancio-casimiro/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835591646-f12eb881eefe.webp",
+            "pageUrl": "https://www.fut.gg/players/200145-carlos-henrique-venancio-casimiro/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "jorginho-fifa-22-toty",
@@ -15636,7 +16656,17 @@ reliable gameplay evidence when needed.
             "جورجينيو",
             "جورجينهو",
             "جورجينو"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835348100-2bc3dd4645ac.webp",
+            "pageUrl": "https://www.fut.gg/players/205498-luiz-frello-filho-jorge/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835389822-cb13aef1bd25.webp",
+            "pageUrl": "https://www.fut.gg/players/205498-luiz-frello-filho-jorge/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "yaya-toure-fifa-15-futties",
@@ -15665,7 +16695,17 @@ reliable gameplay evidence when needed.
             "توريه",
             "يايا توري",
             "توري"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835450673-f805fb7b2009.webp",
+            "pageUrl": "https://www.fut.gg/players/20289-yaya-toure/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835508351-cd969e49c23e.webp",
+            "pageUrl": "https://www.fut.gg/players/20289-yaya-toure/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "federico-valverde-fifa-23-tots",
@@ -15695,7 +16735,17 @@ reliable gameplay evidence when needed.
             "فيديريكو فالفيردي",
             "فيدي فالفيردي",
             "فالفردي"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835550404-18c9cea23c28.webp",
+            "pageUrl": "https://www.fut.gg/players/239053-federico-valverde/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835592260-514716109e4d.webp",
+            "pageUrl": "https://www.fut.gg/players/239053-federico-valverde/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "didier-drogba-fifa-16-tots",
@@ -15724,7 +16774,17 @@ reliable gameplay evidence when needed.
             "ديدييه دروغبا",
             "دروقبا",
             "دروجبا"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835348664-8f577cffd27d.webp",
+            "pageUrl": "https://www.fut.gg/players/31432-didier-drogba/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835390379-b0e00dcb845c.webp",
+            "pageUrl": "https://www.fut.gg/players/31432-didier-drogba/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "steven-gerrard-fifa-15-tots",
@@ -15752,7 +16812,17 @@ reliable gameplay evidence when needed.
             "Gerrard",
             "ستيفن جيرارد",
             "جرارد"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835451976-984c1e3c16f5.webp",
+            "pageUrl": "https://www.fut.gg/players/13743-steven-gerrard/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835508935-9068cef07be8.webp",
+            "pageUrl": "https://www.fut.gg/players/13743-steven-gerrard/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "kaka-fifa-16-tots",
@@ -15778,7 +16848,17 @@ reliable gameplay evidence when needed.
             "Kaká",
             "كاكا",
             "ريكاردو كاكا"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835550992-9fb57d6ee4f5.webp",
+            "pageUrl": "https://www.fut.gg/players/138449-ricardo-izecson-dos-santos-leite/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835592863-6c89620a5472.webp",
+            "pageUrl": "https://www.fut.gg/players/138449-ricardo-izecson-dos-santos-leite/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "medhi-benatia-fifa-18-tots",
@@ -15806,7 +16886,17 @@ reliable gameplay evidence when needed.
             "Benatia",
             "المهدي بنعطية",
             "بن عطية"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835349266-e67db96902f2.webp",
+            "pageUrl": "https://www.fut.gg/players/177509-medhi-benatia/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835390973-7054aca88149.webp",
+            "pageUrl": "https://www.fut.gg/players/177509-medhi-benatia/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "bafetimbi-gomis-fifa-21-tots",
@@ -15836,7 +16926,17 @@ reliable gameplay evidence when needed.
             "قوميز",
             "غوميس",
             "جوميز"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835452785-e06f9ef872dd.webp",
+            "pageUrl": "https://www.fut.gg/players/159145-bafetimbi-gomis/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835509532-41bde01cc7c8.webp",
+            "pageUrl": "https://www.fut.gg/players/159145-bafetimbi-gomis/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "salem-al-dawsari-fifa-22-tots",
@@ -15864,7 +16964,17 @@ reliable gameplay evidence when needed.
             "Al-Dawsari",
             "الدوسري",
             "سالم"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835551593-78682f61cf4b.webp",
+            "pageUrl": "https://www.fut.gg/players/210602-salem-al-dawsari/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835593466-e2fa0905335b.webp",
+            "pageUrl": "https://www.fut.gg/players/210602-salem-al-dawsari/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "arturo-vidal-fifa-17-totgs",
@@ -15892,7 +17002,17 @@ reliable gameplay evidence when needed.
             "Vidal",
             "أرتورو فيدال",
             "ارتورو"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835350009-beb8bcf380d6.webp",
+            "pageUrl": "https://www.fut.gg/players/181872-arturo-vidal/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835391610-fd2d8b485b54.webp",
+            "pageUrl": "https://www.fut.gg/players/181872-arturo-vidal/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         }
       ]
     },
@@ -15946,7 +17066,12 @@ reliable gameplay evidence when needed.
             "بيرث داي",
             "عيد ميلاد فوت",
             "عيد ميلاد"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835453754-358ca9253d34.webp",
+            "pageUrl": "https://www.fut.gg/players/201942-roberto-firmino-barbosa-de-oliveira/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "philippe-coutinho-fifa-19-fut-birthday",
@@ -15978,7 +17103,12 @@ reliable gameplay evidence when needed.
             "بيرث داي",
             "عيد ميلاد فوت",
             "عيد ميلاد"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835510215-b1ac2ff72d58.webp",
+            "pageUrl": "https://www.fut.gg/players/189242-philippe-coutinho-correia/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "antoine-griezmann-fifa-20-fut-birthday",
@@ -16010,7 +17140,12 @@ reliable gameplay evidence when needed.
             "بيرث داي",
             "عيد ميلاد فوت",
             "عيد ميلاد"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835552228-b0c67eff95cf.webp",
+            "pageUrl": "https://www.fut.gg/players/194765-antoine-griezmann/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "ngolo-kante-fifa-23-fut-birthday",
@@ -16042,7 +17177,12 @@ reliable gameplay evidence when needed.
             "بيرث داي",
             "عيد ميلاد فوت",
             "عيد ميلاد"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835594156-2c0105b71059.webp",
+            "pageUrl": "https://www.fut.gg/players/215914-ngolo-kante/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "wayne-rooney-fifa-18-fut-birthday",
@@ -16074,7 +17214,12 @@ reliable gameplay evidence when needed.
             "بيرث داي",
             "عيد ميلاد فوت",
             "عيد ميلاد"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835350814-939d2056ac71.webp",
+            "pageUrl": "https://www.fut.gg/players/54050-wayne-rooney/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "marcelo-fifa-19-fut-birthday",
@@ -16106,7 +17251,12 @@ reliable gameplay evidence when needed.
             "بيرث داي",
             "عيد ميلاد فوت",
             "عيد ميلاد"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835392321-ae32ee63192c.webp",
+            "pageUrl": "https://www.fut.gg/players/176676-marcelo-vieira-da-silva/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "neymar-fifa-19-toty",
@@ -16138,7 +17288,12 @@ reliable gameplay evidence when needed.
             "فريق السنة",
             "فريق العام",
             "تشكيلة السنة"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835454757-c64e877d8ab4.webp",
+            "pageUrl": "https://www.fut.gg/players/190871-neymar-da-silva-santos-jr/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "gerard-pique-fifa-17-toty",
@@ -16170,7 +17325,12 @@ reliable gameplay evidence when needed.
             "فريق السنة",
             "فريق العام",
             "تشكيلة السنة"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835510806-93d8df19f913.webp",
+            "pageUrl": "https://www.fut.gg/players/152729-gerard-pique-bernabeu/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "luka-modric-fifa-19-toty",
@@ -16202,7 +17362,12 @@ reliable gameplay evidence when needed.
             "فريق السنة",
             "فريق العام",
             "تشكيلة السنة"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835552811-27958a0f62f8.webp",
+            "pageUrl": "https://www.fut.gg/players/177003-luka-modric/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "luis-suarez-fifa-17-toty",
@@ -16234,7 +17399,12 @@ reliable gameplay evidence when needed.
             "فريق السنة",
             "فريق العام",
             "تشكيلة السنة"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835594722-082387548927.webp",
+            "pageUrl": "https://www.fut.gg/players/176580-luis-suarez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "riyad-mahrez-fifa-16-tots",
@@ -16265,7 +17435,12 @@ reliable gameplay evidence when needed.
             "تيم اوف ذا سيزن",
             "فريق الموسم",
             "تشكيلة الموسم"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835351456-0efb713a9f4b.webp",
+            "pageUrl": "https://www.fut.gg/players/204485-riyad-mahrez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "mohamed-salah-fifa-22-tots",
@@ -16296,7 +17471,12 @@ reliable gameplay evidence when needed.
             "تيم اوف ذا سيزن",
             "فريق الموسم",
             "تشكيلة الموسم"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835393147-f8eeaf295808.webp",
+            "pageUrl": "https://www.fut.gg/players/209331-mohamed-salah/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "eden-hazard-fifa-17-tots",
@@ -16327,7 +17507,12 @@ reliable gameplay evidence when needed.
             "تيم اوف ذا سيزن",
             "فريق الموسم",
             "تشكيلة الموسم"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835455756-d1ad072a0590.webp",
+            "pageUrl": "https://www.fut.gg/players/183277-eden-hazard/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "harry-kane-fifa-22-tots",
@@ -16358,7 +17543,12 @@ reliable gameplay evidence when needed.
             "تيم اوف ذا سيزن",
             "فريق الموسم",
             "تشكيلة الموسم"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835511454-3844e39cf6e9.webp",
+            "pageUrl": "https://www.fut.gg/players/202126-harry-kane/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "arjen-robben-fifa-17-tots",
@@ -16389,7 +17579,12 @@ reliable gameplay evidence when needed.
             "تيم اوف ذا سيزن",
             "فريق الموسم",
             "تشكيلة الموسم"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835553394-17bf1b817447.webp",
+            "pageUrl": "https://www.fut.gg/players/9014-arjen-robben/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "raheem-sterling-fifa-19-team-of-the-week",
@@ -16422,7 +17617,12 @@ reliable gameplay evidence when needed.
             "In Form",
             "ان فورم",
             "انفورم"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835595299-d42337abcd0e.webp",
+            "pageUrl": "https://www.fut.gg/players/202652-raheem-sterling/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "andres-iniesta-fifa-16-team-of-the-week",
@@ -16455,7 +17655,12 @@ reliable gameplay evidence when needed.
             "In Form",
             "ان فورم",
             "انفورم"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835352104-592a13483bdc.webp",
+            "pageUrl": "https://www.fut.gg/players/41-andres-iniesta-lujan/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "wissam-ben-yedder-fifa-20-tots",
@@ -16486,7 +17691,12 @@ reliable gameplay evidence when needed.
             "تيم اوف ذا سيزن",
             "فريق الموسم",
             "تشكيلة الموسم"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835393801-2c8561636911.webp",
+            "pageUrl": "https://www.fut.gg/players/199451-wissam-ben-yedder/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "phil-foden-fifa-22-tots",
@@ -16517,7 +17727,12 @@ reliable gameplay evidence when needed.
             "تيم اوف ذا سيزن",
             "فريق الموسم",
             "تشكيلة الموسم"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835456774-bdae78924ca6.webp",
+            "pageUrl": "https://www.fut.gg/players/237692-phil-foden/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "jamal-musiala-fifa-23-tots",
@@ -16548,7 +17763,12 @@ reliable gameplay evidence when needed.
             "تيم اوف ذا سيزن",
             "فريق الموسم",
             "تشكيلة الموسم"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835512080-ece4a0f446ce.webp",
+            "pageUrl": "https://www.fut.gg/players/256790-jamal-musiala/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "mauro-icardi-fifa-18-tots",
@@ -16579,7 +17799,12 @@ reliable gameplay evidence when needed.
             "تيم اوف ذا سيزن",
             "فريق الموسم",
             "تشكيلة الموسم"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835553970-83c0ea979c3a.webp",
+            "pageUrl": "https://www.fut.gg/players/201399-mauro-icardi/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "diego-costa-fifa-17-tots",
@@ -16610,7 +17835,12 @@ reliable gameplay evidence when needed.
             "تيم اوف ذا سيزن",
             "فريق الموسم",
             "تشكيلة الموسم"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835595882-59153dc20a4a.webp",
+            "pageUrl": "https://www.fut.gg/players/179844-diego-da-silva-costa/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "thiago-silva-fifa-15-toty",
@@ -16642,7 +17872,12 @@ reliable gameplay evidence when needed.
             "فريق السنة",
             "فريق العام",
             "تشكيلة السنة"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835352667-22710fa9cb6c.webp",
+            "pageUrl": "https://www.fut.gg/players/164240-thiago-emiliano-da-silva/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "raphael-varane-fifa-19-toty",
@@ -16674,7 +17909,12 @@ reliable gameplay evidence when needed.
             "فريق السنة",
             "فريق العام",
             "تشكيلة السنة"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835394396-2b945f02b3da.webp",
+            "pageUrl": "https://www.fut.gg/players/201535-raphael-varane/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "dani-alves-fifa-17-toty",
@@ -16706,7 +17946,12 @@ reliable gameplay evidence when needed.
             "فريق السنة",
             "فريق العام",
             "تشكيلة السنة"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835457903-d0d3344ebf82.webp",
+            "pageUrl": "https://www.fut.gg/players/146530-daniel-alves-da-silva/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "leonardo-bonucci-fifa-18-toty",
@@ -16738,7 +17983,12 @@ reliable gameplay evidence when needed.
             "فريق السنة",
             "فريق العام",
             "تشكيلة السنة"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835512651-6f46f46cd3e9.webp",
+            "pageUrl": "https://www.fut.gg/players/184344-leonardo-bonucci/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "leon-goretzka-fifa-18-toty",
@@ -16770,7 +18020,12 @@ reliable gameplay evidence when needed.
             "فريق السنة",
             "فريق العام",
             "تشكيلة السنة"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835554722-fe6450998de1.webp",
+            "pageUrl": "https://www.fut.gg/players/209658-leon-goretzka/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "vinicius-junior-fifa-23-fut-birthday",
@@ -16802,7 +18057,12 @@ reliable gameplay evidence when needed.
             "بيرث داي",
             "عيد ميلاد فوت",
             "عيد ميلاد"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835596463-d02aa94eae7f.webp",
+            "pageUrl": "https://www.fut.gg/players/238794-vinicius-jose-de-oliveira-junior/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "leroy-sane-fifa-21-fut-birthday",
@@ -16834,7 +18094,12 @@ reliable gameplay evidence when needed.
             "بيرث داي",
             "عيد ميلاد فوت",
             "عيد ميلاد"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835353315-b6578b7faafc.webp",
+            "pageUrl": "https://www.fut.gg/players/222492-leroy-sane/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "timo-werner-fifa-19-fut-birthday",
@@ -16866,7 +18131,12 @@ reliable gameplay evidence when needed.
             "بيرث داي",
             "عيد ميلاد فوت",
             "عيد ميلاد"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835394960-05c8750da362.webp",
+            "pageUrl": "https://www.fut.gg/players/212188-timo-werner/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "joao-felix-fifa-23-fut-birthday",
@@ -16898,7 +18168,12 @@ reliable gameplay evidence when needed.
             "بيرث داي",
             "عيد ميلاد فوت",
             "عيد ميلاد"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835458744-295ac09fe5b8.webp",
+            "pageUrl": "https://www.fut.gg/players/242444-joao-felix-sequeira/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "robin-van-persie-fifa-18-fut-birthday",
@@ -16930,7 +18205,12 @@ reliable gameplay evidence when needed.
             "بيرث داي",
             "عيد ميلاد فوت",
             "عيد ميلاد"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835513210-88fc7a744d34.webp",
+            "pageUrl": "https://www.fut.gg/players/7826-robin-van-persie/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "jack-grealish-fifa-22-fut-birthday",
@@ -16962,7 +18242,12 @@ reliable gameplay evidence when needed.
             "بيرث داي",
             "عيد ميلاد فوت",
             "عيد ميلاد"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835555443-fc62c9ccffcf.webp",
+            "pageUrl": "https://www.fut.gg/players/206517-jack-grealish/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "samuel-etoo-fifa-17-team-of-the-week",
@@ -16995,7 +18280,12 @@ reliable gameplay evidence when needed.
             "In Form",
             "ان فورم",
             "انفورم"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835597063-4687ab440d79.webp",
+            "pageUrl": "https://www.fut.gg/players/9676-samuel-etoo/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "francesco-totti-fifa-16-team-of-the-week",
@@ -17028,7 +18318,12 @@ reliable gameplay evidence when needed.
             "In Form",
             "ان فورم",
             "انفورم"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835353916-db410fc8a81d.webp",
+            "pageUrl": "https://www.fut.gg/players/1238-francesco-totti/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "cesc-fabregas-fifa-17-team-of-the-week",
@@ -17061,7 +18356,12 @@ reliable gameplay evidence when needed.
             "In Form",
             "ان فورم",
             "انفورم"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835395534-ac5a998a933d.webp",
+            "pageUrl": "https://www.fut.gg/players/162895-francesc-fabregas-i-soler/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "david-silva-fifa-18-team-of-the-week",
@@ -17094,7 +18394,12 @@ reliable gameplay evidence when needed.
             "In Form",
             "ان فورم",
             "انفورم"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835459726-8a51ef922c48.webp",
+            "pageUrl": "https://www.fut.gg/players/168542-david-josue-jimenez-silva/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "sergio-busquets-fifa-15-team-of-the-week",
@@ -17127,7 +18432,12 @@ reliable gameplay evidence when needed.
             "In Form",
             "ان فورم",
             "انفورم"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835513771-f3b3ecc9ddcc.webp",
+            "pageUrl": "https://www.fut.gg/players/189511-sergio-busquets-burgos/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "frank-lampard-fifa-16-team-of-the-week",
@@ -17160,7 +18470,12 @@ reliable gameplay evidence when needed.
             "In Form",
             "ان فورم",
             "انفورم"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835556010-d8bab3ef9004.webp",
+            "pageUrl": "https://www.fut.gg/players/5471-frank-lampard/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "thierry-henry-fifa-15-team-of-the-week",
@@ -17193,7 +18508,12 @@ reliable gameplay evidence when needed.
             "In Form",
             "ان فورم",
             "انفورم"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835597632-b30f0dedb0ce.webp",
+            "pageUrl": "https://www.fut.gg/players/1625-thierry-henry/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "andrea-pirlo-fifa-16-team-of-the-week",
@@ -17226,7 +18546,12 @@ reliable gameplay evidence when needed.
             "In Form",
             "ان فورم",
             "انفورم"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835354513-a23849d83ace.webp",
+            "pageUrl": "https://www.fut.gg/players/7763-andrea-pirlo/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "john-terry-fifa-15-tots",
@@ -17257,7 +18582,12 @@ reliable gameplay evidence when needed.
             "تيم اوف ذا سيزن",
             "فريق الموسم",
             "تشكيلة الموسم"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835396067-3e2843f63377.webp",
+            "pageUrl": "https://www.fut.gg/players/13732-john-terry/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         }
       ]
     },
@@ -17312,7 +18642,12 @@ reliable gameplay evidence when needed.
             "ألوان Man of the Match قريبة منها ونزل في FIFA 19 بعد",
             "Ones to Watch نزل في FIFA 19 بعد",
             "FUT Birthday نزل في FIFA 19 بعد"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835460730-401061bb272c.webp",
+            "pageUrl": "https://www.fut.gg/players/195864-paul-pogba/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "son-heung-min-fifa-21-headliners",
@@ -17345,7 +18680,12 @@ reliable gameplay evidence when needed.
             "ألوان Man of the Match قريبة منها ونزل في FIFA 21 بعد",
             "What If نزل في FIFA 21 بعد",
             "Record Breaker نزل في FIFA 21 بعد"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835514398-be85a9426cee.webp",
+            "pageUrl": "https://www.fut.gg/players/200104-heung-min-son/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "angel-di-maria-fifa-22-end-of-an-era",
@@ -17378,7 +18718,12 @@ reliable gameplay evidence when needed.
             "ألوان FUT Birthday قريبة منها ونزل في FIFA 22 بعد",
             "Flashback نزل في FIFA 22 بعد",
             "Shapeshifters نزل في FIFA 22 بعد"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835556608-0a6e8da1b653.webp",
+            "pageUrl": "https://www.fut.gg/players/183898-angel-di-maria/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "riyad-mahrez-fifa-19-ones-to-watch",
@@ -17411,7 +18756,12 @@ reliable gameplay evidence when needed.
             "ألوان TOTS قريبة منها ونزل في FIFA 19 بعد",
             "Headliners نزل في FIFA 19 بعد",
             "FUT Birthday نزل في FIFA 19 بعد"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835598257-04cd9fd6ba90.webp",
+            "pageUrl": "https://www.fut.gg/players/204485-riyad-mahrez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "luka-modric-fifa-22-winter-wildcards",
@@ -17444,7 +18794,12 @@ reliable gameplay evidence when needed.
             "ألوان Shapeshifters قريبة منها ونزل في FIFA 22 بعد",
             "ألوان Flashback قريبة منها ونزل في FIFA 22 بعد",
             "FUT Birthday نزل في FIFA 22 بعد"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835355184-ad4bd7665403.webp",
+            "pageUrl": "https://www.fut.gg/players/177003-luka-modric/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "karim-benzema-fifa-23-winter-wildcards",
@@ -17477,7 +18832,12 @@ reliable gameplay evidence when needed.
             "ألوان Shapeshifters قريبة منها ونزل في FIFA 23 بعد",
             "Flashback نزل في FIFA 23 بعد",
             "FUT Birthday نزل في FIFA 23 بعد"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835396687-17e5424935d2.webp",
+            "pageUrl": "https://www.fut.gg/players/165153-karim-benzema/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "raheem-sterling-fifa-22-winter-wildcards",
@@ -17510,7 +18870,12 @@ reliable gameplay evidence when needed.
             "ألوان Shapeshifters قريبة منها ونزل في FIFA 22 بعد",
             "Team of the Week نزل في FIFA 22 بعد",
             "ألوان Rulebreakers قريبة منها ونزل في FIFA 22 بعد"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835461764-c14f7c6f34f0.webp",
+            "pageUrl": "https://www.fut.gg/players/202652-raheem-sterling/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "eden-hazard-fifa-19-futties",
@@ -17543,7 +18908,12 @@ reliable gameplay evidence when needed.
             "ألوان FUT Birthday قريبة منها ونزل في FIFA 19 بعد",
             "Flashback نزل في FIFA 19 بعد",
             "Headliners نزل في FIFA 19 بعد"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835514976-9c1eed86faf8.webp",
+            "pageUrl": "https://www.fut.gg/players/183277-eden-hazard/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "sergio-ramos-fifa-22-shapeshifters",
@@ -17576,7 +18946,12 @@ reliable gameplay evidence when needed.
             "ألوان Winter Wildcards قريبة منها ونزل في FIFA 22 بعد",
             "ألوان Flashback قريبة منها ونزل في FIFA 22 بعد",
             "ألوان Rulebreakers قريبة منها ونزل في FIFA 22 بعد"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835557213-949e216e70bb.webp",
+            "pageUrl": "https://www.fut.gg/players/155862-sergio-ramos-garcia/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "marcelo-fifa-20-shapeshifters",
@@ -17609,7 +18984,12 @@ reliable gameplay evidence when needed.
             "ألوان Flashback قريبة منها ونزل في FIFA 20 بعد",
             "ألوان FUT Birthday قريبة منها ونزل في FIFA 20 بعد",
             "Future Stars نزل في FIFA 20 بعد"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835598829-e42ccb62a28c.webp",
+            "pageUrl": "https://www.fut.gg/players/176676-marcelo-vieira-da-silva/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "sadio-mane-fifa-18-fut-birthday",
@@ -17642,7 +19022,12 @@ reliable gameplay evidence when needed.
             "FUTMAS نزل في FIFA 18 بعد",
             "Ones to Watch نزل في FIFA 18 بعد",
             "Heroes نزل في FIFA 18 بعد"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835355748-33f751b9bf82.webp",
+            "pageUrl": "https://www.fut.gg/players/208722-sadio-mane/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "philippe-coutinho-fifa-19-man-of-the-match",
@@ -17675,7 +19060,12 @@ reliable gameplay evidence when needed.
             "ألوان Headliners قريبة منها ونزل في FIFA 19 بعد",
             "Ones to Watch نزل في FIFA 19 بعد",
             "Flashback نزل في FIFA 19 بعد"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835397238-582610f99969.webp",
+            "pageUrl": "https://www.fut.gg/players/189242-philippe-coutinho-correia/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "thomas-muller-fifa-18-man-of-the-match",
@@ -17708,7 +19098,12 @@ reliable gameplay evidence when needed.
             "Team of the Week نزل في FIFA 18 بعد",
             "Heroes نزل في FIFA 18 بعد",
             "Ones to Watch نزل في FIFA 18 بعد"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835462687-c5508920b74b.webp",
+            "pageUrl": "https://www.fut.gg/players/189596-thomas-muller/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "toni-kroos-fifa-18-tots",
@@ -17741,7 +19136,12 @@ reliable gameplay evidence when needed.
             "ألوان TOTY قريبة منها ونزل في FIFA 18 بعد",
             "ألوان Record Breaker قريبة منها ونزل في FIFA 18 بعد",
             "Team of the Week نزل في FIFA 18 بعد"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835515689-ee9035dfc522.webp",
+            "pageUrl": "https://www.fut.gg/players/182521-toni-kroos/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "ousmane-dembele-fifa-21-flashback",
@@ -17774,7 +19174,12 @@ reliable gameplay evidence when needed.
             "FUT Birthday نزل في FIFA 21 بعد",
             "Headliners نزل في FIFA 21 بعد",
             "What If نزل في FIFA 21 بعد"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835557825-f60cc9adfb66.webp",
+            "pageUrl": "https://www.fut.gg/players/231443-ousmane-dembele/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "kingsley-coman-fifa-22-winter-wildcards",
@@ -17807,7 +19212,12 @@ reliable gameplay evidence when needed.
             "ألوان Shapeshifters قريبة منها ونزل في FIFA 22 بعد",
             "ألوان Flashback قريبة منها ونزل في FIFA 22 بعد",
             "ألوان Rulebreakers قريبة منها ونزل في FIFA 22 بعد"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835599517-02b3ff97a874.webp",
+            "pageUrl": "https://www.fut.gg/players/213345-kingsley-coman/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "jadon-sancho-fifa-19-future-stars",
@@ -17840,7 +19250,12 @@ reliable gameplay evidence when needed.
             "Headliners نزل في FIFA 19 بعد",
             "ألوان FUT Birthday قريبة منها ونزل في FIFA 19 بعد",
             "FUTMAS نزل في FIFA 19 بعد"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835356340-5081e85f4408.webp",
+            "pageUrl": "https://www.fut.gg/players/233049-jadon-sancho/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "rodrygo-fifa-20-future-stars",
@@ -17873,7 +19288,12 @@ reliable gameplay evidence when needed.
             "Shapeshifters نزل في FIFA 20 بعد",
             "FUT Birthday نزل في FIFA 20 بعد",
             "Headliners نزل في FIFA 20 بعد"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835397843-fdcf21a34dc4.webp",
+            "pageUrl": "https://www.fut.gg/players/243812-rodrygo-silva-de-goes/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "marco-reus-fifa-19-headliners",
@@ -17906,7 +19326,12 @@ reliable gameplay evidence when needed.
             "Ones to Watch نزل في FIFA 19 بعد",
             "Flashback نزل في FIFA 19 بعد",
             "ألوان Man of the Match قريبة منها ونزل في FIFA 19 بعد"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835463858-84997f4ec190.webp",
+            "pageUrl": "https://www.fut.gg/players/188350-marco-reus/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "bruno-fernandes-fifa-21-headliners",
@@ -17939,7 +19364,12 @@ reliable gameplay evidence when needed.
             "What If نزل في FIFA 21 بعد",
             "Record Breaker نزل في FIFA 21 بعد",
             "Flashback نزل في FIFA 21 بعد"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835516302-f6523b06be07.webp",
+            "pageUrl": "https://www.fut.gg/players/212198-bruno-miguel-borges-fernandes/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "isco-fifa-19-futmas",
@@ -17972,7 +19402,12 @@ reliable gameplay evidence when needed.
             "Future Stars نزل في FIFA 19 بعد",
             "FUT Birthday نزل في FIFA 19 بعد",
             "Headliners نزل في FIFA 19 بعد"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835558384-ff368ba0f84b.webp",
+            "pageUrl": "https://www.fut.gg/players/197781-francisco-roman-alarcon-suarez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "marcus-rashford-fifa-19-heroes",
@@ -18005,7 +19440,12 @@ reliable gameplay evidence when needed.
             "FUTMAS نزل في FIFA 19 بعد",
             "ألوان Future Stars قريبة منها ونزل في FIFA 19 بعد",
             "Ones to Watch نزل في FIFA 19 بعد"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835600102-ba8d0ede5518.webp",
+            "pageUrl": "https://www.fut.gg/players/231677-marcus-rashford/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "alexis-sanchez-fifa-18-ones-to-watch",
@@ -18038,7 +19478,12 @@ reliable gameplay evidence when needed.
             "ألوان Team of the Week قريبة منها ونزل في FIFA 18 بعد",
             "Record Breaker نزل في FIFA 18 بعد",
             "Man of the Match نزل في FIFA 18 بعد"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835356990-ff11a8c99201.webp",
+            "pageUrl": "https://www.fut.gg/players/184941-alexis-sanchez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "gonzalo-higuain-fifa-23-end-of-an-era",
@@ -18071,7 +19516,12 @@ reliable gameplay evidence when needed.
             "ألوان Flashback قريبة منها ونزل في FIFA 23 بعد",
             "Shapeshifters نزل في FIFA 23 بعد",
             "FUT Centurions نزل في FIFA 23 بعد"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835398576-3c6f0b46b307.webp",
+            "pageUrl": "https://www.fut.gg/players/167664-gonzalo-higuain/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "giorgio-chiellini-fifa-22-end-of-an-era",
@@ -18104,7 +19554,12 @@ reliable gameplay evidence when needed.
             "Flashback نزل في FIFA 22 بعد",
             "ألوان FUT Birthday قريبة منها ونزل في FIFA 22 بعد",
             "Winter Wildcards نزل في FIFA 22 بعد"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835464769-83521dc651fa.webp",
+            "pageUrl": "https://www.fut.gg/players/138956-giorgio-chiellini/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "lorenzo-insigne-fifa-20-ultimate-scream",
@@ -18137,7 +19592,12 @@ reliable gameplay evidence when needed.
             "ألوان Team of the Week قريبة منها ونزل في FIFA 20 بعد",
             "ألوان Headliners قريبة منها ونزل في FIFA 20 بعد",
             "Record Breaker نزل في FIFA 20 بعد"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835516887-b32b6d7f5f59.webp",
+            "pageUrl": "https://www.fut.gg/players/198219-lorenzo-insigne/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "hulk-fifa-20-ultimate-scream",
@@ -18170,7 +19630,12 @@ reliable gameplay evidence when needed.
             "Flashback نزل في FIFA 20 بعد",
             "Shapeshifters نزل في FIFA 20 بعد",
             "ألوان Man of the Match قريبة منها ونزل في FIFA 20 بعد"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835559022-60efacc259be.webp",
+            "pageUrl": "https://www.fut.gg/players/189362-givanildo-vieira-de-souza/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "jamie-vardy-fifa-21-record-breaker",
@@ -18203,7 +19668,12 @@ reliable gameplay evidence when needed.
             "What If نزل في FIFA 21 بعد",
             "Headliners نزل في FIFA 21 بعد",
             "FUTTIES نزل في FIFA 21 بعد"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835600690-9215d2aa7154.webp",
+            "pageUrl": "https://www.fut.gg/players/208830-jamie-vardy/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "dries-mertens-fifa-21-rulebreakers",
@@ -18236,7 +19706,12 @@ reliable gameplay evidence when needed.
             "What If نزل في FIFA 21 بعد",
             "ألوان Future Stars قريبة منها ونزل في FIFA 21 بعد",
             "FUT Birthday نزل في FIFA 21 بعد"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835357630-3b39e580e253.webp",
+            "pageUrl": "https://www.fut.gg/players/175943-dries-mertens/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "casemiro-fifa-22-rulebreakers",
@@ -18269,7 +19744,12 @@ reliable gameplay evidence when needed.
             "Headliners نزل في FIFA 22 بعد",
             "ألوان Shapeshifters قريبة منها ونزل في FIFA 22 بعد",
             "ألوان Winter Wildcards قريبة منها ونزل في FIFA 22 بعد"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835399206-ee60d87fe4cb.webp",
+            "pageUrl": "https://www.fut.gg/players/200145-carlos-henrique-venancio-casimiro/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "jordi-alba-fifa-23-fut-centurions",
@@ -18302,7 +19782,12 @@ reliable gameplay evidence when needed.
             "Out of Position نزل في FIFA 23 بعد",
             "Winter Wildcards نزل في FIFA 23 بعد",
             "Rulebreakers نزل في FIFA 23 بعد"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835465782-a1df1c634774.webp",
+            "pageUrl": "https://www.fut.gg/players/189332-jordi-alba-ramos/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "trent-alexander-arnold-fifa-22-flashback",
@@ -18335,7 +19820,12 @@ reliable gameplay evidence when needed.
             "ألوان Shapeshifters قريبة منها ونزل في FIFA 22 بعد",
             "ألوان Rulebreakers قريبة منها ونزل في FIFA 22 بعد",
             "FUT Birthday نزل في FIFA 22 بعد"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835517502-d804e2ba92ba.webp",
+            "pageUrl": "https://www.fut.gg/players/231281-trent-alexander-arnold/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "david-luiz-fifa-20-shapeshifters",
@@ -18368,7 +19858,12 @@ reliable gameplay evidence when needed.
             "ألوان Flashback قريبة منها ونزل في FIFA 20 بعد",
             "Future Stars نزل في FIFA 20 بعد",
             "Ultimate Scream نزل في FIFA 20 بعد"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835559593-7bd67d32485d.webp",
+            "pageUrl": "https://www.fut.gg/players/179944-david-luiz-moreira-marinho/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "edinson-cavani-fifa-20-futmas",
@@ -18401,7 +19896,12 @@ reliable gameplay evidence when needed.
             "ألوان FUT Birthday قريبة منها ونزل في FIFA 20 بعد",
             "Headliners نزل في FIFA 20 بعد",
             "Heroes نزل في FIFA 20 بعد"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835601267-6172f9a0bcc6.webp",
+            "pageUrl": "https://www.fut.gg/players/179813-edinson-cavani/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "theo-hernandez-fifa-23-out-of-position",
@@ -18434,7 +19934,12 @@ reliable gameplay evidence when needed.
             "Shapeshifters نزل في FIFA 23 بعد",
             "Rulebreakers نزل في FIFA 23 بعد",
             "Winter Wildcards نزل في FIFA 23 بعد"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835358318-166a4520d575.webp",
+            "pageUrl": "https://www.fut.gg/players/232656-theo-hernandez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "bukayo-saka-fifa-21-future-stars",
@@ -18467,7 +19972,12 @@ reliable gameplay evidence when needed.
             "ألوان Rulebreakers قريبة منها ونزل في FIFA 21 بعد",
             "What If نزل في FIFA 21 بعد",
             "Headliners نزل في FIFA 21 بعد"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835399867-3be759f3ffc5.webp",
+            "pageUrl": "https://www.fut.gg/players/246669-bukayo-saka/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "serge-gnabry-fifa-22-headliners",
@@ -18500,7 +20010,12 @@ reliable gameplay evidence when needed.
             "Rulebreakers نزل في FIFA 22 بعد",
             "Team of the Week نزل في FIFA 22 بعد",
             "FUT Birthday نزل في FIFA 22 بعد"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835466759-59c3210d16e9.webp",
+            "pageUrl": "https://www.fut.gg/players/206113-serge-gnabry/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "sergio-busquets-fifa-23-end-of-an-era",
@@ -18533,7 +20048,12 @@ reliable gameplay evidence when needed.
             "ألوان Flashback قريبة منها ونزل في FIFA 23 بعد",
             "FUT Centurions نزل في FIFA 23 بعد",
             "ألوان FUT Birthday قريبة منها ونزل في FIFA 23 بعد"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835518228-2737f3637d62.webp",
+            "pageUrl": "https://www.fut.gg/players/189511-sergio-busquets-burgos/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "wissam-ben-yedder-fifa-20-shapeshifters",
@@ -18566,7 +20086,12 @@ reliable gameplay evidence when needed.
             "FUTMAS نزل في FIFA 20 بعد",
             "Headliners نزل في FIFA 20 بعد",
             "Future Stars نزل في FIFA 20 بعد"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835560440-e1ce57611aa2.webp",
+            "pageUrl": "https://www.fut.gg/players/199451-wissam-ben-yedder/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         }
       ]
     },
@@ -18617,6 +20142,16 @@ reliable gameplay evidence when needed.
             "max": 99,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835601879-21777201942c.webp",
+            "pageUrl": "https://www.fut.gg/players/176635-mesut-ozil/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835358989-b9309dab766d.webp",
+            "pageUrl": "https://www.fut.gg/players/176635-mesut-ozil/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -18645,6 +20180,16 @@ reliable gameplay evidence when needed.
             "max": 99,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835400460-4682992fb43d.webp",
+            "pageUrl": "https://www.fut.gg/players/41236-zlatan-ibrahimovic/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835467777-da26a2bdb56c.webp",
+            "pageUrl": "https://www.fut.gg/players/41236-zlatan-ibrahimovic/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -18673,6 +20218,16 @@ reliable gameplay evidence when needed.
             "max": 99,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835518845-b3ca085aab95.webp",
+            "pageUrl": "https://www.fut.gg/players/158023-lionel-messi/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835561087-35ff90fec67a.webp",
+            "pageUrl": "https://www.fut.gg/players/158023-lionel-messi/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -18701,6 +20256,16 @@ reliable gameplay evidence when needed.
             "max": 99,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835602558-1d97ff0b9f66.webp",
+            "pageUrl": "https://www.fut.gg/players/203376-virgil-van-dijk/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835359580-599eb491be1e.webp",
+            "pageUrl": "https://www.fut.gg/players/203376-virgil-van-dijk/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -18729,6 +20294,16 @@ reliable gameplay evidence when needed.
             "max": 99,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835401096-1a841c3d4daa.webp",
+            "pageUrl": "https://www.fut.gg/players/239085-erling-haaland/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835468943-b1beb46a0121.webp",
+            "pageUrl": "https://www.fut.gg/players/239085-erling-haaland/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -18757,6 +20332,16 @@ reliable gameplay evidence when needed.
             "max": 99,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835519390-0ec14c24dd93.webp",
+            "pageUrl": "https://www.fut.gg/players/173731-gareth-bale/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835561660-81ff9d88f1bf.webp",
+            "pageUrl": "https://www.fut.gg/players/173731-gareth-bale/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -18785,6 +20370,16 @@ reliable gameplay evidence when needed.
             "max": 99,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835603133-f0eeb532331e.webp",
+            "pageUrl": "https://www.fut.gg/players/156616-franck-ribery/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835360171-887813f4be7a.webp",
+            "pageUrl": "https://www.fut.gg/players/156616-franck-ribery/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -18813,6 +20408,16 @@ reliable gameplay evidence when needed.
             "max": 99,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835401712-1a6be475331e.webp",
+            "pageUrl": "https://www.fut.gg/players/211110-paulo-dybala/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835469834-cb3573a82fa3.webp",
+            "pageUrl": "https://www.fut.gg/players/211110-paulo-dybala/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -18841,6 +20446,16 @@ reliable gameplay evidence when needed.
             "max": 99,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835520018-740c340ce538.webp",
+            "pageUrl": "https://www.fut.gg/players/200104-heung-min-son/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835562226-d99634840778.webp",
+            "pageUrl": "https://www.fut.gg/players/200104-heung-min-son/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -18869,6 +20484,16 @@ reliable gameplay evidence when needed.
             "max": 99,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835603717-90608e6a6375.webp",
+            "pageUrl": "https://www.fut.gg/players/1397-zinedine-zidane/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835360885-005bacdf4599.webp",
+            "pageUrl": "https://www.fut.gg/players/1397-zinedine-zidane/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -18897,6 +20522,16 @@ reliable gameplay evidence when needed.
             "max": 99,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835402477-4d5d59d767a0.webp",
+            "pageUrl": "https://www.fut.gg/players/250-david-beckham/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835470764-1c762d515ccc.webp",
+            "pageUrl": "https://www.fut.gg/players/250-david-beckham/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -18925,6 +20560,16 @@ reliable gameplay evidence when needed.
             "max": 99,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835520644-01e4792c31ca.webp",
+            "pageUrl": "https://www.fut.gg/players/238545-firas-al-birekan/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835562792-39f1e552ab6c.webp",
+            "pageUrl": "https://www.fut.gg/players/238545-firas-al-birekan/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -18953,6 +20598,16 @@ reliable gameplay evidence when needed.
             "max": 99,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835604303-5e465058b33d.webp",
+            "pageUrl": "https://www.fut.gg/players/191269-salman-al-faraj/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835361502-656af235733d.webp",
+            "pageUrl": "https://www.fut.gg/players/191269-salman-al-faraj/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -18981,6 +20636,16 @@ reliable gameplay evidence when needed.
             "max": 99,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835403140-8c33b8e60160.webp",
+            "pageUrl": "https://www.fut.gg/players/210603-yasser-al-shahrani/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835471799-e170a159a88d.webp",
+            "pageUrl": "https://www.fut.gg/players/210603-yasser-al-shahrani/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -19009,6 +20674,16 @@ reliable gameplay evidence when needed.
             "max": 99,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835521446-221c05bce2ad.webp",
+            "pageUrl": "https://www.fut.gg/players/246669-bukayo-saka/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835563355-7c898a22c392.webp",
+            "pageUrl": "https://www.fut.gg/players/246669-bukayo-saka/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -19037,6 +20712,16 @@ reliable gameplay evidence when needed.
             "max": 99,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835605005-acd09155d396.webp",
+            "pageUrl": "https://www.fut.gg/players/231443-ousmane-dembele/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835362468-c90f69a64dd4.webp",
+            "pageUrl": "https://www.fut.gg/players/231443-ousmane-dembele/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         }
       ]

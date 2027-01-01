@@ -9,6 +9,12 @@ import {
 } from '../../../common/utils/spoken-rivals.util';
 import { bombDeck } from '../../akwaan-bomb/domain/bomb-deck';
 import {
+  namePeopleBy,
+  readPlayers,
+} from '../../match/persistence/draw-people.reader';
+import { drawPeopleOf } from '../../world-content/domain/draw-people';
+import { SongSingers } from '../domain/song-singers';
+import {
   picturesOf,
   readOptions,
   standInLayers,
@@ -55,6 +61,7 @@ type Row = OldCardRow & {
 const data = JSON.parse(
   read('content-sources/video-games/fifa/old-cards.json'),
 ) as {
+  players: { key: string; id: number }[];
   rows: Row[];
   withheld: { player: string; edition: string; reason: string }[];
 };
@@ -65,6 +72,7 @@ const events = JSON.parse(
   printedEvents: Record<string, string[]>;
   eventsOfEdition: Record<string, string[]>;
   playerNames: Record<string, string[]>;
+  players: { key: string; id: number }[];
   rows: EventRow[];
 };
 const catalog = parseFamilyBlock(read(KNOWLEDGE), KNOWLEDGE, {
@@ -350,6 +358,38 @@ describe('the event cards', () => {
     );
     for (const row of events.rows)
       expect(row.sources[0].quote).toMatch(new RegExp(`\\b${row.rating}\\b`));
+  });
+
+  it('is known by its player in a match, beside the gold, launch and FC cards', async () => {
+    const name = namePeopleBy(new SongSingers([]), await readPlayers());
+    // The gold cards' key wherever the player has one, and no second spelling.
+    const ids = [...data.players, ...events.players].map(({ id }) => id);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const key of EVENT_KEYS)
+      for (const entry of familyOf(key).bank!) {
+        const { player } = eventRow.get(entry.key)!;
+        const { id } = [...data.players, ...events.players].find(
+          (one) => one.key === player,
+        )!;
+        const people = (item: object) => name(drawPeopleOf(item));
+        expect(people({ mechanicPayload: { drawTags: entry.tags } })).toEqual([
+          `player:${player}`,
+        ]);
+        expect(
+          people({ metadata: { entityId: `composed:fc:stats:fc27:${id}` } }),
+        ).toEqual([`player:${player}`]);
+      }
+    const launch = catalog.find(
+      ({ familyKey }) => familyKey === 'before-the-fame',
+    )!;
+    const keyOf = new Map(
+      [...data.players, ...events.players].map(({ id, key }) => [id, key]),
+    );
+    for (const entry of launch.bank!) {
+      const id = /fut\.gg\/players\/(\d+)-/.exec(JSON.stringify(entry))?.[1];
+      const known = keyOf.get(Number(id));
+      if (known) expect(entry.key.replace(/-fifa-\d+$/, '')).toBe(known);
+    }
   });
 
   it('keeps one player, and one event, to one question of a challenge', () => {
@@ -651,6 +691,8 @@ describe('a batch of them', () => {
         // A caption reaches the players' phones.
         expect(intent.altText).toBeUndefined();
         expect(row.draft.prompt.ar).toBe(entry.prompt);
+        // What a match reads to ask about each player once.
+        expect(drawPeopleOf(row.draft)).toHaveLength(1);
         // The whole card waits beside the question, for after the answer.
         const { revealMedia, ...asked } = row.draft as Record<string, unknown>;
         expect(revealMedia).toEqual(

@@ -1335,7 +1335,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2022/clubs/243.png"
    },
    "family": "event-card-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835317403-f00ddc5bcb91.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835380641-888fd53f1461.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -1374,7 +1377,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-clubs/243.cae8f69c76d54157ad1973659c1d693f8796842da8a6602bd4bde6e230f646fa.png"
    },
    "family": "event-card-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835434752-47c0d7c6ec9d.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835498917-7cfd7bca1342.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -1413,7 +1419,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2018/historical-clubs/9.2ce80bf0a9c8b984f2fa416414324193974276b4723c0f76753ed747206462af.png"
    },
    "family": "event-card-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835540919-8df037536dc5.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835583221-42be381bbe55.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -1452,7 +1461,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2018/historical-clubs/73.5d4353684e599d14b884c210894d0f9e9ed7e371a0cf7eb8593333296907ca48.png"
    },
    "family": "event-card-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835318516-30e2e4537c0f.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835381198-336864243e58.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -1491,7 +1503,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2019/historical-clubs/45.fc50740a8898daf056b959cc4fa7cca9da0f776623534cd578d5f372781e0274.png"
    },
    "family": "event-card-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835435725-1def5a281569.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835499599-169846a121e4.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -1530,7 +1545,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2023/clubs/1318.png"
    },
    "family": "event-card-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835541513-5c07cb323e3c.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835583761-cb51a1e624fa.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -1569,7 +1587,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-clubs/10.a1ac3fbd4f7acd4d5ba95499e0c8220c4c4c383fee818d6e4cc38caaf57e787f.png"
    },
    "family": "event-card-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835319303-8b8a0f6773fa.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835381848-0ffea2c4f676.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -1608,7 +1629,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2015/historical-clubs/21.53674e93ecb7ede60d735f3f7f36681d3ea4c3d18c7f39553dc5270743503457.png"
    },
    "family": "event-card-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835436742-51dd3a8ce7e8.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835500164-c3c0a131accd.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -1647,7 +1671,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2021/historical-clubs/241.7884c3386636cb32eaaa8cb83d0995083f1c03dc15e25bd1c31f790ea0d70588.png"
    },
    "family": "event-card-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835542166-d12693e05712.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835584371-e32ef3ab892f.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -1686,7 +1713,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2022/clubs/21.png"
    },
    "family": "event-card-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835339197-92cac95ba125.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835382564-ec186398d0d0.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -1725,7 +1755,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2023/clubs/243.png"
    },
    "family": "event-card-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835437784-b5dfbbecc270.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835500743-8325f25397d1.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -1764,7 +1797,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2015/historical-clubs/11.22ee227ff9777dcc3b4fcec561b0787898243991ca60dc7348ec0681051056d1.png"
    },
    "family": "event-card-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835542757-8b9aa81a574d.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835584938-0887fd8b8b32.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -1803,7 +1839,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-clubs/73.5d4353684e599d14b884c210894d0f9e9ed7e371a0cf7eb8593333296907ca48.png"
    },
    "family": "event-card-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835340090-2d43eebb65ca.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835383155-04024770fc74.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -1842,7 +1881,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2023/clubs/10.png"
    },
    "family": "event-card-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835438727-d4f7c0ec6334.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835501328-b9d1532d4ed7.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -1881,7 +1923,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2022/clubs/5.png"
    },
    "family": "event-card-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835543480-5c998999c4a2.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835585522-63603c7e7ba3.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -1920,7 +1965,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2021/historical-clubs/9.dce15b3279e96245ea3bfcf799f9e30207029ea2e8674954a5e66a0671c07c2f.png"
    },
    "family": "event-card-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835340814-29b3c8e7db27.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835383763-f86650591a60.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -1959,7 +2007,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-clubs/9.99250701d9364352ce055d1655b59fdbefd28b2201db1b809a34084302a43b59.png"
    },
    "family": "event-card-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835439870-8b0871296ab5.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835501957-75c6acc96165.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -1998,7 +2049,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2018/historical-clubs/45.fc50740a8898daf056b959cc4fa7cca9da0f776623534cd578d5f372781e0274.png"
    },
    "family": "event-card-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835544069-1f160e4b0f9b.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835586143-4f631e4e5bac.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -2037,7 +2091,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2015/historical-clubs/243.295e8cce02466217d4aaf6deb6191e6a06a3d1ca4d075a2f9a667577b46e5dca.png"
    },
    "family": "event-card-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835341485-5b7ff1b594f7.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835384325-2ca6755f4bda.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -2076,7 +2133,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2018/historical-clubs/9.2ce80bf0a9c8b984f2fa416414324193974276b4723c0f76753ed747206462af.png"
    },
    "family": "event-card-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835440772-4288033a0778.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835502565-2dd998df9ecb.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -2115,7 +2175,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2016/historical-clubs/73.f7d86536065562f369478e755974c60d0723e28924dc444dd1bd57958bc7b0c9.png"
    },
    "family": "event-card-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835544645-0982bfaccda0.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835586723-a5f61758b88e.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -2154,7 +2217,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2015/historical-clubs/10.c2dfb82f93a03958456f643079a879a72973bf259f67f60b55770fbcc0a8a2b1.png"
    },
    "family": "event-card-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835342064-1bcd0c966421.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835384872-82c4f1727072.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -2193,7 +2259,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2015/historical-clubs/21.53674e93ecb7ede60d735f3f7f36681d3ea4c3d18c7f39553dc5270743503457.png"
    },
    "family": "event-card-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835441676-c45952c0461c.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835503121-c16e398ca672.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -2232,7 +2301,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2021/historical-clubs/11.29d4b789871ea818dacf3b7c3765e2f05f586a8bdac08e2433d8ae6e7d10e5b6.png"
    },
    "family": "event-card-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835545293-c49b9afdeb12.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835587389-1b272f252c7c.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -2271,7 +2343,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-clubs/44.b42e330284908c0509a9d81381e74f6778fb45786e6b63835c3bfc8184fba3a8.png"
    },
    "family": "event-card-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835343208-fe017e03287f.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835385460-72b9d3414c48.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -2310,7 +2385,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2017/historical-clubs/1.fb9847ea37373c182c3cac9a5e82b151263f0eb0feb082e80885bb62ca442c84.png"
    },
    "family": "event-card-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835442948-c7d53a017cf6.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835503801-00158895eaf2.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -2349,7 +2427,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2019/historical-clubs/18.ac5718cf173bebec20cfeb9cbb9bf2a504b48b38800d43f7af4303c50be75e23.png"
    },
    "family": "event-card-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835545937-5e8459c035a9.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835588040-d7af8216ca3e.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -2388,7 +2469,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2023/clubs/73.png"
    },
    "family": "event-card-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835343840-6f61b127f68b.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835386079-0d3c9a3a92c2.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -2427,7 +2511,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2019/historical-clubs/48.3b264de4d7a3ec02e58a7f9c8930024fae429f28c64c3f5f678ab7a80ff0440c.png"
    },
    "family": "event-card-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835444770-4347ab2fbc03.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835504584-853bd493dd9d.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -2466,7 +2553,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2019/historical-clubs/1.c54905fbba5ef1c4a5e643e80c582cc0ddb53e1f3492c98c53c8b84e7021df27.png"
    },
    "family": "event-card-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835546496-000ec0a99be9.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835588705-b76af844b48e.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -2505,7 +2595,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-clubs/245.e978eceaaef3850a95b82ed05ea80335ce6e957e24e07aea74c0256704442aac.png"
    },
    "family": "event-card-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835344689-53b6db87482e.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835386691-aee56a2389c2.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -2544,7 +2637,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2021/historical-clubs/21.7cd71a205cfa0eeceef60466b55316aa31248b14681289d90134f08e2dc63632.png"
    },
    "family": "event-card-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835445877-ee7241059eec.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835505326-8e9865c291ee.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -2583,7 +2679,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-clubs/9.99250701d9364352ce055d1655b59fdbefd28b2201db1b809a34084302a43b59.png"
    },
    "family": "event-card-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835547118-75811f6b2810.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835589314-00f91f2b5ea6.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -2622,7 +2721,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-clubs/9.99250701d9364352ce055d1655b59fdbefd28b2201db1b809a34084302a43b59.png"
    },
    "family": "event-card-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835345324-35562618d27f.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835387281-9ef0bd040f80.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -2661,7 +2763,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2021/historical-clubs/11.29d4b789871ea818dacf3b7c3765e2f05f586a8bdac08e2433d8ae6e7d10e5b6.png"
    },
    "family": "event-card-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835446774-4d0e8e192098.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835506036-1be9f778547e.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -2700,7 +2805,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2016/historical-clubs/48.9b8024fb2c10788b152940207ea447409ac55298bef4c563924a1b9291b9d1a6.png"
    },
    "family": "event-card-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835547715-b8d7e5804cb0.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835589899-f6a05ee38f7a.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -2739,7 +2847,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2023/clubs/116365.png"
    },
    "family": "event-card-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835345949-5b3662fcfdc0.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835387986-7987c443865e.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -2778,7 +2889,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-clubs/46.aaf3b0f399c2e10f64e4779d5b459da3ca687c6d119aaaf94aa3b80c3904d416.png"
    },
    "family": "event-card-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835447765-fe62d837bd0a.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835506647-4e3020287df2.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -2817,7 +2931,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-clubs/95.ef1587852e0a5c452caea5f2c1e5220f18590d04a21ee01fb48a2e4c2bbf1667.png"
    },
    "family": "event-card-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835548342-fc1afbec220a.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835590477-5d0e0220b024.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -2856,7 +2973,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2018/historical-clubs/48.3b264de4d7a3ec02e58a7f9c8930024fae429f28c64c3f5f678ab7a80ff0440c.png"
    },
    "family": "event-card-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835346646-29a45c93cc80.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835388642-74b43657c5c5.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -2895,7 +3015,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2018/historical-clubs/48.3b264de4d7a3ec02e58a7f9c8930024fae429f28c64c3f5f678ab7a80ff0440c.png"
    },
    "family": "event-card-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835448788-8a0c4c1d1681.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835507215-5ba31a193888.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -2934,7 +3057,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2019/historical-clubs/21.7d7678b4e558b59c8fd4581de65e7e238a1270a24938982eb0df8cc3120564c2.png"
    },
    "family": "event-card-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835549037-9f6f48779463.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835591079-96c8ac0bd950.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -2973,7 +3099,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2023/clubs/22.png"
    },
    "family": "event-card-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835347507-b6e36ce75152.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835389231-c033f898937c.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -3012,7 +3141,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2023/clubs/47.png"
    },
    "family": "event-card-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835449707-465da9c2664a.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835507786-e2fb9075e36c.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -3051,7 +3183,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2017/historical-clubs/243.af055441688875d618dbb75fa1f6012fd956f69d33540e2bcd8f2d3abc4bcc7a.png"
    },
    "family": "event-card-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835549729-3ff15d7e6e18.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835591646-f12eb881eefe.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -3090,7 +3225,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2022/clubs/5.png"
    },
    "family": "event-card-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835348100-2bc3dd4645ac.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835389822-cb13aef1bd25.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -3129,7 +3267,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2015/historical-clubs/10.c2dfb82f93a03958456f643079a879a72973bf259f67f60b55770fbcc0a8a2b1.png"
    },
    "family": "event-card-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835450673-f805fb7b2009.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835508351-cd969e49c23e.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -3168,7 +3309,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2023/clubs/243.png"
    },
    "family": "event-card-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835550404-18c9cea23c28.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835592260-514716109e4d.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -3207,7 +3351,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2016/historical-clubs/111139.d721803f1523830c2b6e56c462c49fdf22b6513ec4e2322324bfaf23aabb2e98.png"
    },
    "family": "event-card-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835348664-8f577cffd27d.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835390379-b0e00dcb845c.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -3246,7 +3393,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2015/historical-clubs/697.fbc4c85511a10b116a2a4ab0f7b914f2cfa63976b96e11eef546795b4cd5802e.png"
    },
    "family": "event-card-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835451976-984c1e3c16f5.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835508935-9068cef07be8.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -3285,7 +3435,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2016/historical-clubs/112606.843c9bb9fa1f6e25e14c194d3ba1826975c7dac9f50eddaa5a9327b59603b5d4.png"
    },
    "family": "event-card-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835550992-9fb57d6ee4f5.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835592863-6c89620a5472.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -3324,7 +3477,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2018/historical-clubs/45.fc50740a8898daf056b959cc4fa7cca9da0f776623534cd578d5f372781e0274.png"
    },
    "family": "event-card-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835349266-e67db96902f2.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835390973-7054aca88149.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -3363,7 +3519,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2021/historical-clubs/605.0223d16dbc7b92aa628e7c680f823f56bf05c56a86dea6ee6d7d7e716b2f57ef.png"
    },
    "family": "event-card-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835452785-e06f9ef872dd.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835509532-41bde01cc7c8.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -3402,7 +3561,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2022/clubs/605.png"
    },
    "family": "event-card-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835551593-78682f61cf4b.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835593466-e2fa0905335b.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -3441,7 +3603,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2017/historical-clubs/21.5bb65840f8ff51d51d227d8b0d697e430bc1579d7b498cabbf2e53827a413275.png"
    },
    "family": "event-card-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835350009-beb8bcf380d6.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835391610-fd2d8b485b54.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -3480,7 +3645,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2022/clubs/9.png"
    },
    "family": "event-card-name-quick",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835453754-358ca9253d34.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -3519,7 +3686,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2019/historical-clubs/241.d84b28ed58bfa3366e63f811869a20b32d5b27bb8bbce9b6c038b95a35083560.png"
    },
    "family": "event-card-name-quick",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835510215-b1ac2ff72d58.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -3558,7 +3727,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-clubs/241.d84b28ed58bfa3366e63f811869a20b32d5b27bb8bbce9b6c038b95a35083560.png"
    },
    "family": "event-card-name-quick",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835552228-b0c67eff95cf.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -3597,7 +3768,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2023/clubs/5.png"
    },
    "family": "event-card-name-quick",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835594156-2c0105b71059.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -3636,7 +3809,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2018/historical-clubs/7.929a949bd6ebdaa43f9169715f2141b23b8a9d8149f1b640affcd3a9b2f88f66.png"
    },
    "family": "event-card-name-quick",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835350814-939d2056ac71.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -3675,7 +3850,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2019/historical-clubs/243.cae8f69c76d54157ad1973659c1d693f8796842da8a6602bd4bde6e230f646fa.png"
    },
    "family": "event-card-name-quick",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835392321-ae32ee63192c.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -3714,7 +3891,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2019/historical-clubs/73.5d4353684e599d14b884c210894d0f9e9ed7e371a0cf7eb8593333296907ca48.png"
    },
    "family": "event-card-name-quick",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835454757-c64e877d8ab4.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -3753,7 +3932,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2017/historical-clubs/241.fba2edef8be3d398efef9b7dc7040cc7a78c43d47e6837fe6b18f9d660cb7e21.png"
    },
    "family": "event-card-name-quick",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835510806-93d8df19f913.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -3792,7 +3973,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2019/historical-clubs/243.cae8f69c76d54157ad1973659c1d693f8796842da8a6602bd4bde6e230f646fa.png"
    },
    "family": "event-card-name-quick",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835552811-27958a0f62f8.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -3831,7 +4014,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2017/historical-clubs/241.fba2edef8be3d398efef9b7dc7040cc7a78c43d47e6837fe6b18f9d660cb7e21.png"
    },
    "family": "event-card-name-quick",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835594722-082387548927.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -3870,7 +4055,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2016/historical-clubs/95.b31ac65898da9760c9cf7d653b293b494d8cc86c2810add71539df094f8f88ed.png"
    },
    "family": "event-card-name-quick",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835351456-0efb713a9f4b.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -3909,7 +4096,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2022/clubs/9.png"
    },
    "family": "event-card-name-quick",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835393147-f8eeaf295808.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -3948,7 +4137,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2017/historical-clubs/5.e3ffca6d25d12ef583f04e83f2fab6f8241ee9f449c9f0a8b15af7d3ba56ade4.png"
    },
    "family": "event-card-name-quick",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835455756-d1ad072a0590.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -3987,7 +4178,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2022/clubs/18.png"
    },
    "family": "event-card-name-quick",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835511454-3844e39cf6e9.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -4026,7 +4219,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2017/historical-clubs/21.5bb65840f8ff51d51d227d8b0d697e430bc1579d7b498cabbf2e53827a413275.png"
    },
    "family": "event-card-name-quick",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835553394-17bf1b817447.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -4065,7 +4260,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2019/historical-clubs/10.a1ac3fbd4f7acd4d5ba95499e0c8220c4c4c383fee818d6e4cc38caaf57e787f.png"
    },
    "family": "event-card-name-quick",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835595299-d42337abcd0e.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -4104,7 +4301,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2016/historical-clubs/241.b3c2a7aec70656a83dce178344822b92e4d0a355cad09c58cb22b0ae9cd16087.png"
    },
    "family": "event-card-name-quick",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835352104-592a13483bdc.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -4143,7 +4342,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-clubs/69.112e33b8124521c4ee0a1c2f978e4fba5ad34eaa8dae9057d64b3b5c3806e110.png"
    },
    "family": "event-card-name-quick",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835393801-2c8561636911.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -4182,7 +4383,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2022/clubs/10.png"
    },
    "family": "event-card-name-quick",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835456774-bdae78924ca6.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -4221,7 +4424,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2023/clubs/21.png"
    },
    "family": "event-card-name-quick",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835512080-ece4a0f446ce.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -4260,7 +4465,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2018/historical-clubs/44.b42e330284908c0509a9d81381e74f6778fb45786e6b63835c3bfc8184fba3a8.png"
    },
    "family": "event-card-name-quick",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835553970-83c0ea979c3a.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -4299,7 +4506,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2017/historical-clubs/5.e3ffca6d25d12ef583f04e83f2fab6f8241ee9f449c9f0a8b15af7d3ba56ade4.png"
    },
    "family": "event-card-name-quick",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835595882-59153dc20a4a.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -4338,7 +4547,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2015/historical-clubs/73.3e7a16546a3df47885c17044b19ddaa763b7889a73675049b2f5ebd3bf09cd2d.png"
    },
    "family": "event-card-name-quick",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835352667-22710fa9cb6c.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -4377,7 +4588,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2019/historical-clubs/243.cae8f69c76d54157ad1973659c1d693f8796842da8a6602bd4bde6e230f646fa.png"
    },
    "family": "event-card-name-quick",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835394396-2b945f02b3da.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -4416,7 +4629,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2017/historical-clubs/45.eab53bd22df5e4851bf493ab4ee759bdfd0d38438aaf889b32284d7e5bb5c886.png"
    },
    "family": "event-card-name-quick",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835457903-d0d3344ebf82.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -4455,7 +4670,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2018/historical-clubs/47.ac6e1f4d21cc16e859006433c831e8cf8c6b98719ba808e95a982f7659cc0f30.png"
    },
    "family": "event-card-name-quick",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835512651-6f46f46cd3e9.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -4494,7 +4711,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2018/historical-clubs/34.c898168d436ad50ffac09315013290c4cc8222b3b0eb5abe9ecd433bef04a8a8.png"
    },
    "family": "event-card-name-quick",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835554722-fe6450998de1.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -4533,7 +4752,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2023/clubs/243.png"
    },
    "family": "event-card-name-quick",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835596463-d02aa94eae7f.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -4572,7 +4793,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2021/historical-clubs/21.7cd71a205cfa0eeceef60466b55316aa31248b14681289d90134f08e2dc63632.png"
    },
    "family": "event-card-name-quick",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835353315-b6578b7faafc.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -4611,7 +4834,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2019/historical-clubs/112172.24d9acc1c848cf66ff316a6b99d5ac4f5b1d047de974fa7597105330f1631b8f.png"
    },
    "family": "event-card-name-quick",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835394960-05c8750da362.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -4650,7 +4875,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2023/clubs/5.png"
    },
    "family": "event-card-name-quick",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835458744-295ac09fe5b8.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -4689,7 +4916,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2018/historical-clubs/246.954d20af4375ed997d488b3375aa54894a60046d341ca64b3e83c177e566818f.png"
    },
    "family": "event-card-name-quick",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835513210-88fc7a744d34.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -4728,7 +4957,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2022/clubs/10.png"
    },
    "family": "event-card-name-quick",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835555443-fc62c9ccffcf.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -4767,7 +4998,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2017/historical-clubs/741.f6891dfda7e1d2a99fcad3442fa3b116be5f39ea5b274be0dd974a3171a6a48b.png"
    },
    "family": "event-card-name-quick",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835597063-4687ab440d79.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -4806,7 +5039,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2016/historical-clubs/52.111271e64522a86f21ce0683c14db97607d3a5110dd9ae2847709ac66c27935f.png"
    },
    "family": "event-card-name-quick",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835353916-db410fc8a81d.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -4845,7 +5080,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2017/historical-clubs/5.e3ffca6d25d12ef583f04e83f2fab6f8241ee9f449c9f0a8b15af7d3ba56ade4.png"
    },
    "family": "event-card-name-quick",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835395534-ac5a998a933d.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -4884,7 +5121,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2018/historical-clubs/10.a1ac3fbd4f7acd4d5ba95499e0c8220c4c4c383fee818d6e4cc38caaf57e787f.png"
    },
    "family": "event-card-name-quick",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835459726-8a51ef922c48.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -4923,7 +5162,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2015/historical-clubs/241.b021050d1de41cadb5c2cd803dd3f153b861d99dabb1f20ce5bd0079714e0160.png"
    },
    "family": "event-card-name-quick",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835513771-f3b3ecc9ddcc.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -4962,7 +5203,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2016/historical-clubs/112828.4f9c52b23f7c131966066eaa710a98ffb2384ab08f871e03ce12edc49e60b767.png"
    },
    "family": "event-card-name-quick",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835556010-d8bab3ef9004.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -5001,7 +5244,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2015/historical-clubs/689.19135e1ab8974e534842215ac7384643c6c4ca212b0f54617e0ae908aaff58de.png"
    },
    "family": "event-card-name-quick",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835597632-b30f0dedb0ce.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -5040,7 +5285,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2016/historical-clubs/112828.4f9c52b23f7c131966066eaa710a98ffb2384ab08f871e03ce12edc49e60b767.png"
    },
    "family": "event-card-name-quick",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835354513-a23849d83ace.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -5079,7 +5326,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2015/historical-clubs/5.85970d5b269b3dd85c1b7ef63c39ba96dccc98705ffa3fd77e55dd1ac1c881ad.png"
    },
    "family": "event-card-name-quick",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835396067-3e2843f63377.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -5118,7 +5367,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2019/historical-clubs/11.c34bd820f347a33d3e0532875871b7bc39fa465ee650dd77c7bea87a0a84784c.png"
    },
    "family": "event-card-name",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835460730-401061bb272c.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -5163,7 +5414,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2021/historical-clubs/18.90c7a00b48092f995427b7d7993d20e1a0b4b4ea5b163044de009423ce233e4b.png"
    },
    "family": "event-card-name",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835514398-be85a9426cee.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -5208,7 +5461,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2022/clubs/73.png"
    },
    "family": "event-card-name",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835556608-0a6e8da1b653.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -5253,7 +5508,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2019/historical-clubs/10.a1ac3fbd4f7acd4d5ba95499e0c8220c4c4c383fee818d6e4cc38caaf57e787f.png"
    },
    "family": "event-card-name",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835598257-04cd9fd6ba90.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -5298,7 +5555,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2022/clubs/243.png"
    },
    "family": "event-card-name",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835355184-ad4bd7665403.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -5343,7 +5602,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2023/clubs/243.png"
    },
    "family": "event-card-name",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835396687-17e5424935d2.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -5388,7 +5649,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2022/clubs/10.png"
    },
    "family": "event-card-name",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835461764-c14f7c6f34f0.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -5433,7 +5696,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2019/historical-clubs/243.cae8f69c76d54157ad1973659c1d693f8796842da8a6602bd4bde6e230f646fa.png"
    },
    "family": "event-card-name",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835514976-9c1eed86faf8.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -5478,7 +5743,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2022/clubs/73.png"
    },
    "family": "event-card-name",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835557213-949e216e70bb.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -5523,7 +5790,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-clubs/243.cae8f69c76d54157ad1973659c1d693f8796842da8a6602bd4bde6e230f646fa.png"
    },
    "family": "event-card-name",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835598829-e42ccb62a28c.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -5568,7 +5837,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2018/historical-clubs/9.2ce80bf0a9c8b984f2fa416414324193974276b4723c0f76753ed747206462af.png"
    },
    "family": "event-card-name",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835355748-33f751b9bf82.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -5613,7 +5884,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2019/historical-clubs/241.d84b28ed58bfa3366e63f811869a20b32d5b27bb8bbce9b6c038b95a35083560.png"
    },
    "family": "event-card-name",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835397238-582610f99969.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -5658,7 +5931,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2018/historical-clubs/21.7d7678b4e558b59c8fd4581de65e7e238a1270a24938982eb0df8cc3120564c2.png"
    },
    "family": "event-card-name",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835462687-c5508920b74b.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -5703,7 +5978,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2018/historical-clubs/243.cae8f69c76d54157ad1973659c1d693f8796842da8a6602bd4bde6e230f646fa.png"
    },
    "family": "event-card-name",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835515689-ee9035dfc522.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -5748,7 +6025,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2021/historical-clubs/241.7884c3386636cb32eaaa8cb83d0995083f1c03dc15e25bd1c31f790ea0d70588.png"
    },
    "family": "event-card-name",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835557825-f60cc9adfb66.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -5793,7 +6072,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2022/clubs/21.png"
    },
    "family": "event-card-name",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835599517-02b3ff97a874.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -5838,7 +6119,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2019/historical-clubs/22.f4886b27b1216c1bcd7086ab36223286b52834059832dac519cb1494d17feaf3.png"
    },
    "family": "event-card-name",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835356340-5081e85f4408.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -5883,7 +6166,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-clubs/243.cae8f69c76d54157ad1973659c1d693f8796842da8a6602bd4bde6e230f646fa.png"
    },
    "family": "event-card-name",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835397843-fdcf21a34dc4.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -5928,7 +6213,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2019/historical-clubs/22.f4886b27b1216c1bcd7086ab36223286b52834059832dac519cb1494d17feaf3.png"
    },
    "family": "event-card-name",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835463858-84997f4ec190.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -5973,7 +6260,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2021/historical-clubs/11.29d4b789871ea818dacf3b7c3765e2f05f586a8bdac08e2433d8ae6e7d10e5b6.png"
    },
    "family": "event-card-name",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835516302-f6523b06be07.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -6018,7 +6307,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2019/historical-clubs/243.cae8f69c76d54157ad1973659c1d693f8796842da8a6602bd4bde6e230f646fa.png"
    },
    "family": "event-card-name",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835558384-ff368ba0f84b.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -6063,7 +6354,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2019/historical-clubs/11.c34bd820f347a33d3e0532875871b7bc39fa465ee650dd77c7bea87a0a84784c.png"
    },
    "family": "event-card-name",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835600102-ba8d0ede5518.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -6108,7 +6401,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2018/historical-clubs/11.c34bd820f347a33d3e0532875871b7bc39fa465ee650dd77c7bea87a0a84784c.png"
    },
    "family": "event-card-name",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835356990-ff11a8c99201.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -6153,7 +6448,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2023/clubs/112893.png"
    },
    "family": "event-card-name",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835398576-3c6f0b46b307.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -6198,7 +6495,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2022/clubs/114153.png"
    },
    "family": "event-card-name",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835464769-83521dc651fa.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -6243,7 +6542,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-clubs/48.3b264de4d7a3ec02e58a7f9c8930024fae429f28c64c3f5f678ab7a80ff0440c.png"
    },
    "family": "event-card-name",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835516887-b32b6d7f5f59.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -6288,7 +6589,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-clubs/112540.13338a9d7a024036f3b0b4cf40c136e55382e7642ebfd17f0a1c93d9c7721cac.png"
    },
    "family": "event-card-name",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835559022-60efacc259be.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -6333,7 +6636,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2021/historical-clubs/95.b050df2a64a397e5265112d6c9e094e6b54a48b78065b394aa901720a4a394da.png"
    },
    "family": "event-card-name",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835600690-9215d2aa7154.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -6378,7 +6683,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2021/historical-clubs/48.4c05cfc1fd5d4a8e42ec2775882bc89a92d9b84dd9ca7006b32dec07efc9b55b.png"
    },
    "family": "event-card-name",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835357630-3b39e580e253.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -6423,7 +6730,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2022/clubs/243.png"
    },
    "family": "event-card-name",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835399206-ee60d87fe4cb.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -6468,7 +6777,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2023/clubs/241.png"
    },
    "family": "event-card-name",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835465782-a1df1c634774.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -6513,7 +6824,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2022/clubs/9.png"
    },
    "family": "event-card-name",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835517502-d804e2ba92ba.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -6558,7 +6871,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-clubs/1.c54905fbba5ef1c4a5e643e80c582cc0ddb53e1f3492c98c53c8b84e7021df27.png"
    },
    "family": "event-card-name",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835559593-7bd67d32485d.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -6603,7 +6918,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-clubs/73.5d4353684e599d14b884c210894d0f9e9ed7e371a0cf7eb8593333296907ca48.png"
    },
    "family": "event-card-name",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835601267-6172f9a0bcc6.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -6648,7 +6965,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2023/clubs/47.png"
    },
    "family": "event-card-name",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835358318-166a4520d575.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -6693,7 +7012,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2021/historical-clubs/1.2db0c141c59f9dd9a7a039e6cbc732df4369076098d1a1174e7a6f651d3a04e8.png"
    },
    "family": "event-card-name",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835399867-3be759f3ffc5.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -6738,7 +7059,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2022/clubs/21.png"
    },
    "family": "event-card-name",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835466759-59c3210d16e9.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -6783,7 +7106,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2023/clubs/241.png"
    },
    "family": "event-card-name",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835518228-2737f3637d62.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -6828,7 +7153,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-clubs/69.112e33b8124521c4ee0a1c2f978e4fba5ad34eaa8dae9057d64b3b5c3806e110.png"
    },
    "family": "event-card-name",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835560440-e1ce57611aa2.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -6873,7 +7200,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2023/clubs/101014.png"
    },
    "family": "event-card-rating",
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835601879-21777201942c.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835358989-b9309dab766d.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -6912,7 +7242,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-clubs/697.b68e75f68d781ad47f3119f7c0e34cfff80e42ca71e24508206c5ff37f8ae8d2.png"
    },
    "family": "event-card-rating",
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835400460-4682992fb43d.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835467777-da26a2bdb56c.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -6951,7 +7284,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2015/historical-clubs/241.b021050d1de41cadb5c2cd803dd3f153b861d99dabb1f20ce5bd0079714e0160.png"
    },
    "family": "event-card-rating",
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835518845-b3ca085aab95.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835561087-35ff90fec67a.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -6990,7 +7326,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2018/historical-clubs/9.2ce80bf0a9c8b984f2fa416414324193974276b4723c0f76753ed747206462af.png"
    },
    "family": "event-card-rating",
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835602558-1d97ff0b9f66.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835359580-599eb491be1e.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -7029,7 +7368,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2021/historical-clubs/22.1a1c60ad38f7cea39c02af4b7aa85a7512c31010cff86f74afc455d1c9f4061a.png"
    },
    "family": "event-card-rating",
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835401096-1a841c3d4daa.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835468943-b1beb46a0121.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -7068,7 +7410,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2015/historical-clubs/243.295e8cce02466217d4aaf6deb6191e6a06a3d1ca4d075a2f9a667577b46e5dca.png"
    },
    "family": "event-card-rating",
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835519390-0ec14c24dd93.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835561660-81ff9d88f1bf.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -7107,7 +7452,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2022/clubs/110373.png"
    },
    "family": "event-card-rating",
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835603133-f0eeb532331e.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835360171-887813f4be7a.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -7146,7 +7494,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2023/clubs/1369.png"
    },
    "family": "event-card-rating",
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835401712-1a6be475331e.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835469834-cb3573a82fa3.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -7185,7 +7536,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2015/historical-clubs/32.43f1f3f781c01712d8a1d6b9d02b071dd70fdf57d347a195b4a0fd17dd68f3d3.png"
    },
    "family": "event-card-rating",
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835520018-740c340ce538.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835562226-d99634840778.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -7224,7 +7578,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-clubs/112658.588e4f55227d705b480c2786d781ada64c53e73f9a45d5c2e395a35e8ec13440.png"
    },
    "family": "event-card-rating",
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835603717-90608e6a6375.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835360885-005bacdf4599.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -7263,7 +7620,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2021/historical-clubs/112658.a4cb28ac94c1b0bb670e45324c05f657f12680a0fb47ee6ee5817223f0175479.png"
    },
    "family": "event-card-rating",
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835402477-4d5d59d767a0.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835470764-1c762d515ccc.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -7302,7 +7662,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2023/clubs/111114.png"
    },
    "family": "event-card-rating",
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835520644-01e4792c31ca.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835562792-39f1e552ab6c.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -7341,7 +7704,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2022/clubs/605.png"
    },
    "family": "event-card-rating",
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835604303-5e465058b33d.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835361502-656af235733d.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -7380,7 +7746,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2016/historical-clubs/605.8ead18064c609b8371401236c9b406f0ff70a6c61211918e67b5ba25afbafa19.png"
    },
    "family": "event-card-rating",
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835403140-8c33b8e60160.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835471799-e170a159a88d.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -7419,7 +7788,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2022/clubs/1.png"
    },
    "family": "event-card-rating",
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835521446-221c05bce2ad.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835563355-7c898a22c392.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -7458,7 +7830,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2017/historical-clubs/22.647c26b5e98fed7c95dc735d4016557b497d5e3bbed3c825de140a79f1e945c3.png"
    },
    "family": "event-card-rating",
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835605005-acd09155d396.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835362468-c90f69a64dd4.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -7497,7 +7872,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2016/historical-clubs/243.df75d6b9bbfe5326afe6e6dbc418811ac73aa9a197a155214b140b0297c574b5.png"
    },
    "family": "deck-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835403835-d247146a2459.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835472755-7c7f422f24fb.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -7542,7 +7920,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2019/historical-clubs/241.d84b28ed58bfa3366e63f811869a20b32d5b27bb8bbce9b6c038b95a35083560.png"
    },
    "family": "deck-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835522029-37d97ee9971e.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835564014-e939599b247d.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -7587,7 +7968,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2015/historical-clubs/11.22ee227ff9777dcc3b4fcec561b0787898243991ca60dc7348ec0681051056d1.png"
    },
    "family": "deck-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835605563-265aa4f7da25.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835363025-ebb8da083f84.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -7632,7 +8016,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2022/clubs/47.png"
    },
    "family": "deck-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835404784-3b0e7809f2e6.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835473749-3c2b26dde503.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -7677,7 +8064,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-clubs/243.cae8f69c76d54157ad1973659c1d693f8796842da8a6602bd4bde6e230f646fa.png"
    },
    "family": "deck-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835522662-6d7ad36f28bd.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835564593-b4a727dbb597.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -7722,7 +8112,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2023/clubs/44.png"
    },
    "family": "deck-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835606181-afa9c4d6405d.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835363632-26fb4c5bd463.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -7767,7 +8160,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2016/historical-clubs/100769.9b35220e0d005411b14b9e381e831fccc4503f995607eeb5eee93a08f993839b.png"
    },
    "family": "deck-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835405747-f4d8f9810861.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835474758-2f41cc9a511f.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -7812,7 +8208,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2021/historical-clubs/10.cc6123c8e321e6bfad5d5bbbcd0579269055f59e34cbe660c1b60eb5562377b1.png"
    },
    "family": "deck-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835523259-05c4862974c2.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835565237-e75fac780410.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -7857,7 +8256,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2022/clubs/241.png"
    },
    "family": "deck-player",
-   "pictures": null,
+   "pictures": {
+    "playerErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835606921-1912251f02e6.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835364231-8bec5e8b67ee.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -7902,7 +8304,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-clubs/21.7d7678b4e558b59c8fd4581de65e7e238a1270a24938982eb0df8cc3120564c2.png"
    },
    "family": "deck-event",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835406773-fce95f56edb9.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -7947,7 +8351,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-clubs/10.a1ac3fbd4f7acd4d5ba95499e0c8220c4c4c383fee818d6e4cc38caaf57e787f.png"
    },
    "family": "deck-event",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835475857-aa83a0a0cb3b.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -7992,7 +8398,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2023/clubs/10.png"
    },
    "family": "deck-event",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835523868-fb3f75497b81.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -8037,7 +8445,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2023/clubs/240.png"
    },
    "family": "deck-event",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835565936-70648bedce89.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -8082,7 +8492,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2022/clubs/240.png"
    },
    "family": "deck-event",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835607498-03ebca016b05.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -8127,7 +8539,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2018/historical-clubs/243.cae8f69c76d54157ad1973659c1d693f8796842da8a6602bd4bde6e230f646fa.png"
    },
    "family": "deck-event",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835364838-b02331efa2b8.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -8172,7 +8586,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2017/historical-clubs/1.fb9847ea37373c182c3cac9a5e82b151263f0eb0feb082e80885bb62ca442c84.png"
    },
    "family": "deck-event",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835407712-b36da3fe5e9e.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -8217,7 +8633,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2019/historical-clubs/10.a1ac3fbd4f7acd4d5ba95499e0c8220c4c4c383fee818d6e4cc38caaf57e787f.png"
    },
    "family": "deck-event",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835476761-d8dc0bc38581.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -8262,7 +8680,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2023/clubs/10.png"
    },
    "family": "deck-event",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835524528-abd67a87c2bc.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -8307,7 +8727,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2022/clubs/11.png"
    },
    "family": "deck-event",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835566570-111935a82130.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -8352,7 +8774,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2022/clubs/236.png"
    },
    "family": "deck-event",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835608120-60367613cd04.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -8397,7 +8821,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2021/historical-clubs/481.cea2d29f0be4370c5c9cdb7ebe23dd5d0ac6af353c9f5437e4b8e63d5e1ed37e.png"
    },
    "family": "deck-event",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835365454-e1fe6e6c24e8.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -8442,7 +8868,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2015/historical-clubs/5.85970d5b269b3dd85c1b7ef63c39ba96dccc98705ffa3fd77e55dd1ac1c881ad.png"
    },
    "family": "deck-event",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835408669-d919f7000179.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -8487,7 +8915,9 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2021/historical-clubs/21.7cd71a205cfa0eeceef60466b55316aa31248b14681289d90134f08e2dc63632.png"
    },
    "family": "deck-event",
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835477779-3bdc9d6f4324.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -8532,7 +8962,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2018/historical-clubs/73.5d4353684e599d14b884c210894d0f9e9ed7e371a0cf7eb8593333296907ca48.png"
    },
    "family": "deck-rating",
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835525209-5b372320aa9f.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835567168-83e84f5c823e.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -8577,7 +9010,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2023/clubs/1337.png"
    },
    "family": "deck-rating",
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835608735-a5569a0bc03b.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835366181-8afe64ed69f9.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -8622,7 +9058,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-clubs/11.c34bd820f347a33d3e0532875871b7bc39fa465ee650dd77c7bea87a0a84784c.png"
    },
    "family": "deck-rating",
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835409903-b454c548401d.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835478749-de3b6e6633dd.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -8667,7 +9106,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2016/historical-clubs/241.b3c2a7aec70656a83dce178344822b92e4d0a355cad09c58cb22b0ae9cd16087.png"
    },
    "family": "deck-rating",
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835525775-cd8ab3b50768.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835567755-e8c2c6bbe11d.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -8712,7 +9154,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2017/historical-clubs/243.af055441688875d618dbb75fa1f6012fd956f69d33540e2bcd8f2d3abc4bcc7a.png"
    },
    "family": "deck-rating",
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835609376-9de50b7d23a7.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835366780-feb9b5b64604.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -8757,7 +9202,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-clubs/112658.588e4f55227d705b480c2786d781ada64c53e73f9a45d5c2e395a35e8ec13440.png"
    },
    "family": "deck-rating",
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835411759-d0dcf82a7030.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835479705-2976f688ae37.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -8802,7 +9250,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-clubs/112658.588e4f55227d705b480c2786d781ada64c53e73f9a45d5c2e395a35e8ec13440.png"
    },
    "family": "deck-rating",
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835526364-9cd94e4d72e7.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835568372-03c30b40cb2e.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -8847,7 +9298,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-clubs/112658.588e4f55227d705b480c2786d781ada64c53e73f9a45d5c2e395a35e8ec13440.png"
    },
    "family": "deck-rating",
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835609962-263d076e75db.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835367372-ed38e97c800a.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -8892,7 +9346,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-clubs/112658.588e4f55227d705b480c2786d781ada64c53e73f9a45d5c2e395a35e8ec13440.png"
    },
    "family": "deck-rating",
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835412714-abdb1145228c.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835480777-85091805d4c8.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -8937,7 +9394,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-clubs/112658.588e4f55227d705b480c2786d781ada64c53e73f9a45d5c2e395a35e8ec13440.png"
    },
    "family": "deck-rating",
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835527138-7316ca0c344d.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835568967-59f75af11b34.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -8982,7 +9442,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-clubs/112658.588e4f55227d705b480c2786d781ada64c53e73f9a45d5c2e395a35e8ec13440.png"
    },
    "family": "deck-rating",
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835610723-656c548de998.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835367938-6fe27955a065.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -9027,7 +9490,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2021/historical-clubs/112658.a4cb28ac94c1b0bb670e45324c05f657f12680a0fb47ee6ee5817223f0175479.png"
    },
    "family": "deck-rating",
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835413712-205c4453b0a9.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835481915-68f8545074e8.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -9072,7 +9538,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-clubs/112658.588e4f55227d705b480c2786d781ada64c53e73f9a45d5c2e395a35e8ec13440.png"
    },
    "family": "deck-rating",
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835527724-d0d77869dda1.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835569559-4c9653343dba.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -9117,7 +9586,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-clubs/112658.588e4f55227d705b480c2786d781ada64c53e73f9a45d5c2e395a35e8ec13440.png"
    },
    "family": "deck-rating",
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835611274-cf807a835f38.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835368523-5311a027c98a.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
@@ -9162,7 +9634,10 @@
     "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-clubs/112658.588e4f55227d705b480c2786d781ada64c53e73f9a45d5c2e395a35e8ec13440.png"
    },
    "family": "deck-rating",
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798835414743-26493c5e31af.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835482777-56d1d7ee372c.webp"
+   },
    "sources": [
     {
      "source": "FUT.GG, player page «FIFA History»",
