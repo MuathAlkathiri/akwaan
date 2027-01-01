@@ -5,6 +5,7 @@ import type {
   RegionPlace,
   RegionTurns,
 } from '../domain/bomb-region';
+import type { BombTopic } from '../domain/bomb-question';
 import type { BombResult } from '../domain/bomb-rules';
 
 const DAY_SECONDS = 86_400;
@@ -84,6 +85,10 @@ export class Bomb {
 
   @Prop({ type: Object })
   question?: HeldQuestion;
+
+  /** The topics of this turn so far, the one in hand last. */
+  @Prop({ type: [String], default: undefined })
+  topics?: BombTopic[];
 
   @Prop({ type: Boolean })
   swapped?: boolean;

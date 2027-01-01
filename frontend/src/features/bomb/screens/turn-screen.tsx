@@ -265,6 +265,8 @@ export function TurnScreen({
               <button
                 key={id}
                 type="button"
+                // «SCAR-H» reads from the left.
+                dir="auto"
                 data-piece=""
                 data-state={
                   verdict?.correctOptionId === id

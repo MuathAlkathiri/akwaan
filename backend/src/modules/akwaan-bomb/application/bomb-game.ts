@@ -1,7 +1,7 @@
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { randomBytes, randomUUID } from 'crypto';
-import type { FilterQuery, Model, UpdateQuery } from 'mongoose';
+import type { FilterQuery, Model } from 'mongoose';
 import { miniMatchControllerId } from '../../match/domain/mini-match';
 import { riyadhDay } from '../../trial-counter/trial-counter.domain';
 import {
@@ -10,10 +10,12 @@ import {
   RegionPlace,
   regionOf,
 } from '../domain/bomb-region';
+import { BOMB_DECK } from '../domain/bomb-deck';
 import {
   BombQuestion,
   dealBombQuestion,
   pickBombQuestion,
+  topicOf,
 } from '../domain/bomb-question';
 import {
   BOMB_ANSWER_MS,
@@ -37,7 +39,6 @@ import {
   throwerOf,
 } from '../persistence/bomb.schemas';
 import { BombClock } from './bomb-clock';
-import { BombQuestions } from './bomb-questions';
 import { BombSwitch } from './bomb-switch';
 import { BombTally } from './bomb-tally';
 
@@ -120,7 +121,7 @@ export class BombGame {
     @InjectModel(Bomb.name) private readonly bombs: Model<Bomb>,
     @InjectModel(BombTurn.name) private readonly turns: Model<BombTurn>,
     @InjectModel(BombPhone.name) private readonly phones: Model<BombPhone>,
-    private readonly questions: BombQuestions,
+    @Inject(BOMB_DECK) private readonly deck: readonly BombQuestion[],
     private readonly tally: BombTally,
     private readonly power: BombSwitch,
     private readonly clock: BombClock,
@@ -128,7 +129,7 @@ export class BombGame {
 
   async board() {
     const [enabled, board] = await Promise.all([
-      this.ready(),
+      this.power.on(),
       this.tally.board(),
     ]);
     return { enabled, ...board };
@@ -202,16 +203,14 @@ export class BombGame {
       const fixed = known.phone?.regionDay === day && known.phone.region;
       const kept = fixed || place;
       const region = regionOf(kept);
-      const question = pickBombQuestion(
-        await this.questions.all(),
-        new Set(known.phone?.seen),
-      )!;
+      const question = pickBombQuestion(this.deck, new Set(known.phone?.seen));
       const deadline = new Date(now.getTime() + BOMB_START_MS);
       const taken = {
         state: 'held' as const,
         phone,
         turnId: randomUUID(),
         question: heldQuestion(question),
+        topics: [topicOf(question)],
         deadline,
       };
       const bomb = offerId.startsWith(NEW)
@@ -261,7 +260,7 @@ export class BombGame {
     }
   }
 
-  /** The picture would not load: one question without, before the clock. */
+  /** The picture would not load: one other of its topic, before the clock. */
   async swap(
     phoneId: string,
     turnId: string,
@@ -279,9 +278,7 @@ export class BombGame {
       ...shown(skipsLeft),
       'question.picture': { $exists: true },
     };
-    const swapped = await this.deal(phone, now, mine, {
-      $set: { swapped: true },
-    });
+    const swapped = await this.deal(phone, now, mine, { swapped: true });
     if (!swapped) throw new BombRefusal('BOMB_TURN_OVER');
     return caught(swapped);
   }
@@ -303,12 +300,11 @@ export class BombGame {
       state: 'held' as const,
       deadline: { $gte: now },
     };
-    const skipped = await this.deal(
-      phone,
-      now,
-      { ...mine, started: true, ...shown(skipsLeft) },
-      { $inc: { skipped: 1 }, $unset: { started: 1, swapped: 1 } },
-    );
+    const skipped = await this.deal(phone, now, {
+      ...mine,
+      started: true,
+      ...shown(skipsLeft),
+    });
     if (skipped) {
       this.tally.count('skip');
       return caught(skipped);
@@ -501,39 +497,46 @@ export class BombGame {
     }
   }
 
-  private async ready(): Promise<boolean> {
-    return (await this.power.on()) && (await this.questions.all()).length > 0;
-  }
-
-  /** Another question for a turn, if it still is as `mine` says. */
+  /**
+   * Another question for a turn, if it still is as `mine` says: of the same
+   * topic for a picture that would not load, and of a new one for a skip.
+   */
   private async deal(
     phone: string,
     now: Date,
     mine: FilterQuery<Bomb>,
-    change: UpdateQuery<Bomb>,
+    { swapped = false } = {},
   ): Promise<Bomb | null> {
-    // Asked for because its picture would not load: not another picture.
-    const withoutPicture = 'question.picture' in mine;
-    const [bomb, known, pool] = await Promise.all([
-      this.bombs.findOne(mine, { question: 1 }).lean(),
+    const [bomb, known] = await Promise.all([
+      this.bombs.findOne(mine, { question: 1, topics: 1 }).lean(),
       this.phones.findById(phone, { seen: 1 }).lean(),
-      this.questions.all(),
     ]);
     if (!bomb) return null;
-    const question = pickBombQuestion(
-      pool.filter(({ id }) => id !== bomb.question?.id),
-      new Set(known?.seen),
-      { withoutPicture },
-    );
-    if (!question) return null;
+    // A question from before there were topics has none to stay with.
+    const { topics: shown = [] } = bomb;
+    const question = pickBombQuestion(this.deck, new Set(known?.seen), {
+      ...(swapped ? { topic: shown.at(-1) } : { shown }),
+      not: bomb.question?.id,
+    });
     const deadline = new Date(now.getTime() + BOMB_START_MS);
+    const held = { question: heldQuestion(question), deadline };
+    const topic = topicOf(question);
     const dealt = await this.bombs
       .findOneAndUpdate(
         mine,
-        {
-          ...change,
-          $set: { ...change.$set, question: heldQuestion(question), deadline },
-        },
+        swapped
+          ? {
+              $set: {
+                ...held,
+                swapped,
+                topics: [...shown.slice(0, -1), topic],
+              },
+            }
+          : {
+              $set: { ...held, topics: [...shown, topic] },
+              $inc: { skipped: 1 },
+              $unset: { started: 1, swapped: 1 },
+            },
         { new: true },
       )
       .lean();
@@ -549,7 +552,7 @@ export class BombGame {
   }
 
   private async mustBeOn(): Promise<void> {
-    if (!(await this.ready())) throw new BombRefusal('BOMB_OFF');
+    if (!(await this.power.on())) throw new BombRefusal('BOMB_OFF');
   }
 
   /**
@@ -631,7 +634,7 @@ export class BombGame {
     bombId: string,
     phone: string,
     now: Date,
-    taken: Pick<Bomb, 'phone' | 'turnId' | 'question' | 'deadline' | 'state'>,
+    taken: Partial<Bomb>,
   ): Promise<Bomb | null> {
     return this.bombs
       .findOneAndUpdate(
@@ -983,7 +986,7 @@ function heldQuestion(question: BombQuestion): HeldQuestion {
     id: question.id,
     prompt: question.prompt,
     ...dealBombQuestion(question),
-    ...(question.picture ? { picture: question.picture } : {}),
+    picture: question.picture,
   };
 }
 

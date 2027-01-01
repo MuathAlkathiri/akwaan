@@ -1,133 +1,100 @@
 import {
+  BombKind,
   BombQuestion,
   dealBombQuestion,
   pickBombQuestion,
-  readBombQuestion,
+  topicOf,
 } from './bomb-question';
 
-const item = (patch: Record<string, unknown> = {}) => ({
-  _id: 'q1',
-  worldId: 'w1',
-  prompt: { ar: 'وش الحيوان في شعار فيراري؟' },
-  answerPayload: {
-    mode: 'multiple_choice',
-    options: [
-      { id: 'correct', label: { ar: 'حصان' } },
-      { id: 'b', label: { ar: 'ثور' } },
-      { id: 'c', label: { ar: 'أسد' } },
-    ],
-    correctOptionId: 'correct',
-  },
-  ...patch,
-});
-const picture = (count = 1, size?: number) => ({
-  type: 'image',
-  assets: Array.from({ length: count }, (_, i) => ({
-    url: `/uploads/p${i}.png`,
-    altText: 'حصان',
-    size,
-  })),
-});
+const some = (kind: BombKind, count: number): BombQuestion[] =>
+  Array.from({ length: count }, (_, n) => ({
+    id: `${kind}-${n}`,
+    kind,
+    prompt: 'مين هذا؟',
+    options: ['صح', 'أ', 'ب', 'ج'],
+    picture: `https://media.test/${kind}-${n}.webp`,
+  }));
+/** As lopsided as the real one, and more. */
+const deck = [
+  ...some('anime', 90),
+  ...some('ball', 12),
+  ...some('games/fifa/owner', 3),
+  ...some('games/fifa/rating', 40),
+  ...some('games/cod/weapon', 8),
+  ...some('games/cod/map', 4),
+];
+const ids = (kind: string) =>
+  deck.filter((q) => q.kind.startsWith(kind)).map(({ id }) => id);
+const DRAWS = 6000;
+/** How often each part of the deck comes, out of one. */
+const shares = (...kinds: string[]) => {
+  const drawn = Array.from(
+    { length: DRAWS },
+    () => pickBombQuestion(deck, new Set()).kind,
+  );
+  return kinds.map(
+    (kind) => drawn.filter((own) => own.startsWith(kind)).length / DRAWS,
+  );
+};
 
-describe('which published question fits seven seconds', () => {
-  it('reads a short one with choices, right one first', () => {
-    expect(readBombQuestion(item())).toEqual({
-      id: 'q1',
-      worldId: 'w1',
-      prompt: 'وش الحيوان في شعار فيراري؟',
-      options: ['حصان', 'ثور', 'أسد'],
-      correct: 0,
-    });
+describe('picking a question', () => {
+  it('gives each topic the same chance, whatever its size', () => {
+    for (const share of shares('anime', 'ball', 'games'))
+      expect(share).toBeCloseTo(1 / 3, 1);
   });
 
-  it('takes one picture, by its address alone', () => {
-    const question = readBombQuestion(item({ media: picture() }));
-    expect(question?.picture).toBe('/uploads/p0.png');
-    expect(JSON.stringify(question)).not.toContain('altText');
+  it('gives each game the same chance, and then each kind of question', () => {
+    for (const share of shares('games/fifa', 'games/cod'))
+      expect(Math.abs(share - 1 / 6)).toBeLessThan(0.03);
+    for (const share of shares(
+      'games/fifa/owner',
+      'games/fifa/rating',
+      'games/cod/weapon',
+      'games/cod/map',
+    ))
+      expect(Math.abs(share - 1 / 12)).toBeLessThan(0.02);
   });
 
-  it.each([
-    ['a long prompt', { prompt: { ar: 'س'.repeat(46) } }],
-    ['two pictures', { media: picture(2) }],
-    ['a heavy picture', { media: picture(1, 5_000_000) }],
-    ['a picture type with no file', { media: { type: 'image', assets: [] } }],
-    ['sound', { media: { ...picture(), type: 'audio' } }],
-    ['video', { media: { ...picture(), type: 'video' } }],
-    ['a typed answer', { answerPayload: { mode: 'match' } }],
-    ['a banned mention', { prompt: { ar: 'وش عاصمة اسرائيل؟' } }],
-  ])('leaves out %s', (_name, patch) => {
-    expect(readBombQuestion(item(patch))).toBeUndefined();
+  it('asks nothing twice until all of its topic was seen', () => {
+    const seen = new Set(ids('ball').slice(1));
+    const only = { shown: ['anime', 'games'] as const };
+    for (let n = 0; n < 20; n += 1)
+      expect(pickBombQuestion(deck, seen, only).id).toBe('ball-0');
+    seen.add('ball-0');
+    expect(topicOf(pickBombQuestion(deck, seen, only))).toBe('ball');
   });
 
-  it('leaves out a long choice, and more than four', () => {
-    const options = (labels: string[]) => ({
-      answerPayload: {
-        mode: 'multiple_choice',
-        options: labels.map((ar, i) => ({ id: `${i}`, label: { ar } })),
-        correctOptionId: '0',
-      },
-    });
+  it('shows a seen one rather than the same topic again', () => {
+    const seen = new Set([...ids('ball'), ...ids('games')]);
+    for (let n = 0; n < 50; n += 1)
+      expect(
+        topicOf(pickBombQuestion(deck, seen, { shown: ['anime'] })),
+      ).not.toBe('anime');
+  });
+
+  it('can stay with one topic, without the question that is there', () => {
+    const seen = new Set(ids('ball'));
+    for (let n = 0; n < 50; n += 1) {
+      const picked = pickBombQuestion(deck, seen, {
+        topic: 'ball',
+        not: 'ball-3',
+      });
+      expect(topicOf(picked)).toBe('ball');
+      expect(picked.id).not.toBe('ball-3');
+    }
+  });
+
+  it('always has one, also with more skips than topics', () => {
     expect(
-      readBombQuestion(item(options(['أ', 'ب'.repeat(19)]))),
-    ).toBeUndefined();
-    expect(
-      readBombQuestion(item(options(['أ', 'ب', 'ج', 'د', 'هـ']))),
-    ).toBeUndefined();
-    expect(readBombQuestion(item(options(['أ', 'ب', 'ج', 'د'])))).toBeDefined();
-  });
-});
-
-describe('picking one', () => {
-  const question = (id: string, worldId: string): BombQuestion => ({
-    id,
-    worldId,
-    prompt: id,
-    options: ['1', '2'],
-    correct: 0,
-  });
-  const pool = [
-    ...Array.from({ length: 90 }, (_, i) => question(`big${i}`, 'big')),
-    question('small0', 'small'),
-    question('small1', 'small'),
-  ];
-
-  it('gives a small World the same turn as a big one', () => {
-    const small = Array.from({ length: 4000 }, () =>
-      pickBombQuestion(pool, new Set()),
-    ).filter((picked) => picked?.worldId === 'small').length;
-    expect(small).toBeGreaterThan(1700);
-    expect(small).toBeLessThan(2300);
-  });
-
-  it('never repeats one while others remain, then starts again', () => {
-    const seen = new Set(pool.slice(1).map(({ id }) => id));
-    for (let i = 0; i < 20; i += 1)
-      expect(pickBombQuestion(pool, seen)?.id).toBe('big0');
-    seen.add('big0');
-    expect(pickBombQuestion(pool, seen)).toBeDefined();
-  });
-
-  it('can be asked for one without a picture', () => {
-    const drawn = { ...question('drawn', 'big'), picture: '/p.png' };
-    const picked = pickBombQuestion([drawn, pool[90]], new Set(), {
-      withoutPicture: true,
-    });
-    expect(picked?.id).toBe('small0');
-  });
-
-  it('has nothing to give from an empty pool', () => {
-    expect(pickBombQuestion([], new Set())).toBeUndefined();
+      pickBombQuestion(deck, new Set(), {
+        shown: ['anime', 'ball', 'games'],
+      }),
+    ).toBeDefined();
   });
 });
 
 describe('dealing the choices', () => {
-  const four: BombQuestion = {
-    id: 'q',
-    worldId: 'w',
-    prompt: 'س',
-    options: ['صح', 'أ', 'ب', 'ج'],
-    correct: 0,
-  };
+  const [four] = some('ball', 1);
 
   it('keeps every choice and always knows where the right one went', () => {
     const places = new Set<number>();
