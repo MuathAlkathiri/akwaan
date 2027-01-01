@@ -26,6 +26,7 @@ const PANTRY: LaTahriqhaPantryEntry[] = [
   'طماطم',
   'جزر',
   'زبيب',
+  'كاجو',
 ].map((label) => ({ key: k(label), label, forms: [label] }));
 
 function typedPayload(overrides: Record<string, unknown> = {}) {
@@ -36,6 +37,7 @@ function typedPayload(overrides: Record<string, unknown> = {}) {
     ingredients: [],
     ingredientKeys: ['رز', 'لوز', 'بطاطس', 'لومي', 'طماطم'].map(k),
     nameKeys: [k('دجاج')],
+    extraKeys: [k('كاجو')],
     ...overrides,
   };
 }
@@ -144,6 +146,7 @@ describe('StartLaTahriqhaGameplay — typed', () => {
       dishName: 'كبسة دجاج',
       inputMode: 'typed',
       nameKeys: [k('دجاج')],
+      extraKeys: [k('كاجو')],
     });
     expect(dishes[0].ingredients).toEqual(
       ['رز', 'لوز', 'بطاطس', 'لومي', 'طماطم'].map((label) => ({

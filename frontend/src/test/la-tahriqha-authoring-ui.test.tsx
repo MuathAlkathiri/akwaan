@@ -138,6 +138,18 @@ describe("the لا تحرقها dish editor", () => {
     expect(latest?.nameKeys).toBe("دجاج");
   });
 
+  it("keeps the non-essential keys apart from the name keys", () => {
+    render(<Harness />);
+    fireEvent.click(screen.getByTestId("la-tahriqha-mode-typed"));
+    fireEvent.change(screen.getByTestId("la-tahriqha-extra-key-add"), {
+      target: { value: "رز" },
+    });
+    expect(latest?.extraKeys).toBe("رز");
+    expect(latest?.nameKeys ?? "").toBe("");
+    fireEvent.click(screen.getByTestId("la-tahriqha-extra-key-remove-0"));
+    expect(latest?.extraKeys).toBe("");
+  });
+
   it("name keys are pantry pickers: none by default, add, change, remove", () => {
     render(<Harness />);
     fireEvent.click(screen.getByTestId("la-tahriqha-mode-typed"));

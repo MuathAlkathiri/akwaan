@@ -44,6 +44,7 @@ import {
   LA_TAHRIQHA_INGREDIENT_COUNT,
   LA_TAHRIQHA_MAX_SELECTION,
   LA_TAHRIQHA_MIN_SELECTION,
+  LA_TAHRIQHA_EXTRA_KEY_MESSAGE_AR,
   LA_TAHRIQHA_NAME_KEY_MESSAGE_AR,
   LA_TAHRIQHA_NEAR_SAME_MESSAGE_AR,
   LA_TAHRIQHA_SLUG,
@@ -164,6 +165,8 @@ export interface LaTahriqhaRuntimeDish {
    * of one is refused rather than burned. Projected only after resolution.
    */
   nameKeys?: string[];
+  /** Typed: real but non-essential keys; a pick is refused, never a burn. */
+  extraKeys?: string[];
   /**
    * Cards: the eight cards in presentation order, shuffled once at launch.
    * Typed: every true core ingredient (≥ 5), `{ localId: pantry key, label,
@@ -314,6 +317,9 @@ function typedDishInvalid(
     (dish.nameKeys !== undefined &&
       (!Array.isArray(dish.nameKeys) ||
         dish.nameKeys.some((nameKey) => !nonEmpty(nameKey)))) ||
+    (dish.extraKeys !== undefined &&
+      (!Array.isArray(dish.extraKeys) ||
+        dish.extraKeys.some((extraKey) => !nonEmpty(extraKey)))) ||
     !Number.isInteger(dish.timerSeconds) ||
     dish.timerSeconds <= 0
   );
@@ -886,6 +892,17 @@ function selectTyped(
     throw new LiveSessionDomainError(
       'LA_TAHRIQHA_INGREDIENT_IN_DISH_NAME',
       LA_TAHRIQHA_NAME_KEY_MESSAGE_AR,
+    );
+  }
+  if (
+    adding &&
+    (currentDish(runtime).extraKeys ?? []).some(
+      (extraKey) => normalizeAnswer(extraKey) === key,
+    )
+  ) {
+    throw new LiveSessionDomainError(
+      'LA_TAHRIQHA_INGREDIENT_NOT_ESSENTIAL',
+      LA_TAHRIQHA_EXTRA_KEY_MESSAGE_AR,
     );
   }
   const selections = selectionsOf(runtime);

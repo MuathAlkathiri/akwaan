@@ -24,6 +24,7 @@ import {
 } from './team-action-assignment';
 import {
   LA_TAHRIQHA_DEFAULT_DISH_SECONDS,
+  LA_TAHRIQHA_EXTRA_KEY_MESSAGE_AR,
   LA_TAHRIQHA_NAME_KEY_MESSAGE_AR,
   LA_TAHRIQHA_STAPLE_KEYS,
   LA_TAHRIQHA_NEAR_SAME_MESSAGE_AR,
@@ -963,7 +964,9 @@ describe('لا تحرقها typed ingredients', () => {
     dishName: ['كبسة دجاج', 'متبل', 'تبولة'][index],
     media: null,
     inputMode: 'typed',
-    ...(index === 0 ? { nameKeys: [key('دجاج')] } : {}),
+    ...(index === 0
+      ? { nameKeys: [key('دجاج')], extraKeys: [key('بقدونس')] }
+      : {}),
     ingredients: FIVES[index].map((k) => ({
       localId: k,
       label: labelOf(k),
@@ -1359,6 +1362,35 @@ describe('لا تحرقها typed ingredients', () => {
     state = advance(state, participants);
     state = pickKeys(state, participants, TEAM_A, ['دجاج']);
     expect(selectionsOf(state)[TEAM_A]).toEqual([key('دجاج')]);
+  });
+
+  it('a non-essential pick is refused, not added, and never burns the dish', () => {
+    const participants = players(1);
+    let state = activate(typedLaunch(participants));
+    expect(
+      refusal(() => pickKeys(state, participants, TEAM_A, ['بقدونس'])),
+    ).toEqual({
+      code: 'LA_TAHRIQHA_INGREDIENT_NOT_ESSENTIAL',
+      message: LA_TAHRIQHA_EXTRA_KEY_MESSAGE_AR,
+    });
+    expect(selectionsOf(state)[TEAM_A]).toEqual([]);
+    // Nothing a phone is sent before the reveal names the list.
+    expect(JSON.parse(String(project(state).currentDishJson))).toEqual({
+      id: 'typed-1',
+      dishName: 'كبسة دجاج',
+    });
+    state = pickKeys(state, participants, TEAM_A, FIVES[0].slice(0, 3));
+    state = pickKeys(state, participants, TEAM_B, FIVES[0].slice(0, 3));
+    state = lock(state, participants, TEAM_A);
+    state = lock(state, participants, TEAM_B);
+    expect(latest(state).teams.map((team) => team.burned)).toEqual([
+      false,
+      false,
+    ]);
+    // It belongs to that dish only: in تبولة the same key is an answer.
+    state = advance(state, participants);
+    state = pickKeys(state, participants, TEAM_A, ['بقدونس']);
+    expect(selectionsOf(state)[TEAM_A]).toEqual([key('بقدونس')]);
   });
 
   it('key outside pantry refused, and a card localId is refused in typed mode', () => {

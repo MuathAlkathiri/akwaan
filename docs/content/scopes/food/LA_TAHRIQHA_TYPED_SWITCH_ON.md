@@ -20,14 +20,20 @@ step marked «owner» needs the owner's yes.
   | `saudi-gulf-dishes` | 14 of 23 → 4 of 22 | 16 of 23 → 8 of 22 |
   | `world-dishes` | 9 of 24 → 4 of 24 | 11 of 24 → 8 of 24 |
 
-- Dishes that may be hard to name three of: فيش آند تشيبس, دجاج تندوري. مكبوس
-  ربيان and مسخن have exactly five left, so the full dish needs all of them.
+- The dish review is done (2026-12-27). The owner handed it over («راجعها وتأكد
+  من المعلومات واقبلها»): all 46 dishes were read again from sources. Of 297
+  finds, 44 joined the accepted ingredients, 250 are «real but not essential»
+  (refused, no burn) and 3 are named in the dish title. Six accepted ones moved
+  to the second list. The table above still holds after it.
+- Hardest dishes for a full score: بلاليط and مكبوس ربيان have exactly five
+  different ingredients, so the full dish needs all of them. سليق and مسخن have
+  six, دجاج تندوري and مارغريتا seven.
 
 ## Steps, in order
 
 | # | Step | Who | Cost |
 |---|---|---|---|
-| 1 | Owner returns the review page. Apply the choices to `dishes.json`: a rejected dish loses its typed fields; an added or removed ingredient changes `typedKeys` and `coreCheck.keys` together. | owner, then a PR | free |
+| 1 | Done: the dishes were reviewed from sources, so the owner's review page is no longer needed. A later correction changes `typedKeys` and `coreCheck.keys` together, or `extraKeys`. | — | free |
 | 2 | Merge the PR to `staging`, then release `staging` to `main`. The dish and pantry files ship inside the backend image, so generation needs this deploy. Both switches stay off: players see no change. | owner | free, except the usual build minutes; restarts live rooms |
 | 3 | Import the pantry into the Food World (`6b198c5c140d017a3fa4806a`). See `SKILL.md`, «Before switching on», for the exact call. Check: `GET …/answer-aliases/<id>?kind=ingredient` lists 345. | owner | free |
 | 4 | Set `ENGINE_LA_TAHRIQHA_TYPED_ENABLED=true` on the production backend. | owner | free; one restart |
@@ -67,7 +73,7 @@ The pantry and the typed dishes can stay: neither shows while the switch is off.
 A challenge uses three, and an account never sees a dish twice until it has seen
 them all. With all 46 published, that is 15 challenges with both Scopes picked,
 seven or eight with only one of them. Publish at least 30 (ten challenges) before
-step 7, and all 46 if the owner has no objection to them. An account that has
+step 7, and all 46 if possible. An account that has
 typed them all finds the challenge used up, as with any other.
 
 ## Conflicts with written rules
@@ -75,5 +81,6 @@ typed them all finds the challenge used up, as with any other.
 - `GAME_NEW_SYSTEM_ROADMAP.md` §16.10 describes only the eight-card game of 30
   seconds. Typing is 60 seconds with no cards. The roadmap needs the owner's
   update when the switch goes on.
-- Roadmap §16.10 also says nothing of the refused spices or near-same picks.
+- Roadmap §16.10 also says nothing of the refused spices, near-same picks or
+  non-essential ingredients.
 - The design spec (2026-12-18) says 45 seconds; the code has 60.

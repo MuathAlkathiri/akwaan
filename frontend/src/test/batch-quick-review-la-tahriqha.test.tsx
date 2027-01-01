@@ -84,6 +84,7 @@ const typedDish = (): ReviewCandidate =>
         ingredients: [],
         ingredientKeys: ["رز", "هيل", "قرفة", "لومي", "طماطم", "قرنفل"],
         nameKeys: ["دجاج"],
+        extraKeys: ["كاجو", "بقدونس"],
       },
     },
   }) as unknown as ReviewCandidate;
@@ -102,6 +103,7 @@ describe("a typed لا تحرقها candidate on the batch screen", () => {
       "قرنفل",
     ]);
     expect(within(card).getByTestId("batch-card-dish-name-keys")).toHaveTextContent("دجاج");
+    expect(within(card).getByTestId("batch-card-dish-extra-keys")).toHaveTextContent("كاجو، بقدونس");
     expect(within(card).getByTestId("batch-card-answer")).toHaveTextContent("6 مكوّن صحيح");
     expect(within(card).queryByTestId("batch-card-dish-cards")).toBeNull();
     expect(within(card).queryByTestId("batch-card-dish-card-trap")).toBeNull();

@@ -604,6 +604,24 @@ describe('a typed لا تحرقها dish', () => {
     expect(short.state).not.toBe('SUPPORTED');
   });
 
+  it('carries the non-essential keys, and an item that lost them is not supported', () => {
+    const dish = typed({ extraKeys: ['خيار'] });
+    const item = composeTypedDishItem(dish, 's', 'x', pantry)!;
+    expect(item.payload.extraKeys).toEqual(['خيار']);
+    const verify = (mechanicPayload: unknown) =>
+      verifyTypedDishAgainstRecord({
+        stamp: item.stamp,
+        mechanicPayload,
+        records: [dish],
+        pantryKeys: pantry,
+      }).state;
+    expect(verify(item.payload)).toBe('SUPPORTED');
+    // Without the list, «خيار» would burn the dish.
+    expect(verify({ ...item.payload, extraKeys: undefined })).toBe(
+      'CONTRADICTED',
+    );
+  });
+
   it('is never drawn without singleRecipe', () => {
     expect(
       codes(typedDishProblems(typed({ singleRecipe: undefined }), pantry)),
@@ -684,6 +702,12 @@ describe('a typed لا تحرقها dish', () => {
         ),
       ),
     ).toContain('TYPED_KEY_IS_STAPLE');
+    expect(
+      codes(typedDishProblems(typed({ extraKeys: ['رز'] }), pantry)),
+    ).toContain('TYPED_EXTRA_KEY_OVERLAP');
+    expect(
+      codes(typedDishProblems(typed({ extraKeys: ['خيارر'] }), pantry)),
+    ).toContain('TYPED_EXTRA_KEY_NOT_IN_PANTRY');
     expect(
       codes(typedDishProblems(typed({ nameKeys: ['رز'] }), pantry)),
     ).toContain('TYPED_KEY_IN_DISH_NAME');

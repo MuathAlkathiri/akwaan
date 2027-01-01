@@ -164,6 +164,36 @@ function validateTypedKeys(
       ),
     );
   }
+  const rawExtraKeys: unknown[] = Array.isArray(raw.extraKeys)
+    ? raw.extraKeys
+    : [];
+  const extraKeys = rawExtraKeys.map((key) =>
+    typeof key === 'string' ? normalizeAnswer(key) : '',
+  );
+  if (extraKeys.some((key) => !key)) {
+    problems.push(
+      issue(
+        'LA_TAHRIQHA_TYPED_EXTRA_KEY_INVALID',
+        'Every non-essential key must be a non-empty string',
+      ),
+    );
+  }
+  if (extraKeys.some((key) => key && keys.includes(key))) {
+    problems.push(
+      issue(
+        'LA_TAHRIQHA_TYPED_EXTRA_KEY_OVERLAP',
+        'A non-essential ingredient cannot be one of the dish ingredients',
+      ),
+    );
+  }
+  if (pantryKeys && extraKeys.some((key) => key && !pantryKeys.has(key))) {
+    problems.push(
+      issue(
+        'LA_TAHRIQHA_TYPED_EXTRA_KEY_UNKNOWN',
+        'Every non-essential key must exist in the pantry',
+      ),
+    );
+  }
   return problems;
 }
 
