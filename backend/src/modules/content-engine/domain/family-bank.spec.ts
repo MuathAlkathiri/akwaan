@@ -14,6 +14,7 @@ import {
   nestedOptionPair,
   parseFamilyBank,
   planFamilyBank,
+  playerUsesOf,
   remapDistractorRationale,
   verifyBankDirectCandidate,
   type FamilyBankEntry,
@@ -1678,5 +1679,71 @@ describe('planFamilyBank: another template of the family before FAMILY_BANK_EXHA
     );
     expect(result.plans.get(0)?.entry.key).toBe('a1');
     expect(result.unplanned).toEqual([]);
+  });
+});
+
+describe('FIFA players spread evenly (owner, 2027-01-01)', () => {
+  const card = (player: string, n: number): FamilyBankEntry => ({
+    key: `${player}-${n}`,
+    brief: player,
+    tags: [`old-card-${player}`],
+  });
+  const players = ['messi', 'xavi', 'kaka', 'pele'];
+  const families = [
+    {
+      familyKey: 'card-rating',
+      bank: players.flatMap((player) =>
+        Array.from({ length: player === 'messi' ? 20 : 3 }, (_, n) =>
+          card(player, n),
+        ),
+      ),
+    },
+  ];
+  const plan = (count: number, seed: string, uses?: Record<string, number>) => {
+    const { plans } = planFamilyBank({
+      families,
+      slots: Array.from({ length: count }, () => ({
+        familyKey: 'card-rating',
+      })),
+      seed,
+      ...(uses ? { playerUses: new Map(Object.entries(uses)) } : {}),
+    });
+    return [...plans.values()].map(({ entry }) => entry.brief);
+  };
+
+  it('gives every player a card before any a second', () => {
+    for (const seed of ['a', 'b', 'c', 'd']) {
+      const drawn = plan(8, seed);
+      expect(new Set(drawn.slice(0, 4)).size).toBe(4);
+      expect(new Set(drawn.slice(4)).size).toBe(4);
+    }
+  });
+
+  it('starts with the players the Scope asked about least', () => {
+    const uses = {
+      'old-card-messi': 9,
+      'old-card-xavi': 2,
+      'old-card-kaka': 1,
+    };
+    for (const seed of ['a', 'b', 'c', 'd']) {
+      const drawn = plan(3, seed, uses);
+      expect(drawn[0]).toBe('pele');
+      expect([...drawn].sort()).toEqual(['kaka', 'pele', 'pele']);
+    }
+  });
+
+  it('counts a player in every question with a card of theirs', () => {
+    const draft = (...drawTags: string[]) => ({
+      mechanicPayload: { drawTags },
+    });
+    expect(
+      playerUsesOf([
+        draft('old-card-messi'),
+        draft('old-card-fifa-16', 'old-card-messi'),
+        draft('song:1'),
+        {},
+        null,
+      ]),
+    ).toEqual(new Map([['old-card-messi', 2]]));
   });
 });

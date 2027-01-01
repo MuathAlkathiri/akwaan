@@ -55,6 +55,7 @@ function harness(
           currentChallenge: challenge,
           occurrences: [{ index: 0, worldId: 'world-1' }],
           selectedScopeIds: () => ['scope-1'],
+          playedContentItemIds: () => [],
           isReplay: options.replay !== undefined,
           screens: options.screens ?? 'tv',
           unifiedBoard: () => [

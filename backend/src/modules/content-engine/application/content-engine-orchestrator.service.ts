@@ -143,7 +143,7 @@ import {
   withPictureSettledClaims,
 } from '../domain/picture-identity-claims';
 import { factQuestionOf } from '../domain/fact-question';
-import { verifyBankDirectCandidate } from '../domain/family-bank';
+import { playerUsesOf, verifyBankDirectCandidate } from '../domain/family-bank';
 import {
   isEngineComposed,
   verifyComposedVisualCandidate,
@@ -509,6 +509,8 @@ export class ContentEngineOrchestratorService {
       let existingEntityIds: string[] = [];
       // رسالة من المسافر: places refused in an earlier batch, drawn last.
       let triedEntityIds: string[] = [];
+      // The FIFA cards of the Scope's other batches, in every challenge.
+      let othersCards: unknown[] = [];
       let ownerRejections: OwnerRejection[] = [];
       // The Scope's answer-library names, read with the same inventory load,
       // so a Combo candidate can name its answer's key.
@@ -538,6 +540,14 @@ export class ContentEngineOrchestratorService {
                 !isOtherChallenge(job.mechanicKey, record.mechanicKeys),
             );
             existingPrompts = libraryAvoidList(job.mechanicKey, records);
+            othersCards = (session?.historicalRecords ?? [])
+              .filter(
+                (record) =>
+                  !record.ownerRejected &&
+                  !record.engineDropped &&
+                  record.jobId !== job.jobId,
+              )
+              .map(({ draft }) => draft);
             ownerRejections = records.flatMap((record) =>
               record.ownerRejection ? [record.ownerRejection] : [],
             );
@@ -573,6 +583,7 @@ export class ContentEngineOrchestratorService {
             existingPrompts = [];
             existingEntityIds = [];
             triedEntityIds = [];
+            othersCards = [];
             ownerRejections = [];
             answerLibrary = [];
           }
@@ -770,6 +781,7 @@ export class ContentEngineOrchestratorService {
           attempt: job.attempts,
           context,
           existingEntityIds,
+          playerUses: playerUsesOf(othersCards),
           ...(triedEntityIds.length ? { triedEntityIds } : {}),
           ...(ownerRejections.length ? { ownerRejections } : {}),
           ...(taste ? { ownerTaste: taste.taste } : {}),
@@ -927,6 +939,10 @@ export class ContentEngineOrchestratorService {
                   ...rows.flatMap((row) => entityIdOf(row.draft)),
                 ]),
               ],
+              playerUses: playerUsesOf([
+                ...othersCards,
+                ...rows.map(({ draft }) => draft),
+              ]),
               replacement: {
                 round: round.round,
                 firstOrdinal: round.firstOrdinal,
