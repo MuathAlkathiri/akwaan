@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { LookButton } from "@/components/look/look-button";
 import { LookStage } from "@/components/look/look-stage";
-import { teamIdentityOf } from "@/lib/team-identity";
+import { TeamMascot } from "./stage/team-mascot";
+import { teamIdentities } from "@/lib/team-identity";
 import { useLiveSession } from "../../hooks/live-session-context";
 import { useLiveSessionClock } from "../../hooks/live-session-clock-context";
 import type { PhonesOnly } from "../../hooks/use-phones-only";
@@ -117,9 +118,9 @@ export function PhonesOnlyResult({
 }
 
 /**
- * The other player is gone, or their challenge is being picked up again. Drawn
+ * The other side is gone, or their challenge is being picked up again. Drawn
  * over the board, the pick and a result; a running challenge is the server's
- * to stop, which brings both phones here.
+ * to stop, which brings every phone here.
  */
 export function usePhonesOnlyAway(player: PhonesOnly | undefined) {
   const { snapshot, snapshotReceivedAtMs, miniMatch, resync } =
@@ -127,13 +128,14 @@ export function usePhonesOnlyAway(player: PhonesOnly | undefined) {
   const now = useLiveSessionClock();
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string>();
-  const opponent = player?.opponent;
-  const connected = opponent?.connected;
+  const opponents = player?.opponents ?? [];
+  const connected = opponents.some((one) => one.connected);
   useEffect(() => setError(undefined), [connected]);
   const stage = snapshot?.match?.stage.key;
   if (
     !snapshot ||
-    !opponent ||
+    !player ||
+    !opponents.length ||
     snapshot.status === "waiting" ||
     snapshot.status === "ready" ||
     stage === "challenge" ||
@@ -144,9 +146,11 @@ export function usePhonesOnlyAway(player: PhonesOnly | undefined) {
   const serverNow =
     Date.parse(snapshot.serverTimestamp) +
     Math.max(0, now - (snapshotReceivedAtMs ?? now));
-  const awayFor = opponent.connected
+  // A side is gone when the last of it is: while one is here the game goes on.
+  const awayFor = connected
     ? 0
-    : serverNow - Date.parse(opponent.lastSeenAt);
+    : serverNow -
+      Math.max(...opponents.map((one) => Date.parse(one.lastSeenAt)));
   const paused = Boolean(
     snapshot.match?.unified.board.positions.some((one) => one.pausedAt),
   );
@@ -163,21 +167,38 @@ export function usePhonesOnlyAway(player: PhonesOnly | undefined) {
       setPending(false);
     }
   };
+  const { opponent } = player;
+  const side = teamIdentities(snapshot.teams).find(
+    (team) => team.id === opponents[0].teamId,
+  );
+  const slot = side?.identity.slot ?? "1";
   return (
     <PhoneFrameBody tone="lavender">
       <LookStage
         data-testid="mini-away"
         className="box-border flex min-h-0 flex-1 flex-col items-center justify-center gap-3 overflow-hidden px-[18px] pb-[clamp(16px,4.4dvh,34px)] pt-2 text-center font-play"
       >
-        <PlayerAvatar
-          avatarKey={opponent.avatarKey}
-          slot={teamIdentityOf(opponent.teamId ?? "", snapshot.teams).slot}
-          size={170}
-          ring={8}
-          className="!size-[clamp(110px,21.8dvh,170px)] [&>svg]:!size-[82%]"
-        />
+        {opponent ? (
+          <PlayerAvatar
+            avatarKey={opponent.avatarKey}
+            slot={slot}
+            size={170}
+            ring={8}
+            className="!size-[clamp(110px,21.8dvh,170px)] [&>svg]:!size-[82%]"
+          />
+        ) : (
+          <TeamMascot
+            slot={slot}
+            pose="sad"
+            className="block h-[clamp(110px,21.8dvh,170px)] w-auto"
+          />
+        )}
         <KeyWordTitle
-          text={opponent.connected ? "لحظة…" : `ننتظر ${opponent.displayName}`}
+          text={
+            connected
+              ? "لحظة…"
+              : `ننتظر ${opponent?.displayName ?? side?.name ?? ""}`
+          }
           className="max-w-full text-[32px] leading-[47px] [overflow-wrap:anywhere]"
         />
         <p className="m-0 text-[19px] leading-[29px] text-[color:var(--look-on-soft)]">
@@ -203,7 +224,7 @@ export function usePhonesOnlyAway(player: PhonesOnly | undefined) {
   );
 }
 
-/** One of the two ended it: nothing left to wait for here. */
+/** Somebody ended it: nothing left to wait for here. */
 export function PhonesOnlyEnded() {
   return (
     <PhoneFrameBody>

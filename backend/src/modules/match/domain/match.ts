@@ -967,6 +967,13 @@ export class Match {
       .filter((ids) => ids.length > 0);
   }
 
+  /** Every question this Match asked so far, in all its Worlds. */
+  playedContentItemIds(): string[] {
+    return this.state.occurrences.flatMap(({ index }) =>
+      this.playedContentByChallenge(index).flat(),
+    );
+  }
+
   /**
    * Chooses a board position without starting it.
    *

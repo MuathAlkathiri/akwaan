@@ -192,6 +192,30 @@ describe('SongFinderService', () => {
     expect(library).toHaveLength(2);
   });
 
+  it('takes a song of each new singer before another of one it has', async () => {
+    const { finder, reader, library } = setup({
+      songs: ['واحد', 'اثنين', 'ثلاثة'].map((title, at) =>
+        track(30 + at, title),
+      ),
+    });
+    only(finder, 'known-songs');
+    const read = reader.catalogue.getMockImplementation()!;
+    // Everybody else on the Scope's list has two songs of their own.
+    reader.catalogue.mockImplementation(async (session, id) =>
+      id === AYED
+        ? read(session, id)
+        : ['أولى', 'ثانية'].map((title, at) =>
+            track(id * 10 + at, title, { artistId: id }),
+          ),
+    );
+    await finder.refill({ scopeKey: 'saudi-music', songs: 4 });
+    const artists = library.map(({ artistId }) => artistId);
+    expect(artists).toHaveLength(4);
+    expect(new Set(artists).size).toBe(4);
+    // The pin is a song of this one already.
+    expect(artists).not.toContain(AYED);
+  });
+
   it('writes a refusal on the batch and keeps what it found', async () => {
     const { finder, reader, library, jobs, refused } = setup({
       songs: [track(40, 'حبيبي')],

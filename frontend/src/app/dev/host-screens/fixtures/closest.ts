@@ -93,6 +93,22 @@ const CROWD_ITEM = {
   prompt: "كم واحد في الصورة؟",
   slider: { mode: "numeric-range", min: 0, max: 60, step: 1, unit: "شخصية", pictureSeconds: 6 },
 };
+/** A card without its rating, and whole at the reveal. Serve the two to see it. */
+const CARD_ITEM = {
+  ...NUMBER_ITEM,
+  id: "closest-card",
+  prompt: "كم ريت هالبطاقة؟",
+  media: { type: "image", url: "https://bench-media.test/card-asked.webp" },
+  revealMedia: { type: "image", url: "https://bench-media.test/card-whole.webp" },
+  slider: { mode: "numeric-range", min: 75, max: 99, step: 1 },
+};
+const cardResult = JSON.stringify({
+  correctValue: 94,
+  answers: { "team-a": 92, "team-b": 87 },
+  distances: { "team-a": 2, "team-b": 7 },
+  winnerTeamId: "team-a",
+  tie: false,
+});
 /** How long a sound lasts: no clock until it can no longer be a stopwatch. */
 const SCREAM_ITEM = {
   id: "closest-scream",
@@ -296,6 +312,8 @@ export const closest: MechanicBenchFixture = {
     "crowd-show": state(CROWD_ITEM, { mediaHiddenAt: at(4_000) }),
     crowd: state(CROWD_ITEM, { mediaHiddenAt: at(-2_000) }),
     "crowd-reveal": revealed(CROWD_ITEM, numberReveal(false)),
+    card: state({ ...CARD_ITEM, revealMedia: undefined }, {}),
+    "card-reveal": revealed(CARD_ITEM, cardResult),
     "number-refs": state(NUMBER_REFS_ITEM, {}),
     "scream-heard": state(SCREAM_ITEM, { clockShownAt: at(20_000), deadlineAt: at(50_000) }),
     "scream-clock": state(SCREAM_ITEM, { clockShownAt: at(-5_000), deadlineAt: at(25_000) }),
@@ -465,6 +483,17 @@ export const closest: MechanicBenchFixture = {
       }),
     ),
     // The navigator's phone: the way on is his to press.
+    "card-reveal": {
+      participantId: "p-a1",
+      runtime: {
+        ...revealed(CARD_ITEM, cardResult),
+        modeState: {
+          ...revealed(CARD_ITEM, cardResult).modeState,
+          actorTeamId: "team-a",
+          ownSubmittedValue: 92,
+        },
+      },
+    },
     "reveal-navigator": {
       participantId: "p-a1",
       runtime: {

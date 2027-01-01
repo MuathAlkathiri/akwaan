@@ -526,10 +526,12 @@ export function RyoGameplayPanel({
     connection === "connected";
   const phone = useMobileSurface();
   // No TV: this phone also shows what the room would have read there.
-  const alone = usePhonesOnly();
+  const phonesOnly = usePhonesOnly();
+  // One player a side: that player is spoken to alone.
+  const alone = phonesOnly?.onePlayerASide ? phonesOnly : undefined;
   // A far player's own phone shows it too, in the words of a team.
   const farShows = useShowsQuestion();
-  const showsQuestion = Boolean(alone) || farShows;
+  const showsQuestion = Boolean(phonesOnly) || farShows;
   const itemIndex = Number(runtime.modeState.currentItemIndex ?? 0);
   // The clip exists for this item. The URL does not travel to a phone — only
   // the shared screen plays it — so presence, not address, is what gates the
@@ -889,7 +891,7 @@ export function RyoGameplayPanel({
   // No TV: this phone sounds what it shows, so its own choice and clock, and
   // the verdict it is told all at once.
   const phoneSounds = usePhoneSounds();
-  const readsHere = alone?.me.teamId === opposingTeamId;
+  const readsHere = phonesOnly?.me.teamId === opposingTeamId;
   const { onCountStep } = useRyoTvSounds({
     enabled: !phone || phoneSounds,
     interactionId: interaction?.id,
@@ -1048,7 +1050,7 @@ export function RyoGameplayPanel({
         />
       ) : undefined;
     // With no screen telling the story, the phone waits only for its suspense.
-    if (outcome && !reached(alone ? "answer" : "phones")) {
+    if (outcome && !reached(phonesOnly ? "answer" : "phones")) {
       body = <RyoRevealWaitPhone slot={mySlotNow} />;
     } else if (outcomePayload && outcome) {
       const side: "answering" | "opposing" | "none" =
@@ -1068,8 +1070,9 @@ export function RyoGameplayPanel({
         answerer: points[outcomeAnsweringId] ?? 0,
       };
       const toldAlone =
-        alone && side !== "none"
+        phonesOnly && side !== "none"
           ? ryoAfterAlone({
+              team: !alone,
               mine: side === "answering" ? "answerer" : "reader",
               outcome,
               selectedAnswer:
@@ -1147,7 +1150,7 @@ export function RyoGameplayPanel({
     } else if (completed) {
       body = (
         <QuestionPlain testId="ryo-phone-complete">
-          {alone ? "لحظة…" : "انتهى التحدي — تابعوا النتيجة على الشاشة"}
+          {phonesOnly ? "لحظة…" : "انتهى التحدي — تابعوا النتيجة على الشاشة"}
         </QuestionPlain>
       );
     } else if (count && countStartAt !== undefined) {
@@ -1171,6 +1174,7 @@ export function RyoGameplayPanel({
           readerName={reader.name}
           readerSlot={reader.slot}
           mine={isAssignedActor}
+          noTv={Boolean(phonesOnly)}
           {...(confrontation
             ? {
                 seconds: confrontation.seconds,

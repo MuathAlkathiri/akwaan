@@ -128,7 +128,7 @@ export class CreateGameplayRuntime {
       now,
       expiresAt: state.expiresAt,
       ...(state.screens === 'phones'
-        ? { phones: session.activeTeamPlayers().map((player) => player.id) }
+        ? { phones: session.phonesToWaitFor().map((player) => player.id) }
         : {}),
     });
     await this.attachScopeNames(

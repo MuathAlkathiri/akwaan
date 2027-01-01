@@ -63,6 +63,11 @@ export interface MatchSelectableContentItem {
    * after another in the same World of a match.
    */
   songTags?: string[];
+  /**
+   * References to everyone it shows or plays (`drawPeopleOf`): a match asks
+   * about each of them once while it can.
+   */
+  people?: string[];
   /** القنبلة only: the item is a text card, which may accept many names. */
   textCard?: boolean;
   /** «رسالة من المسافر» only: `mechanicPayload.countryIso3`. */

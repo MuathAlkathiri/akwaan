@@ -2,6 +2,7 @@ import { Injectable, Logger } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import type { Model } from 'mongoose';
 import { mentionsIsrael } from '../../world-content/domain/banned-mentions.policy';
+import { storeIdsOf } from '../domain/first-note-artists';
 import { LATIN_TITLE_SCOPES } from '../domain/first-note-songs';
 import {
   songLibraryIssues,
@@ -75,16 +76,17 @@ interface Found {
   chart: string[];
 }
 
-type Known = Pick<
-  SongLibraryRecord,
-  | 'trackId'
-  | 'artistId'
-  | 'titleAr'
-  | 'titleStore'
-  | 'alternates'
-  | 'singerAr'
-  | 'singerLatin'
-> & { trendOnly?: boolean };
+type Known = Partial<Pick<SongLibraryRecord, 'scopeKey' | 'status'>> &
+  Pick<
+    SongLibraryRecord,
+    | 'trackId'
+    | 'artistId'
+    | 'titleAr'
+    | 'titleStore'
+    | 'alternates'
+    | 'singerAr'
+    | 'singerLatin'
+  > & { trendOnly?: boolean };
 
 /**
  * Fills the song library from real sources when a Scope's songs run low
@@ -171,6 +173,8 @@ export class SongFinderService {
       .find(
         {},
         {
+          scopeKey: 1,
+          status: 1,
           trackId: 1,
           artistId: 1,
           titleAr: 1,
@@ -186,6 +190,17 @@ export class SongFinderService {
     const isTrend = trendOnlyCheck(held.filter((song) => song.trendOnly));
     const known = new KnownSongs();
     held.forEach((song) => known.add(song));
+    const counts = new SingerCounts();
+    for (const song of held)
+      if (song.scopeKey === scopeKey && song.status !== 'rejected')
+        counts.add(singerOf(song));
+    for (const { artist } of pins[scopeKey]?.songs ?? [])
+      counts.add({
+        nameAr: artist.nameAr,
+        nameLatin: artist.name,
+        artistIds: storeIdsOf(artist),
+        names: [],
+      });
     for (const { songs } of Object.values(pins))
       for (const pin of songs)
         known.add({
@@ -199,43 +214,63 @@ export class SongFinderService {
         });
     const confirmed = await this.confirmedSingers(scopeKey);
     try {
-      for (const recipe of songSourcesOf(scopeKey, this.recipes)) {
-        if (enough()) break;
-        const singers = sourceSingersOf(
-          scopeKey,
-          recipe.singers,
-          pins,
-          confirmed,
-        );
-        if (recipe.reader === 'chart-newcomers') continue;
-        try {
-          for await (const found of this.read(recipe, singers, session)) {
-            const song = await this.record(
-              scopeKey,
-              recipe,
-              found,
-              known,
-              isTrend,
-              pins[scopeKey]?.maxOriginalYear,
+      // A singer the Scope has no song of comes before one more song of those
+      // it has (owner, 2027-01-01): their best known ones are looked at first.
+      const tried = new Set<string>();
+      for (const newSingersOnly of [true, false])
+        for (const recipe of songSourcesOf(scopeKey, this.recipes)) {
+          if (enough()) break;
+          if (recipe.reader === 'chart-newcomers') continue;
+          const singers = sourceSingersOf(
+            scopeKey,
+            recipe.singers,
+            pins,
+            confirmed,
+          )
+            .filter((singer) => !newSingersOnly || !counts.of(singer))
+            .sort((a, b) => counts.of(a) - counts.of(b));
+          try {
+            for await (const found of this.read(
+              newSingersOnly
+                ? { ...recipe, maxDepth: recipe.perTurn ?? 3 }
+                : recipe,
+              singers,
               session,
-            ).catch((error: unknown) => {
-              // Nothing is known of this one; the next may be kept already.
-              // Without YouTube no song of its recipe has evidence.
-              if (error instanceof SongSiteRefused && error.site !== 'youtube')
-                return null;
-              throw error;
-            });
-            if (!song || !(await this.keep(song, recipe.key))) continue;
-            known.add(song);
-            done.added += 1;
-            if (song.year !== null) done.dated += 1;
-            done.byRecipe[recipe.key] = (done.byRecipe[recipe.key] ?? 0) + 1;
-            if (enough()) break;
+            )) {
+              if (newSingersOnly && counts.of(found.singer)) continue;
+              const once = `${recipe.key}:${found.track.trackId}`;
+              if (tried.has(once)) continue;
+              tried.add(once);
+              const song = await this.record(
+                scopeKey,
+                recipe,
+                found,
+                known,
+                isTrend,
+                pins[scopeKey]?.maxOriginalYear,
+                session,
+              ).catch((error: unknown) => {
+                // Nothing is known of this one; the next may be kept already.
+                // Without YouTube no song of its recipe has evidence.
+                if (
+                  error instanceof SongSiteRefused &&
+                  error.site !== 'youtube'
+                )
+                  return null;
+                throw error;
+              });
+              if (!song || !(await this.keep(song, recipe.key))) continue;
+              known.add(song);
+              counts.add(found.singer);
+              done.added += 1;
+              if (song.year !== null) done.dated += 1;
+              done.byRecipe[recipe.key] = (done.byRecipe[recipe.key] ?? 0) + 1;
+              if (enough()) break;
+            }
+          } catch (error) {
+            if (!(error instanceof SongSiteRefused)) throw error;
           }
-        } catch (error) {
-          if (!(error instanceof SongSiteRefused)) throw error;
         }
-      }
       for (const recipe of songSourcesOf(scopeKey, this.recipes))
         if (recipe.reader === 'chart-newcomers')
           await this.proposeSingers(recipe, session);
@@ -694,13 +729,7 @@ class KnownSongs {
   add(song: Known): void {
     this.tracks.add(song.trackId);
     const titles = [song.titleAr, song.titleStore, ...(song.alternates ?? [])];
-    const singer = singerKeys({
-      nameAr: song.singerAr,
-      nameLatin: song.singerLatin,
-      artistIds: [song.artistId],
-      names: [],
-    });
-    for (const key of singer) {
+    for (const key of singerKeys(singerOf(song))) {
       const held = this.titles.get(key) ?? [];
       held.push(...titles.filter((title): title is string => Boolean(title)));
       this.titles.set(key, held);
@@ -720,6 +749,30 @@ class KnownSongs {
           .get(key)
           ?.some((held) => titles.some((title) => sameSongTitle(title, held))),
       )
+    );
+  }
+}
+
+const singerOf = (song: Known): SongSourceSinger => ({
+  nameAr: song.singerAr,
+  nameLatin: song.singerLatin,
+  artistIds: [song.artistId],
+  names: [],
+});
+
+/** How many songs the Scope holds of each singer. */
+class SingerCounts {
+  private readonly songs = new Map<string, number>();
+
+  add(singer: SongSourceSinger): void {
+    const count = this.of(singer) + 1;
+    for (const key of singerKeys(singer)) this.songs.set(key, count);
+  }
+
+  of(singer: SongSourceSinger): number {
+    return Math.max(
+      0,
+      ...singerKeys(singer).map((key) => this.songs.get(key) ?? 0),
     );
   }
 }

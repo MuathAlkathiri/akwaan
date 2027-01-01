@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { act, cleanup, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { BombGameplayPanel } from "@/features/live-game-session/components/bomb-gameplay-panel";
 import {
@@ -284,6 +284,57 @@ describe("مين أقرب without a TV", () => {
     locked.unmount();
     draw(ClosestGameplayPanel, closest({ mediaHiddenAt: null, ...revealed() }, CROWD), "p1");
     expect(picture()).toBeInTheDocument();
+  });
+
+  it("shows a card whole at the reveal when it was asked with something off it", async () => {
+    const WHOLE = "https://media.test/whole.webp";
+    const item = (revealMedia?: object) =>
+      JSON.stringify({
+        id: "i1",
+        prompt: "كم ريت هالبطاقة؟",
+        media: { type: "image", url: "https://media.test/card.webp" },
+        ...(revealMedia ? { revealMedia } : {}),
+        slider: NUMBER,
+      });
+    const told = {
+      currentItemJson: item({ type: "image", url: WHOLE }),
+      ...revealed(),
+    };
+    const width = vi
+      .spyOn(HTMLImageElement.prototype, "naturalWidth", "get")
+      .mockReturnValue(800);
+    const asked: string[] = [];
+    let arrive = () => {};
+    Object.defineProperty(HTMLImageElement.prototype, "decode", {
+      configurable: true,
+      value(this: HTMLImageElement) {
+        asked.push(this.src);
+        return new Promise<void>((done) => (arrive = done));
+      },
+    });
+    try {
+      draw(ClosestGameplayPanel, closest(told), "p1");
+      // The asked one stands in its place until the whole one is here.
+      expect(picture()).toHaveAttribute("src", "https://media.test/card.webp");
+      await act(async () => arrive());
+      expect(picture()).toHaveAttribute("src", WHOLE);
+      cleanup();
+      // A phone beside a TV draws no picture then, and asks for none.
+      asked.length = 0;
+      draw(ClosestGameplayPanel, closest(told), "p1", "tv");
+      expect(asked).toEqual([]);
+      cleanup();
+      // Every other number question ends as it did.
+      draw(
+        ClosestGameplayPanel,
+        closest({ currentItemJson: item(), ...revealed() }),
+        "p1",
+      );
+      expect(picture()).toBeNull();
+    } finally {
+      width.mockRestore();
+      delete (HTMLImageElement.prototype as { decode?: unknown }).decode;
+    }
   });
 
   it("waits on the other player by name, not on a screen", () => {

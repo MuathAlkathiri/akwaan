@@ -36,6 +36,10 @@ import { usePlaySound } from "../match/components/stage/play-sound";
 import layout from "./waiting-room.module.css";
 import stageStyles from "../match/components/stage/stage.module.css";
 import { RoomScopes } from "./room-scopes";
+import {
+  PHONES_MAX_PLAYERS,
+  PHONES_TEAM_CAPACITY,
+} from "../hooks/one-player-a-side";
 import { TeamNameEditor } from "./team-name-editor";
 
 /**
@@ -82,9 +86,12 @@ const NAME: Record<TeamSlot, string> = {
 
 export function WaitingRoom() {
   const { snapshot, connection, miniMatch, watchOnly } = useLiveSession();
-  // A mini match: the first player's phone is the host's screen, with one
-  // player a side and no account, so nothing here may ask for one.
-  const phonesOnly = Boolean(usePhonesOnly());
+  // A mini match: the first player's phone is the host's screen, and there is
+  // no account, so nothing here may ask for one.
+  const phonesPlayer = usePhonesOnly();
+  const phonesOnly = Boolean(phonesPlayer);
+  /** Two sides beside each other on one phone: everything in them is small. */
+  const phoneTeams = phonesPlayer?.onePlayerASide === false;
   const inviteCode = useContext(InviteCodeContext);
   // Neither a phones-only room nor a copy of the TV has the host's account:
   // the code comes with the page.
@@ -322,9 +329,16 @@ export function WaitingRoom() {
           phonesOnly
             ? "max-w-[560px] grid-cols-2 gap-x-3 px-[18px] sm:px-[18px]"
             : layout.room,
+          // Eight players and the start button, on the shortest phone.
+          phoneTeams && "[@media(max-height:700px)]:gap-y-2 [@media(max-height:700px)]:pt-1",
         )}>
         {phonesOnly ? (
-          <FriendInvite {...(emptyTeam && joinCode ? { joinCode } : {})} />
+          <FriendInvite
+            {...(joinCode && players.length < PHONES_MAX_PLAYERS
+              ? { joinCode }
+              : {})}
+            first={Boolean(emptyTeam)}
+          />
         ) : (
           <JoinCard
             joinCode={joinCode}
@@ -336,7 +350,7 @@ export function WaitingRoom() {
           const captainId = captainOf(team.id);
           const slot = team.identity.slot;
           // Four stand two by two; everyone else at most three to a line.
-          const perLine = side.length === 4 ? 2 : 3;
+          const perLine = side.length === 4 || phoneTeams ? 2 : 3;
           const lastLineOf = (each: number) =>
             side.length > each
               ? Math.floor((side.length - 1) / each) * each
@@ -359,16 +373,24 @@ export function WaitingRoom() {
               <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
                 <h2
                   className={cn(
-                    "m-0 flex min-w-0 max-w-full rounded-[24px] py-0.5 pe-1.5 ps-5 font-normal [font-family:var(--look-title-font)]",
+                    "m-0 flex min-w-0 max-w-full rounded-[24px] py-0.5 font-normal [font-family:var(--look-title-font)]",
+                    phoneTeams ? "ps-3" : "pe-1.5 ps-5",
                     // A twenty-character name stays whole beside its pencil.
-                    team.name.length > 12
-                      ? "text-[21px] leading-[28px]"
-                      : "text-[26px] leading-[38px]",
+                    phoneTeams
+                      ? "text-[22px] leading-[34px]"
+                      : team.name.length > 12
+                        ? "text-[21px] leading-[28px]"
+                        : "text-[26px] leading-[38px]",
                     NAME[slot],
                   )}
                 >
                   {phonesOnly ? (
-                    <bdi className="min-w-0 pe-3.5 [overflow-wrap:anywhere]">
+                    <bdi
+                      className={cn(
+                        "min-w-0 [overflow-wrap:anywhere]",
+                        phoneTeams ? "pe-3" : "pe-3.5",
+                      )}
+                    >
                       {/* The side is its player, and nobody's until they come. */}
                       {side.length > 0 ? team.name : "خويك"}
                     </bdi>
@@ -445,7 +467,8 @@ export function WaitingRoom() {
                 <ul
                   aria-label={`لاعبين ${team.name}`}
                   className={cn(
-                    "m-0 flex min-w-0 flex-1 list-none flex-wrap content-center items-start justify-center gap-y-3 p-0 pt-3",
+                    "m-0 flex min-w-0 flex-1 list-none flex-wrap content-center items-start justify-center p-0",
+                    phoneTeams ? "pt-1" : "gap-y-3 pt-3",
                     // Three lines of two, without making the page any taller:
                     // a taller page is a smaller QR.
                     side.length > 4 && "min-[1000px]:gap-y-0",
@@ -488,7 +511,10 @@ export function WaitingRoom() {
                             setOpenPlayerId(open ? undefined : person.id)
                           }
                           className={cn(
-                            "box-border flex w-full flex-col items-center gap-1 rounded-[20px] px-1 pb-1.5 pt-4 transition-colors hover:bg-[var(--look-surface-3)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--look-gold-deep)] disabled:cursor-default",
+                            "box-border flex w-full flex-col items-center gap-1 rounded-[20px] px-1 pb-1.5 transition-colors hover:bg-[var(--look-surface-3)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--look-gold-deep)] disabled:cursor-default",
+                            phoneTeams
+                              ? "px-0 pt-3.5 [@media(max-height:700px)]:pt-2.5"
+                              : "pt-4",
                             open && "bg-[var(--look-surface-3)]",
                             side.length > 4 && "min-[1000px]:pt-2.5",
                             !person.connected && "opacity-60",
@@ -499,7 +525,11 @@ export function WaitingRoom() {
                               avatarKey={person.avatarKey}
                               slot={slot}
                               className={cn(
-                                "block w-auto max-w-full max-md:h-[84px]",
+                                "block w-auto max-w-full",
+                                // Up to four a side, and the start stays in sight.
+                                phoneTeams
+                                  ? "max-md:h-[46px] [@media(max-height:700px)]:h-[38px]"
+                                  : "max-md:h-[84px]",
                                 side.length <= 2
                                   ? "h-[196px]"
                                   : side.length === 3
@@ -522,9 +552,14 @@ export function WaitingRoom() {
                           <strong
                             className={cn(
                               "line-clamp-2 w-full text-center font-bold [overflow-wrap:anywhere]",
-                              person.displayName.length > 12
+                              person.displayName.length > 12 ||
+                                (phoneTeams && person.displayName.length > 6)
                                 ? "text-[17px] leading-[22px]"
                                 : "text-[21px] leading-[28px]",
+                              // Half a phone's half: a long first name keeps to one line.
+                              phoneTeams &&
+                                person.displayName.length > 8 &&
+                                "text-[12px] leading-[20px]",
                             )}
                           >
                             {person.displayName}
@@ -603,14 +638,19 @@ export function WaitingRoom() {
                 </ul>
               )}
               </div>
-              {!phonesOnly && side.length >= TEAM_FULL && (
+              {side.length >=
+                (phonesOnly ? PHONES_TEAM_CAPACITY : TEAM_FULL) && (
                 <p
                   className={cn(
                     "m-0 text-center text-[18px] font-bold leading-[26px] text-[color:var(--look-on-soft)]",
                     // Under the team's QR on the big screen, where whoever is
                     // about to scan is looking, and taking no height there.
-                    "min-[1000px]:absolute min-[1000px]:bottom-3 min-[1000px]:w-[min(300px,50%)]",
-                    index === 0 ? "min-[1000px]:start-4" : "min-[1000px]:end-4",
+                    !phonesOnly &&
+                      "min-[1000px]:absolute min-[1000px]:bottom-3 min-[1000px]:w-[min(300px,50%)]",
+                    !phonesOnly &&
+                      (index === 0
+                        ? "min-[1000px]:start-4"
+                        : "min-[1000px]:end-4"),
                   )}
                 >
                   الفريق مليان
@@ -663,7 +703,10 @@ export function WaitingRoom() {
           moves the start button or sits on it. */}
       <div
         data-testid="waiting-room-bar"
-        className="mx-auto box-border w-full max-w-[1360px] items-center gap-x-4 px-1 pb-5 pt-4 sm:px-6 min-[1000px]:grid min-[1000px]:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]"
+        className={cn(
+          "mx-auto box-border w-full max-w-[1360px] items-center gap-x-4 px-1 pb-5 pt-4 sm:px-6 min-[1000px]:grid min-[1000px]:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]",
+          phoneTeams && "[@media(max-height:700px)]:py-2",
+        )}
       >
       {!codeGiven && (
         <div className="mb-3 flex justify-center min-[1000px]:mb-0 min-[1000px]:justify-start">
@@ -782,7 +825,14 @@ function TeamQr({ teamName, url }: { teamName: string; url?: string }) {
 }
 
 /** A mini match's way in: one link, sent from the phone's own share sheet. */
-function FriendInvite({ joinCode }: { joinCode?: string }) {
+function FriendInvite({
+  joinCode,
+  first,
+}: {
+  joinCode?: string;
+  /** Nobody is in yet to play against. */
+  first: boolean;
+}) {
   const invite = async () => {
     const outcome = await shareOrCopy(buildJoinInvite(joinCode!));
     if (outcome === "copied") toast.success("نسخنا رابط الدعوة");
@@ -797,13 +847,19 @@ function FriendInvite({ joinCode }: { joinCode?: string }) {
       <LookButton
         data-testid="invite-friends"
         onClick={() => void invite()}
-        className="min-h-[60px] w-full text-[25px]"
+        {...(first ? {} : { tone: "quiet" as const })}
+        className={cn(
+          "w-full",
+          first ? "min-h-[60px] text-[25px]" : "min-h-[50px] text-[20px]",
+        )}
       >
-        أرسل الرابط لخويك
+        {first ? "أرسل الرابط لخويك" : "أرسل الرابط"}
       </LookButton>
-      <p className="m-0 text-[18px] font-bold leading-[27px] text-[color:var(--look-on-soft)]">
-        خلّ الصفحة مفتوحة، وتبدأون أول ما يدخل
-      </p>
+      {first && (
+        <p className="m-0 text-[18px] font-bold leading-[27px] text-[color:var(--look-on-soft)]">
+          خلّ الصفحة مفتوحة، وتبدأون أول ما يدخل
+        </p>
+      )}
     </section>
   );
 }

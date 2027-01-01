@@ -30,6 +30,18 @@ const ONE: typeof TEAM = {
 export const useLaqathaCopy = () => (useOnePlayer() ? ONE : TEAM);
 
 /** What only a phone with no TV beside it has to say. */
+const NO_TV_TEAM = {
+  rivalMissed: (wrote: string | undefined) =>
+    wrote ? `جوابهم غلط: ${wrote}` : "خلص وقتهم، والفرصة لكم",
+  rivalPlays: "الفرصة لهم الحين",
+  rivalTypes: "يجاوبون الحين",
+  answer: "الفيلم",
+  mine: "جوابكم",
+  theirs: "جوابهم",
+};
+export const useLaqathaNoTv = (): typeof NO_TV_TEAM =>
+  useOnePlayer() ? LAQATHA_ALONE : NO_TV_TEAM;
+
 export const LAQATHA_ALONE = {
   rivalMissed: (wrote: string | undefined) =>
     wrote ? `جواب الخصم غلط: ${wrote}` : "خلص وقت الخصم، والفرصة لك",

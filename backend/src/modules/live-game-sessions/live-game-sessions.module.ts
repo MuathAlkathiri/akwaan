@@ -184,6 +184,8 @@ import {
   EraserDrawingDocument,
   EraserDrawingSchema,
 } from './infrastructure/eraser-drawing.schema';
+import { RoomChatService } from './application/room-chat.service';
+import { RoomChatGateway } from './presentation/room-chat.gateway';
 import { EraserDrawingGateway } from './presentation/eraser-drawing.gateway';
 import { PlaceGuessService } from './application/place-guess.service';
 import { TravelCallReadingService } from './application/travel-call-reading.service';
@@ -418,6 +420,8 @@ const applicationProviders = [
     { provide: ERASER_DRAWING_STORE, useClass: MongooseEraserDrawingStore },
     EraserDrawingService,
     EraserDrawingGateway,
+    RoomChatService,
+    RoomChatGateway,
   ],
   // Exported so the Match layer can register itself without this module
   // ever needing to know that a Match exists.

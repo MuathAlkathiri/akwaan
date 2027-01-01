@@ -64,6 +64,27 @@ export function toSafeQuestionMedia(
 }
 
 /**
+ * The whole picture of a question that was asked with something taken off it (a
+ * card without its rating): what stands in its place once the answer is
+ * settled, or `null`. Only a picture follows a picture.
+ *
+ * It shows the answer, so a mechanic projects it after the answer and never
+ * before, not even to load it early.
+ */
+export function toSafeRevealPicture(item: {
+  media?: ContentItemMedia | null;
+  revealMedia?: ContentItemMedia | null;
+}): SafeQuestionMedia | null {
+  const asked = toSafeQuestionMedia(item.media);
+  const whole = toSafeQuestionMedia(item.revealMedia);
+  return asked?.type === 'image' &&
+    whole?.type === 'image' &&
+    whole.url !== asked.url
+    ? whole
+    : null;
+}
+
+/**
  * The same narrowing for a video clip, or `null` when it is not a playable one.
  *
  * Kept apart from `toSafeQuestionMedia` on purpose: only اقرأ خصمك waits for a

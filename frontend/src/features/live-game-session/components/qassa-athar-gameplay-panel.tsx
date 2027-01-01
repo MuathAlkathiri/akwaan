@@ -71,7 +71,7 @@ import {
   QassaAtharPhoneTable,
   QassaAtharPhoneWait,
 } from "./qassa-athar-phone-screen";
-import { QASSA_ATHAR_ALONE, useQassaAtharCopy } from "./qassa-athar-copy";
+import { useQassaAtharCopy, useQassaAtharLanded } from "./qassa-athar-copy";
 import type { PhoneNav } from "./ryo-phone-screen";
 import { personPhrase } from "../match/person-phrases";
 
@@ -172,6 +172,7 @@ export function QassaAtharGameplayPanel({
   const phone = actor ? actor === "participant" : mobile;
   const alone = Boolean(usePhonesOnly());
   const copy = useQassaAtharCopy();
+  const landedCopy = useQassaAtharLanded();
   const view = useMemo(
     () => readQassaAtharView(runtime.modeState),
     [runtime.modeState],
@@ -405,11 +406,11 @@ export function QassaAtharGameplayPanel({
         alone && freshGuess
           ? {
               title: (freshGuess.teamId === ownTeamId
-                ? QASSA_ATHAR_ALONE.mine
-                : QASSA_ATHAR_ALONE.theirs)(freshGuess.nameAr),
+                ? landedCopy.mine
+                : landedCopy.theirs)(freshGuess.nameAr),
               line: qassaAtharNearLine(freshGuess.cells, view.columns).replace(
                 "قريبين!",
-                QASSA_ATHAR_ALONE.close,
+                landedCopy.close,
               ),
             }
           : alone

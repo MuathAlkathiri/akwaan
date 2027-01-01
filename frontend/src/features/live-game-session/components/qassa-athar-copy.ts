@@ -27,6 +27,15 @@ const ONE: typeof TEAM = {
 export const useQassaAtharCopy = () => (useOnePlayer() ? ONE : TEAM);
 
 /** A guess that just landed, on a phone that has the table. */
+const LANDED_TEAM = {
+  mine: (animal: string) => `تخمينكم: ${animal}`,
+  theirs: (animal: string) => `تخمينهم: ${animal}`,
+  timedOut: "خلص الوقت",
+  close: "قريبين!",
+};
+export const useQassaAtharLanded = (): typeof LANDED_TEAM =>
+  useOnePlayer() ? QASSA_ATHAR_ALONE : LANDED_TEAM;
+
 export const QASSA_ATHAR_ALONE = {
   mine: (animal: string) => `تخمينك: ${animal}`,
   theirs: (animal: string) => `تخمين الخصم: ${animal}`,

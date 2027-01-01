@@ -244,7 +244,7 @@ function Top5KeepOrGivePanel({
       ? top5Alone(phonesOnly.opponent.displayName)
       : undefined;
     const done = (
-      <Top5PhoneDone {...(alone ? { line: alone.done } : {})} />
+      <Top5PhoneDone {...(phonesOnly ? { line: TOP5_COPY.doneTv } : {})} />
     );
     if (completed) return done;
     const decidingTeam = allTeams.find((team) => team.id === play.activeTeamId);
@@ -270,7 +270,7 @@ function Top5KeepOrGivePanel({
           }}
           cards={cardsOf(ownTeamId)}
           {...(alone ? { alone } : {})}
-          {...((alone || farShows) && play.card
+          {...((phonesOnly || farShows) && play.card
             ? { deciding: { title: play.title, label: play.card.label } }
             : {})}
           {...(clock ? { clock } : {})}

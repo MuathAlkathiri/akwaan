@@ -2,6 +2,7 @@ import { INestApplication } from '@nestjs/common';
 import { getModelToken } from '@nestjs/mongoose';
 import { randomUUID } from 'crypto';
 import { Types, type Connection, type Model } from 'mongoose';
+import { io as connectClient, type Socket } from 'socket.io-client';
 import request from 'supertest';
 import { UpdateParticipantPresence } from '../../src/modules/live-game-sessions/application/update-participant-presence.use-case';
 import { miniMatchControllerId } from '../../src/modules/match/domain/mini-match';
@@ -111,10 +112,16 @@ describe('mini match', () => {
         requestId: randomUUID(),
         ...body,
       });
-  const join = (code: string, displayName: string) =>
+  const join = (code: string, displayName: string, requestedTeamId?: string) =>
     http()
       .post(`/live-game-session-join/${code}`)
-      .send({ displayName, joinRequestId: randomUUID() });
+      .send({
+        displayName,
+        joinRequestId: randomUUID(),
+        ...(requestedTeamId ? { requestedTeamId } : {}),
+      });
+  const resolve = (code: string) =>
+    http().get(`/live-game-session-join/${code}`);
   const act = (
     seat: Seat,
     path: string,
@@ -229,11 +236,71 @@ describe('mini match', () => {
     );
   });
 
-  it('refuses a third person, and a thief typing a player’s name', async () => {
+  it('refuses a thief typing a player’s name', async () => {
     const { first } = await room();
-    const third = await join(String(first.joinCode), 'ريم').expect(409);
-    expect(codeOf(third)).toBe('SESSION_FULL');
-    await join(String(first.joinCode), 'فهد').expect(409);
+    const resolved = data(await resolve(String(first.joinCode)).expect(200));
+    await join(
+      String(first.joinCode),
+      'فهد',
+      resolved.teams[0].id as string,
+    ).expect(409);
+  });
+
+  it('seats two without asking, lets the next ones pick, and closes at eight', async () => {
+    const first = data(await open().expect(201)) as Seat;
+    const code = String(first.joinCode);
+    expect(data(await resolve(code).expect(200))).toMatchObject({
+      assignmentPolicy: 'balanced',
+      teams: [],
+      teamCapacity: 4,
+      maximumParticipantCount: 8,
+    });
+    await join(code, 'فهد').expect(201);
+
+    const choice = data(await resolve(code).expect(200));
+    expect(choice.assignmentPolicy).toBe('explicit');
+    expect(
+      choice.teams.map((team: { name: string; playerCount: number }) => [
+        team.name,
+        team.playerCount,
+      ]),
+    ).toEqual([
+      ['الأزرق', 1],
+      ['الوردي', 1],
+    ]);
+    // A friend chooses whose side to be on, so the page says who is where.
+    expect(
+      choice.teams.map((team: { playerNames: string[] }) => team.playerNames),
+    ).toEqual([['نورة'], ['فهد']]);
+    expect(codeOf(await join(code, 'ريم').expect(400))).toBe(
+      'TEAM_SELECTION_REQUIRED',
+    );
+    const [blue, pink] = choice.teams.map((team: { id: string }) => team.id);
+    for (const name of ['ريم', 'سعد', 'هند']) {
+      await join(code, name, blue).expect(201);
+    }
+    expect(codeOf(await join(code, 'علي', blue).expect(409))).toBe('TEAM_FULL');
+    // Two in the same second: both get in.
+    await Promise.all(
+      ['علي', 'لمى'].map((name) => join(code, name, pink).expect(201)),
+    );
+    const eighth = data(await join(code, 'بدر', pink).expect(201)) as Seat;
+    expect(
+      eighth.snapshot.teams.map((team: { name: string }) => team.name),
+    ).toEqual(['الأزرق', 'الوردي']);
+    expect(codeOf(await join(code, 'زائد', pink).expect(409))).toBe(
+      'SESSION_FULL',
+    );
+    await act(first, 'mini-match/begin').expect(200);
+    expect(codeOf(await resolve(code).expect(409))).toBe('SESSION_STARTED');
+  });
+
+  it('closes the room to latecomers once the game has begun', async () => {
+    const { first } = await room();
+    await act(first, 'mini-match/begin').expect(200);
+    expect(codeOf(await join(String(first.joinCode), 'ريم').expect(409))).toBe(
+      'SESSION_STARTED',
+    );
   });
 
   it('refuses a credential of another room, and a changed side', async () => {
@@ -469,5 +536,105 @@ describe('mini match', () => {
       400,
     );
     expect(codeOf(refused)).toBe('MINI_MATCH_WORLD_UNAVAILABLE');
+  });
+
+  describe('the chat', () => {
+    const sockets: Socket[] = [];
+    beforeEach(() => {
+      process.env.MINI_CHAT_ENABLED = 'true';
+    });
+    afterEach(() => {
+      delete process.env.MINI_CHAT_ENABLED;
+      sockets.splice(0).forEach((socket) => socket.disconnect());
+    });
+
+    /** A phone as the site connects it, and everything it was ever sent. */
+    const phone = async (seat: Seat, asks = seat.sessionId) => {
+      const address = (await app.getUrl()).replace('[::1]', '127.0.0.1');
+      const socket = connectClient(`${address}/live-game-sessions`, {
+        auth: { token: seat.credential },
+        transports: ['websocket'],
+        reconnection: false,
+      });
+      sockets.push(socket);
+      const sent: unknown[][] = [];
+      socket.onAny((...event: unknown[]) => sent.push(event));
+      await new Promise((resolve) => socket.once('connect', () => resolve(0)));
+      await socket.emitWithAck('live-session:participant-subscribe', {
+        sessionId: seat.sessionId,
+      });
+      const answer = new Promise<unknown[]>((resolve) =>
+        socket.onAny((...event: unknown[]) => {
+          if (/^chat:(recent|refused|off)$/.test(String(event[0]))) {
+            resolve(event);
+          }
+        }),
+      );
+      socket.emit('chat:join', { sessionId: asks });
+      const [event, recent] = await answer;
+      return {
+        socket,
+        sent,
+        event,
+        recent: ((recent ?? []) as { text: string }[]).map(({ text }) => text),
+        say: (to: string, text: string) =>
+          socket.emitWithAck('chat:send', { to, text }),
+      };
+    };
+    const settle = () => new Promise((resolve) => setTimeout(resolve, 150));
+    const three = async () => {
+      const { first, friend } = await room();
+      const [blue] = first.snapshot.teams as { id: string }[];
+      const mate = data(
+        await join(String(first.joinCode), 'سارة', blue.id).expect(201),
+      ) as Seat;
+      return { first, friend, mate };
+    };
+
+    it('sends a team its own message and nobody else, live or on coming back', async () => {
+      const { first, friend, mate } = await three();
+      const [noura, fahd] = await Promise.all([phone(first), phone(friend)]);
+      expect(await noura.say('all', 'كلام-للكل')).toEqual({ ok: true });
+      expect(await noura.say('team', 'سر-الأزرق')).toEqual({ ok: true });
+      const sara = await phone(mate);
+      expect(sara.recent).toEqual(['كلام-للكل', 'سر-الأزرق']);
+      expect(await fahd.say('team', 'سر-الوردي')).toEqual({ ok: true });
+      await settle();
+      fahd.socket.disconnect();
+      const again = await phone(friend);
+      expect(again.recent).toEqual(['كلام-للكل', 'سر-الوردي']);
+      for (const one of [fahd, again]) {
+        expect(JSON.stringify(one.sent)).not.toContain('سر-الأزرق');
+      }
+      for (const one of [noura, sara]) {
+        expect(JSON.stringify(one.sent)).not.toContain('سر-الوردي');
+      }
+    });
+
+    it('is never written to the database', async () => {
+      const { first, friend } = await room();
+      const noura = await phone(first);
+      await phone(friend);
+      await noura.say('all', 'ما-ينحفظ');
+      await settle();
+      const collections = await database.db!.collections();
+      expect(collections.length).toBeGreaterThan(5);
+      for (const collection of collections) {
+        const rows = await collection.find({}).toArray();
+        expect(JSON.stringify(rows)).not.toContain('ما-ينحفظ');
+      }
+    });
+
+    it('is shut to another room, and everywhere while it is switched off', async () => {
+      const [here, there] = [await room(), await room()];
+      const outsider = await phone(here.first, there.first.sessionId);
+      expect(outsider.event).toBe('chat:refused');
+      expect(await outsider.say('all', 'هلا')).toEqual({
+        ok: false,
+        code: 'CHAT_NOT_SEATED',
+      });
+      process.env.MINI_CHAT_ENABLED = 'false';
+      expect((await phone(here.friend)).event).toBe('chat:off');
+    });
   });
 });

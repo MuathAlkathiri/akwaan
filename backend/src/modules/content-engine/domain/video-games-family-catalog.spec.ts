@@ -26,7 +26,7 @@ const COUNTS: Record<string, number> = {
   minecraft: 21,
   gta: 27,
   overwatch: 18,
-  fifa: 21,
+  fifa: 25,
   'god-of-war': 20,
   'resident-evil': 17,
 };
@@ -84,6 +84,11 @@ const RETRIEVE_OPENED = new Set([
   'fifa/card-rating',
   'fifa/card-edition',
   'fifa/card-edition-quick',
+  // Event cards, the same way.
+  'fifa/event-card-player',
+  'fifa/event-card-name-quick',
+  'fifa/event-card-name',
+  'fifa/event-card-rating',
   'call-of-duty/place-and-map',
   'call-of-duty/visual-recognition',
   'call-of-duty/weapon-from-image',
@@ -205,7 +210,7 @@ describe('approved Video Games family catalogs', () => {
     scopes: Record<string, unknown>;
   };
 
-  it('registers exactly the nine approved scopes and 179 scoped families', () => {
+  it('registers exactly the nine approved scopes and 183 scoped families', () => {
     expect(manifest.worlds['video-games'].scopes).toEqual(
       Object.keys(COUNTS).sort(),
     );
@@ -341,7 +346,7 @@ describe('approved Video Games family catalogs', () => {
         }
       }
     }
-    expect(total).toBe(179);
+    expect(total).toBe(183);
     expect(sharedUses).toBe(28);
   });
 
@@ -1724,13 +1729,18 @@ describe('approved Video Games family catalogs', () => {
       catalog,
       seed: 'fc-gate-1-bomb',
     });
-    expect(new Set(bomb.slots.map((slot) => slot.familyKey))).toEqual(
-      new Set([
-        'masked-player-card',
-        'vg-clue-card-open',
-        'card-edition-quick',
-      ]),
-    );
+    // Three slots, five open families: which three is the allocator's to say.
+    const open = [
+      'masked-player-card',
+      'vg-clue-card-open',
+      'card-edition-quick',
+      'event-card-player',
+      'event-card-name-quick',
+    ];
+    const drawn = new Set(bomb.slots.map((slot) => slot.familyKey!));
+    expect(drawn.size).toBe(3);
+    expect(open).toEqual(expect.arrayContaining([...drawn]));
+    expect(drawn).toContain('masked-player-card');
     for (const slot of bomb.slots.filter(
       (s) => s.familyKey === 'masked-player-card',
     )) {

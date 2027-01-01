@@ -1,5 +1,6 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import {
+  assignmentPolicyNow,
   generateJoinCode,
   LiveSessionJoinAccess,
   normalizeJoinCode,
@@ -18,6 +19,7 @@ import {
   LiveSessionForbiddenError,
   LiveSessionNotFoundError,
 } from '../domain/live-session.errors';
+import { PHONES_TEAM_NAMES } from '../domain/phones-session-limits';
 import { PlayerAvatarKey } from '../domain/player-avatars';
 import { LIVE_SESSION_CLOCK, LiveSessionClock } from './live-session-clock';
 import {
@@ -271,6 +273,12 @@ export class ResolveJoinCode {
     const session = await this.sessions.findById(access.sessionId);
     if (!session) throw new LiveSessionNotFoundError(access.sessionId);
     const state = session.serialize();
+    if (session.closedToNewPhones) {
+      throw new LiveSessionDomainError(
+        'SESSION_STARTED',
+        'The game in this room has already begun',
+      );
+    }
     if (!session.acceptsNewParticipants(this.clock.now())) {
       throw new LiveSessionDomainError(
         'SESSION_NOT_JOINABLE',
@@ -278,6 +286,7 @@ export class ResolveJoinCode {
       );
     }
     const policy = access.serialize();
+    const assignmentPolicy = assignmentPolicyNow(session, access);
     const players = state.participants.filter(
       (participant) =>
         participant.role === 'team-player' && !participant.removedAt,
@@ -286,9 +295,9 @@ export class ResolveJoinCode {
       available: true,
       mode: { key: state.modeKey, version: state.modeVersion },
       status: state.status,
-      assignmentPolicy: policy.assignmentPolicy,
+      assignmentPolicy,
       teams:
-        policy.assignmentPolicy === 'explicit'
+        assignmentPolicy === 'explicit'
           ? state.teams
               .filter(
                 (team) =>
@@ -300,7 +309,12 @@ export class ResolveJoinCode {
               // colour from position would paint the wrong team.
               .map((team) => ({
                 id: team.id,
-                name: team.name,
+                // Two players are two names until a third comes in, and this
+                // phone is the third: it chooses between the teams to be.
+                name:
+                  (session.onPhonesOnly
+                    ? PHONES_TEAM_NAMES[session.teamIndexOf(team.id)]
+                    : undefined) ?? team.name,
                 colorId: team.colorId,
                 // How many are already there, so the phone can mark the smaller
                 // side. A nudge is what keeps the teams even without anyone
@@ -315,6 +329,15 @@ export class ResolveJoinCode {
                   .filter((participant) => participant.teamId === team.id)
                   .map((participant) => participant.avatarKey)
                   .filter((key): key is PlayerAvatarKey => key !== undefined),
+                // A room opened by a link a friend sent says who is in it, so
+                // the next one in can choose whose side to be on.
+                ...(session.onPhonesOnly
+                  ? {
+                      playerNames: players
+                        .filter((participant) => participant.teamId === team.id)
+                        .map((participant) => participant.displayName),
+                    }
+                  : {}),
               }))
           : [],
       // Which characters are gone. A player picking a taken one is refused, so

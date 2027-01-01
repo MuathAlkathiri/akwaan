@@ -9,6 +9,7 @@ export const BOMB_KINDS = [
   'ball',
   'games/fifa/owner',
   'games/fifa/rating',
+  'games/fifa/event',
   'games/cod/weapon',
   'games/cod/map',
 ] as const;
@@ -27,6 +28,12 @@ export interface BombQuestion {
   /** The right one first. */
   options: string[];
   picture: string;
+  /**
+   * The whole picture, when `picture` has something taken off it: a card with
+   * its rating back. It shows the answer, so a phone hears of it once its
+   * question is settled.
+   */
+  reveal?: string;
   /** Where it came from. For us, never for a player. */
   source?: string;
 }

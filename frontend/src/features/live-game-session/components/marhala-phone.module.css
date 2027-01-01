@@ -241,3 +241,22 @@
     margin-inline: 0;
   }
 }
+
+/* The chat's row takes its room from the levels, not from the question. */
+@media (max-height: 680px) and (max-width: 499px) {
+  .choose.choose.choose:has([data-strip]) ~ * > :last-child {
+    gap: 5px;
+    padding-bottom: 8px;
+  }
+  .choose:has([data-strip]) ~ * .level {
+    min-height: 46px;
+    padding-block: 2px 4px;
+  }
+  .choose:has([data-strip]) ~ * .level strong {
+    font-size: 20px;
+    line-height: 1.15;
+  }
+  .choose:has([data-strip]) ~ * .level small {
+    line-height: 1.2;
+  }
+}

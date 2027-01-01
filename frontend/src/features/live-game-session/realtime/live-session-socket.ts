@@ -5,6 +5,7 @@ import type {
   LiveSessionError,
   LiveSessionSnapshot,
 } from "../model";
+import type { ChatSent } from "../chat/chat-channel";
 import type { MatchChangedEvent } from "../match/types";
 import {
   claimedRevisions,
@@ -158,6 +159,8 @@ export class LiveSessionSocket {
     viewer?: { copyId: string; onClosed: (reason: ViewerClosed) => void };
     /** «رسمسح» only: the live drawing's messages, outside every snapshot. */
     onDrawing?: (event: string, args: unknown[]) => void;
+    /** A game on phones only: the room's chat, which no snapshot carries. */
+    onChat?: (event: string, payload: unknown) => void;
   }): void {
     this.disconnect();
     this.sessionId = input.sessionId;
@@ -411,6 +414,10 @@ export class LiveSessionSocket {
     ].forEach((event) =>
       socket.on(event, (...args: unknown[]) => input.onDrawing?.(event, args)),
     );
+    ["chat:recent", "chat:message", "chat:off", "chat:refused"].forEach(
+      (event) =>
+        socket.on(event, (payload: unknown) => input.onChat?.(event, payload)),
+    );
     socket.on("live-session:match-changed", (event: MatchChangedEvent) => {
       if (input.shouldRecoverMatch?.(event) === false) return;
       refreshIfNewer(event);
@@ -604,6 +611,26 @@ export class LiveSessionSocket {
     if (!this.socket?.connected) return false;
     this.socket.emit(event, ...args);
     return true;
+  }
+
+  /** Asks for the room's chat; the answer comes as `chat:recent`. */
+  joinChat(sessionId: string): void {
+    if (this.socket?.connected) this.socket.emit("chat:join", { sessionId });
+  }
+
+  /** One chat message. Never sent twice: the player sees whether it went. */
+  sendChat(payload: { to: string; text: string }): Promise<ChatSent> {
+    const socket = this.socket;
+    if (!socket?.connected) {
+      return Promise.resolve({ ok: false, code: "NO_ANSWER" });
+    }
+    return new Promise((resolve) => {
+      socket
+        .timeout(5_000)
+        .emit("chat:send", payload, (error: unknown, ack?: ChatSent) =>
+          resolve(error || !ack ? { ok: false, code: "NO_ANSWER" } : ack),
+        );
+    });
   }
 
   /**

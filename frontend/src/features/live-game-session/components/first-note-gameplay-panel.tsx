@@ -66,7 +66,7 @@ import {
   QuestionAfter,
   QuestionPlain,
 } from "../match/components/stage/question-moments";
-import { FIRST_NOTE_ALONE, useFirstNoteCopy } from "./first-note-copy";
+import { useFirstNoteCopy, useFirstNoteNoTv } from "./first-note-copy";
 import { readNavigator } from "./closest-view-model";
 
 const PLAY_CLIP = "play-first-note-clip";
@@ -111,6 +111,7 @@ export function FirstNoteGameplayPanel({
   // No TV: this phone also has what the room would have shown and sounded.
   const alone = Boolean(usePhonesOnly()) && phone;
   const copy = useFirstNoteCopy();
+  const noTv = useFirstNoteNoTv();
   const live = connection === "connected";
   const allTeams = useMemo(() => snapshot?.teams ?? [], [snapshot?.teams]);
   const people = snapshot?.participants ?? [];
@@ -158,8 +159,14 @@ export function FirstNoteGameplayPanel({
   // Every new press plays once. The number seen when this screen arrived is
   // already spent: a reload must not replay a press from before it.
   const seenPress = useRef<number | null>(null);
+  // With no TV the answering side's phones are what sounds: the one that
+  // pressed started its own inside the tap, and its teammates' follow it.
+  const followsPress = !phone || (alone && !view.canPlayClip);
   useEffect(() => {
-    if (phone) return;
+    if (!followsPress) {
+      seenPress.current = view.clipPlaySequence;
+      return;
+    }
     if (seenPress.current === null) {
       seenPress.current = view.clipPlaySequence;
       return;
@@ -174,7 +181,7 @@ export function FirstNoteGameplayPanel({
     } catch {
       /* playback unavailable in this environment */
     }
-  }, [answeringPhase, audioRef, phone, view.clipPlaySequence]);
+  }, [answeringPhase, audioRef, followsPress, view.clipPlaySequence]);
   useEffect(() => {
     const element = audioRef.current;
     if (!element) {
@@ -867,7 +874,7 @@ export function FirstNoteGameplayPanel({
           steal={view.phase === "steal"}
           why={
             alone && view.phase === "steal"
-              ? FIRST_NOTE_ALONE.rivalMissed(view.wrongAnswer?.answer)
+              ? noTv.rivalMissed(view.wrongAnswer?.answer)
               : undefined
           }
           onPlay={playClip}
@@ -961,7 +968,7 @@ export function FirstNoteGameplayPanel({
           <>
             <QuestionTiles single>
               <QuestionTile
-                label={FIRST_NOTE_ALONE.song}
+                label={noTv.song}
                 gold
                 testId="first-note-phone-song"
               >
@@ -971,12 +978,12 @@ export function FirstNoteGameplayPanel({
             {(mine || theirs) && (
               <QuestionTiles single={!mine || !theirs}>
                 {mine && (
-                  <QuestionTile label={FIRST_NOTE_ALONE.mine}>
+                  <QuestionTile label={noTv.mine}>
                     <BidiText>{mine}</BidiText>
                   </QuestionTile>
                 )}
                 {theirs && (
-                  <QuestionTile label={FIRST_NOTE_ALONE.theirs}>
+                  <QuestionTile label={noTv.theirs}>
                     <BidiText>{theirs}</BidiText>
                   </QuestionTile>
                 )}

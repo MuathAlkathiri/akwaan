@@ -16,6 +16,7 @@ import { shareImageOrDownload } from "@/lib/share";
 import { teamIdentityOf, type TeamSlot } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
 import { useLiveSession } from "../../hooks/live-session-context";
+import { isOnePlayerASide } from "../../hooks/one-player-a-side";
 import { PlayAkwaanLink } from "./phones-only-stage";
 import {
   challengesWon,
@@ -80,15 +81,16 @@ export function MatchEndPhone({
   const nameOf = (id: string) =>
     snapshot.teams.find((team) => team.id === id)?.name ?? "الفريق";
   const ownSlot = slotOf(teamId);
-  // No TV and one player a side: this phone is the whole reveal.
-  const alone = snapshot.screens === "phones";
+  // No TV: this phone is the whole reveal, and the only way on is from here.
+  const noTv = snapshot.screens === "phones";
+  const alone = isOnePlayerASide(snapshot);
   const timeline = resultTimeline(match.unified.occurrences.length);
   if (elapsed < timeline.crownAt) {
     return (
       <PhoneWait
         slot={ownSlot}
         rolling={elapsed >= timeline.rollAt}
-        alone={alone}
+        noTv={noTv}
       />
     );
   }
@@ -168,6 +170,7 @@ export function MatchEndPhone({
         slot={slotOf(holderOf(title).teamId)}
         onShare={share}
         alone={alone}
+        noTv={noTv}
       />
     );
   }
@@ -201,6 +204,7 @@ export function MatchEndPhone({
       outcome={outcome}
       onShare={share}
       alone={alone}
+      noTv={noTv}
       above={
         <div
           className={cn(
@@ -349,11 +353,11 @@ function PhoneLine({ children }: { children: ReactNode }) {
 function PhoneWait({
   slot,
   rolling,
-  alone,
+  noTv,
 }: {
   slot: TeamSlot;
   rolling: boolean;
-  alone: boolean;
+  noTv: boolean;
 }) {
   return (
     <section
@@ -371,7 +375,7 @@ function PhoneWait({
       <PhoneHeadline>
         {rolling ? "الحين يطلع الفائز!" : "مين أخذ المباراة؟"}
       </PhoneHeadline>
-      {!alone && <PhoneLine>عيونكم على الشاشة</PhoneLine>}
+      {!noTv && <PhoneLine>عيونكم على الشاشة</PhoneLine>}
     </section>
   );
 }
@@ -404,6 +408,7 @@ function PhoneEndFrame({
   gold = false,
   onShare,
   alone,
+  noTv,
   above,
   children,
 }: {
@@ -413,8 +418,10 @@ function PhoneEndFrame({
   /** The best player's own page. */
   gold?: boolean;
   onShare: () => Promise<void>;
-  /** Played on phones only: the way on is the game itself. */
+  /** One player a side: the words speak to one. */
   alone: boolean;
+  /** Played on phones only: the way on is the game itself. */
+  noTv: boolean;
   above: ReactNode;
   children?: ReactNode;
 }) {
@@ -466,7 +473,7 @@ function PhoneEndFrame({
         </LookButton>
         {/* Staying on this page is what lets the phone follow the host into
             the next game. */}
-        {alone ? (
+        {noTv ? (
           <PlayAkwaanLink className="w-full flex-none bg-white text-[21px]" />
         ) : (
         <p
@@ -487,11 +494,13 @@ function PhoneTitle({
   slot,
   onShare,
   alone,
+  noTv,
 }: {
   title: OwnTitle;
   slot: TeamSlot;
   onShare: () => Promise<void>;
   alone: boolean;
+  noTv: boolean;
 }) {
   const holder = holderOf(title);
   const mvp = title.kind === "mvp";
@@ -510,6 +519,7 @@ function PhoneTitle({
       gold={mvp}
       onShare={onShare}
       alone={alone}
+      noTv={noTv}
       above={
         <div className="flex max-w-full flex-col items-center">
           <span className="flex max-w-full items-center gap-2 text-[22px] font-normal leading-9 [font-family:var(--look-title-font)]">

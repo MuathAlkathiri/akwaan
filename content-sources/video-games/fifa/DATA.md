@@ -7,6 +7,7 @@
 | `toty-lineups.json` | not-in-toty «مين مو من TOTY؟» (اقرأ خصمك) | the men's Team of the Year XI of FIFA 12 to FC 26, its 12th man, and the question rows | every question with `"bank": true` is a `bank` entry: three of one line and one player who was not in the XI |
 | `cover-stars.json` | cover-star «نجم الغلاف» (المرحلة) | who was on which cover | every row with `"bank": true` is a `bank` entry |
 | `old-cards.json` | card-rating (مين الأقرب), card-edition (اقرأ خصمك), card-edition-quick (القنبلة) | the ordinary launch cards of 39 famous players, FIFA 15 to FIFA 22 | `ai/scripts/build_fifa_old_cards.py` writes every row with a `family` into the catalog |
+| `event-cards.json` | event-card-player, event-card-name-quick (القنبلة), event-card-name (اقرأ خصمك), event-card-rating (مين الأقرب), and «قنبلة أكوان» | 190 event cards (TOTY, TOTS, FUT Birthday …) of 132 players, two a player at most, FIFA 15 to FIFA 23 | the same script writes the four families (`ai/scripts/fifa_event_cards.py`); the `deck-*` rows are in `bomb-deck.data.json` |
 
 The three families were approved by the owner on 2026-12-19 (F1, F2 and F4 in `docs/content/scopes/video-games/OWNER_IDEAS_COD_FIFA_2026-12-19.md`). All pages were read on 2026-12-19. In every quote « | » separates the page's own fields and «…» marks text left out. Difficulty, reasons and the Arabic spelling of names are judgements, not sourced facts.
 
@@ -74,4 +75,27 @@ FUT.GG draws each old card from separate layers, whose addresses are in each row
 - **Size on screen:** the frame address is 300 or 400 pixels wide and the face 300, so a card may look soft on a TV.
 - **Rights:** EA's game art, licence unknown.
 - **Arrangement:** checked with the real layers of 12 cards, one or two of each edition. Not laid beside FUT.GG's own drawing. The bundled Archivo font stands in for EA's.
-- `--download-pictures` for a card not yet stored needs the owner's yes. The files stay in `ai/workbench/artifacts/` and are never committed. A stored picture's address then goes in the row's `pictures`, and the script writes it into the question. A card asked for its rating has only `ratingErased`: its full card is stored nowhere.
+- `--download-pictures` for a card not yet stored needs the owner's yes. The files stay in `ai/workbench/artifacts/` and are never committed. A stored picture's address then goes in the row's `pictures`, and the script writes it into the question. A card asked for its rating has two: `ratingErased` is what the question shows, and `full` is the whole card, shown once the answer is settled (D-145). Questions written before that have no whole card: `backend/src/scripts/card-reveal-backfill.ts` lists them, and writes nothing.
+
+## event-cards.json
+
+Asked for by the owner on 2027-01-01, for variety beside the gold cards. He saw 16 samples and approved the questions, with one change: the player's place is left empty.
+
+- **One source.** The rating, the event's name, the position and the small numbers are FUT.GG's alone, from its «FIFA History» pages. Nothing was checked against a second site, and the owner was told. `old-cards.json` keeps its two sources.
+- **190 cards, one question each, two cards a player at most** (owner, the same night: the same player twice reads as the same question twice). The 39 gold-card players keep two each of the first 112, and 93 other famous players were added; those 93 are in this file's own `players`, so the gold families did not change:
+
+  | Where | Question | Cards |
+  |---|---|---|
+  | القنبلة in a match (`event-card-player`) | «مين اللاعب؟» | 55 |
+  | القنبلة in a match (`event-card-name-quick`) | «وش اسم الحدث؟» | 42 |
+  | اقرأ خصمك (`event-card-name`) | «وش اسم الحدث؟» | 39 |
+  | مين أقرب (`event-card-rating`) | «كم ريت هالبطاقة؟» | 16 |
+  | «قنبلة أكوان» (`deck-player`, `deck-event`, `deck-rating`) | «مين اللاعب؟», «وش اسم الحدث؟», «كم الريت؟» | 9, 14, 15 |
+
+- **Never asked for their event**, because it is printed on the card (`printedEvents`): World Cup, and TOTY of FIFA 20, 21, 22 and 23, which have a small «TOTY» crest at the top. Those cards ask for the player or the rating.
+- **Never asked for their player**, because the flag, club and position also fit someone else (a judgement, not a sourced fact): the Icons (no club), Benzema Winter Wildcards (a midfielder on it), Ramos and Marcelo Shapeshifters, Marcelo and Griezmann FUT Birthday, Iniesta FIFA 16 (Xavi), Müller and Dybala World Cup. They ask something else, or are not used. Higuaín is asked from FIFA 16: in FIFA 17 Dybala is an Argentine Juventus striker with a TOTS card too.
+- **Left out:** goalkeepers (their small numbers have other names), cards FUT.GG has without a face, flag, badge or colour, and the FIFA 17 card FUT.GG calls FUT Birthday (its look does not show it).
+- **Options** are events FUT.GG lists for these players in the same edition (`eventsOfEdition`). None is another name for the right one: «In Form» is accepted for Team of the Week and never offered beside it.
+- **FIFA 23 cards** are drawn on the FIFA 22 arrangement.
+- **Pictures:** 493 layer files (18.5 MB), downloaded on 2027-01-01 with the owner's yes. `npm run build:fifa-old-cards -- --events …` draws each card as its question shows it (with no rating, or with no face and no name; nothing is covered up), and those cards once more, whole, for after the answer. All 190 were looked at.
+- **To change a question,** edit this file and run `python3 ai/scripts/build_fifa_old_cards.py --catalog`.

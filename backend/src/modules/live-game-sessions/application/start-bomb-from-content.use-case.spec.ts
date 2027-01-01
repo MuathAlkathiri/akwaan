@@ -111,4 +111,27 @@ describe('StartBombGameplayFromContent reads a text card as publishing did', () 
     expect(items[0].rivals).toBe('country');
     expect(items[1]).not.toHaveProperty('rivals');
   });
+
+  const WHOLE = { type: 'image', assets: [{ url: '/uploads/whole.png' }] };
+  const teamsOfTwo = [
+    { id: 'a', active: true },
+    { id: 'b', active: true },
+  ];
+
+  it('carries the whole picture of a card asked with something off it', async () => {
+    await expect(launch({ revealMedia: WHOLE }, teamsOfTwo)).rejects.toThrow(
+      '"revealUrl":"/uploads/whole.png"',
+    );
+  });
+
+  it.each([
+    ['there is none', {}],
+    ['it is the asked one', { revealMedia: document(0).media }],
+    ['it is no picture', { revealMedia: { ...WHOLE, type: 'audio' } }],
+    ['the question has no picture', { media: undefined, revealMedia: WHOLE }],
+  ])('carries nothing when %s', async (_, item) => {
+    await expect(launch(item, teamsOfTwo)).rejects.toThrow(
+      /^launched (?!.*revealUrl)/,
+    );
+  });
 });

@@ -97,5 +97,42 @@ class TheFile(unittest.TestCase):
                 self.assertEqual(entry["picture"]["url"], stored[kind])
 
 
+class TheEventCards(unittest.TestCase):
+    def setUp(self) -> None:
+        self.events = builder.event_cards.load()
+        known = json.loads(builder.DATA.read_text(encoding="utf-8"))["players"]
+        self.players = {p["key"]: p for p in [*known, *self.events["players"]]}
+        self.assertEqual(len(self.players), len(known) + len(self.events["players"]))
+
+    def test_a_player_has_two_cards_at_most(self) -> None:
+        cards = [row["player"] for row in self.events["rows"]]
+        self.assertLessEqual(set(cards), set(self.players))
+        self.assertLessEqual(max(map(cards.count, cards)), 2)
+
+    def test_every_card_has_one_known_question(self) -> None:
+        families = [row["family"] for row in self.events["rows"]]
+        self.assertLessEqual(set(families), set(builder.event_cards.PICTURE))
+        self.assertEqual(len({row["key"] for row in self.events["rows"]}), len(families))
+
+    def test_a_stored_picture_reaches_the_question_that_shows_it(self) -> None:
+        for row in self.events["rows"]:
+            row["pictures"] = {kind: f"https://media.example.test/{kind}/{row['key']}.webp"
+                               for kind in ("full", "ratingErased", "playerErased")}
+        for key in builder.event_cards.FAMILIES:
+            family = builder.event_cards.catalog_family(key, self.events, self.players, ["bomb"], builder.picture_of)
+            for entry in family["bank"]:
+                shown = builder.event_cards.PICTURE[key]
+                self.assertIn(f"/{shown}/{entry['key']}", entry["picture"]["url"])
+                # What is missing comes back after the answer, and only then.
+                whole = entry.get("wholePicture", {}).get("url", "")
+                self.assertEqual(f"/full/{entry['key']}" in whole, shown != "full")
+
+    def test_the_game_knows_every_way_an_event_is_said(self) -> None:
+        names = (builder.ROOT / "backend/src/common/utils/spoken-rivals.util.ts").read_text(encoding="utf-8")
+        for said in builder.event_cards.ACCEPTED.values():
+            for name in said:
+                self.assertIn(f"'{name}'", names)
+
+
 if __name__ == "__main__":
     unittest.main()

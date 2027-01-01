@@ -793,7 +793,11 @@ describe('songs the engine found', () => {
     },
     ...(sourced === undefined ? {} : { sourced }),
   });
-  const build = (count: number, songUses?: Map<string, number>) =>
+  const build = (
+    count: number,
+    songUses?: Map<string, number>,
+    singerUses?: (trackId: number) => number,
+  ) =>
     new FirstNoteSongCatalogService(
       {
         listArtistSongs: async () => [],
@@ -813,6 +817,7 @@ describe('songs the engine found', () => {
       count,
       variantKeys: [],
       ...(songUses ? { songUses } : {}),
+      ...(singerUses ? { singerUses } : {}),
     });
   const ids = (catalog: FirstNoteSongCatalog | null) =>
     catalog!.songs.map(({ track: song }) => song.trackId);
@@ -824,5 +829,10 @@ describe('songs the engine found', () => {
 
   it('come later when another family played them', async () => {
     expect(ids(await build(3, new Map([['3', 1]])))).toEqual([1, 4, 2]);
+  });
+
+  it('come later when other questions have their singer', async () => {
+    const heard = (trackId: number) => (trackId === 3 ? 2 : 0);
+    expect(ids(await build(3, undefined, heard))).toEqual([1, 4, 2]);
   });
 });

@@ -1,8 +1,21 @@
 import type { ConfigService } from '@nestjs/config';
 import { readFileSync } from 'fs';
 import { resolve } from 'path';
+import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
 import { matchSpokenAnswer } from '../../../common/utils/spoken-answer-matching.util';
 import {
+  rivalNamesOf,
+  spokenRivalsOf,
+} from '../../../common/utils/spoken-rivals.util';
+import { bombDeck } from '../../akwaan-bomb/domain/bomb-deck';
+import {
+  namePeopleBy,
+  readPlayers,
+} from '../../match/persistence/draw-people.reader';
+import { drawPeopleOf } from '../../world-content/domain/draw-people';
+import { SongSingers } from '../domain/song-singers';
+import {
+  picturesOf,
   readOptions,
   standInLayers,
 } from '../../../scripts/build-fifa-old-cards';
@@ -48,8 +61,19 @@ type Row = OldCardRow & {
 const data = JSON.parse(
   read('content-sources/video-games/fifa/old-cards.json'),
 ) as {
+  players: { key: string; id: number }[];
   rows: Row[];
   withheld: { player: string; edition: string; reason: string }[];
+};
+type EventRow = Row & { event: string; options?: string[] };
+const events = JSON.parse(
+  read('content-sources/video-games/fifa/event-cards.json'),
+) as {
+  printedEvents: Record<string, string[]>;
+  eventsOfEdition: Record<string, string[]>;
+  playerNames: Record<string, string[]>;
+  players: { key: string; id: number }[];
+  rows: EventRow[];
 };
 const catalog = parseFamilyBlock(read(KNOWLEDGE), KNOWLEDGE, {
   worldKey: 'video-games',
@@ -60,9 +84,19 @@ const HOMES = {
   'card-edition': 'read-your-opponent',
   'card-edition-quick': 'bomb',
 } as const;
+/** TOTY, TOTS, FUT Birthday … (owner, 2027-01-01). */
+const EVENT_HOMES = {
+  'event-card-player': 'bomb',
+  'event-card-name-quick': 'bomb',
+  'event-card-name': 'read-your-opponent',
+  'event-card-rating': 'closest',
+} as const;
 type Key = keyof typeof HOMES;
+type EventKey = keyof typeof EVENT_HOMES;
 const KEYS = Object.keys(HOMES) as Key[];
-const familyOf = (key: Key) =>
+const EVENT_KEYS = Object.keys(EVENT_HOMES) as EventKey[];
+const homeOf = (key: Key | EventKey) => ({ ...HOMES, ...EVENT_HOMES })[key];
+const familyOf = (key: Key | EventKey) =>
   catalog.find((family) => family.familyKey === key)!;
 const rowOf = new Map(data.rows.map((row) => [row.key, row]));
 
@@ -81,14 +115,17 @@ describe('the rows and the three families', () => {
     );
   });
 
-  it('shows every card its own stored picture, and a rating card only the one without it', () => {
+  it('shows every card its own stored picture, and a rating card the whole one only after the answer', () => {
     const addresses = KEYS.flatMap((key) =>
       familyOf(key).bank!.map((entry) => {
         const kind = key === 'card-rating' ? 'ratingErased' : 'full';
-        // Nothing else is stored for it: a full card would give the rating.
         expect(rowOf.get(entry.key)!.pictures).toEqual({
           [kind]: entry.picture?.url,
+          ...(kind === 'full' ? {} : { full: entry.wholePicture?.url }),
         });
+        // The full card would give the rating, so it is its own file.
+        expect(Boolean(entry.wholePicture)).toBe(kind !== 'full');
+        expect(entry.wholePicture?.url).not.toBe(entry.picture?.url);
         // The address says nothing of the player or the edition.
         expect(entry.picture?.url).toMatch(
           /^https:\/\/media\.playakwaan\.com\/world-content\/content-items\/content-item-\d+-[0-9a-f]+\.webp$/,
@@ -192,6 +229,251 @@ describe('the rows and the three families', () => {
   });
 });
 
+it('brings the whole gold card back in «قنبلة أكوان» after the answer', () => {
+  const partial = bombDeck.filter(({ kind }) =>
+    ['games/fifa/owner', 'games/fifa/rating'].includes(kind),
+  );
+  expect(partial.length).toBeGreaterThan(0);
+  for (const { source, picture, reveal } of partial) {
+    const row =
+      rowOf.get(source!) ?? events.rows.find(({ key }) => key === source)!;
+    expect(reveal).toBe(row.pictures!.full);
+    expect(reveal).not.toBe(picture);
+  }
+});
+
+describe('the event cards', () => {
+  const eventRow = new Map(events.rows.map((row) => [row.key, row]));
+  const deckRows = events.rows.filter(({ family }) =>
+    family!.startsWith('deck-'),
+  );
+  const inDeck = new Map(
+    bombDeck.map((question) => [question.source, question]),
+  );
+
+  it.each(EVENT_KEYS)('%s is open, with one home and one wording', (key) => {
+    const family = familyOf(key);
+    expect(family.status).toBe('active');
+    for (const [mechanic, fit] of Object.entries(family.mechanicFit ?? {}))
+      expect(fit).toBe(
+        mechanic === EVENT_HOMES[key] ? 'EXCELLENT' : 'DO_NOT_FORCE',
+      );
+    expect(family.bank!.map((entry) => entry.key)).toEqual(
+      events.rows.filter((row) => row.family === key).map((row) => row.key),
+    );
+    expect([...new Set(family.bank!.map(({ prompt }) => prompt))]).toEqual([
+      {
+        'event-card-player': 'مين اللاعب؟',
+        'event-card-name-quick': 'وش اسم الحدث؟',
+        'event-card-name': 'وش اسم الحدث؟',
+        'event-card-rating': 'كم ريت هالبطاقة؟',
+      }[key],
+    ]);
+  });
+
+  it('asks each card once, in the match and in «قنبلة أكوان» together', () => {
+    const asked = [
+      ...EVENT_KEYS.flatMap((key) => familyOf(key).bank!.map(({ key }) => key)),
+      ...deckRows.map(({ key }) => key),
+    ];
+    expect(asked).toHaveLength(events.rows.length);
+    expect(new Set(asked).size).toBe(asked.length);
+    expect(data.rows.some(({ key }) => eventRow.has(key))).toBe(false);
+    for (const key of asked.slice(0, asked.length - deckRows.length))
+      expect(inDeck.has(key)).toBe(false);
+  });
+
+  it('shows each question its own stored picture, drawn without the answer', () => {
+    const shown = new Map(
+      EVENT_KEYS.flatMap((key) => familyOf(key).bank!).map((entry) => [
+        entry.key,
+        [entry.picture?.url, entry.wholePicture?.url],
+      ]),
+    );
+    for (const { key } of deckRows)
+      shown.set(key, [inDeck.get(key)?.picture, inDeck.get(key)?.reveal]);
+    const addresses: string[] = [];
+    for (const row of events.rows) {
+      const [kind, whole] = picturesOf(row.family);
+      const [asked, after] = shown.get(row.key)!;
+      expect(after === undefined).toBe(whole === undefined);
+      expect(row.pictures).toEqual({
+        [kind]: asked,
+        ...(whole ? { [whole]: after } : {}),
+      });
+      addresses.push(...Object.values(row.pictures!));
+    }
+    for (const address of addresses)
+      expect(address).toMatch(
+        /^https:\/\/media\.playakwaan\.com\/world-content\/content-items\/content-item-\d+-[0-9a-f]+\.webp$/,
+      );
+    expect(new Set(addresses).size).toBe(addresses.length);
+  });
+
+  it('shows no player on more than two cards', () => {
+    const cards = events.rows.map(({ player }) => player);
+    for (const player of new Set(cards))
+      expect(cards.filter((one) => one === player).length).toBeLessThanOrEqual(
+        2,
+      );
+  });
+
+  it('never asks the event of a card that has its name printed on it', () => {
+    for (const row of events.rows)
+      if (
+        ['event-card-name', 'event-card-name-quick', 'deck-event'].includes(
+          row.family!,
+        )
+      )
+        expect(events.printedEvents[row.event] ?? []).not.toContain(
+          row.edition,
+        );
+  });
+
+  it('offers four events of that edition, the right one first', () => {
+    for (const row of events.rows.filter(({ family }) =>
+      ['event-card-name', 'deck-event'].includes(family!),
+    )) {
+      expect(row.options![0]).toBe(row.event);
+      expect(new Set(row.options).size).toBe(4);
+      for (const option of row.options!)
+        expect(events.eventsOfEdition[row.edition]).toContain(option);
+    }
+    for (const entry of familyOf('event-card-name').bank!)
+      expect(entry.options).toEqual(eventRow.get(entry.key)!.options);
+  });
+
+  it('asks few ratings, spread over the line, and states each from its page', () => {
+    const ratings = familyOf('event-card-rating').bank!;
+    for (const key of EVENT_KEYS)
+      expect(familyOf(key).bank!.length).toBeGreaterThanOrEqual(ratings.length);
+    for (const entry of ratings) {
+      expect(entry.correctValue).toBe(eventRow.get(entry.key)!.rating);
+      expect(entry.slider).toMatchObject({ min: 75, max: 99, step: 1 });
+    }
+    const values = ratings.map(({ correctValue }) => correctValue!);
+    expect(new Set(values).size).toBe(values.length);
+    expect(values.filter((value) => value < 87).length).toBeGreaterThanOrEqual(
+      4,
+    );
+    for (const row of events.rows)
+      expect(row.sources[0].quote).toMatch(new RegExp(`\\b${row.rating}\\b`));
+  });
+
+  it('is known by its player in a match, beside the gold, launch and FC cards', async () => {
+    const name = namePeopleBy(new SongSingers([]), await readPlayers());
+    // The gold cards' key wherever the player has one, and no second spelling.
+    const ids = [...data.players, ...events.players].map(({ id }) => id);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const key of EVENT_KEYS)
+      for (const entry of familyOf(key).bank!) {
+        const { player } = eventRow.get(entry.key)!;
+        const { id } = [...data.players, ...events.players].find(
+          (one) => one.key === player,
+        )!;
+        const people = (item: object) => name(drawPeopleOf(item));
+        expect(people({ mechanicPayload: { drawTags: entry.tags } })).toEqual([
+          `player:${player}`,
+        ]);
+        expect(
+          people({ metadata: { entityId: `composed:fc:stats:fc27:${id}` } }),
+        ).toEqual([`player:${player}`]);
+      }
+    const launch = catalog.find(
+      ({ familyKey }) => familyKey === 'before-the-fame',
+    )!;
+    const keyOf = new Map(
+      [...data.players, ...events.players].map(({ id, key }) => [id, key]),
+    );
+    for (const entry of launch.bank!) {
+      const id = /fut\.gg\/players\/(\d+)-/.exec(JSON.stringify(entry))?.[1];
+      const known = keyOf.get(Number(id));
+      if (known) expect(entry.key.replace(/-fifa-\d+$/, '')).toBe(known);
+    }
+  });
+
+  it('keeps one player, and one event, to one question of a challenge', () => {
+    for (const key of EVENT_KEYS)
+      for (const entry of familyOf(key).bank!) {
+        const { player, event } = eventRow.get(entry.key)!;
+        expect(entry.tags).toContain(`old-card-${player}`);
+        if (key.startsWith('event-card-name'))
+          expect(entry.tags).toContain(
+            `event-card-${event.toLowerCase().replaceAll(' ', '-')}`,
+          );
+      }
+  });
+
+  it.each(['event-card-player', 'event-card-name-quick'] as const)(
+    '%s: hears every accepted name, and never as another answer',
+    (key) => {
+      const accepted = new Map(
+        familyOf(key).bank!.map((entry) => {
+          const { player, event } = eventRow.get(entry.key)!;
+          return [
+            key === 'event-card-player' ? player : event,
+            entry.accepted!,
+          ];
+        }),
+      );
+      const wrong: string[] = [];
+      for (const [asked, answers] of accepted) {
+        expect(answers.length).toBeLessThanOrEqual(10);
+        // Two spellings that read the same are refused when a bomb is built.
+        expect(new Set(answers.map(normalizeAnswer)).size).toBe(answers.length);
+        const rivalNames = rivalNamesOf(spokenRivalsOf(answers, ['any']));
+        const otherAnswers = [...accepted]
+          .filter(([one]) => one !== asked)
+          .flatMap(([, others]) => others);
+        for (const [said, forms] of accepted)
+          for (const form of forms)
+            if (
+              Boolean(
+                matchSpokenAnswer([form], answers, {
+                  otherAnswers,
+                  rivalNames,
+                }),
+              ) !==
+              (said === asked)
+            )
+              wrong.push(`${form} for ${asked}`);
+      }
+      expect(wrong).toEqual([]);
+    },
+  );
+
+  it('does not hear another event, though no other is in that bomb', () => {
+    const wrong: string[] = [];
+    for (const { accepted, tags } of familyOf('event-card-name-quick').bank!) {
+      // As the running game judges it: nothing else in the run to compare with.
+      const rivalNames = rivalNamesOf(spokenRivalsOf(accepted!, tags));
+      expect(rivalNames).toEqual(expect.arrayContaining(accepted!));
+      for (const name of [...rivalNames, 'Flashback', 'FUTTIES', 'Headliners'])
+        if (
+          Boolean(matchSpokenAnswer([name], accepted!, { rivalNames })) !==
+          accepted!.includes(name)
+        )
+          wrong.push(`${name} for ${accepted![0]}`);
+    }
+    expect(wrong).toEqual([]);
+  });
+
+  it('is in «قنبلة أكوان» as written here', () => {
+    const asks = {
+      'deck-player': ['games/fifa/owner', 'مين اللاعب؟'],
+      'deck-event': ['games/fifa/event', 'وش اسم الحدث؟'],
+      'deck-rating': ['games/fifa/rating', 'كم الريت؟'],
+    } as Record<string, string[]>;
+    for (const row of deckRows) {
+      const question = inDeck.get(row.key)!;
+      expect([question.kind, question.prompt]).toEqual(asks[row.family!]);
+      expect(question.options).toEqual(row.options);
+      if (row.family === 'deck-rating')
+        expect(question.options[0]).toBe(String(row.rating));
+    }
+  });
+});
+
 describe('the picture of a bank entry', () => {
   const entry = {
     key: 'one',
@@ -217,7 +499,7 @@ describe('the picture of a bank entry', () => {
 describe('the drawn card', () => {
   const rasterizer = new SvgRasterizer();
   const samples = OLD_CARD_EDITIONS.map((edition) =>
-    data.rows.find((row) => row.edition === edition)!,
+    [...data.rows, ...events.rows].find((row) => row.edition === edition)!,
   );
 
   it('has no rating in it once erased: any rating gives the same picture', async () => {
@@ -233,6 +515,16 @@ describe('the drawn card', () => {
           eraseRating: true,
         }),
       );
+      // Nor the player, once the face and the name are off.
+      const nobody = oldCardSvg({ card, layers, erasePlayer: true });
+      expect(nobody).toBe(
+        oldCardSvg({
+          card: { ...card, cardName: 'SOMEONE' },
+          layers: { ...layers, face: layers.club },
+          erasePlayer: true,
+        }),
+      );
+      expect(nobody.match(/<image /g)).toHaveLength(3);
       // Nothing drawn says which edition it is.
       expect(erased.replace(/href="[^"]*"/g, '')).not.toMatch(/FIFA|20[12]\d/);
     }
@@ -274,6 +566,7 @@ describe('the drawn card', () => {
     expect(() => readOptions([])).toThrow('Choose one');
     expect(readOptions(['--stand-in', '--limit', '3'])).toEqual({
       standIn: true,
+      events: false,
       only: [],
       limit: 3,
     });
@@ -281,8 +574,8 @@ describe('the drawn card', () => {
 });
 
 describe('a batch of them', () => {
-  const run = async (key: Key, withPictures: boolean) => {
-    const mechanicKey = HOMES[key];
+  const run = async (key: Key | EventKey, withPictures: boolean) => {
+    const mechanicKey = homeOf(key);
     const bank: FamilyBankEntry[] = familyOf(key)
       // Eight cards of four editions: some answers of القنبلة repeat.
       .bank!.slice(0, 8)
@@ -349,7 +642,7 @@ describe('a batch of them', () => {
           familyModality: 'image',
           evidenceType: 'image',
           imageAcquisition: 'retrieve',
-          ...(key === 'card-rating'
+          ...(key.endsWith('card-rating')
             ? { closestSliderMode: 'numeric-range' }
             : {}),
           mode: 'exploitation',
@@ -376,7 +669,7 @@ describe('a batch of them', () => {
     return { bank, stored, reserve, generateText, config, mechanicKey };
   };
 
-  it.each(KEYS)(
+  it.each([...KEYS, ...EVENT_KEYS])(
     '%s is written from its bank with its own picture: no model, no spend',
     async (key) => {
       const { bank, stored, reserve, generateText, config, mechanicKey } =
@@ -398,8 +691,17 @@ describe('a batch of them', () => {
         // A caption reaches the players' phones.
         expect(intent.altText).toBeUndefined();
         expect(row.draft.prompt.ar).toBe(entry.prompt);
-        // The question and its reveal carry no address and no source page.
-        expect(JSON.stringify(row.draft)).not.toMatch(/https?:|fut\.gg/i);
+        // What a match reads to ask about each player once.
+        expect(drawPeopleOf(row.draft)).toHaveLength(1);
+        // The whole card waits beside the question, for after the answer.
+        const { revealMedia, ...asked } = row.draft as Record<string, unknown>;
+        expect(revealMedia).toEqual(
+          entry.wholePicture
+            ? { type: 'image', assets: [{ url: entry.wholePicture.url }] }
+            : undefined,
+        );
+        // Nothing else carries an address or a source page.
+        expect(JSON.stringify(asked)).not.toMatch(/https?:|fut\.gg/i);
         expect(row.authoring.bankDirect).toBe(true);
         const blocking = screen
           .screen(
@@ -428,10 +730,11 @@ describe('a batch of them', () => {
   );
 
   it('does not write one whose picture is missing', async () => {
-    for (const key of KEYS) await expect(run(key, false)).rejects.toThrow();
+    for (const key of [...KEYS, ...EVENT_KEYS])
+      await expect(run(key, false)).rejects.toThrow();
   }, 30000);
 
-  it.each(['card-edition', 'card-edition-quick'] as const)(
+  it.each(['card-edition', 'card-edition-quick', ...EVENT_KEYS] as const)(
     '%s: the same words over another card are another question',
     async (key) => {
       const { stored, mechanicKey } = await run(key, true);

@@ -15,6 +15,10 @@ import {
   isPlayerAvatarKey,
 } from './player-avatars';
 import { TeamClock, TeamClockState } from './team-clock';
+import {
+  PHONES_TEAM_CAPACITY,
+  PHONES_TEAM_NAMES,
+} from './phones-session-limits';
 import { normaliseTeamName, TEAM_NAME_MAX_LENGTH } from './team-names';
 
 export type LiveSessionStatus =
@@ -467,6 +471,23 @@ export class LiveGameSession {
   }
 
   /**
+   * On phones alone the room closes when the game begins: nobody there can let
+   * a latecomer in, and the sides are what the players agreed on.
+   */
+  private statusesToEnrol(): LiveSessionStatus[] {
+    return LiveGameSession.joinableStatuses(this.state.modeKey).filter(
+      (status) => !(this.onPhonesOnly && status === 'active'),
+    );
+  }
+
+  /** On phones alone: the game is on, so its link opens nothing any more. */
+  get closedToNewPhones(): boolean {
+    return (
+      this.onPhonesOnly && ['active', 'paused'].includes(this.state.status)
+    );
+  }
+
+  /**
    * Whether this session would accept a new participant right now.
    *
    * It consults expiry as well as status, which it did not before: nothing
@@ -476,12 +497,7 @@ export class LiveGameSession {
    * picked a character and typed a name.
    */
   acceptsNewParticipants(now: Date): boolean {
-    if (
-      !LiveGameSession.joinableStatuses(this.state.modeKey).includes(
-        this.state.status,
-      )
-    )
-      return false;
+    if (!this.statusesToEnrol().includes(this.state.status)) return false;
     return now.getTime() < this.effectiveExpiry().getTime();
   }
 
@@ -553,10 +569,13 @@ export class LiveGameSession {
     device?: { label?: string; platform?: string };
     now: Date;
   }): LiveSessionParticipantState {
-    this.assertStatus(
-      LiveGameSession.joinableStatuses(this.state.modeKey),
-      input.now,
-    );
+    if (this.closedToNewPhones) {
+      throw new LiveSessionDomainError(
+        'SESSION_STARTED',
+        'The game in this room has already begun',
+      );
+    }
+    this.assertStatus(this.statusesToEnrol(), input.now);
     const duplicate = this.state.participants.find(
       (participant) =>
         participant.joinRequestId === input.joinRequestId &&
@@ -577,15 +596,7 @@ export class LiveGameSession {
       );
     }
     if (input.teamId) this.requireTeam(input.teamId);
-    if (
-      this.onPhonesOnly &&
-      this.activeTeamPlayers().some((player) => player.teamId === input.teamId)
-    ) {
-      throw new LiveSessionDomainError(
-        'SESSION_FULL',
-        'Session participant capacity has been reached',
-      );
-    }
+    if (this.onPhonesOnly) this.assertPhonesTeamHasRoom(input.teamId);
     const avatarKey = this.resolveAvatar(input.avatarKey);
     const participant: LiveSessionParticipantState = {
       id: input.id ?? randomUUID(),
@@ -607,15 +618,81 @@ export class LiveGameSession {
     this.state.lastTransitionAt = input.now;
     if (this.onPhonesOnly && participant.role === 'team-player') {
       this.state.hostParticipantId ??= participant.id;
-      // One player is the whole side, so the side carries their name.
-      const team = participant.teamId && this.requireTeam(participant.teamId);
-      if (team) {
-        team.name = [...normaliseTeamName(participant.displayName)]
+      this.nameSidesByPlayers();
+    }
+    return participant;
+  }
+
+  /** On phones alone: whether no side has more than one player. */
+  get onePlayerASide(): boolean {
+    return this.state.teams.every(
+      (team) => this.playersOn(team.id).length <= 1,
+    );
+  }
+
+  private playersOn(teamId: string): LiveSessionParticipantState[] {
+    return this.activeTeamPlayers().filter(
+      (player) => player.teamId === teamId,
+    );
+  }
+
+  /**
+   * What a room with no TV calls its sides, after every change of who is in it.
+   *
+   * One against one, a side is its player: it carries their name and has no
+   * captain. From three players on the sides are teams, each led by whoever
+   * came in first. A name or a captain is settled before the game begins and
+   * never after: nobody joins or moves once it has.
+   */
+  private nameSidesByPlayers(): void {
+    const onePlayerASide = this.onePlayerASide;
+    this.state.teams.forEach((team, index) => {
+      const players = this.playersOn(team.id);
+      if (!onePlayerASide) {
+        team.name = PHONES_TEAM_NAMES[index] ?? team.name;
+        if (!players.some(({ id }) => id === team.captainParticipantId)) {
+          team.captainParticipantId = players[0]?.id;
+        }
+        if (!team.captainParticipantId) delete team.captainParticipantId;
+        return;
+      }
+      delete team.captainParticipantId;
+      if (players[0]) {
+        team.name = [...normaliseTeamName(players[0].displayName)]
           .slice(0, TEAM_NAME_MAX_LENGTH)
           .join('');
       }
+    });
+  }
+
+  /**
+   * On phones alone: whose screens a challenge waits for before its clock. A
+   * player who is away does not hold up a side that has somebody here; a side
+   * with nobody is waited for, as one against one always was.
+   */
+  phonesToWaitFor(): LiveSessionParticipantState[] {
+    return this.activeTeamPlayers().filter(
+      (player) =>
+        player.connected ||
+        !this.playersOn(player.teamId ?? '').some((mate) => mate.connected),
+    );
+  }
+
+  private assertPhonesTeamHasRoom(teamId: string | undefined): void {
+    const full = (id: string) =>
+      this.playersOn(id).length >= PHONES_TEAM_CAPACITY;
+    if (this.state.teams.every((team) => full(team.id))) {
+      throw new LiveSessionDomainError(
+        'SESSION_FULL',
+        'Session participant capacity has been reached',
+      );
     }
-    return participant;
+    if (teamId && full(teamId)) {
+      throw new LiveSessionDomainError(
+        'TEAM_FULL',
+        'Selected team capacity has been reached',
+      );
+    }
   }
 
   /**
@@ -687,20 +764,29 @@ export class LiveGameSession {
     );
     const participant = this.activeParticipant(participantId);
     this.requireTeam(teamId);
-    // One player is the whole side here, and the side carries their name.
-    if (this.onPhonesOnly && participant.teamId !== teamId) {
-      throw new LiveSessionForbiddenError();
-    }
     if (participant.role !== 'team-player') {
       throw new LiveSessionDomainError(
         'PARTICIPANT_NOT_TEAM_PLAYER',
         'Only team players may be assigned to teams',
       );
     }
+    if (this.onPhonesOnly && participant.teamId !== teamId) {
+      // One against one there is no other side to go to: it is somebody.
+      if (this.activeTeamPlayers().length <= 2) {
+        throw new LiveSessionForbiddenError();
+      }
+      if (this.playersOn(teamId).length >= PHONES_TEAM_CAPACITY) {
+        throw new LiveSessionDomainError(
+          'TEAM_FULL',
+          'Selected team capacity has been reached',
+        );
+      }
+    }
     if (participant.teamId !== teamId) this.clearCaptaincy(participantId);
     participant.teamId = teamId;
     participant.ready = false;
     participant.lastSeenAt = now;
+    if (this.onPhonesOnly) this.nameSidesByPlayers();
     this.state.lastTransitionAt = now;
   }
 
@@ -720,7 +806,7 @@ export class LiveGameSession {
     this.assertStatus(['active'], now);
     const participant = this.activeParticipant(participantId);
     this.requireTeam(teamId);
-    // One player is the whole side there, and the side carries their name.
+    // Nobody hosts a room with no TV: its sides are settled before the game.
     if (this.onPhonesOnly) throw new LiveSessionForbiddenError();
     if (participant.role !== 'team-player' || !participant.teamId) {
       throw new LiveSessionDomainError(

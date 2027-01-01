@@ -43,7 +43,7 @@ const promptOf = (title: string) => (title.length > 34 ? "long" : "medium");
 export interface Top5PhoneSides {
   own: Top5TrapsTeam;
   rival: Top5TrapsTeam;
-  /** Played on phones alone: a side is one player, and there is no TV. */
+  /** A side is one player, and there is no TV. */
   alone: boolean;
   /** The points are on no other screen this player sees. */
   showScores: boolean;

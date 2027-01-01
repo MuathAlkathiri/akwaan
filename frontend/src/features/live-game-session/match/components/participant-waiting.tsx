@@ -58,7 +58,6 @@ export function ParticipantWaiting({
   const me = snapshot?.participants.find((person) => person.id === participantId);
   const isCaptain = Boolean(
     me &&
-      snapshot?.screens !== "phones" &&
       snapshot?.teams.find((team) => team.id === me.teamId)
         ?.captainParticipantId === me.id,
   );

@@ -21,7 +21,10 @@ import {
   teamActionStandInWindow,
   teamActionClock,
 } from './team-action-assignment';
-import { toSafeQuestionMedia } from './safe-question-media';
+import {
+  toSafeQuestionMedia,
+  toSafeRevealPicture,
+} from './safe-question-media';
 import {
   assertChallengeItemVisible,
   challengeCountVisibleFrom,
@@ -84,6 +87,8 @@ export interface ClosestRuntimeItem {
   id: string;
   prompt: unknown;
   media?: unknown;
+  /** The picture with nothing taken off it. Projected at the reveal only. */
+  revealMedia?: unknown;
   correctValue: number;
   /** `colour-hue` only: the approved layers the phone may paint, by version. */
   colourPart?: string;
@@ -1393,6 +1398,14 @@ function publicState(
   const ownTeam = actor?.teamId;
   const voiceItem = item.slider?.mode === 'voice-mimic';
   const voiceReveal = voiceItem ? projectVoiceReveal(valid) : null;
+  const wholePicture = revealed
+    ? toSafeRevealPicture(
+        item as {
+          media?: ContentItemMedia | null;
+          revealMedia?: ContentItemMedia | null;
+        },
+      )
+    : null;
   const waitingForJudge = awaitingJudge(valid);
   const pendingTakes = pendingTakesOf(valid);
   const voiceMeta = voiceItem ? voiceMetaOf(valid) : {};
@@ -1413,6 +1426,7 @@ function publicState(
       media: toSafeQuestionMedia(
         item.media as ContentItemMedia | null | undefined,
       ),
+      ...(wholePicture ? { revealMedia: wholePicture } : {}),
       ...(item.slider ? { slider: publicSlider(item.slider) } : {}),
       ...(item.colourPart
         ? { colourPart: colourPartUrls(item.id, item.colourPart) }

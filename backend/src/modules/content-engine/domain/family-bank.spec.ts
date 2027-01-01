@@ -8,11 +8,13 @@ import {
   familyBankBrief,
   familyBankClaims,
   familyBankLibraryNames,
+  familyBankMediaIntents,
   familyBankRationale,
   familyBankSubjectCheck,
   nestedOptionPair,
   parseFamilyBank,
   planFamilyBank,
+  playerUsesOf,
   remapDistractorRationale,
   verifyBankDirectCandidate,
   type FamilyBankEntry,
@@ -1484,6 +1486,48 @@ describe('parseFamilyBank: what the picture of an entry must show (عالم ال
   });
 });
 
+describe('the whole picture behind one with something taken off it', () => {
+  const at = (name: string) => ({
+    url: `https://media.playakwaan.com/${name}.webp`,
+    pageUrl: 'https://www.fut.gg/players/1/',
+    licence: 'unknown',
+  });
+  const entry = (over: Record<string, unknown>) => ({
+    key: 'card-1',
+    brief: 'بطاقة في FIFA 19.',
+    ...over,
+  });
+  const error = { error: expect.stringContaining('wholePicture') as string };
+
+  it('is written as what the reveal shows, and never as the question’s own', () => {
+    const pair = { picture: at('asked'), wholePicture: at('whole') };
+    const bank = parseFamilyBank([entry(pair)], MC);
+    expect(bank).toEqual({ entries: [entry(pair)] });
+    const [read] = (bank as { entries: FamilyBankEntry[] }).entries;
+    const draft = applyFamilyBankEntry({}, read, 'seed');
+    expect(draft.revealMedia).toEqual({
+      type: 'image',
+      assets: [{ url: pair.wholePicture.url }],
+    });
+    expect(draft).not.toHaveProperty('media');
+    expect(JSON.stringify(familyBankMediaIntents(read))).not.toContain('whole');
+    expect(familyBankBrief(read)).not.toContain('whole');
+  });
+
+  it('leaves every other entry without one', () => {
+    const draft = applyFamilyBankEntry({}, entry({ picture: at('a') }), 'seed');
+    expect(draft).not.toHaveProperty('revealMedia');
+  });
+
+  it.each([
+    ['one alone', { wholePicture: at('whole') }],
+    ['the asked one again', { picture: at('a'), wholePicture: at('a') }],
+    ['half of one', { picture: at('a'), wholePicture: { url: 'x' } }],
+  ])('refuses %s', (_what, pictures) => {
+    expect(parseFamilyBank([entry(pictures)], MC)).toEqual(error);
+  });
+});
+
 describe('isRyoBankDirectEntry: an «اقرأ خصمك» question the bank fixes whole', () => {
   const whole: FamilyBankEntry = {
     key: 'cap-ma-rabat',
@@ -1635,5 +1679,71 @@ describe('planFamilyBank: another template of the family before FAMILY_BANK_EXHA
     );
     expect(result.plans.get(0)?.entry.key).toBe('a1');
     expect(result.unplanned).toEqual([]);
+  });
+});
+
+describe('FIFA players spread evenly (owner, 2027-01-01)', () => {
+  const card = (player: string, n: number): FamilyBankEntry => ({
+    key: `${player}-${n}`,
+    brief: player,
+    tags: [`old-card-${player}`],
+  });
+  const players = ['messi', 'xavi', 'kaka', 'pele'];
+  const families = [
+    {
+      familyKey: 'card-rating',
+      bank: players.flatMap((player) =>
+        Array.from({ length: player === 'messi' ? 20 : 3 }, (_, n) =>
+          card(player, n),
+        ),
+      ),
+    },
+  ];
+  const plan = (count: number, seed: string, uses?: Record<string, number>) => {
+    const { plans } = planFamilyBank({
+      families,
+      slots: Array.from({ length: count }, () => ({
+        familyKey: 'card-rating',
+      })),
+      seed,
+      ...(uses ? { playerUses: new Map(Object.entries(uses)) } : {}),
+    });
+    return [...plans.values()].map(({ entry }) => entry.brief);
+  };
+
+  it('gives every player a card before any a second', () => {
+    for (const seed of ['a', 'b', 'c', 'd']) {
+      const drawn = plan(8, seed);
+      expect(new Set(drawn.slice(0, 4)).size).toBe(4);
+      expect(new Set(drawn.slice(4)).size).toBe(4);
+    }
+  });
+
+  it('starts with the players the Scope asked about least', () => {
+    const uses = {
+      'old-card-messi': 9,
+      'old-card-xavi': 2,
+      'old-card-kaka': 1,
+    };
+    for (const seed of ['a', 'b', 'c', 'd']) {
+      const drawn = plan(3, seed, uses);
+      expect(drawn[0]).toBe('pele');
+      expect([...drawn].sort()).toEqual(['kaka', 'pele', 'pele']);
+    }
+  });
+
+  it('counts a player in every question with a card of theirs', () => {
+    const draft = (...drawTags: string[]) => ({
+      mechanicPayload: { drawTags },
+    });
+    expect(
+      playerUsesOf([
+        draft('old-card-messi'),
+        draft('old-card-fifa-16', 'old-card-messi'),
+        draft('song:1'),
+        {},
+        null,
+      ]),
+    ).toEqual(new Map([['old-card-messi', 2]]));
   });
 });

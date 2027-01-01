@@ -220,6 +220,7 @@ export class StartBombGameplayFromContent {
         status: item.status,
         prompt: item.prompt as BombAuthoredItem['prompt'],
         media: item.media as BombAuthoredItem['media'],
+        revealMedia: item.revealMedia as BombAuthoredItem['revealMedia'],
         answerPayload: item.answerPayload as BombAuthoredItem['answerPayload'],
         textCard: isTextCardPayload(item.mechanicPayload),
         drawTags: drawTagsOf(item.mechanicPayload),
