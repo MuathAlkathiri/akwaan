@@ -18,6 +18,7 @@ import {
   unknownAccount,
   UsersPage,
 } from '../domain/activity';
+import { matchStop } from '../domain/match-stop';
 import {
   STUCK_MATCH_MINUTES,
   UNFINISHED_PURCHASE_MINUTES,
@@ -100,9 +101,10 @@ export class AdminActivityService {
       rows.flatMap((row) => (row.ownerAccountId ? [row.ownerAccountId] : [])),
     );
     return {
-      items: rows.map(({ ownerAccountId, ...row }) => ({
+      items: rows.map(({ ownerAccountId, stopFacts, ...row }) => ({
         ...row,
-        ...matchIdle({ ownerAccountId, ...row }, now),
+        ...matchIdle(row, now),
+        stopped: stopFacts && matchStop(stopFacts, now),
         account: ownerAccountId
           ? (accounts.get(ownerAccountId) ?? unknownAccount(ownerAccountId))
           : null,

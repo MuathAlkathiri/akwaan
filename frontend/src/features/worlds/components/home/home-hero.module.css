@@ -25,12 +25,28 @@
   font-weight: 700;
   line-height: 1.7;
 }
-.hero .play {
-  width: 100%;
-  min-height: 62px;
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
   margin-top: 16px;
+}
+.hero .play,
+.hero .mini {
+  min-height: 62px;
   border-radius: 18px;
+}
+.hero .play {
+  flex: 1.3;
+  padding-inline: 12px;
   font-size: 28px;
+}
+/* The way in for two phones: beside the main button, and second to it. */
+.hero .mini {
+  flex: 1;
+  padding-inline: 8px;
+  font-size: 19px;
+  white-space: nowrap;
 }
 /* The other ways in, one quiet line. On a phone it comes after the television,
    so the first screen shows the game itself. */
@@ -182,12 +198,21 @@
     margin-top: 0;
     font-size: clamp(18px, calc(var(--vw) * 0.016), 23px);
   }
-  .hero .play {
-    width: auto;
-    min-height: 72px;
+  .actions {
     margin-top: 12px;
-    padding-inline: 54px;
+  }
+  .hero .play,
+  .hero .mini {
+    flex: none;
+    min-height: 72px;
+  }
+  .hero .play {
+    padding-inline: clamp(28px, calc(var(--vw) * 0.038), 54px);
     font-size: 30px;
+  }
+  .hero .mini {
+    padding-inline: clamp(14px, calc(var(--vw) * 0.02), 28px);
+    font-size: 22px;
   }
   .tv {
     grid-area: v;
@@ -204,7 +229,8 @@
   .title {
     font-size: 46px;
   }
-  .hero .play {
+  .hero .play,
+  .hero .mini {
     min-height: 62px;
   }
   /* The smaller title leaves them the room. */

@@ -5,7 +5,7 @@ import {
   isStaleDecision,
   rejectWithReason,
 } from "@/features/content-engine-review/publish-candidate";
-import { OWNER_REJECT_REASONS, rejectionBody } from "@/features/content-engine-review/reject-reasons";
+import { OWNER_REJECT_REASONS, rejectReasonsOf, rejectionBody } from "@/features/content-engine-review/reject-reasons";
 import type { ReviewCandidate } from "@/features/content-engine-review/types";
 
 const card = (over: Record<string, unknown> = {}): ReviewCandidate =>
@@ -176,6 +176,31 @@ describe("rejecting one question", () => {
       reasonCode: "LOW_QUALITY",
       explanation: "سهل",
       note: "الكل يعرفها",
+    });
+  });
+
+  it("offers to drop a song for good, and only in a question that plays one", async () => {
+    expect(rejectReasonsOf(card())).toEqual(OWNER_REJECT_REASONS);
+    const heard = card({
+      authoring: {
+        songSound: {
+          answer: "x",
+          songs: [
+            { title: "عفتني", singer: "ا", source: "library", trackId: 9 },
+            { title: "شارة", singer: "", source: "live" },
+          ],
+        },
+      },
+    } as never);
+    const extra = rejectReasonsOf(heard).slice(OWNER_REJECT_REASONS.length);
+    expect(extra.map(({ label }) => label)).toEqual(["لا نستخدم «عفتني» أبد"]);
+    const reject = vi.spyOn(api, "rejectCandidate").mockResolvedValue(card());
+    await rejectWithReason(heard, extra[0]);
+    expect(reject).toHaveBeenCalledWith("c1", {
+      expectedRevision: 3,
+      reasonCode: "LOW_QUALITY",
+      explanation: "بسبب أغنية",
+      blockSongs: [9],
     });
   });
 

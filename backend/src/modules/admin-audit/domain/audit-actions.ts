@@ -83,6 +83,10 @@ export const AUDIT_ACTIONS: Record<string, AuditActionInfo> = {
   ),
   'AdminMediaRightsController.record': content('سجّل حقوق صورة'),
   'SavedVoiceClipsAdminController.remove': content('حذف مقطع صوت لاعب'),
+  'TrialReplyPostAdminController.save': content('غيّر منشور ردود التجربة'),
+  'BombAdminController.switch': content('شغّل أو قفّل قنبلة أكوان'),
+  'BombAdminController.post': content('غيّر منشور ردود القنبلة'),
+  'BombAdminController.clearName': content('شال اسم من لوحة القنبلة'),
 
   // Content engine
   'ContentEngineReviewController.edit': engine('عدّل سؤال من المحرك'),
@@ -135,6 +139,8 @@ export const AUDIT_ACTIONS: Record<string, AuditActionInfo> = {
   'ContentEngineSongLibraryController.decide': engine(
     'قرّر في أغنية من المكتبة',
   ),
+  'ContentEngineSongLibraryController.decideSinger':
+    engine('قرّر في فنان جديد'),
   'ContentEngineTasteController.save': engine('عدّل ملاحظة ذوق'),
   'ContentEngineAnswerAliasController.create': engine('أضاف إجابة بديلة'),
   'ContentEngineAnswerAliasController.update': engine('عدّل إجابة بديلة'),

@@ -103,9 +103,9 @@ export interface MechanicPayloadIdentity {
   };
   /** Media subject identifiers (independent of CDN host or URL query). */
   mediaSubjectKeys?: string[];
-  /** مين أقرب only: the pictures shown with the question, not its answer. */
+  /** مين أقرب and choices: the pictures shown with the question, not its answer. */
   questionPictureKeys?: string[];
-  /** مين أقرب only: what the author asked the picture to show, folded. */
+  /** مين أقرب and choices: what the author asked the picture to show, folded. */
   pictureSubject?: string;
   /**
    * How the item shows its subject, when its family declares it
@@ -158,6 +158,7 @@ export type ComparisonReasonCode =
   | 'SAME_DISH_FEW_CARDS_CHANGED'
   | 'DISTINCT_DISH_CARD_SET'
   | 'DISTINCT_PLACE'
+  | 'DISTINCT_WORD'
   | 'SAME_RANKING'
   | 'DISTINCT_RANKING'
   | 'DISTINCT_PICTURE'
@@ -173,6 +174,8 @@ export type ComparisonReasonCode =
   | 'DISTINCT_COMPOSED_DRAWING'
   | 'SAME_COMPOSED_DRAWING'
   | 'DISTINCT_OWNER_PICTURE'
+  | 'DISTINCT_SONG_SOUND'
+  | 'SAME_SONG_SOUND'
   | 'DISTINCT_NAMESAKE_SONG'
   | 'DISTINCT_SUBJECT_PRESENTATION'
   | 'DISTINCT_FC_CARD'

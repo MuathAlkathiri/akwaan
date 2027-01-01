@@ -28,6 +28,8 @@ export const BOMB_MAX_ANSWERS = 10;
  */
 export const BOMB_TEXT_CARD_MAX_ANSWERS = 80;
 export const BOMB_MAX_ANSWER_LENGTH = 120;
+/** The longest sound a question may be (Music World, owner 2026-12-27). */
+export const BOMB_MAX_CLIP_SECONDS = 3;
 
 /**
  * Bomb authored content, expressed in the canonical World Content model.
@@ -62,6 +64,8 @@ export interface BombAuthoredItem {
   textCard?: boolean;
   /** `mechanicPayload.drawTags`: its family's bank is a checked list. */
   drawTags?: readonly string[];
+  /** Asked in black and white (`BLACK_AND_WHITE_PRESENTATION`). */
+  grey?: boolean;
 }
 
 /**
@@ -98,6 +102,8 @@ export interface BombRuntimeItem {
   acceptedAnswers: string[];
   /** Answered with a country or a currency: no other one may win it. */
   rivals?: SpokenRivals;
+  /** Its picture loses its colours until the answer is out. */
+  grey?: true;
 }
 
 /** Every failure surfaces as a coded issue so the admin sees what to fix. */
@@ -266,6 +272,7 @@ export function readBombItem(
       altText: media.altText ?? '',
       acceptedAnswers,
       ...(rivals ? { rivals } : {}),
+      ...(item.grey && media.type === 'image' ? { grey: true as const } : {}),
     },
   };
 }

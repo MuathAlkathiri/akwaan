@@ -357,6 +357,40 @@ describe('FactEvidenceAssessorService', () => {
     ]);
   });
 
+  it('reads the question, the page’s day and who speaks', async () => {
+    const { service, provider } = build({
+      claimTitle: '',
+      claimChanges: true,
+      claimIsSide: true,
+      sources: [
+        { index: 1, relation: 'mentions', official: true, quote: '' },
+        { index: 2, relation: 'mentions', official: false, quote: '' },
+      ],
+    });
+    const rows = await service.assess({
+      jobId: 'job-1',
+      reservationKey: 'k',
+      claim: CLAIM,
+      evidence: [{ ...WIKI, publishedAt: '2023-05-01' }, REDDIT],
+      question: { prompt: 'وش هالبرنامج؟', answers: ['ماسنجر'] },
+    });
+    expect(rows[0]).toMatchObject({
+      official: true,
+      claimChanges: true,
+      claimIsSide: true,
+    });
+    expect(rows[1]).not.toHaveProperty('official');
+    const { prompt } = provider!.generateText.mock.calls[0][0] as {
+      prompt: string;
+    };
+    expect(prompt).toContain('QUESTION: وش هالبرنامج؟\nRIGHT ANSWER: ماسنجر');
+    expect(prompt).toContain('— 2023-05-01');
+    // The reservation holds the rules and five full excerpts.
+    expect(prompt.indexOf('CLAIM: ') / 3.6).toBeLessThan(
+      ASSESSMENT_RULES_TOKENS,
+    );
+  });
+
   it('grounds a quote across the HTML entities a search snippet carries', () => {
     const { service } = build({});
     const rows = service.apply(

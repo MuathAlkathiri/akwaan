@@ -299,6 +299,25 @@ export const firstNote: MechanicBenchFixture = {
         },
       ),
     },
+    "steal-clock": {
+      participantId: "p-b1",
+      runtime: state(
+        {
+          ...clocked(steal()),
+          actorTeamId: "team-b",
+          canAnswer: true,
+          canPlayClip: true,
+          isAssignedActor: true,
+          assignedParticipantId: "p-b1",
+        },
+        {
+          availableActions: [
+            "mode:submit-first-note-answer",
+            "mode:play-first-note-clip",
+          ],
+        },
+      ),
+    },
     "steal-wait": {
       participantId: "p-a1",
       runtime: state({ ...steal(), actorTeamId: "team-a" }),

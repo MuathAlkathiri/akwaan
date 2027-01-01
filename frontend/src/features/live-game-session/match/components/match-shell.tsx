@@ -2,7 +2,9 @@
 
 import { useState } from "react";
 import { TurnSlotContext } from "./turn-slot";
-import { BoardLateJoin } from "./board-late-join";
+import { BoardLateJoin, CopyLateJoin } from "./board-late-join";
+import { onAPhone } from "../../far/copy-bridge";
+import { PageSoundButton } from "../../far/page-sound-button";
 import { DeciderSlotContext } from "./stage/decider-highlight";
 import { ArrowLeftRight } from "lucide-react";
 import { toast } from "sonner";
@@ -45,6 +47,7 @@ const LOOK_CHALLENGE_KEYS: ReadonlySet<string> = new Set([
   "top-5",
   "qassa-athar",
   "travel-call",
+  "eraser",
   "la-tahriqha",
 ]);
 
@@ -56,7 +59,7 @@ export function MatchShell({
   actor?: MatchActor;
   children: React.ReactNode;
 }) {
-  const { snapshot, resync } = useLiveSession();
+  const { snapshot, resync, watchOnly } = useLiveSession();
   const [pendingControl, setPendingControl] = useState<string>();
   // A place in the turn row the board fills with its own sticker.
   const [turnSlot, setTurnSlot] = useState<HTMLElement | null>(null);
@@ -267,6 +270,7 @@ export function MatchShell({
       {lookBoard && actor === "controller" && snapshot && (
         <BoardLateJoin sessionId={snapshot.sessionId} />
       )}
+      {lookBoard && watchOnly && <CopyLateJoin />}
       <CaptainControlContext.Provider value={canChangeCaptain}>
         <Header
           variant="match"
@@ -275,9 +279,9 @@ export function MatchShell({
             showsLobby || inRoom || lookBoard || atEnd || beforeSnapshot
           }
           hud={hud}
-          {...(inRoom
+          {...(inRoom && !watchOnly
             ? { end: <OpenOnSecondScreen /> }
-            : showCaptain || boardProgress
+            : showCaptain || boardProgress || watchOnly
             ? {
                 end: (
                   <div className="flex items-center gap-2 sm:gap-3">
@@ -313,6 +317,7 @@ export function MatchShell({
                       </p>
                     )}
                     {showCaptain && <CaptainControl />}
+                    {watchOnly && !onAPhone() && <PageSoundButton />}
                   </div>
                 ),
               }

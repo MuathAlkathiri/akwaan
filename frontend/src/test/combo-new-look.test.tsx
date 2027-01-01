@@ -230,14 +230,15 @@ describe("a phone while a name is typed", () => {
       typing={typing}
     />
   );
-  it("puts the question beside the clock, so the names get the room", () => {
+  it("keeps the question, its picture and the clock over the names", () => {
     const view = render(answer(false));
     const ring = screen.getByTestId("ring-timer");
     view.rerender(answer(true));
     expect(screen.getByTestId("ring-timer")).toBe(ring);
-    const row = ring.parentElement!;
-    expect(row).toContainElement(screen.getByTestId("combo-prompt"));
-    expect(row).toContainElement(screen.getByAltText("ملعب"));
+    expect(screen.getByTestId("combo-prompt")).toBeInTheDocument();
+    expect(screen.getByAltText("ملعب")).toBeInTheDocument();
+    // The send waits: the names take its room.
+    expect(screen.queryByTestId("combo-answer-submit")).toBeNull();
   });
 });
 

@@ -15,6 +15,7 @@ import {
   MatchRepository,
   PendingMatchConvergence,
   PendingMatchFinish,
+  PhonesMatchView,
 } from './match.repository';
 
 export class MatchConcurrencyError extends ConflictException {
@@ -117,6 +118,49 @@ export class MongooseMatchRepository implements MatchRepository {
     }));
   }
 
+  /** Served by the partial `{screens, stageEnteredAt}` index. */
+  async findPhonesAwaitingStep(since: Date): Promise<PhonesMatchView[]> {
+    const rows = await this.model
+      .find(
+        {
+          screens: 'phones',
+          stageEnteredAt: { $gte: since },
+          $or: [
+            { status: MatchStatus.ACTIVE, stage: MatchStage.CHALLENGE },
+            {
+              status: MatchStatus.ACTIVE,
+              'pausedChallenge.runtimeId': { $type: 'string' },
+            },
+            {
+              status: MatchStatus.COMPLETED,
+              stage: MatchStage.CHALLENGE_RESULT,
+            },
+          ],
+        },
+        {
+          liveSessionId: 1,
+          revision: 1,
+          status: 1,
+          stage: 1,
+          stageEnteredAt: 1,
+          'pausedChallenge.occurrenceIndex': 1,
+          'pausedChallenge.slotKey': 1,
+        },
+      )
+      .lean()
+      .exec();
+    return rows.map((row) => ({
+      sessionId: row.liveSessionId,
+      revision: row.revision,
+      status: row.status as MatchStatus,
+      stage: row.stage as MatchStage,
+      ...(row.stageEnteredAt ? { stageEnteredAt: row.stageEnteredAt } : {}),
+      ...(row.pausedChallenge
+        ? { paused: row.pausedChallenge as PhonesMatchView['paused'] }
+        : {}),
+    }));
+  }
+
   async findListPageBySessionIds(input: {
     sessionIds: string[];
     page: number;
@@ -152,6 +196,7 @@ export class MongooseMatchRepository implements MatchRepository {
             'challengeResults.challengeKey': 1,
             'challengeResults.completedAt': 1,
             'challengeResults.details.playerStats': 1,
+            playerMoves: 1,
           },
         )
         .sort({ completedAt: -1, matchId: -1 })
@@ -174,6 +219,9 @@ export class MongooseMatchRepository implements MatchRepository {
       scoreEvents: (row.scoreEvents ?? []) as unknown[],
       ...(Array.isArray(row.challengeResults)
         ? { challengeResults: listResultsOf(row.challengeResults) }
+        : {}),
+      ...(Array.isArray(row.playerMoves)
+        ? { playerMoves: row.playerMoves as MatchListRecord['playerMoves'] }
         : {}),
       createdAt: new Date(row.createdAt as Date),
       updatedAt: new Date((row.updatedAt ?? row.createdAt) as Date),
@@ -217,10 +265,13 @@ export class MongooseMatchRepository implements MatchRepository {
       matchId: state.id,
       liveSessionId: state.liveSessionId,
       setupMode: state.setupMode,
+      ...(state.size ? { size: state.size } : {}),
+      ...(state.screens ? { screens: state.screens } : {}),
       status: state.status,
       stage: state.stage,
       stageEnteredAt: state.stageEnteredAt,
       stageHistory: state.stageHistory,
+      ...(state.playerMoves ? { playerMoves: state.playerMoves } : {}),
       revision: state.revision,
       processedCommandIds: state.processedCommandIds,
       teams: state.teams,
@@ -256,6 +307,8 @@ export class MongooseMatchRepository implements MatchRepository {
       // it is treated as the only mode that still exists. Truly legacy documents
       // no longer have a shape this repository understands.
       setupMode: document.setupMode ?? MatchSetupMode.UNIFIED_PRECONFIGURED,
+      ...(document.size ? { size: document.size } : {}),
+      ...(document.screens ? { screens: document.screens } : {}),
       status: document.status,
       stage: document.stage,
       stageEnteredAt: new Date(document.stageEnteredAt),
@@ -263,6 +316,7 @@ export class MongooseMatchRepository implements MatchRepository {
         stage: entry.stage,
         enteredAt: new Date(entry.enteredAt),
       })),
+      ...(document.playerMoves ? { playerMoves: document.playerMoves } : {}),
       revision: document.revision,
       processedCommandIds: document.processedCommandIds ?? [],
       teams: document.teams,

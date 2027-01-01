@@ -76,6 +76,8 @@ const DEADLINE_CONTRACT: Record<
   'la-tahriqha': { kind: 'runtime-state' },
   // Wakes for the count's end, each clue and the round's end.
   'travel-call': { kind: 'runtime-state' },
+  // The choice, each letter, a replaced drawer and the round's end.
+  eraser: { kind: 'runtime-state' },
   'moving-xo': { kind: 'runtime-state' },
   // The sixty-second turn; a round's first turn is armed at Fair-Start.
   'qassa-athar': { kind: 'runtime-state' },
@@ -566,6 +568,13 @@ describe('a mechanic may own more than one deadline window', () => {
         // A resolved place moves on by itself when its hold ends.
         expect(declaration.commandTypeByPhase).toEqual({
           revealed: 'advance-travel-call',
+        });
+        continue;
+      }
+      if (plugin.key === 'eraser') {
+        // The reveal of a drawing moves on by itself when its hold ends.
+        expect(declaration.commandTypeByPhase).toEqual({
+          revealed: 'advance-eraser',
         });
         continue;
       }

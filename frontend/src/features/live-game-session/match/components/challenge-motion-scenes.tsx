@@ -288,161 +288,108 @@ const CLOSEST: ChallengeMotion = {
   },
 };
 
-/* ── توب 5 ────────────────────────────────────────────────────────────── */
+/* ── أفضل 5 ────────────────────────────────────────────────────────────── */
 
-function Card({
-  x,
-  y,
-  w = 30,
-  h = 44,
-  trap,
-  a: name,
-  backA,
-}: {
-  x: number;
-  y: number;
-  w?: number;
-  h?: number;
-  trap?: boolean;
-  a?: string;
-  /** A face-down back laid over the card, hidden at rest; a timeline flips it. */
-  backA?: string;
-}) {
+/** The trap: grey jaws with two eyes, on the colour of the team that set it. */
+function Trap({ x, y, w, a: name }: { x: number; y: number; w: number; a?: string }) {
   return (
-    <g data-a={name}>
-      <rect
-        x={x}
-        y={y}
-        width={w}
-        height={h}
-        rx={6}
-        strokeWidth={2.5}
-        className={cn(trap ? FILL.coral : FILL.lavender, NAVY)}
-      />
-      {trap ? (
-        <Word x={x + w / 2} y={y + h / 2 + w * 0.27} size={w * 0.75} tone="white">
-          !
-        </Word>
-      ) : (
-        <Star x={x + w / 2} y={y + h / 2} r={w * 0.24} />
-      )}
-      {backA ? (
-        <g data-a={backA} opacity={0}>
-          <rect x={x} y={y} width={w} height={h} rx={6} strokeWidth={2.5} className={cn(FILL.purple, NAVY)} />
-          <Word x={x + w / 2} y={y + h / 2 + w * 0.2} size={w * 0.55} tone="white">
-            ؟
-          </Word>
-        </g>
-      ) : null}
+    <g transform={`translate(${x} ${y}) scale(${w / 200})`}>
+      <g data-a={name} strokeWidth={10} strokeLinejoin="round" strokeLinecap="round" className={NAVY}>
+        <path
+          d="M22 112Q22 24 100 24T178 112L158 92 142 116 124 90 100 118 76 90 58 116 42 92Z"
+          fill="#c9c6d6"
+        />
+        <path d="M12 112H188Q186 142 100 142T12 112Z" className={FILL.t1} />
+        <circle cx={68} cy={66} r={9} fill="#fff" />
+        <circle cx={132} cy={66} r={9} fill="#fff" />
+        <path d="M52 48l24 9M148 48l-24 9" fill="none" />
+      </g>
     </g>
   );
 }
 
-/** Turns a card over: shrink to an edge, swap the face, open again. */
-const flip = (tl: Timeline, card: string, back: string, position?: string) =>
-  tl
-    .to(card, { scaleX: 0, ...ORIGIN, duration: 0.15, ease: "power1.in" }, position)
-    .set(back, { opacity: 0 })
-    .to(card, { scaleX: 1, duration: 0.2, ease: "back.out(2)" });
+/** Which of the ten names on the drawn board are of the five. */
+const REAL_NAMES = [1, 3, 4, 7, 8];
 
 const TOP_FIVE: ChallengeMotion = {
   stages: {
     play: (
       <Stage>
-        <Face x={168} y={82} r={20} team={1} a="t5-us" />
-        <Face x={34} y={84} r={20} team={2} />
-        <g data-a="t5-turn">
-          <rect x={140} y={14} width={52} height={24} rx={12} strokeWidth={2.5} className={cn(FILL.gold, NAVY)} />
-          <Word x={166} y={31} size={12}>
-            دوركم
-          </Word>
-        </g>
-        {[8, 4, 0].map((d) => (
-          <rect
-            key={d}
-            x={70 + d}
-            y={44 - d}
-            width={28}
-            height={40}
-            rx={6}
-            strokeWidth={2.5}
-            className={cn(FILL.purple, NAVY)}
-          />
-        ))}
-        <Word x={84} y={70} size={16} tone="white">
-          ؟
-        </Word>
-        <Card x={110} y={50} w={26} h={38} a="t5-dealt" backA="t5-dealt-back" />
+        {Array.from({ length: 10 }, (_, index) => {
+          const x = 12 + (index % 5) * 36;
+          const y = index < 5 ? 14 : 64;
+          return (
+            <g key={index} data-a={`t5-name-${index}`}>
+              <rect x={x} y={y} width={32} height={42} rx={6} strokeWidth={2.5} className={cn(FILL.white, NAVY)} />
+              <Bar x={x + 7} y={y + 18} w={18} h={6} tone="lavender" />
+              {REAL_NAMES.includes(index) ? (
+                <g data-a={`t5-real-${index}`}>
+                  <rect x={x} y={y} width={32} height={42} rx={6} strokeWidth={2.5} className={cn(FILL.gold, NAVY)} />
+                  <Star x={x + 16} y={y + 21} r={9} />
+                </g>
+              ) : null}
+            </g>
+          );
+        })}
       </Stage>
     ),
     answer: (
       <Stage>
-        <Phone x={60} y={4} w={80} h={112} />
-        <Card x={86} y={16} w={28} h={40} trap a="t5-card" />
-        <Btn x={66} y={62} w={68} h={20} label="احتفظ" rest="mint-tint" on="mint" size={11} />
-        <Btn
-          x={66}
-          y={88}
-          w={68}
-          h={20}
-          label="دسّها"
-          on="gold"
-          size={11}
-          a="t5-pass"
-          onA="t5-pass-on"
-          pressed
-        />
+        <Phone x={56} y={4} w={88} h={112} />
+        {[18, 50, 82].map((y, index) => (
+          <g key={y} data-a={`t5-row-${index}`}>
+            <rect x={66} y={y} width={68} height={24} rx={8} strokeWidth={2} className={cn(FILL.white, NAVY)} />
+            <Bar x={98} y={y + 9} w={28} h={6} tone="lavender" />
+            <g data-a={`t5-set-${index}`}>
+              <rect x={66} y={y} width={68} height={24} rx={8} strokeWidth={2} className={cn(FILL.purple, NAVY)} />
+              <Trap x={84} y={y + 0.5} w={30} />
+            </g>
+          </g>
+        ))}
         <Finger a="t5-finger" />
       </Stage>
     ),
     win: (
       <Stage>
-        <Face x={160} y={88} r={20} team={1} a="t5-keep" />
-        <Face x={40} y={88} r={20} team={2} a="t5-them" />
-        <Card x={147} y={14} w={26} h={38} a="t5-good" />
-        <Card x={27} y={14} w={26} h={38} trap a="t5-bad" />
-        <Num x={114} y={50} size={26} a="t5-plus">
-          +1
+        <Face x={150} y={84} r={24} team={1} a="t5-catcher" />
+        <Face x={56} y={88} r={24} team={2} a="t5-caught" />
+        <Trap x={22} y={22} w={68} a="t5-drop" />
+        <Num x={108} y={42} size={28} a="t5-plus">
+          +2
         </Num>
       </Stage>
     ),
   },
   timeline: (tl, show) => {
-    tl.call(show(0))
-      .set(a("t5-turn"), { opacity: 0 })
-      .set(a("t5-dealt"), { x: -40, y: -6, opacity: 0 })
-      .set(a("t5-dealt-back"), { opacity: 1 });
-    pop(tl, a("t5-turn"), "+=.2");
-    blink(tl, "t5-us", "<.2");
-    tl.to(a("t5-dealt"), { opacity: 1, duration: 0.1 }, "+=.2").to(a("t5-dealt"), {
-      x: 0,
-      y: 0,
-      duration: 0.5,
-    });
-    flip(tl, a("t5-dealt"), a("t5-dealt-back"), "+=.2");
-    think(tl, "t5-us", "+=.1");
-    hold(tl, 0.4);
+    const real = REAL_NAMES.map((index) => a(`t5-real-${index}`));
+    tl.call(show(0)).set(real, { opacity: 0 });
+    for (let index = 0; index < 10; index += 1) {
+      pop(tl, a(`t5-name-${index}`), index ? "<.07" : "+=.1");
+    }
+    tl.to(real, { opacity: 1, duration: 0.25, stagger: 0.12 }, "+=.5");
+    hold(tl, 0.8);
 
     tl.call(show(1))
-      .set(a("t5-pass-on"), { opacity: 0 })
-      .set(a("t5-card"), { x: 0, opacity: 1 })
+      .set([0, 1, 2].map((index) => a(`t5-set-${index}`)), { opacity: 0 })
       .set(a("t5-finger"), { x: 170, y: 116, opacity: 0 });
-    pop(tl, a("t5-card"), "+=.2");
-    tap(tl, a("t5-pass"), a("t5-pass-on"), 124, 104, a("t5-finger"));
-    tl.to(a("t5-card"), { x: -90, opacity: 0, duration: 0.45, ease: "power2.in" }, "+=.15")
-      .to(a("t5-finger"), { opacity: 0, duration: 0.3 }, "<")
-      .set(a("t5-card"), { x: 0 });
-    pop(tl, a("t5-card"), "+=.3");
-    hold(tl, 0.3);
+    [0, 1, 2].forEach((index) =>
+      tap(tl, a(`t5-row-${index}`), a(`t5-set-${index}`), 122, 34 + index * 32, a("t5-finger")),
+    );
+    tl.to(a("t5-finger"), { opacity: 0, duration: 0.3 }, "+=.2");
+    hold(tl, 0.4);
 
     tl.call(show(2))
       .set(a("t5-plus"), { opacity: 0 })
-      .fromTo(a("t5-good"), { x: -60, y: 20 }, { x: 0, y: 0, duration: 0.6, immediateRender: false })
-      .fromTo(a("t5-bad"), { x: 60, y: 20 }, { x: 0, y: 0, duration: 0.6, immediateRender: false }, "<");
-    pop(tl, a("t5-plus"));
-    cheer(tl, "t5-keep", "<");
-    worry(tl, "t5-them", "<");
-    hold(tl, 0.4);
+      .fromTo(
+        a("t5-drop"),
+        { y: -260 },
+        { y: 0, duration: 0.5, ease: "bounce.out", immediateRender: false },
+        "+=.4",
+      );
+    worry(tl, "t5-caught", "<.2");
+    cheer(tl, "t5-catcher", "<");
+    pop(tl, a("t5-plus"), "<.2");
+    hold(tl, 0.6);
   },
 };
 
@@ -1080,6 +1027,95 @@ const TRAVEL_CALL: ChallengeMotion = {
   },
 };
 
+/* ── رسمسح ────────────────────────────────────────────────────────────── */
+
+/** A house in two parts, and the rubber that takes its roof. */
+const ROOF = "M74 58 L100 32 L126 58";
+const WALLS = "M80 58 V92 H120 V58 M94 92 V74 H106 V92";
+const LINE = {
+  fill: "none",
+  strokeWidth: 4,
+  strokeLinecap: "round",
+  strokeLinejoin: "round",
+} as const;
+
+function Paper({ x, y, w, h }: { x: number; y: number; w: number; h: number }) {
+  return (
+    <rect x={x} y={y} width={w} height={h} rx={9} strokeWidth={2.5} className={cn(FILL.white, NAVY)} />
+  );
+}
+
+function RubberPiece({ x, y, a: name }: { x: number; y: number; a: string }) {
+  return (
+    <g data-a={name}>
+      <g transform={`translate(${x} ${y}) rotate(-38)`}>
+        <rect x={-16} y={-9} width={32} height={18} rx={4} strokeWidth={2.5} className={cn(FILL.t2, NAVY)} />
+        <rect x={-16} y={-9} width={12} height={18} rx={4} strokeWidth={2.5} className={cn(FILL.white, NAVY)} />
+      </g>
+    </g>
+  );
+}
+
+const ERASER: ChallengeMotion = {
+  stages: {
+    play: (
+      <Stage>
+        <Paper x={52} y={14} w={96} h={92} />
+        <path d={WALLS} {...LINE} className={NAVY} data-a="er-walls" />
+        <path d={ROOF} {...LINE} className={NAVY} data-a="er-roof" />
+        <Face x={176} y={62} r={19} team={1} a="er-draws" />
+        <RubberPiece x={34} y={48} a="er-rubber" />
+      </Stage>
+    ),
+    answer: (
+      <Stage>
+        <Phone x={64} y={6} w={72} h={108}>
+          <rect x={72} y={24} width={56} height={22} rx={7} strokeWidth={2.2} className={cn(FILL.gold, NAVY)} />
+          <Word x={100} y={41} size={15} a="er-guess">
+            بيت
+          </Word>
+          <path d="M84 82 L100 66 L116 82 M88 82 V100 H112 V82" {...LINE} strokeWidth={3} className={NAVY} />
+        </Phone>
+      </Stage>
+    ),
+    win: (
+      <Stage>
+        <Paper x={68} y={26} w={80} h={80} />
+        <g transform="translate(8 6)">
+          <path d={WALLS} {...LINE} className={NAVY} />
+          <path d={ROOF} {...LINE} className="stroke-team-2-base" data-a="er-back" />
+        </g>
+        <Tick x={150} y={30} r={13} a="er-right" />
+        <Num x={38} y={72} size={34} tone="t1" a="er-points">
+          +3
+        </Num>
+      </Stage>
+    ),
+  },
+  timeline: (tl, show) => {
+    tl.call(show(0))
+      .set([a("er-walls"), a("er-roof")], { opacity: 0 })
+      .set(a("er-rubber"), { x: 0 });
+    tl.to(a("er-walls"), { opacity: 1, duration: 0.3 }, "+=.3");
+    tl.to(a("er-roof"), { opacity: 1, duration: 0.3 }, "+=.3");
+    tl.to(a("er-rubber"), { x: 50, duration: 0.7, ease: "power2.inOut" }, "+=.4");
+    tl.to(a("er-roof"), { opacity: 0.12, duration: 0.3 }, "<.4");
+    hold(tl, 0.9);
+
+    tl.call(show(1));
+    pop(tl, a("er-guess"), "+=.5");
+    hold(tl, 1.1);
+
+    tl.call(show(2)).set([a("er-back"), a("er-right"), a("er-points")], { opacity: 0 });
+    tl.to(a("er-back"), { opacity: 1, duration: 0.5 }, "+=.3");
+    pop(tl, a("er-right"), "+=.2");
+    pop(tl, a("er-points"), "+=.2");
+    hold(tl, 0.8);
+    // The first picture at rest again, for a card that stops here.
+    tl.set(a("er-roof"), { opacity: 1 }).set(a("er-rubber"), { x: 0 });
+  },
+};
+
 /* ── المرحلة ──────────────────────────────────────────────────────────── */
 
 /** A die showing 1–6, the steps a difficulty moves you on the board. */
@@ -1661,6 +1697,7 @@ export const SCENES: Record<string, ChallengeMotion> = {
   ekshifni: EKSHIFNI,
   "la-tahriqha": LA_TAHRIQHA,
   "travel-call": TRAVEL_CALL,
+  eraser: ERASER,
   marhala: MARHALA,
   "odd-piece": ODD_PIECE,
   "qassa-athar": QASSA_ATHAR,

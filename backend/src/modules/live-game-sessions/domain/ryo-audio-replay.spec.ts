@@ -13,7 +13,8 @@ import type { GameplayPluginContext } from './gameplay-mode.plugin';
  */
 describe('RYO audio replay', () => {
   const T0 = new Date('2026-01-01T00:00:00Z');
-  const AUDIO = { type: 'audio', url: 'https://cdn/x.mp3' };
+  // The ContentItem's own shape, as the launcher stores it.
+  const AUDIO = { type: 'audio', assets: [{ url: 'https://cdn/x.mp3' }] };
 
   const teamActionJson = JSON.stringify({
     rotations: [
@@ -137,7 +138,7 @@ describe('RYO audio replay', () => {
     });
 
     it('refuses media carrying no url', () => {
-      expect(refusal(() => run({ media: { type: 'audio' } }))).toBe(
+      expect(refusal(() => run({ media: { type: 'audio', assets: [] } }))).toBe(
         'RYO_REPLAY_NO_AUDIO',
       );
     });

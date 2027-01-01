@@ -1,0 +1,303 @@
+{
+  "version": 1,
+  "scope": "kashkool.aviation",
+  "challenge": "رسمسح",
+  "status": "Not playable: the challenge is not in code. Nothing reads this file yet.",
+  "rule": "One thing everyone knows, drawable in 80 seconds without a letter or a number.",
+  "words": [
+    {
+      "word": "هليكوبتر",
+      "accepted": [
+        "مروحية"
+      ],
+      "family": "ارسمها وهي تطير",
+      "difficulty": "easy"
+    },
+    {
+      "word": "منطاد",
+      "accepted": [],
+      "family": "ارسمها وهي تطير",
+      "difficulty": "easy"
+    },
+    {
+      "word": "طيارة",
+      "accepted": [
+        "طائرة"
+      ],
+      "family": "ارسمها وهي تطير",
+      "difficulty": "easy"
+    },
+    {
+      "word": "صاروخ",
+      "accepted": [],
+      "family": "ارسمها وهي تطير",
+      "difficulty": "easy"
+    },
+    {
+      "word": "بالون",
+      "accepted": [],
+      "family": "ارسمها وهي تطير",
+      "difficulty": "easy"
+    },
+    {
+      "word": "مظلة قفز",
+      "accepted": [
+        "براشوت"
+      ],
+      "family": "ارسمها وهي تطير",
+      "difficulty": "medium"
+    },
+    {
+      "word": "طيارة ورقية",
+      "accepted": [],
+      "family": "ارسمها وهي تطير",
+      "difficulty": "medium"
+    },
+    {
+      "word": "درون",
+      "accepted": [],
+      "family": "ارسمها وهي تطير",
+      "difficulty": "medium"
+    },
+    {
+      "word": "طيارة شراعية",
+      "accepted": [
+        "شراعية"
+      ],
+      "family": "ارسمها وهي تطير",
+      "difficulty": "medium"
+    },
+    {
+      "word": "طيارة مائية",
+      "accepted": [],
+      "family": "ارسمها وهي تطير",
+      "difficulty": "medium"
+    },
+    {
+      "word": "طيارة نفاثة",
+      "accepted": [
+        "نفاثة"
+      ],
+      "family": "ارسمها وهي تطير",
+      "difficulty": "medium"
+    },
+    {
+      "word": "طيارة ورق",
+      "accepted": [],
+      "family": "ارسمها وهي تطير",
+      "difficulty": "medium"
+    },
+    {
+      "word": "بساط الريح",
+      "accepted": [],
+      "family": "ارسمها وهي تطير",
+      "difficulty": "medium"
+    },
+    {
+      "word": "كونكورد",
+      "accepted": [
+        "Concorde"
+      ],
+      "family": "ارسمها وهي تطير",
+      "difficulty": "hard"
+    },
+    {
+      "word": "طيارة برمائية",
+      "accepted": [],
+      "family": "ارسمها وهي تطير",
+      "difficulty": "hard"
+    },
+    {
+      "word": "منطاد زبلن",
+      "accepted": [
+        "زبلن"
+      ],
+      "family": "ارسمها وهي تطير",
+      "difficulty": "hard"
+    },
+    {
+      "word": "جت باك",
+      "accepted": [
+        "jetpack"
+      ],
+      "family": "ارسمها وهي تطير",
+      "difficulty": "hard"
+    },
+    {
+      "word": "شنطة سفر",
+      "accepted": [
+        "شنطة"
+      ],
+      "family": "في المطار",
+      "difficulty": "easy"
+    },
+    {
+      "word": "جواز",
+      "accepted": [
+        "جواز سفر"
+      ],
+      "family": "في المطار",
+      "difficulty": "easy"
+    },
+    {
+      "word": "تذكرة",
+      "accepted": [],
+      "family": "في المطار",
+      "difficulty": "easy"
+    },
+    {
+      "word": "نافذة الطيارة",
+      "accepted": [
+        "شباك الطيارة"
+      ],
+      "family": "في المطار",
+      "difficulty": "easy"
+    },
+    {
+      "word": "كابتن",
+      "accepted": [
+        "طيار"
+      ],
+      "family": "في المطار",
+      "difficulty": "easy"
+    },
+    {
+      "word": "برج مراقبة",
+      "accepted": [
+        "برج المراقبة"
+      ],
+      "family": "في المطار",
+      "difficulty": "medium"
+    },
+    {
+      "word": "سير الشنط",
+      "accepted": [
+        "سير العفش"
+      ],
+      "family": "في المطار",
+      "difficulty": "medium"
+    },
+    {
+      "word": "مضيفة",
+      "accepted": [],
+      "family": "في المطار",
+      "difficulty": "medium"
+    },
+    {
+      "word": "حزام الأمان",
+      "accepted": [],
+      "family": "في المطار",
+      "difficulty": "medium"
+    },
+    {
+      "word": "كيس الريح",
+      "accepted": [],
+      "family": "في المطار",
+      "difficulty": "medium"
+    },
+    {
+      "word": "مدرج",
+      "accepted": [],
+      "family": "في المطار",
+      "difficulty": "medium"
+    },
+    {
+      "word": "عربة شنط",
+      "accepted": [
+        "عربية"
+      ],
+      "family": "في المطار",
+      "difficulty": "medium"
+    },
+    {
+      "word": "سلّم الطيارة",
+      "accepted": [
+        "درج الطيارة"
+      ],
+      "family": "في المطار",
+      "difficulty": "medium"
+    },
+    {
+      "word": "ميزان شنط",
+      "accepted": [],
+      "family": "في المطار",
+      "difficulty": "medium"
+    },
+    {
+      "word": "وجبة الطيارة",
+      "accepted": [],
+      "family": "في المطار",
+      "difficulty": "medium"
+    },
+    {
+      "word": "مخدة رقبة",
+      "accepted": [],
+      "family": "في المطار",
+      "difficulty": "medium"
+    },
+    {
+      "word": "خريطة",
+      "accepted": [],
+      "family": "في المطار",
+      "difficulty": "medium"
+    },
+    {
+      "word": "جناح الطيارة",
+      "accepted": [],
+      "family": "في المطار",
+      "difficulty": "medium"
+    },
+    {
+      "word": "ذيل الطيارة",
+      "accepted": [],
+      "family": "في المطار",
+      "difficulty": "medium"
+    },
+    {
+      "word": "كرسي الطيارة",
+      "accepted": [
+        "مقعد"
+      ],
+      "family": "في المطار",
+      "difficulty": "hard"
+    },
+    {
+      "word": "جهاز التفتيش",
+      "accepted": [
+        "جهاز كشف"
+      ],
+      "family": "في المطار",
+      "difficulty": "hard"
+    },
+    {
+      "word": "بوابة الصعود",
+      "accepted": [
+        "البوابة"
+      ],
+      "family": "في المطار",
+      "difficulty": "hard"
+    },
+    {
+      "word": "طابور",
+      "accepted": [],
+      "family": "في المطار",
+      "difficulty": "hard"
+    },
+    {
+      "word": "ختم الجواز",
+      "accepted": [
+        "ختم"
+      ],
+      "family": "في المطار",
+      "difficulty": "hard"
+    }
+  ],
+  "held": [
+    {
+      "word": "تفتيش",
+      "family": "في المطار",
+      "difficulty": "hard",
+      "reason": "فعل عام ما له شكل واحد. اقتراحي «جهاز التفتيش»، وهو في القائمة."
+    }
+  ]
+}

@@ -6,6 +6,7 @@ import { LookStage } from "@/components/look/look-stage";
 import type { TeamSlot } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
 import {
+  NEXT_PICK_ALONE,
   NEXT_PICK_COPY,
   PAUSED_POSITION_COPY,
   isPickable,
@@ -26,12 +27,15 @@ export function NextPickPhone({
   groups,
   pendingKey,
   error,
+  alone = false,
   onPick,
 }: {
   groups: PickGroup[];
   /** The position being sent, while it is. */
   pendingKey?: string;
   error?: string;
+  /** One player a side, each on their own phone. */
+  alone?: boolean;
   onPick: (group: PickGroup, positionKey: string) => void;
 }) {
   const sending = pendingKey !== undefined;
@@ -48,7 +52,7 @@ export function NextPickPhone({
         )}
       >
         <KeyWordTitle
-          text={NEXT_PICK_COPY.title}
+          text={(alone ? NEXT_PICK_ALONE : NEXT_PICK_COPY).title}
           className="!mb-3 self-center text-[30px] leading-[42px]"
         />
         <div className={cn("flex min-h-0 flex-col gap-[clamp(6px,1.8dvh,14px)]", styles.worlds)}>
@@ -127,10 +131,13 @@ export function NextPickWait({
   name,
   avatarKey,
   slot,
+  alone = false,
 }: {
   name: string;
   avatarKey: string | undefined;
   slot: TeamSlot;
+  /** One player a side, each on their own phone. */
+  alone?: boolean;
 }) {
   return (
     <PhoneFrameBody tone="lavender">
@@ -150,7 +157,7 @@ export function NextPickWait({
           className="!mt-[clamp(4px,1.3dvh,10px)] max-w-full text-[32px] leading-[47px] [overflow-wrap:anywhere]"
         />
         <p className="m-0 font-play text-[20px] leading-[31px] text-[color:var(--look-on-soft)]">
-          {NEXT_PICK_COPY.keepPhones}
+          {(alone ? NEXT_PICK_ALONE : NEXT_PICK_COPY).keepPhones}
         </p>
       </LookStage>
     </PhoneFrameBody>

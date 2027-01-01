@@ -160,6 +160,10 @@ export class MatchDeletionParticipant
         .deleteMany({ matchId: { $in: matchIds } }, { session })
         .exec()
     ).deletedCount;
+    // Nothing reads a trace without its Match.
+    await this.connection
+      .collection('match_stop_traces')
+      .deleteMany({ matchId: { $in: matchIds } }, { session });
     counts.runtimesDeleted = runtimeIds.length
       ? (
           await this.connection

@@ -12,6 +12,8 @@ import {
   scopeShortMessage,
 } from './match-setup-content-check.service';
 import { MatchWorldCatalog } from './match-world.catalog';
+import * as changes from '../../world-content/persistence/content-changes';
+import { SHARED_CONTENT_MS } from '../../world-content/application/shared-content-reads';
 
 const PUZZLES = 'world-puzzles';
 const XO = { id: 'type-xo', slug: 'moving-xo' };
@@ -74,6 +76,7 @@ function build(options: {
       const error = options.draw?.(input.exposureScope.challengeTypeKey);
       return error ? Promise.reject(error) : Promise.resolve([]);
     },
+    listEligible: () => Promise.resolve([]),
     unseenByScope: (input: { selectedScopeIds: string[] }) =>
       Promise.resolve(
         new Map(
@@ -114,6 +117,7 @@ function build(options: {
         Promise.resolve(ids.map((id) => ({ _id: id, name: SCOPE_NAMES[id] }))),
     } as never,
     {
+      hasAny: () => Promise.resolve(true),
       exposedInWorlds: () =>
         Promise.resolve(
           (options.exposed ?? []).map((row) => ({ ...row, worldId: PUZZLES })),
@@ -183,6 +187,23 @@ describe('MatchSetupContentCheck — four picked Scopes', () => {
         { occurrenceIndex: 0, worldId: PUZZLES, selectedScopeIds: PICKED },
       ]),
     ).resolves.toBeUndefined();
+  });
+
+  it('refuses it on phones, where every challenge must be playable (2026-12-30)', async () => {
+    const { service } = build({
+      draw: (slug) => (slug === RYO.slug ? catalogueShort() : undefined),
+      unseen: { riddles: 1, illusions: 0, logic: 1, math: 1 },
+    });
+    await expect(
+      service.assertOccurrences(
+        'phone',
+        [{ occurrenceIndex: 0, worldId: PUZZLES, selectedScopeIds: PICKED }],
+        undefined,
+        'phones',
+      ),
+    ).rejects.toMatchObject({
+      shortfall: { challengeTypeSlug: RYO.slug, scopeId: 'illusions' },
+    });
   });
 
   it('refuses only for the position the account used up when a World has both', async () => {
@@ -350,5 +371,210 @@ describe('MatchSetupContentCheck — used-up Scopes', () => {
     ).resolves.toEqual([
       { worldId: 'world-upcoming', spentScopeIds: [], openScopeCount: 0 },
     ]);
+  });
+});
+
+describe('MatchSetupContentCheck — Scopes drawn for a crowd on phones (2027-01-01)', () => {
+  const SLOTS = [
+    WorldChallengeSlotKey.SLOT_1,
+    WorldChallengeSlotKey.SLOT_2,
+    WorldChallengeSlotKey.SLOT_3,
+    WorldChallengeSlotKey.SLOT_4,
+  ].map((slotKey, index) =>
+    slot(slotKey, { id: `type-${index}`, slug: `challenge-${index}` }),
+  );
+  const SCOPES = ['riddles', 'illusions', 'logic', 'math', 'words'];
+  /** Changes as an Admin's write would: through the model's hooks. */
+  const adminChanges = () =>
+    jest.spyOn(changes, 'contentVersion').mockReturnValue(++version);
+  let version = 1_000;
+
+  /** The real selector over two questions a Scope for each challenge. */
+  function crowd(seen: Record<string, string[]> = {}) {
+    const world = {
+      closed: false,
+      unpublished: new Set<string>(),
+      questionReads: 0,
+      historyReads: 0,
+    };
+    const items = {
+      listPlayableForOccurrence: (query: {
+        scopeIds: string[];
+        challengeTypeId: string;
+      }) => {
+        world.questionReads += 1;
+        return Promise.resolve(
+          query.scopeIds
+            .filter((scopeId) => !world.unpublished.has(scopeId))
+            .flatMap((scopeId) =>
+              [1, 2].map((n) => {
+                const document = {
+                  _id: `${query.challengeTypeId}:${scopeId}:${n}`,
+                  worldId: PUZZLES,
+                  scopeId,
+                  answerPayload: { mode: 'match' },
+                };
+                return { ...document, toObject: () => document };
+              }),
+            ),
+        );
+      },
+    };
+    const scopes = {
+      findByIds: (ids: string[]) =>
+        Promise.resolve(ids.map((id) => ({ _id: id, slug: id, name: id }))),
+    };
+    const exposures = {
+      selectable: (
+        { ownerAccountId }: { ownerAccountId: string },
+        ids: string[],
+      ) => {
+        world.historyReads += 1;
+        return Promise.resolve(
+          ids.filter(
+            (id) => !(seen[ownerAccountId] ?? []).includes(id.split(':')[1]),
+          ),
+        );
+      },
+    };
+    const service = new MatchSetupContentCheck(
+      {
+        launchableBoards: () =>
+          Promise.resolve(new Map(world.closed ? [] : [[PUZZLES, SLOTS]])),
+      } as unknown as MatchWorldCatalog,
+      {
+        // Eight questions from four Scopes of two: all four must give both.
+        find: () => ({ launchRequirements: { contentItemCount: 8 } }),
+      } as unknown as ChallengeLauncherRegistry,
+      new MatchContentSelector(
+        items as never,
+        exposures as never,
+        scopes as never,
+      ),
+      {
+        listSelectableScopes: () =>
+          Promise.resolve(
+            SCOPES.map((scopeId) => ({
+              scopeId,
+              name: scopeId,
+              readyContentItemCount: 2,
+              excludedChallengeTypeIds: [],
+            })),
+          ),
+      } as unknown as MatchContentPool,
+      items as never,
+      scopes as never,
+      {
+        hasAny: (owner: string) => Promise.resolve(Boolean(seen[owner])),
+      } as never,
+      {} as never,
+    );
+    return { service, world };
+  }
+
+  afterEach(() => jest.restoreAllMocks());
+
+  it('reads the questions once for everybody, and no history for a new phone', async () => {
+    const { service, world } = crowd();
+    const drawn = await Promise.all(
+      Array.from({ length: 40 }, (_, index) =>
+        service.drawPlayableScopes(`phone-${index}`, PUZZLES),
+      ),
+    );
+    expect(drawn.every((set) => new Set(set).size === 4)).toBe(true);
+    // Not everybody gets the same four.
+    expect(new Set(drawn.map((set) => set!.join())).size).toBeGreaterThan(1);
+    // The check when the room opens uses what the draw read.
+    await service.assertOccurrences(
+      'phone-1',
+      [{ occurrenceIndex: 0, worldId: PUZZLES, selectedScopeIds: drawn[1]! }],
+      undefined,
+      'phones',
+    );
+    expect(world.questionReads).toBe(SLOTS.length);
+    expect(world.historyReads).toBe(0);
+  });
+
+  it('never gives a phone a Scope it has seen to the end', async () => {
+    const { service } = crowd({ veteran: ['riddles'] });
+    await service.drawPlayableScopes('new-phone', PUZZLES);
+    for (let turn = 0; turn < 10; turn += 1) {
+      await expect(
+        service.drawPlayableScopes('veteran', PUZZLES),
+      ).resolves.toEqual(['illusions', 'logic', 'math', 'words']);
+    }
+    // And creation refuses it for that phone, though others may play it.
+    const check = (owner: string) =>
+      service.checkOccurrence({
+        ownerAccountId: owner,
+        worldId: PUZZLES,
+        selectedScopeIds: PICKED,
+        screens: 'phones',
+      });
+    await expect(check('veteran')).resolves.toMatchObject({
+      scopeId: 'riddles',
+      unseen: 0,
+    });
+    await expect(check('new-phone')).resolves.toBeUndefined();
+  });
+
+  it('sees at once what an Admin unpublished or closed', async () => {
+    const { service, world } = crowd();
+    await service.drawPlayableScopes('a', PUZZLES);
+    world.unpublished.add('words');
+    adminChanges();
+    for (let turn = 0; turn < 10; turn += 1) {
+      await expect(
+        service.drawPlayableScopes(`b-${turn}`, PUZZLES),
+      ).resolves.not.toContain('words');
+    }
+    world.closed = true;
+    adminChanges();
+    await expect(
+      service.drawPlayableScopes('c', PUZZLES),
+    ).resolves.toBeUndefined();
+  });
+
+  it('reads again after a short time, whoever made the change', async () => {
+    const now = jest.spyOn(Date, 'now').mockReturnValue(1_000_000);
+    const { service, world } = crowd();
+    await service.drawPlayableScopes('a', PUZZLES);
+    world.closed = true;
+    await expect(
+      service.drawPlayableScopes('b', PUZZLES),
+    ).resolves.toHaveLength(4);
+    now.mockReturnValue(1_000_000 + SHARED_CONTENT_MS);
+    await expect(
+      service.drawPlayableScopes('c', PUZZLES),
+    ).resolves.toBeUndefined();
+  });
+
+  it('lends the board of a room the questions it read, but not for a Scope since closed', async () => {
+    const { service, world } = crowd();
+    await service.drawPlayableScopes('a', PUZZLES);
+    const lent = await service.phonesQuestions(PUZZLES, PICKED, 'type-0');
+    expect(lent).toHaveLength(SCOPES.length * 2);
+    expect(world.questionReads).toBe(SLOTS.length);
+    await expect(
+      service.phonesQuestions(PUZZLES, [...PICKED, 'closed-since'], 'type-0'),
+    ).resolves.toBeUndefined();
+    world.closed = true;
+    adminChanges();
+    await expect(
+      service.phonesQuestions(PUZZLES, PICKED, 'type-0'),
+    ).resolves.toBeUndefined();
+  });
+
+  it('leaves a match with a TV on its own reads', async () => {
+    const { service, world } = crowd();
+    const check = () =>
+      service.checkOccurrence({
+        ownerAccountId: 'host',
+        worldId: PUZZLES,
+        selectedScopeIds: PICKED,
+      });
+    await check();
+    await check();
+    expect(world.questionReads).toBe(SLOTS.length * 2);
   });
 });

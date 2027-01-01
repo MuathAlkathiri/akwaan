@@ -8,6 +8,7 @@ import {
   MEDIA_OBJECT_STORAGE,
   type MediaObjectStorage,
 } from './media-object-storage';
+import { inspectMp4Clip, Mp4ClipError } from './mp4-clip';
 
 export interface UploadedImageFile {
   originalname: string;
@@ -23,6 +24,14 @@ export interface StoredLocalImage {
   mimetype: string;
   size: number;
 }
+
+export interface StoredVideoClip extends StoredLocalImage {
+  /** Read from the file itself; the room waits this long for the clip. */
+  durationMs: number;
+}
+
+/** The largest clip an upload accepts. */
+export const MAX_VIDEO_CLIP_BYTES = 10 * 1024 * 1024;
 
 interface SaveLocalImageOptions {
   directory: string[];
@@ -107,6 +116,7 @@ const STORED_MIMETYPES: Record<string, string> = {
   '.wav': 'audio/wav',
   '.ogg': 'audio/ogg',
   '.webm': 'audio/webm',
+  '.mp4': 'video/mp4',
 };
 
 const mimetypeOf = (relativePath: string): string =>
@@ -165,6 +175,27 @@ export class LocalImageStorageService {
   ): Promise<StoredLocalImage> {
     this.validateAudio(file);
     return this.store(file, options);
+  }
+
+  /**
+   * A question's short clip. Judged by its bytes alone; the stored name and
+   * type are ours, so what is served is always an `.mp4` as `video/mp4`.
+   */
+  async saveVideo(
+    file: UploadedImageFile,
+    options: SaveLocalImageOptions,
+  ): Promise<StoredVideoClip> {
+    const { durationMs } = this.validateVideo(file);
+    const stored = await this.store(
+      {
+        originalname: 'clip.mp4',
+        mimetype: 'video/mp4',
+        size: file.buffer.length,
+        buffer: file.buffer,
+      },
+      options,
+    );
+    return { ...stored, durationMs };
   }
 
   private async store(
@@ -339,6 +370,24 @@ export class LocalImageStorageService {
     }
     if (file.size > LocalImageStorageService.MAX_AUDIO_SIZE_BYTES) {
       throw new BadRequestException('Audio must be 10MB or smaller');
+    }
+  }
+
+  validateVideo(file: UploadedImageFile): { durationMs: number } {
+    if (file.buffer.length > MAX_VIDEO_CLIP_BYTES) {
+      throw new BadRequestException({
+        code: 'CLIP_TOO_LARGE',
+        message: 'The clip must be 10MB or smaller',
+      });
+    }
+    try {
+      return inspectMp4Clip(file.buffer);
+    } catch (error) {
+      if (!(error instanceof Mp4ClipError)) throw error;
+      throw new BadRequestException({
+        code: error.code,
+        message: error.message,
+      });
     }
   }
 

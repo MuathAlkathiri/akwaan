@@ -756,8 +756,10 @@ function HotspotPresentationGate({
 }) {
   const sentRef = useRef<string | null>(null);
   const [error, setError] = useState(false);
+  const [loadedUrl, setLoadedUrl] = useState<string>();
+  const [refusals, setRefusals] = useState(0);
   const surface = runtime.presentationSurface;
-  const key = `${runtime.revision}:${surface?.generation ?? "initial"}`;
+  const key = String(surface?.generation ?? "late");
   const acknowledge = (outcome?: "media-unavailable") => {
     if (!snapshot || !presentationReadySocket || surface?.required !== true)
       return;
@@ -771,9 +773,21 @@ function HotspotPresentationGate({
         : {}),
       ...(outcome ? { presentationOutcome: outcome } : {}),
     }).catch(() => {
+      if (sentRef.current !== key) return;
       sentRef.current = null;
+      setRefusals((count) => count + 1);
     });
   };
+  // A picture loads once, but this screen may have to say so again: it was
+  // refused (many phones speak at once), or the others began without it and the
+  // server now asks it on its own.
+  const acknowledgeRef = useRef(acknowledge);
+  acknowledgeRef.current = acknowledge;
+  const loaded = loadedUrl !== undefined && loadedUrl === imageUrl;
+  const asked = surface?.required === true;
+  useEffect(() => {
+    if (loaded && asked) acknowledgeRef.current();
+  }, [asked, key, loaded, refusals]);
   return (
     <section
       className="mx-auto flex min-h-[calc(55vh/var(--host-zoom,1))] w-full max-w-3xl flex-1 flex-col items-center justify-center gap-4 p-4 text-center font-play"
@@ -794,7 +808,7 @@ function HotspotPresentationGate({
               void decoded
                 .catch(() => undefined)
                 .finally(() => {
-                  window.requestAnimationFrame(() => acknowledge());
+                  window.requestAnimationFrame(() => setLoadedUrl(imageUrl));
                 });
             }}
             onError={() => {

@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "scope": "kashkool.trends",
+  "status": "Candidates only: chosen by title, nobody has listened. Not pins. A clip becomes a pin in voice-mimic-clips.data.ts after the owner hears it and gives its start and length.",
+  "candidates": [
+    {
+      "familyKey": "trend-voice-mimic",
+      "line": "سيووو",
+      "speaker": "رونالدو",
+      "url": "https://youtu.be/YRoMao2MM2g",
+      "verified": false
+    },
+    {
+      "familyKey": "trend-voice-mimic",
+      "line": "إيموشنال دامج",
+      "speaker": "ستيفن هي",
+      "url": "https://youtu.be/iTYrRc-Xsk4",
+      "verified": false
+    },
+    {
+      "familyKey": "trend-voice-mimic",
+      "line": "بينق تشيلنق",
+      "speaker": "جون سينا",
+      "url": "https://youtu.be/STzK1XrpoBs",
+      "verified": false
+    },
+    {
+      "familyKey": "catchphrase-mimic",
+      "line": "متعودة دايمًا",
+      "speaker": "عادل إمام",
+      "url": "https://youtu.be/VTl-ihbatMI",
+      "verified": false
+    },
+    {
+      "familyKey": "catchphrase-mimic",
+      "line": "العلم لا يكيل بالباذنجان",
+      "speaker": "عادل إمام",
+      "url": "https://youtu.be/E6t8VqQSx5M",
+      "verified": false
+    },
+    {
+      "familyKey": "catchphrase-mimic",
+      "line": "إنتو كلكم عليّا",
+      "speaker": "يونس شلبي",
+      "url": "https://youtu.be/rpNTUBOm0NI",
+      "verified": false
+    }
+  ]
+}

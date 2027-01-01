@@ -362,6 +362,26 @@ describe('replacement rounds', () => {
     });
   });
 
+  it.each([
+    ['SONG_SOUND_SONGS_EXHAUSTED', 'used_up'],
+    ['SONG_SOUND_STORE_INCOMPLETE', 'service_down'],
+  ])('keeps the song questions made before %s', async (code, stoppedBy) => {
+    const job = world({
+      batches: [['صقر', 'نسر']],
+      onGenerate: (call) => {
+        if (call === 2) throw new CandidateParseError(code, 'none');
+      },
+    });
+    await job.run();
+    expect(job.jobs.fail).not.toHaveBeenCalled();
+    expect(job.reviewable()).toEqual(['صقر', 'نسر']);
+    expect(job.ended().shortfall).toMatchObject({
+      target: 3,
+      produced: 2,
+      stoppedBy,
+    });
+  });
+
   it('does not write more questions into a search that is down', async () => {
     const job = world({
       batches: [['صقر', 'غراب', 'بومة']],

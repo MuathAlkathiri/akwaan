@@ -21,6 +21,7 @@ import {
 import { ChallengeWorldNameContext } from "./stage/stage-context";
 import { RyoResultRecap } from "./ryo-result-recap";
 import { ClosestResultRecap } from "./closest-result-recap";
+import { Top5TrapsResult, parseTop5TrapsDetails } from "./top5-traps-result";
 import { Top5ResultReveal } from "./top5-result-reveal";
 import { OneClueResultRecap } from "./one-clue-result-recap";
 import { ComboResultRecap } from "./combo-result-recap";
@@ -29,6 +30,7 @@ import { OddPieceResultRecap } from "./odd-piece-result-recap";
 import { LaqathaResultRecap } from "./laqatha-result-recap";
 import { EkshifniResultRecap } from "./ekshifni-result-recap";
 import { LaTahriqhaResultRecap } from "./la-tahriqha-result-recap";
+import { EraserResultRecap } from "./eraser-result-recap";
 import { TravelCallResultRecap } from "./travel-call-result-recap";
 import { FirstNoteResultRecap } from "./first-note-result-recap";
 import { BombResultRecap } from "./bomb-result-recap";
@@ -141,9 +143,12 @@ export function UnifiedChallengeResultStage({
         }
       : null;
 
-  // Who picks next from their phone, in the room's highlight strip. «أفضل 5»
-  // says it itself, once its cards are all turned.
-  const namesPicker = actor !== "participant" && result.challengeKey !== "top-5";
+  // Who picks next from their phone, in the room's highlight strip. «أفضل 5» by
+  // its earlier rules says it itself, once its cards are all turned.
+  const namesPicker =
+    actor !== "participant" &&
+    (result.challengeKey !== "top-5" ||
+      parseTop5TrapsDetails(result.details) !== undefined);
   const waitingOnHost =
     !continueAction && (isFinalPosition || !readPicker(match));
 
@@ -194,7 +199,7 @@ export function UnifiedChallengeResultStage({
  * a mechanic this build has no result view for says so rather than rendering an
  * empty box.
  */
-function ChallengeResultBody({
+export function ChallengeResultBody({
   result,
   previewOnly,
 }: {
@@ -236,14 +241,23 @@ function ChallengeResultBody({
           sound={!previewOnly}
         />
       );
-    case "top-5":
-      return (
+    case "top-5": {
+      const traps = parseTop5TrapsDetails(result.details);
+      return traps ? (
+        <Top5TrapsResult
+          result={result}
+          details={traps}
+          snapshot={snapshot}
+          sound={!previewOnly}
+        />
+      ) : (
         <Top5ResultReveal
           result={result}
           snapshot={snapshot}
           {...(previewOnly ? { stepMs: 0, sound: false } : {})}
         />
       );
+    }
     case "read-your-opponent":
       return (
         <RyoResultRecap
@@ -303,6 +317,14 @@ function ChallengeResultBody({
     case "ekshifni":
       return (
         <EkshifniResultRecap
+          result={result}
+          snapshot={snapshot}
+          sound={!previewOnly}
+        />
+      );
+    case "eraser":
+      return (
+        <EraserResultRecap
           result={result}
           snapshot={snapshot}
           sound={!previewOnly}

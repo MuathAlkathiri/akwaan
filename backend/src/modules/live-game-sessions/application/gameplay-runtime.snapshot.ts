@@ -1,3 +1,4 @@
+import { phonesPresentationSurfaces } from '../domain/phones-presentation';
 import { Injectable } from '@nestjs/common';
 import { GameplayModeRegistry } from '../domain/gameplay-mode.registry';
 import { GameplayRuntime } from '../domain/gameplay-runtime';
@@ -18,6 +19,7 @@ import {
   RYO_MODE_KEY,
   RYO_REVEAL_PHASE,
   ryoItemAudioUrl,
+  ryoItemVideo,
 } from '../domain/ryo-gameplay.plugin';
 import { RyoOwnChoice, ryoOwnChoice } from '../domain/ryo-private-choice';
 import type { GameplayRuntimeState } from '../domain/gameplay-runtime';
@@ -45,6 +47,13 @@ function preloadAudioUrl(state: GameplayRuntimeState): string | undefined {
   } catch {
     return undefined;
   }
+}
+
+function preloadVideoUrl(state: GameplayRuntimeState): string | undefined {
+  const index = heldItemIndex(state);
+  return index === undefined
+    ? undefined
+    : ryoItemVideo(state.runtimeState, index)?.url;
 }
 
 function preloadOddPieceImageUrl(
@@ -140,6 +149,8 @@ export interface GameplayRuntimeSnapshot {
     capability?: PresentationSurfaceCapability;
     /** Safe V2 modified image URL used for decode-before-activation. */
     preloadImageUrl?: string;
+    /** اقرأ خصمك's clip, for the shared screen to buffer. Never on a phone. */
+    preloadVideoUrl?: string;
   };
   activeRound?: {
     id: string;
@@ -250,6 +261,36 @@ export interface GameplayRuntimeSnapshot {
   serverTimestamp: string;
 }
 
+/**
+ * The view with every picture's `altText` blank, inside its JSON strings too.
+ * A description can name what the question asks, and with no TV every phone
+ * receives the picture, as a copy of the TV does. The screens fall back to their own neutral words.
+ */
+function withoutPictureDescriptions<T>(value: T): T {
+  return blankAltText(value) as T;
+}
+
+function blankAltText(value: unknown): unknown {
+  if (typeof value === 'string') {
+    if (!value.includes('"altText"')) return value;
+    try {
+      return JSON.stringify(blankAltText(JSON.parse(value)));
+    } catch {
+      return value;
+    }
+  }
+  if (Array.isArray(value)) return value.map(blankAltText);
+  if (!value || typeof value !== 'object' || value instanceof Date) {
+    return value;
+  }
+  return Object.fromEntries(
+    Object.entries(value).map(([key, entry]) => [
+      key,
+      key === 'altText' ? '' : blankAltText(entry),
+    ]),
+  );
+}
+
 @Injectable()
 export class GameplayRuntimeSnapshotMapper {
   constructor(
@@ -263,6 +304,18 @@ export class GameplayRuntimeSnapshotMapper {
     actor: LiveSessionActor,
     now: Date,
   ): GameplayRuntimeSnapshot {
+    const view = this.compose(runtime, session, actor, now);
+    return session.onPhonesOnly || actor.kind === 'viewer'
+      ? withoutPictureDescriptions(view)
+      : view;
+  }
+
+  private compose(
+    runtime: GameplayRuntime,
+    session: LiveGameSession,
+    actor: LiveSessionActor,
+    now: Date,
+  ): GameplayRuntimeSnapshot {
     const state = runtime.serialize();
     const sessionState = session.serialize();
     const plugin = this.modes.resolve(state.modeKey, state.modeVersion);
@@ -271,10 +324,12 @@ export class GameplayRuntimeSnapshotMapper {
         ? candidate.id === actor.participantId
         : candidate.actorId === actor.actorId,
     );
+    const controller =
+      actor.kind === 'user' && sessionState.controllerActorId === actor.actorId;
     const projectionActor = {
-      controller:
-        actor.kind === 'user' &&
-        sessionState.controllerActorId === actor.actorId,
+      controller,
+      screen: controller || actor.kind === 'viewer',
+      phonesOnly: session.onPhonesOnly,
       participantId: participant?.id,
       teamId: participant?.teamId,
       activeTeamId: state.activeRound?.activeTeamId,
@@ -300,10 +355,13 @@ export class GameplayRuntimeSnapshotMapper {
           plugin.requiredPresentationSurfaces !== undefined));
     const requiredSurfaces =
       awaitingPresentation && plugin.requiredPresentationSurfaces
-        ? plugin.requiredPresentationSurfaces({
-            runtimeState: state.runtimeState,
-            roundState: state.activeRound?.modeState ?? {},
-          })
+        ? phonesPresentationSurfaces(
+            plugin.requiredPresentationSurfaces({
+              runtimeState: state.runtimeState,
+              roundState: state.activeRound?.modeState ?? {},
+            }),
+            state.phones,
+          )
         : undefined;
     const activeOddPiecePhase =
       state.modeKey === 'odd-piece' &&
@@ -394,10 +452,14 @@ export class GameplayRuntimeSnapshotMapper {
                   ...(capability === 'shared'
                     ? (() => {
                         const url = preloadAudioUrl(state);
-                        return url ? { preloadAudioUrl: url } : {};
+                        const video = preloadVideoUrl(state);
+                        return {
+                          ...(url ? { preloadAudioUrl: url } : {}),
+                          ...(video ? { preloadVideoUrl: video } : {}),
+                        };
                       })()
                     : {}),
-                  ...(preloadOddPieceImageUrl(state)
+                  ...(actor.kind !== 'viewer' && preloadOddPieceImageUrl(state)
                     ? { preloadImageUrl: preloadOddPieceImageUrl(state) }
                     : {}),
                 };

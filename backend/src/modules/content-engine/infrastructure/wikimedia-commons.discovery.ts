@@ -215,12 +215,14 @@ export class WikimediaCommonsDiscoveryProvider implements MediaDiscoveryProvider
     const meta = info.extmetadata ?? {};
     const attribution = text(meta.AttributionRequired?.value)?.toLowerCase();
     const title = text(page.title) ?? pageUrl;
+    const description = plainText(meta.ImageDescription?.value)?.slice(0, 200);
 
     return {
       provider: this.name,
       rank: positive(page.index) ?? Number.MAX_SAFE_INTEGER,
       matchedPhrase: phrase,
       title: title.replace(/^File:/i, ''),
+      ...(description ? { description } : {}),
       downloadUrl: useRendition ? (rendition as string) : originalUrl,
       width: useRendition ? (renditionWidth as number) : originalWidth,
       height: useRendition ? (renditionHeight as number) : originalHeight,

@@ -1,7 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useIsMutating, useMutation, useQuery } from "@tanstack/react-query";
+import {
+  useIsMutating,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
 import { teamIdentity, TEAM_SLOT_ORDER } from "@/lib/team-identity";
 import { extractJoinCode, teamInLink } from "@/lib/share";
 import { AkwaanLoader } from "@/components/akwaan/akwaan-loader";
@@ -16,11 +21,13 @@ import { askForMic, useMicPermission } from "../mic-permission";
 import { participantCredentialStorage } from "../storage/participant-credential-storage";
 import { InviteFriendsProvider } from "./invite-friends";
 import { LiveSessionProvider } from "./live-session-provider";
+import { nameProblem } from "../name-problem";
 import { NextSessionFollower } from "./next-session-follower";
 import { PlayerLobby } from "./player-lobby";
 import { PLAYER_CHARACTER_KEYS } from "./player-characters";
 import {
   JoinCodeScreen,
+  JoinConnectionScreen,
   JoinNameStep,
   JoinTeamStep,
   type JoinTeamOption,
@@ -35,27 +42,44 @@ function errorCode(error: unknown): string | undefined {
     : undefined;
 }
 
-/**
- * A human display name, Unicode-aware, matching the server's own rule.
- *
- * `\p{M}` is the fix: Arabic diacritics are *combining marks*, not letters, so a
- * letters-and-numbers pattern rejected "مُعاذ" while accepting "معاذ". It stays a
- * whitelist rather than free text — format characters are still excluded, which
- * is what keeps bidi overrides out of a name every phone in the room renders.
- */
-const DISPLAY_NAME_PATTERN = /^[\p{L}\p{M}\p{N} _-]*$/u;
+/** The server read the code and it opens no room. Only these blame the code. */
+const CODE_REFUSALS = new Set([
+  "JOIN_ACCESS_UNAVAILABLE",
+  "JOIN_ACCESS_NOT_FOUND",
+  "JOIN_ACCESS_EXPIRED",
+  "JOIN_ACCESS_REVOKED",
+  "SESSION_NOT_JOINABLE",
+  "SESSION_EXPIRED",
+  "SESSION_NOT_FOUND",
+]);
 
-/** Why the name cannot go on, or nothing when it can. */
-function nameProblem(name: string): string | undefined {
-  const trimmed = name.trim();
-  if (!trimmed) return "اسمك أول، عشان يعرفونك";
-  if (!DISPLAY_NAME_PATTERN.test(trimmed)) return "استخدم الحروف والأرقام فقط";
-  return undefined;
+function codeIsRefused(error: unknown): boolean {
+  return CODE_REFUSALS.has(errorCode(error) ?? "");
+}
+
+/** Spread out: after a restart every phone asks at the same moment. */
+function growingWait(failures: number): number {
+  return 1_000 * 2 ** failures * (0.5 + Math.random() / 2);
+}
+
+/**
+ * The server said this seat is not the player's. Anything else (too many at
+ * once, a server starting again, no signal) says nothing about the seat.
+ */
+function seatIsGone(error: unknown): boolean {
+  const status = (error as { response?: { status?: number } })?.response
+    ?.status;
+  return (
+    status !== undefined && status >= 400 && status < 500 && status !== 429
+  );
 }
 
 /** What a refused join tells the player, in the room's words. */
-function refusal(code: string | undefined): string {
-  if (code === "SESSION_FULL") return "الغرفة مليانة: 12 لاعب بالكثير";
+function refusal(code: string | undefined, most?: number): string {
+  if (code === "SESSION_FULL") {
+    // A mini match seats two.
+    return most === 2 ? "الغرفة مليانة" : "الغرفة مليانة: 12 لاعب بالكثير";
+  }
   if (code === "TEAM_FULL") return "هالفريق مليان، اختر الثاني";
   return "ما قدرنا ندخلك. جرّب مرة ثانية";
 }
@@ -109,14 +133,28 @@ export function PlayerJoinPage({
       participantCredentialStorage.set(joinCode, next);
       setParticipant(next);
     },
-    onError: () => participantCredentialStorage.remove(joinCode),
+    retry: (failures, error) => failures < 4 && !seatIsGone(error),
+    retryDelay: growingWait,
+    onError: (error) => {
+      if (seatIsGone(error)) participantCredentialStorage.remove(joinCode);
+    },
   });
   const joinKey = ["live-game-session-join", joinCode, "join"];
   const joining = useIsMutating({ mutationKey: joinKey }) > 0;
+  const queryClient = useQueryClient();
+  const roomKey = ["live-game-session-join", joinCode];
   const metadata = useQuery({
-    queryKey: ["live-game-session-join", joinCode],
+    queryKey: roomKey,
     queryFn: () => resolveJoinCode(joinCode),
-    retry: false,
+    // Until the room first opens. After that the next re-read is the retry.
+    retry: (failures, error) =>
+      failures < 3 &&
+      !codeIsRefused(error) &&
+      queryClient.getQueryData(roomKey) === undefined,
+    retryDelay: growingWait,
+    // A phone that knows it is offline must be told, not left waiting.
+    networkMode: "always",
+    refetchOnReconnect: true,
     // Only while the form is up. React Query skips the ticks of a hidden tab.
     refetchInterval: (query) => {
       if (participant || reconnect.isPending || joining) return false;
@@ -168,7 +206,7 @@ export function PlayerJoinPage({
         setStep(1);
         return;
       }
-      setNotice(refusal(code));
+      setNotice(refusal(code, metadata.data?.maximumParticipantCount));
       // The link's team was right a moment ago: now the player has to choose.
       if (code === "TEAM_FULL" || code === "TEAM_SELECTION_REQUIRED") {
         setStep(2);
@@ -248,7 +286,7 @@ export function PlayerJoinPage({
       </LiveSessionProvider>
     );
   }
-  if (metadata.isLoading || reconnect.isPending) {
+  if (metadata.isPending || reconnect.isPending) {
     return (
       <LookStage className="grid h-dvh place-items-center">
         <AkwaanLoader />
@@ -258,6 +296,18 @@ export function PlayerJoinPage({
   // Not `metadata.error`: one failed re-read keeps the last room we saw, and
   // must not take the form away from someone typing their name.
   if (!metadata.data) {
+    if (!codeIsRefused(metadata.error)) {
+      return (
+        <JoinConnectionScreen
+          onAgain={() => {
+            // Whoever already has a seat here goes back to it, as on a reload.
+            const stored = participantCredentialStorage.get(joinCode);
+            if (stored) reconnect.mutate(stored.credential);
+            void metadata.refetch();
+          }}
+        />
+      );
+    }
     return (
       <JoinCodeScreen
         // A fresh page for the new code: nothing of this one carries over.
@@ -297,7 +347,9 @@ export function PlayerJoinPage({
       room.teamCapacity !== undefined &&
       (team.playerCount ?? 0) >= room.teamCapacity,
   }));
-  const fullNotice = roomFull ? refusal("SESSION_FULL") : undefined;
+  const fullNotice = roomFull
+    ? refusal("SESSION_FULL", room.maximumParticipantCount)
+    : undefined;
 
   // The team a team's own QR brought them to, or the one they changed it to.
   const linkedId = requiresTeam
@@ -369,6 +421,7 @@ export function PlayerJoinPage({
               : {}),
           }
         : {})}
+      onlyStep={!requiresTeam}
       nextLabel={requiresTeam && !joinsLinked ? "التالي" : "ادخل"}
       busy={join.isPending || roomFull}
       onNext={() => {

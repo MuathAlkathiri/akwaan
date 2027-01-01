@@ -7,7 +7,7 @@ import * as api from "./api";
 import { answerOf } from "./batch-quick-review";
 import { messageOf, NOT_REJECTED, refusalOfError, refusalOfResult, warningShown } from "./publish-candidate";
 import { rejectionBody } from "./reject-reasons";
-import { SearchWarning } from "./search-warning";
+import { CheckNotes, SearchWarning } from "./search-warning";
 import type { CandidatePreparedClip, ReviewCandidate } from "./types";
 import { type VoiceReviewItem, voiceReviewQueue } from "./voice-clip-review-queue";
 import { YOUTUBE_PROVIDER, YoutubeAudioSuggestion } from "./youtube-audio-suggestion";
@@ -329,6 +329,7 @@ export function VoiceClipReview({
           {current.candidate.searchContradiction && (
             <SearchWarning sources={current.candidate.searchContradiction.sources} />
           )}
+          <CheckNotes notes={current.candidate.checkNotes} />
 
           {current.state === "preparing" && !clip ? (
             <p className="text-small text-muted-foreground">يتجهّز…</p>

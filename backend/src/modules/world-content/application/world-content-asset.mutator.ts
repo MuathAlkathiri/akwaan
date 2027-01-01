@@ -3,6 +3,7 @@ import {
   LocalImageStorageService,
   UploadedImageFile,
 } from '../../../common/uploads/local-image-storage.service';
+import { CONTENT_VIDEO_DIRECTORY } from '../domain/world-content.constants';
 import { ContentAssetRef } from '../domain/world-content.types';
 
 export type WorldContentAssetKind =
@@ -57,6 +58,13 @@ export class WorldContentAssetMutator {
     return this.storage.saveAudio(file, {
       directory: ['world-content', 'content-items', 'audio'],
       filenamePrefix: 'content-item-audio',
+    });
+  }
+
+  async uploadContentItemVideo(file: UploadedImageFile) {
+    return this.storage.saveVideo(file, {
+      directory: CONTENT_VIDEO_DIRECTORY,
+      filenamePrefix: 'content-item-video',
     });
   }
 

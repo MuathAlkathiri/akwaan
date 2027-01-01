@@ -1,5 +1,6 @@
 import {
   CLOSEST_GAMEPLAY_PLUGIN,
+  CLOSEST_REVEAL_HOLD_SECONDS,
   CLOSEST_TIMER_SECONDS,
   CLOSEST_VOICE_JUDGE_WAIT_SECONDS,
   CLOSEST_VOICE_MIMIC_TIMER_SECONDS,
@@ -485,6 +486,121 @@ describe('Closest gameplay', () => {
     expect(
       JSON.parse(String(resolved.runtimeState.resultsJson))[0],
     ).toMatchObject({ winnerTeamId: 'b', decidedBy: 'first-answer' });
+  });
+
+  describe('a picture taken away, and a sound kept for the reveal', () => {
+    const crowd = {
+      id: 'crowd-1',
+      prompt: 'كم واحد في الصورة؟',
+      media: { type: 'image', assets: [{ url: 'https://cdn/crowd.webp' }] },
+      correctValue: 22,
+      slider: {
+        mode: 'numeric-range',
+        min: 0,
+        max: 60,
+        step: 1,
+        pictureSeconds: 6,
+      },
+    };
+    const scream = {
+      id: 'scream-1',
+      prompt: 'كم طوّلت الصرخة؟',
+      media: {
+        type: 'audio',
+        assets: [{ url: 'https://cdn/scream.mp3', durationMs: 23_400 }],
+      },
+      correctValue: 23,
+      asksSoundLength: true,
+      slider: { mode: 'numeric-range', min: 1, max: 40, step: 1 },
+    };
+    const open = (first: Record<string, unknown>) => ({
+      itemsJson: JSON.stringify([
+        first,
+        { ...item, id: 'item-2' },
+        { ...item, id: 'item-3' },
+      ]),
+      teamIdsJson: '["a","b"]',
+      currentItemIndex: 0,
+      phase: 'collecting',
+      answersJson: '{}',
+      resultsJson: '[]',
+      teamActionJson: serializeTeamActionAssignments(
+        createTeamActionAssignmentState([
+          { teamId: 'a', order: ['a1'], cursor: 0 },
+          { teamId: 'b', order: ['b1'], cursor: 0 },
+        ]),
+      ),
+      deadlineAt: '2026-01-01T00:00:45.000Z',
+    });
+    const project = (state: Record<string, unknown>, actor?: unknown) =>
+      actor
+        ? CLOSEST_GAMEPLAY_PLUGIN.projectRuntimeStateForActor!(
+            state as never,
+            actor as never,
+          )
+        : CLOSEST_GAMEPLAY_PLUGIN.projectRuntimeState(state as never);
+    const expire = (state: Record<string, unknown>) =>
+      CLOSEST_GAMEPLAY_PLUGIN.handleCommand(
+        { now: new Date('2026-01-01T00:00:45.000Z') } as never,
+        {
+          type: 'expire-closest-item',
+          payload: {},
+          runtimeState: state,
+          roundState: { phase: 'collecting', itemIndex: 0 },
+        } as never,
+      ).runtimeState as Record<string, unknown>;
+
+    it('takes the picture away at the server’s own moment, and gives it back', () => {
+      expect(project(open(crowd)).mediaHiddenAt).toBe(
+        '2026-01-01T00:00:06.000Z',
+      );
+      // Not armed yet: hidden.
+      expect(
+        project({ ...open(crowd), deadlineAt: null }).mediaHiddenAt,
+      ).toBeNull();
+      const revealed = project(expire(open(crowd)));
+      expect(revealed.phase).toBe('revealed');
+      expect(String(revealed.currentItemJson)).toContain('crowd.webp');
+    });
+
+    it('says nothing of it for any other question', () => {
+      const { pictureSeconds, ...slider } = crowd.slider;
+      void pictureSeconds;
+      const view = project(open({ ...crowd, slider }));
+      expect(view).not.toHaveProperty('mediaHiddenAt');
+    });
+
+    it('says nothing of a sound’s length to anyone before the result', () => {
+      const actor = { teamId: 'a', participantId: 'a1' };
+      for (const who of [undefined, actor]) {
+        const sent = JSON.stringify(project(open(scream), who));
+        expect(sent).toContain('scream.mp3');
+        expect(sent).not.toMatch(/23|durationMs|asksSoundLength|clipSeconds/);
+      }
+      expect(JSON.stringify(project(expire(open(scream))))).toContain('23');
+    });
+
+    it('opens the clock at one moment, whatever the sound', () => {
+      // As far as the slider reaches, then thirty seconds that are seen.
+      expect(closestItemTimerSeconds(scream as never)).toBe(70);
+      const short = {
+        ...scream,
+        correctValue: 5,
+        media: {
+          type: 'audio',
+          assets: [{ url: 'https://cdn/scream.mp3', durationMs: 5_200 }],
+        },
+      };
+      expect(project(open(short))).toEqual(project(open(scream)));
+      expect(project(open(scream)).clockShownAt).toBe(
+        '2026-01-01T00:00:15.000Z',
+      );
+      expect(
+        project({ ...open(scream), deadlineAt: null }).clockShownAt,
+      ).toBeNull();
+      expect(project(expire(open(scream))).clockShownAt).toBeNull();
+      expect(project(open(crowd))).not.toHaveProperty('clockShownAt');
+    });
   });
 
   describe('media projection', () => {
@@ -1103,6 +1219,194 @@ describe('Closest gameplay', () => {
       const received = take(voiceRuntime(), 18, 'a1', 'clip-a');
       const failed = failedVerdict(received.runtimeState, 22, 'a', 'clip-a');
       expect(views(failed.runtimeState)).toEqual(views(received.runtimeState));
+    });
+
+    describe('the staged reveal', () => {
+      const takeOf = (
+        state: Record<string, unknown>,
+        second: number,
+        teamId: string,
+        voiceSeconds?: number,
+      ) =>
+        run(state, 'receive-voice-take', second, `${teamId}1`, {
+          voiceClipId: `clip-${teamId}`,
+          ...(voiceSeconds !== undefined ? { voiceSeconds } : {}),
+        }).runtimeState;
+      /** The stages with their seconds after the reveal opened. */
+      const stagesOf = (state: Record<string, unknown>, openedAt: number) =>
+        (
+          JSON.parse(
+            String(
+              CLOSEST_GAMEPLAY_PLUGIN.projectRuntimeState(state as never)
+                .voiceRevealJson ?? '[]',
+            ),
+          ) as Array<{ stage: string; teamId?: string; at: string }>
+        ).map(({ stage, teamId, at: instant }) => [
+          teamId ? `${stage}:${teamId}` : stage,
+          (Date.parse(instant) - at(openedAt).getTime()) / 1000,
+        ]);
+      const advanceAtOf = (state: Record<string, unknown>) =>
+        CLOSEST_GAMEPLAY_PLUGIN.projectRuntimeState(state as never).advanceAt;
+      const bothJudged = (first = 'a', second = 'b') => {
+        let state = takeOf(
+          { ...voiceRuntime(), startingTeamId: first },
+          10,
+          first,
+          2.5,
+        );
+        state = takeOf(state, 30, second, 3);
+        state = verdict(state, 33, first, `clip-${first}`, 80).runtimeState;
+        return verdict(state, 35, second, `clip-${second}`, 90).runtimeState;
+      };
+
+      it('plays the clip, then each take before its score, then the winner', () => {
+        const state = bothJudged();
+        expect(stagesOf(state, 35)).toEqual([
+          ['original', 0],
+          // An unmeasured clip gets the 4 s it may play, plus 1 s to load.
+          ['take:a', 5],
+          ['score:a', 8.5],
+          ['take:b', 13.5],
+          ['score:b', 17.5],
+          ['winner', 22.5],
+        ]);
+        // The room moves on only after the winner has had its own time.
+        expect(advanceAtOf(state)).toBe(at(35 + 34.5).toISOString());
+      });
+
+      it('starts with the team that recorded first', () => {
+        expect(
+          stagesOf(bothJudged('b', 'a'), 35).map(([stage]) => stage),
+        ).toEqual([
+          'original',
+          'take:b',
+          'score:b',
+          'take:a',
+          'score:a',
+          'winner',
+        ]);
+      });
+
+      it('gives a take of unknown length the longest a take may be', () => {
+        let state = takeOf(voiceRuntime(), 10, 'a');
+        state = takeOf(state, 30, 'b', 600);
+        state = verdict(state, 33, 'a', 'clip-a', 80).runtimeState;
+        state = verdict(state, 35, 'b', 'clip-b', 80).runtimeState;
+        const stages = Object.fromEntries(stagesOf(state, 35));
+        expect(stages['score:a'] - stages['take:a']).toBe(5);
+        // A nonsense length cannot hold the room.
+        expect(stages['score:b'] - stages['take:b']).toBe(11);
+        // A tie is staged like any other result.
+        expect(resultOf(state)).toMatchObject({ tie: true });
+        expect(stages.winner).toBeDefined();
+      });
+
+      it('goes straight to the words of a team that sent no take', () => {
+        let state = skip(voiceRuntime(), 10, 'a1').runtimeState;
+        state = takeOf(state, 30, 'b', 3);
+        state = verdict(state, 35, 'b', 'clip-b', 90).runtimeState;
+        expect(stagesOf(state, 35)).toEqual([
+          ['original', 0],
+          ['score:a', 5],
+          ['take:b', 10],
+          ['score:b', 14],
+          ['winner', 19],
+        ]);
+      });
+
+      it('plays both takes of an item the judge could not score', () => {
+        let state = takeOf(voiceRuntime(), 10, 'a', 2);
+        state = takeOf(state, 30, 'b', 3);
+        state = failedVerdict(state, 35, 'a', 'clip-a').runtimeState;
+        expect(state.phase).toBe('revealed');
+        // Nothing to read after a take, so the next one follows sooner.
+        expect(stagesOf(state, 35)).toEqual([
+          ['original', 0],
+          ['take:a', 5],
+          ['score:a', 8],
+          ['take:b', 10],
+          ['score:b', 14],
+          ['winner', 16],
+        ]);
+      });
+
+      it('shows the result at once when nobody sent a take', () => {
+        let state = skip(voiceRuntime(), 10, 'a1').runtimeState;
+        state = skip(state, 30, 'b1').runtimeState;
+        expect(stagesOf(state, 30)).toEqual([]);
+        expect(advanceAtOf(state)).toBe(
+          at(30 + CLOSEST_REVEAL_HOLD_SECONDS).toISOString(),
+        );
+      });
+
+      it('keeps the stage it was on through a pause', () => {
+        const state = bothJudged();
+        // Paused for a minute during the first take: only the deadline moves,
+        // and every stage is read back from it.
+        const paused = {
+          ...state,
+          deadlineAt: new Date(
+            Date.parse(String(state.deadlineAt)) + 60_000,
+          ).toISOString(),
+        };
+        expect(stagesOf(paused, 95)).toEqual(stagesOf(state, 35));
+      });
+
+      it('can be cut short at any stage, and leaves nothing behind', () => {
+        const state = bothJudged();
+        const moved = run(state, 'advance-closest-item', 36);
+        expect(moved.runtimeState.phase).toBe('collecting');
+        const left = JSON.stringify(moved.runtimeState);
+        expect(left).not.toContain('voiceReveal');
+        expect(left).not.toContain('voiceTakeSeconds');
+      });
+
+      it('stages the last question too, and its results wait for the way on', () => {
+        const last = {
+          ...buildAssignedRuntime(
+            [{ ...item, id: 'item-1' }, { ...item, id: 'item-2' }, voiceItem()],
+            2,
+          ),
+          startingTeamId: 'a',
+        };
+        let state = takeOf(last, 10, 'a', 2);
+        state = takeOf(state, 30, 'b', 3);
+        state = verdict(state, 33, 'a', 'clip-a', 80).runtimeState;
+        state = verdict(state, 35, 'b', 'clip-b', 90).runtimeState;
+        expect(state.phase).toBe('revealed');
+        expect(stagesOf(state, 35).map(([stage]) => stage)).toEqual([
+          'original',
+          'take:a',
+          'score:a',
+          'take:b',
+          'score:b',
+          'winner',
+        ]);
+        const done = run(state, 'advance-closest-item', 36).runtimeState;
+        expect(done.phase).toBe('completed');
+        expect(stagesOf(done, 36)).toEqual([]);
+      });
+
+      it('leaves the other kinds with their own reveal and hold', () => {
+        let state: Record<string, unknown> = buildAssignedRuntime([
+          { ...item, id: 'item-1' },
+          voiceItem(),
+          { ...item, id: 'item-3' },
+        ]);
+        state = run(state, 'submit-estimate', 5, 'a1', {
+          value: 10,
+        }).runtimeState;
+        state = run(state, 'submit-estimate', 6, 'b1', {
+          value: 12,
+        }).runtimeState;
+        expect(state.phase).toBe('revealed');
+        expect(
+          CLOSEST_GAMEPLAY_PLUGIN.projectRuntimeState(state as never),
+        ).not.toHaveProperty('voiceRevealJson');
+        expect(advanceAtOf(state)).toBe(
+          at(6 + CLOSEST_REVEAL_HOLD_SECONDS).toISOString(),
+        );
+      });
     });
 
     it('waits for the judge after the second take, then reveals both together', () => {

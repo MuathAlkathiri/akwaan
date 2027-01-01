@@ -158,6 +158,10 @@ export class EngineJobDocument {
   @Prop({ type: [Object], default: undefined })
   creditNotices?: CreditNotice[];
 
+  /** Other things the owner should know of the batch, in Arabic. */
+  @Prop({ type: [String], default: undefined })
+  notes?: string[];
+
   /** Searches the job made; absent on a job from before they were counted. */
   @Prop({ type: Object, default: undefined })
   searchUsage?: SearchUsage;

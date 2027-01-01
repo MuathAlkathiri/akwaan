@@ -1,7 +1,6 @@
 "use client";
 
 import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
-import { Pause, Play, RotateCcw, Volume2 } from "lucide-react";
 import { getMediaUrl } from "@/lib/api/media-url";
 import {
   useLiveSession,
@@ -25,12 +24,12 @@ import {
   useBombBeat,
   useBombMedia,
 } from "../hooks/use-bomb-beat";
+import { type BombClipReport, useBombClip } from "../hooks/use-bomb-clip";
 import { useTeamClockDisplay } from "../hooks/use-team-clock-display";
 import { countdownSeconds } from "../match/components/countdown-urgency";
 import { useCountdownSurface } from "../match/components/countdown-presentation";
 import { runtimeScopeName } from "../match/components/scope-tab";
 import {
-  AnswerListeningPill,
   AnswerNote,
 } from "../match/components/answer-entry";
 import { teamIdentityOf } from "@/lib/team-identity";
@@ -48,7 +47,10 @@ import {
   ChallengeTvCount,
 } from "../match/components/stage/challenge-count-screens";
 import { useStageRayColor } from "../match/components/stage/stage-context";
+import { usePhonesOnly } from "../hooks/use-phones-only";
+import { useShowsQuestion } from "../far/far-view";
 import {
+  BOMB_ALONE,
   BOMB_COPY,
   BOMB_LAST_BEAT_PHASE,
   bombAtLine,
@@ -67,7 +69,9 @@ import {
   BombPhoneBoom,
   BombPhoneWait,
 } from "./bomb-phone-screen";
+import { BombClip } from "./bomb-clip";
 import { BombPicture } from "./bomb-picture";
+import { usePhoneSounds } from "../match/components/stage/phone-sound";
 import { useBombTvSounds } from "./use-bomb-tv-sounds";
 
 /** How long a picture may be missing before the room is told it is coming. */
@@ -77,9 +81,12 @@ function BombItemImage({
   url,
   altText,
   decoded,
+  grey,
 }: {
   url: string;
   altText: string;
+  /** Asked in black and white; the answer brings the colours back. */
+  grey: boolean;
   /** Already here: it is painted with the question, not after it. */
   decoded: HTMLImageElement | undefined;
 }) {
@@ -113,7 +120,7 @@ function BombItemImage({
           decoded={decoded}
           className={`block max-h-[min(424px,100cqh)] w-full object-contain ${
             state === "loaded" ? "opacity-100" : "opacity-0"
-          }`}
+          } ${grey ? "grayscale" : ""}`}
           onLoad={() => setState("loaded")}
           onError={() => setState("unavailable")}
         />
@@ -121,158 +128,6 @@ function BombItemImage({
       {state === "unavailable" && (
         <p role="status" className="p-6 text-center text-muted-foreground">
           ما قدرنا نعرض الصورة.
-        </p>
-      )}
-    </div>
-  );
-}
-
-function BombItemAudio({
-  url,
-  closed,
-}: {
-  url: string;
-  /** Its answer is on screen: the clip has nothing left to ask. */
-  closed: boolean;
-}) {
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [hasError, setHasError] = useState(false);
-
-  useEffect(() => {
-    setIsPlaying(false);
-    setHasError(false);
-    if (!audioRef.current || !url) return;
-
-    try {
-      if (typeof audioRef.current.load === "function") {
-        audioRef.current.load();
-      }
-      if (typeof audioRef.current.play === "function") {
-        const playPromise = audioRef.current.play();
-        if (playPromise !== undefined) {
-          playPromise
-            .then(() => setIsPlaying(true))
-            .catch(() => {
-              // Autoplay blocked by browser policy - user can press play manually
-              setIsPlaying(false);
-            });
-        }
-      }
-    } catch {
-      // Audio element not supported in test environment or error loading
-    }
-  }, [url]);
-
-  useEffect(() => {
-    if (closed && typeof audioRef.current?.pause === "function") {
-      audioRef.current.pause();
-    }
-  }, [closed]);
-
-  const togglePlay = () => {
-    if (!audioRef.current || hasError) return;
-    if (isPlaying) {
-      if (typeof audioRef.current.pause === "function") {
-        audioRef.current.pause();
-      }
-      setIsPlaying(false);
-    } else {
-      if (typeof audioRef.current.play === "function") {
-        try {
-          // A clip that already finished starts again from the top.
-          const element = audioRef.current;
-          if (
-            element.ended ||
-            (Number.isFinite(element.duration) &&
-              element.duration > 0 &&
-              element.currentTime >= element.duration - 0.05)
-          ) {
-            element.currentTime = 0;
-          }
-          const playPromise = audioRef.current.play();
-          if (playPromise !== undefined) {
-            playPromise
-              .then(() => setIsPlaying(true))
-              .catch(() => setIsPlaying(false));
-          }
-        } catch {
-          setIsPlaying(false);
-        }
-      }
-    }
-  };
-
-  const restartAudio = () => {
-    if (!audioRef.current || hasError) return;
-    try {
-      audioRef.current.currentTime = 0;
-      if (typeof audioRef.current.play === "function") {
-        const playPromise = audioRef.current.play();
-        if (playPromise !== undefined) {
-          playPromise
-            .then(() => setIsPlaying(true))
-            .catch(() => setIsPlaying(false));
-        }
-      }
-    } catch {
-      setIsPlaying(false);
-    }
-  };
-
-  return (
-    <div className="relative flex w-full flex-col items-center justify-center gap-4 rounded-[26px] bg-[var(--look-cream)] p-8 text-center text-[color:var(--look-ink)]">
-      <audio
-        ref={audioRef}
-        src={url}
-        preload="auto"
-        onPlay={() => setIsPlaying(true)}
-        onPause={() => setIsPlaying(false)}
-        onEnded={() => setIsPlaying(false)}
-        onError={() => setHasError(true)}
-      />
-
-      <div className="flex items-center justify-center gap-4">
-        <button
-          type="button"
-          className="grid size-[88px] place-items-center rounded-full bg-[var(--look-gold)] transition-transform hover:-translate-y-0.5 disabled:opacity-50 motion-reduce:transition-none"
-          onClick={togglePlay}
-          disabled={hasError || !url}
-          aria-label={isPlaying ? "إيقاف الصوت" : "تشغيل الصوت"}
-        >
-          {isPlaying ? (
-            <Pause className="size-9 fill-current" aria-hidden />
-          ) : (
-            <Play className="size-9 fill-current" aria-hidden />
-          )}
-        </button>
-
-        <button
-          type="button"
-          className="grid size-14 place-items-center rounded-full bg-[var(--look-lavender-soft)] transition-transform hover:-translate-y-0.5 disabled:opacity-50 motion-reduce:transition-none"
-          onClick={restartAudio}
-          disabled={hasError || !url}
-          aria-label="إعادة تشغيل الصوت"
-        >
-          <RotateCcw className="size-6" aria-hidden />
-        </button>
-      </div>
-
-      <div className="flex items-center gap-2 text-[19px] font-medium">
-        <Volume2
-          className={`size-5 ${isPlaying ? "animate-pulse text-[color:var(--look-purple)]" : ""}`}
-          aria-hidden
-        />
-        <span>
-          {isPlaying
-            ? "جارٍ تشغيل المقطع الصوتي…"
-            : "اضغط للتشغيل أو الاستماع مجددًا"}
-        </span>
-      </div>
-
-      {hasError && (
-        <p role="alert" className="text-small text-foreground">
-          تعذر تشغيل المقطع الصوتي. يمكنك كتابة الإجابة أو تخطي السؤال.
         </p>
       )}
     </div>
@@ -354,6 +209,11 @@ export function BombGameplayPanel({
   // Which surface is rendering this, from the shell that mounted it. The shared
   // screen reads `false` and keeps its existing room presentation untouched.
   const phone = useMobileSurface();
+  // No TV: this phone also shows what the room would have read there.
+  const alone = usePhonesOnly();
+  // A far player's own phone shows it too, in the words of a team.
+  const farShows = useShowsQuestion();
+  const showsQuestion = Boolean(alone) || farShows;
   const [answer, setAnswer] = useState("");
   // One guard for every answer path. Typing, Enter and a final voice transcript
   // all converge on `submitAnswer`, so closing the window there closes it for
@@ -432,12 +292,14 @@ export function BombGameplayPanel({
   // screen hears of it, with the few after it on the room's screen.
   const next = bombItemOf(runtime);
   // A phone that will not hold the bomb never draws that picture.
-  const drawsNext = !phone || canSubmit || canSkip;
+  const drawsNext = !phone || showsQuestion || canSubmit || canSkip;
   const { isReady, pictureOf } = useBombMedia(
     !drawsNext
       ? []
       : [next, ...(phone ? [] : (runtime.upcomingMedia ?? []))]
           .filter((media) => media.url && media.type !== "none")
+          // A clip is the room's screen's alone, and `useBombClip` has this one.
+          .filter((media) => media.type !== "audio" || (!phone && media !== next))
           .map((media) => ({ type: media.type, url: getMediaUrl(media.url) })),
   );
   // The answer beat: the closed question stays on every screen, with its
@@ -461,11 +323,18 @@ export function BombGameplayPanel({
     runtimeState.skipOpensAt,
     serverOffsetMs,
   );
+  // A sound question waits for its clip: on screen, not open, clock not begun.
+  const clipWaiting =
+    useBeforeServerInstant(
+      runtimeState.clipHold ? runtimeState.itemVisibleFrom : undefined,
+      serverOffsetMs,
+    ) && !beat;
   // The same urgency every countdown uses, read from the one TeamClock. Bomb's
   // clock is continuous and thirty seconds a team, so the default thresholds
   // apply; it is never turned into a per-question timer here.
   const clockSeconds = countdownSeconds(clock.remainingMs);
   const countdownSurface = useCountdownSurface();
+  const roomScreen = countdownSurface === "stage" && !phone;
   // An audio item's clip is the question: no tick talks over it.
   const audioItem = next.type === "audio";
   const wrongRevision = (runtime.transitions ?? [])
@@ -477,14 +346,16 @@ export function BombGameplayPanel({
           : latest,
       undefined,
     );
+  const phoneSounds = usePhoneSounds();
   const sounds = useBombTvSounds({
-    enabled: countdownSurface === "stage" && !phone,
+    enabled: roomScreen || phoneSounds,
     ticking:
       Boolean(activeTeamId) &&
       phase === "presenting" &&
       !countWindow &&
       clock.running &&
       !beat &&
+      !clipWaiting &&
       !snapshot?.bombResult,
     clockKey: activeTeamId ?? undefined,
     seconds: clockSeconds,
@@ -509,6 +380,42 @@ export function BombGameplayPanel({
       phase === "boom" ||
       round?.modeState.endedBy === "clock-expired",
   });
+  const canReportClip = runtime.availableActions.includes(
+    "mode:report-bomb-clip",
+  );
+  const reportClip = (reportedIndex: number, state: BombClipReport) => {
+    if (!round || !canReportClip || connection !== "connected") return false;
+    try {
+      gameplayCommand(
+        "gameplay-command",
+        {
+          roundId: round.id,
+          commandType: "report-bomb-clip",
+          payload: { itemIndex: reportedIndex, state },
+        },
+        {
+          // A report about a clip nobody waits for any more is refused, and
+          // that is the end of it.
+          onOutcome: () => undefined,
+          canResend: (latest) =>
+            latest.gameplay?.activeRound?.id === round.id &&
+            latest.gameplay.currentItem?.index === reportedIndex,
+        },
+      );
+      return true;
+    } catch {
+      return false;
+    }
+  };
+  const clip = useBombClip({
+    clip:
+      roomScreen && audioItem && next.url && phase === "presenting"
+        ? { url: getMediaUrl(next.url), itemIndex: next.index }
+        : undefined,
+    open: !beat && !countWindow && !clipWaiting && !snapshot?.bombResult,
+    report: reportClip,
+    reportKey: `${connection}:${canReportClip}`,
+  });
   const resolvingExpiration =
     Boolean(round && activeTeamId) &&
     clock.expired &&
@@ -522,7 +429,7 @@ export function BombGameplayPanel({
     snapshot?.status === "active" &&
     !resolvingExpiration &&
     !countWindow;
-  const answerEnabled = turnOpen && !beat;
+  const answerEnabled = turnOpen && !beat && !clipWaiting;
   const roundId = round?.id ?? "";
   const itemIndex = next.index;
   // What this screen last showed outside a beat: the closed question's Scope
@@ -804,7 +711,7 @@ export function BombGameplayPanel({
 
   const skipItem = useCallback(
     (via: "voice" | "button" = "button") => {
-      if (!canSkip || beat || skipLocked || connection !== "connected") return;
+      if (!canSkip || beat || clipWaiting || skipLocked || connection !== "connected") return;
       if (sendingRef.current) {
         // A spoken «تخطي» said while the last try is still being judged waits
         // for that verdict, like a spoken answer does. If the verdict moves the
@@ -836,6 +743,7 @@ export function BombGameplayPanel({
     [
       beat,
       canSkip,
+      clipWaiting,
       connection,
       follow,
       gameplayCommand,
@@ -902,8 +810,8 @@ export function BombGameplayPanel({
     // not lost to a mic still opening. The key changes with what is on screen.
     enabled: turnOpen,
     connection,
-    holding: Boolean(beat),
-    lifecycleKey: `${roundId}:${shownTeamId ?? ""}:${beat?.itemIndex ?? itemIndex}:${phase}`,
+    holding: Boolean(beat) || clipWaiting,
+    lifecycleKey: `${roundId}:${shownTeamId ?? ""}:${beat?.itemIndex ?? itemIndex}:${phase}${clipWaiting ? ":clip" : ""}`,
     onAnswer: submitSpokenAnswer,
     onSkip: skipByVoice,
     onReading: offerReading,
@@ -929,6 +837,7 @@ export function BombGameplayPanel({
         type: beat.mediaType,
         url: beat.mediaUrl,
         altText: beat.altText.trim() || beat.prompt,
+        grey: false,
       }
     : next;
   const mediaUrl = item.url ? getMediaUrl(item.url) : "";
@@ -989,7 +898,7 @@ export function BombGameplayPanel({
       snapshotReceivedAtMs,
     );
     return phone ? (
-      <ChallengePhoneCount title="القنبلة" startAt={startAt} testId="bomb-phone-count" />
+      <ChallengePhoneCount title="القنبلة" startAt={startAt} testId="bomb-phone-count" onStep={sounds.onCountStep} />
     ) : sides.length === 2 ? (
       <ChallengeTvCount
         title="القنبلة"
@@ -1024,6 +933,8 @@ export function BombGameplayPanel({
   if (phone) {
     const ownTeamId = personOf(participantId)?.teamId;
     const ownSide = sides.find((side) => side.id === ownTeamId);
+    // A description can name what the question asks.
+    const pictureAlt = farShows ? "صورة السؤال" : item.altText;
     const role = bombPhoneRoleOf({
       isActor,
       ownTeamId,
@@ -1035,7 +946,14 @@ export function BombGameplayPanel({
       return (
         <BombPhoneBoom
           title={bombBoomTitle(loser?.name ?? teamName(moment.loserTeamId))}
-          {...(winner ? { line: bombWinnerLine(winner.name) } : {})}
+          {...(winner
+            ? {
+                line:
+                  alone && winner.id === ownTeamId
+                    ? BOMB_ALONE.won
+                    : bombWinnerLine(winner.name),
+              }
+            : {})}
           {...(moment.answer ? { answer: moment.answer } : {})}
         />
       );
@@ -1056,8 +974,37 @@ export function BombGameplayPanel({
             : {})}
           {...(role === "waiting"
             ? {
-                line: BOMB_COPY.waitLine,
+                // Said before the answer, not beside it.
+                ...(!alone
+                  ? { line: BOMB_COPY.waitLine }
+                  : beat
+                    ? {}
+                    : { line: BOMB_ALONE.waitLine(teamName(shownTeamId)) }),
                 ...(ownSide ? { stoppedSeconds: ownSide.seconds } : {}),
+              }
+            : {})}
+          {...(showsQuestion
+            ? {
+                ...(alone ? { stoppedLabel: BOMB_ALONE.stoppedAt } : {}),
+                question: {
+                  prompt: item.prompt,
+                  ...(item.type === "image" && mediaUrl
+                    ? {
+                        picture: (
+                          <BombPhonePicture
+                            key={`${item.index}:${mediaUrl}`}
+                            url={mediaUrl}
+                            alt={pictureAlt}
+                            decoded={pictureOf(mediaUrl)}
+                            grey={item.grey}
+                          />
+                        ),
+                      }
+                    : {}),
+                  ...(moment.kind === "beat" && moment.answer
+                    ? { answer: moment.answer }
+                    : {}),
+                },
               }
             : {})}
         />
@@ -1075,7 +1022,11 @@ export function BombGameplayPanel({
         voice.state !== "listening");
     const notes = (
       <>
-        {voice.listening && <AnswerListeningPill />}
+        {clipWaiting && (
+          <AnswerNote tone="info" data-testid="bomb-phone-clip-wait">
+            ننتظر الصوت على الشاشة…
+          </AnswerNote>
+        )}
         {notice && (
           <AnswerNote
             tone={rejected ? "rejected" : "info"}
@@ -1105,21 +1056,34 @@ export function BombGameplayPanel({
         )}
       </>
     );
-    const hasNotes = Boolean(notice) || micNote || voice.listening;
+    const hasNotes = clipWaiting || Boolean(notice) || micNote;
     return (
       <BombPhoneHolder
         seconds={activeSide?.seconds ?? clockSeconds}
         share={share}
         hurry={hurry}
-        {...(other ? { otherLine: bombOtherLeftLine(other.name, other.seconds) } : {})}
+        {...(other
+          ? {
+              otherLine: (alone ? BOMB_ALONE.otherLeft : bombOtherLeftLine)(
+                other.name,
+                other.seconds,
+              ),
+              ...(alone
+                ? {
+                    throwLabel: BOMB_ALONE.throwAt(other.name),
+                  }
+                : {}),
+            }
+          : {})}
         {...(item.type === "image" && mediaUrl
           ? {
               picture: (
                 <BombPhonePicture
                   key={`${item.index}:${mediaUrl}`}
                   url={mediaUrl}
-                  alt={item.altText}
+                  alt={pictureAlt}
                   decoded={pictureOf(mediaUrl)}
+                  grey={item.grey}
                 />
               ),
             }
@@ -1130,9 +1094,9 @@ export function BombGameplayPanel({
               status: (
                 <p
                   role="status"
-                  className="m-0 flex min-h-[clamp(120px,24dvh,190px)] items-center justify-center text-center font-play text-[20px] font-bold text-[color:var(--look-ink)]"
+                  className="m-0 flex min-h-[96px] items-center justify-center text-center font-play text-[20px] font-bold text-[color:var(--look-ink)]"
                 >
-                  انتهى وقتكم. نحسب النتيجة…
+                  {alone ? BOMB_ALONE.timeUp : "انتهى وقتكم. نحسب النتيجة…"}
                 </p>
               ),
             }
@@ -1161,7 +1125,7 @@ export function BombGameplayPanel({
         mic={
           voice.muted
             ? "muted"
-            : voice.listening
+            : voice.listening && !clipWaiting
               ? "listening"
               : voice.state === "processing"
                 ? "processing"
@@ -1175,6 +1139,7 @@ export function BombGameplayPanel({
         skipDisabled={
           !canSkip ||
           Boolean(beat) ||
+          clipWaiting ||
           skipLocked ||
           sending ||
           connection !== "connected"
@@ -1193,12 +1158,13 @@ export function BombGameplayPanel({
         url={mediaUrl}
         altText={item.altText}
         decoded={pictureOf(mediaUrl)}
+        grey={item.grey}
       />
     ) : item.type === "audio" && mediaUrl ? (
-      <BombItemAudio
-        key={`${item.index}:${mediaUrl}`}
-        url={mediaUrl}
-        closed={Boolean(beat)}
+      <BombClip
+        state={beat ? "ready" : clip.state}
+        playing={clip.playing && !beat}
+        onUnlock={clip.unlock}
       />
     ) : null;
   const shownScope = beat ? shownBefore?.scopeName : scopeName;
@@ -1240,6 +1206,7 @@ function bombItemOf(runtime: GameplayRuntimeSnapshot) {
       item?.image?.altText?.trim() ||
       text(state.altText).trim() ||
       prompt,
+    grey: state.pictureGrey === true,
   };
 }
 

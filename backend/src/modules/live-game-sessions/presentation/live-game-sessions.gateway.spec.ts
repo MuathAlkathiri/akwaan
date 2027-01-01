@@ -56,6 +56,7 @@ describe('LiveGameSessionsGateway', () => {
       submit: jest.fn().mockResolvedValue(gameplaySnapshot),
       cancel: jest.fn().mockResolvedValue(gameplaySnapshot),
     };
+    const observers = { notifyCommandRefused: jest.fn() };
     const gateway = new LiveGameSessionsGateway(
       { verifyAsync: jest.fn() } as never,
       { findById: jest.fn() } as never,
@@ -83,6 +84,9 @@ describe('LiveGameSessionsGateway', () => {
       gameplay as never,
       noOp as never,
       new PresenceConnectionRegistry(),
+      observers as never,
+      {} as never,
+      {} as never,
     );
     const client = {
       data: {
@@ -94,7 +98,15 @@ describe('LiveGameSessionsGateway', () => {
       leave: jest.fn(),
       emit: jest.fn(),
     };
-    return { gateway, client, getSession, markReady, beginSession, gameplay };
+    return {
+      gateway,
+      client,
+      getSession,
+      markReady,
+      beginSession,
+      gameplay,
+      observers,
+    };
   }
 
   const command = {
@@ -159,6 +171,28 @@ describe('LiveGameSessionsGateway', () => {
       code: 'SESSION_FORBIDDEN',
       message: 'Forbidden',
     });
+  });
+
+  it('reports a refused command of the room this socket is in, by code only', async () => {
+    const { gateway, client, markReady, observers } = setup();
+    markReady.execute.mockRejectedValue(
+      Object.assign(new Error('Sara is not ready'), { code: 'NOT_READY' }),
+    );
+    const ready = () =>
+      gateway.ready(client as never, {
+        sessionId: snapshot.sessionId,
+        commandId: '00000000-0000-4000-8000-000000000002',
+        expectedRevision: 1,
+      });
+
+    await ready();
+    expect(observers.notifyCommandRefused).not.toHaveBeenCalled();
+
+    client.data.subscribedParticipants.set(snapshot.sessionId, 'participant-1');
+    await ready();
+    expect(observers.notifyCommandRefused.mock.calls).toEqual([
+      [{ sessionId: snapshot.sessionId, code: 'NOT_READY' }],
+    ]);
   });
 
   describe('command acknowledgements', () => {

@@ -7,6 +7,7 @@ import { LiveSessionDomainError } from './live-session.errors';
 import { BOMB_GAMEPLAY_PLUGIN } from './bomb-gameplay.plugin';
 import { RYO_GAMEPLAY_PLUGIN } from './ryo-gameplay.plugin';
 import { TOP5_KEEP_OR_GIVE_PLUGIN } from './top5-keep-or-give.plugin';
+import { TOP5_TRAPS_PLUGIN } from './top5-traps.plugin';
 import { RAKKIBHA_PLUGIN } from './rakkibha.plugin';
 import { COMBO_GAMEPLAY_PLUGIN } from './combo-gameplay.plugin';
 import { CLOSEST_GAMEPLAY_PLUGIN } from './closest-gameplay.plugin';
@@ -20,6 +21,7 @@ import { LA_TAHRIQHA_GAMEPLAY_PLUGIN } from './la-tahriqha-gameplay.plugin';
 import { MOVING_XO_GAMEPLAY_PLUGIN } from './moving-xo-gameplay.plugin';
 import { QASSA_ATHAR_GAMEPLAY_PLUGIN } from './qassa-athar-gameplay.plugin';
 import { TRAVEL_CALL_GAMEPLAY_PLUGIN } from './travel-call-gameplay.plugin';
+import { ERASER_GAMEPLAY_PLUGIN } from './eraser-gameplay.plugin';
 
 @Injectable()
 export class GameplayModeRegistry {
@@ -45,6 +47,12 @@ export class GameplayModeRegistry {
         TOP5_KEEP_OR_GIVE_PLUGIN.version,
       ),
       TOP5_KEEP_OR_GIVE_PLUGIN,
+    ],
+    // Version 1 stays only so a challenge that was running when the rules
+    // changed can finish; nothing starts it any more.
+    [
+      this.registryKey(TOP5_TRAPS_PLUGIN.key, TOP5_TRAPS_PLUGIN.version),
+      TOP5_TRAPS_PLUGIN,
     ],
     [
       this.registryKey(RAKKIBHA_PLUGIN.key, RAKKIBHA_PLUGIN.version),
@@ -119,6 +127,13 @@ export class GameplayModeRegistry {
         TRAVEL_CALL_GAMEPLAY_PLUGIN.version,
       ),
       TRAVEL_CALL_GAMEPLAY_PLUGIN,
+    ],
+    [
+      this.registryKey(
+        ERASER_GAMEPLAY_PLUGIN.key,
+        ERASER_GAMEPLAY_PLUGIN.version,
+      ),
+      ERASER_GAMEPLAY_PLUGIN,
     ],
     [
       this.registryKey(

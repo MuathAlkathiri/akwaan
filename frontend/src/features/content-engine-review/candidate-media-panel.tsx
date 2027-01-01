@@ -11,6 +11,7 @@ import { audioClipToWav } from "./audio-clip-to-wav";
 import {
   MediaEventHistory,
   MediaPreview,
+  RevealSound,
   MediaRecordRows,
 } from "./candidate-media-viewer";
 import { OddPieceCompareViewer } from "./odd-piece-compare-viewer";
@@ -89,6 +90,16 @@ export const FAILURE_REASON_LABELS: Record<string, string> = {
     "اسم الأغنية ينغنّى في كل مقطع لقيناه. اختر الصوت من جديد واكتب ثانية البداية.",
   SONG_NO_VOCALS:
     "معاينة الأغنية في iTunes موسيقى بس بدون غناء. ارفضها أو ارفع مقطع فيه صوت المطرب.",
+  BOMB_CLIP_UNCHECKED: "ما قدرنا نسمع المقطع ونتأكد منه، فما انربط.",
+  BOMB_CLIP_NOT_RECOGNISABLE: "الأغنية ما تنعرف من 3 ثواني، فما انربطت.",
+  BOMB_CLIP_ANSWER_HEARD: "الجواب ينسمع في المقطع، فما انربط.",
+  BOMB_CLIP_LINE_NOT_FOUND: "السطر المطلوب مو موجود في مقطع الشارة.",
+  BOMB_CLIP_SOURCE_MISSING: "مقطع «من أول نغمة» الأصلي مو موجود.",
+  SONG_SOUND_SOURCE_MISSING:
+    "وحدة من الأغاني ما لها مقطع، لا عندنا ولا في iTunes. ارفض السؤال.",
+  SONG_SOUND_NOT_MADE:
+    "ما قدرنا نركّب مقاطع الأغاني مع بعض. جرّب مرة ثانية أو ارفض السؤال.",
+  SONG_SOUND_TOO_LONG: "المقطع المركّب أطول من 15 ثانية، فما انربط.",
   SONG_CLIP_SILENT:
     "المقطع المقصوص طلع صامت، فما انربط. اختر الصوت من جديد أو غيّر ثانية البداية.",
   VOCALS_NOT_LOCATED:
@@ -310,6 +321,8 @@ export function CandidateMediaPanel({
           />
         ))}
       </div>
+
+      <RevealSound draft={candidate.draft} />
 
       <div className="mt-3">
         <MediaEventHistory events={candidate.mediaEvents ?? []} />

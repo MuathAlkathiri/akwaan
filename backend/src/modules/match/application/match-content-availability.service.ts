@@ -11,10 +11,12 @@ import {
 } from '../domain/match.constants';
 import { ChallengeLauncherRegistry } from './challenge-launcher.registry';
 import { isCatalogueShortage } from '../domain/match.errors';
+import { requirementsOnScreens } from '../domain/phones-content';
 import { MatchContentExhaustedError } from './content-exposure.service';
 import { MatchContentSelector } from './match-content-selection.service';
 import { MatchWorldCatalog } from './match-world.catalog';
 import { MatchContentPool } from './match-content-pool.service';
+import { MatchSetupContentCheck } from './match-setup-content-check.service';
 import {
   replayRecordOrUndefined,
   replayShownDeck,
@@ -64,6 +66,7 @@ export class MatchContentAvailability {
     @Inject(LIVE_GAME_SESSION_REPOSITORY)
     private readonly sessions: LiveGameSessionRepository,
     @Optional() private readonly contentPool?: MatchContentPool,
+    @Optional() private readonly setupCheck?: MatchSetupContentCheck,
   ) {}
 
   /** The open positions that cannot be played, as two sets of position keys. */
@@ -142,7 +145,10 @@ export class MatchContentAvailability {
           selectedScopeIds: match.selectedScopeIds(position.occurrenceIndex),
           slotKey: position.slotKey,
           challengeTypeId: position.challengeTypeId,
-          requirements: launcher.launchRequirements,
+          requirements: requirementsOnScreens(
+            launcher.launchRequirements,
+            match.screens,
+          ),
           usedContentItemIds: match.usedContentItemIds(
             position.occurrenceIndex,
           ),
@@ -152,6 +158,15 @@ export class MatchContentAvailability {
             matchId: match.id,
           },
           now,
+          ...(match.screens === 'phones'
+            ? {
+                candidates: await this.setupCheck?.phonesQuestions(
+                  position.worldId,
+                  match.selectedScopeIds(position.occurrenceIndex),
+                  position.challengeTypeId,
+                ),
+              }
+            : {}),
         };
         try {
           await this.selector.select(draw);

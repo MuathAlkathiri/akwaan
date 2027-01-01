@@ -21,6 +21,14 @@ export const BOMB_IMAGE_KINDS = [
 export type BombImageKind = (typeof BOMB_IMAGE_KINDS)[number];
 
 import {
+  SONG_SOUND_MAX_SECONDS,
+  SONG_SOUND_RECIPES,
+  SONG_SOURCES,
+  type SongSoundIntent,
+  type SongSoundPart,
+} from './song-sound';
+import { isSoundLength } from './sound-length';
+import {
   PINNED_CLIP_MAX_SECONDS,
   PINNED_CLIP_MIN_SECONDS,
 } from './voice-mimic-clips.data';
@@ -80,11 +88,27 @@ export interface CandidateMediaIntent {
    */
   pinned?: PinnedMedia;
   /**
+   * The question is true of the pinned file alone («how many are in it?»), so
+   * the library's picture of the same subject is not taken in its place.
+   */
+  exactPicture?: boolean;
+  /**
    * Further phrases to search with, written by the engine from the catalog
    * (the species' plain English name), never by the model. Tried after the
    * authored subject.
    */
   searchPhrases?: string[];
+  /**
+   * What the web is asked for a listed subject inside a game or an anime,
+   * instead of its bare name: «Akatsuki» alone finds its members, not its
+   * cloud. With it, `mustShow` is what the look holds the picture to.
+   */
+  webPhrase?: string;
+  /**
+   * The answer is something about the subject, not its name («وش لون شعره؟»):
+   * its picture is never kept under the answer.
+   */
+  answerNotSubject?: boolean;
   /**
    * The bank entry's own names for this subject, written by the engine from
    * the entry (`familyBankLibraryNames`), never by the model. The media
@@ -98,6 +122,14 @@ export interface CandidateMediaIntent {
   libraryAliases?: string[];
   /** The family takes real photographs only (`photographOnly`). */
   photographOnly?: boolean;
+  /** The one true look of a real thing, never redrawn (`realPicture`). */
+  realPicture?: boolean;
+  /**
+   * With `realPicture`: what the catalog says this template's picture is («A
+   * real X-ray image of one household appliance»), written by the engine.
+   * The vision check holds the picture to it, not only to the subject's name.
+   */
+  pictureRule?: string;
   /**
    * رسالة من المسافر: a real photograph of a place, from our library or an
    * openly licensed source only. Never a paid web search, never a picture
@@ -165,12 +197,14 @@ export function pictureSubjectOf(
   value: unknown,
 ): MediaIntentPictureSubject | undefined {
   const record = value as
-    {
-      realm?: unknown;
-      title?: unknown;
-      titleAr?: unknown;
-      fandomWiki?: unknown;
-    } | null | undefined;
+    | {
+        realm?: unknown;
+        title?: unknown;
+        titleAr?: unknown;
+        fandomWiki?: unknown;
+      }
+    | null
+    | undefined;
   if (
     !record ||
     typeof record !== 'object' ||
@@ -307,6 +341,95 @@ export interface CandidateAudioIntent {
    * nothing and locates nothing: it cuts this window from this source.
    */
   pinnedClip?: CandidatePinnedAudioClip;
+  /**
+   * القنبلة's sound question (`bomb-clip.ts`): the approved «من أول نغمة»
+   * clip its three seconds are cut from. `avoidSungTitles` holds every
+   * accepted answer; none may be heard in the cut.
+   */
+  storedClip?: CandidateStoredClip;
+  /** A Music sound question: the songs the engine joins into its clip. */
+  songSound?: SongSoundIntent;
+}
+
+export interface CandidateStoredClip {
+  /** The stored file («/uploads/…»). */
+  url: string;
+  /** The live question it belongs to. */
+  contentItemId: string;
+  mode: 'recognise' | 'before-word';
+  /** `before-word`: the sung line, its last word written ____. */
+  line?: string;
+}
+
+function storedClipOf(raw: unknown): CandidateStoredClip | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const clip = raw as Record<string, unknown>;
+  const url = typeof clip.url === 'string' ? clip.url.trim() : '';
+  const contentItemId =
+    typeof clip.contentItemId === 'string' ? clip.contentItemId.trim() : '';
+  const line = typeof clip.line === 'string' ? clip.line.trim() : '';
+  const { mode } = clip;
+  if (
+    !url.startsWith('/uploads/') ||
+    !contentItemId ||
+    (mode !== 'recognise' && mode !== 'before-word') ||
+    (mode === 'before-word' && !line)
+  )
+    return null;
+  return { url, contentItemId, mode, ...(line ? { line } : {}) };
+}
+
+/** The songs of a sound question; null unless every one of them is whole. */
+function songSoundOf(raw: unknown): SongSoundIntent | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const { recipe, partSeconds, parts } = raw as Partial<
+    Record<keyof SongSoundIntent, unknown>
+  >;
+  const known = SONG_SOUND_RECIPES.find((one) => one === recipe);
+  if (
+    !known ||
+    typeof partSeconds !== 'number' ||
+    !(partSeconds > 0 && partSeconds <= SONG_SOUND_MAX_SECONDS) ||
+    !Array.isArray(parts) ||
+    !parts.length ||
+    parts.length > 4
+  )
+    return null;
+  const read = parts.flatMap((one: unknown): SongSoundPart[] => {
+    const part = (one ?? {}) as Partial<Record<keyof SongSoundPart, unknown>>;
+    const text = (value: unknown) =>
+      typeof value === 'string' ? value.trim() : '';
+    const trackId =
+      typeof part.trackId === 'number' &&
+      Number.isInteger(part.trackId) &&
+      part.trackId > 0
+        ? part.trackId
+        : null;
+    const clipUrl = /^\/uploads\/[^?#]+$/.test(text(part.clipUrl))
+      ? text(part.clipUrl)
+      : undefined;
+    const source = SONG_SOURCES.find((name) => name === part.source);
+    if (!text(part.id) || !text(part.title) || !source) return [];
+    if (trackId === null && !clipUrl) return [];
+    return [
+      {
+        id: text(part.id),
+        title: text(part.title),
+        singer: text(part.singer),
+        source,
+        trackId,
+        ...(clipUrl
+          ? { clipUrl, contentItemId: text(part.contentItemId) }
+          : {}),
+        ...(typeof part.startSeconds === 'number' && part.startSeconds > 0
+          ? { startSeconds: part.startSeconds }
+          : {}),
+      },
+    ];
+  });
+  return read.length === parts.length
+    ? { recipe: known, partSeconds, parts: read }
+    : null;
 }
 
 /** A pinned clip's source and window, as the intent carries it. */
@@ -320,6 +443,8 @@ export interface CandidatePinnedAudioClip {
   licenceNote?: string;
   startSeconds: number;
   durationSeconds: number;
+  /** Its length is the answer (`sound-length.ts`): no other sound will do. */
+  exactLength?: true;
 }
 
 function pinnedClipOf(raw: unknown): CandidatePinnedAudioClip | null {
@@ -350,7 +475,13 @@ function pinnedClipOf(raw: unknown): CandidatePinnedAudioClip | null {
     typeof clip.licenceNote === 'string' && clip.licenceNote.trim()
       ? clip.licenceNote.trim()
       : undefined;
-  const { startSeconds, durationSeconds } = clip;
+  const { startSeconds } = clip;
+  // Written before 2026-12-31's change: the whole length stood beside a short
+  // opening. The question plays the whole now.
+  const wholeSeconds = clip.revealSeconds ?? clip.durationSeconds;
+  const exactLength =
+    clip.exactLength === true || clip.revealSeconds !== undefined;
+  const durationSeconds = exactLength ? wholeSeconds : clip.durationSeconds;
   if (
     !key ||
     (!youtubeVideoId && !itunesTrackId && !directAudioUrl) ||
@@ -359,8 +490,10 @@ function pinnedClipOf(raw: unknown): CandidatePinnedAudioClip | null {
     startSeconds < 0 ||
     typeof durationSeconds !== 'number' ||
     !Number.isFinite(durationSeconds) ||
-    durationSeconds < PINNED_CLIP_MIN_SECONDS ||
-    durationSeconds > PINNED_CLIP_MAX_SECONDS
+    (exactLength
+      ? !isSoundLength(durationSeconds)
+      : durationSeconds < PINNED_CLIP_MIN_SECONDS ||
+        durationSeconds > PINNED_CLIP_MAX_SECONDS)
   )
     return null;
   return {
@@ -372,6 +505,7 @@ function pinnedClipOf(raw: unknown): CandidatePinnedAudioClip | null {
     ...(licenceNote ? { licenceNote } : {}),
     startSeconds,
     durationSeconds,
+    ...(exactLength ? { exactLength } : {}),
   };
 }
 
@@ -430,6 +564,8 @@ export function audioIntentOf(
   if (!subject || !cue || !sourceContext) return null;
   const songTrack = songTrackOf(intent.songTrack);
   const pinnedClip = pinnedClipOf(intent.pinnedClip);
+  const storedClip = storedClipOf(intent.storedClip);
+  const songSound = songSoundOf(intent.songSound);
   return {
     slotKey,
     subject,
@@ -459,6 +595,8 @@ export function audioIntentOf(
       ? { gameTitle: intent.gameTitle.trim() }
       : {}),
     ...(pinnedClip ? { pinnedClip } : {}),
+    ...(storedClip ? { storedClip } : {}),
+    ...(songSound ? { songSound } : {}),
     ...(Array.isArray(intent.avoidSungTitles) &&
     intent.avoidSungTitles.some(
       (title) => typeof title === 'string' && title.trim(),
@@ -540,6 +678,7 @@ export function mediaIntentOf(
     ...(pinnedMediaOf(intent.pinned)
       ? { pinned: pinnedMediaOf(intent.pinned) }
       : {}),
+    ...(intent.exactPicture === true ? { exactPicture: true } : {}),
     ...(Array.isArray(intent.searchPhrases) &&
     intent.searchPhrases.some(
       (phrase) => typeof phrase === 'string' && phrase.trim(),
@@ -551,6 +690,10 @@ export function mediaIntentOf(
             .filter(Boolean),
         }
       : {}),
+    ...(typeof intent.webPhrase === 'string' && intent.webPhrase.trim()
+      ? { webPhrase: intent.webPhrase.trim().slice(0, 200) }
+      : {}),
+    ...(intent.answerNotSubject === true ? { answerNotSubject: true } : {}),
     ...(namesOf(intent.libraryNames)
       ? { libraryNames: namesOf(intent.libraryNames) }
       : {}),
@@ -558,6 +701,12 @@ export function mediaIntentOf(
       ? { libraryAliases: namesOf(intent.libraryAliases) }
       : {}),
     ...(intent.photographOnly === true ? { photographOnly: true } : {}),
+    ...(intent.realPicture === true ? { realPicture: true } : {}),
+    ...(intent.realPicture === true &&
+    typeof intent.pictureRule === 'string' &&
+    intent.pictureRule.trim()
+      ? { pictureRule: intent.pictureRule.trim().slice(0, 500) }
+      : {}),
     ...(intent.placePhoto === true ? { placePhoto: true } : {}),
     ...(intent.placePhoto === true && typeof intent.placeArticle === 'string'
       ? { placeArticle: intent.placeArticle }

@@ -5,6 +5,7 @@ import { MongooseModule } from '@nestjs/mongoose';
 import { ContentItemService } from '../world-content/application/content-item.service';
 import { ContentItemCompatibilityPolicy } from '../world-content/domain/content-item-compatibility.policy';
 import { ChallengeTypeRepository } from '../world-content/persistence/challenge-type.repository';
+import { BombClipQuestionService } from './application/bomb-clip-question.service';
 import { ContentItemRepository } from '../world-content/persistence/content-item.repository';
 import { ScopeRepository } from '../world-content/persistence/scope.repository';
 import { WorldChallengeConfigurationRepository } from '../world-content/persistence/world-challenge-configuration.repository';
@@ -108,7 +109,29 @@ import {
   EngineTasteNoteSchema,
 } from './schemas/engine-taste-note.schema';
 import { SongLibraryFeed } from './application/song-library-feed.service';
+import { FactExtractorService } from './application/fact-extractor.service';
+import { FactFeed } from './application/fact-feed.service';
+import { FactHarvestService } from './application/fact-harvest.service';
+import { FactTopupSweeper } from './application/fact-topup.sweeper';
+import { SafePageReader } from './infrastructure/safe-page.reader';
+import { ContentEngineFactsController } from './presentation/content-engine-facts.controller';
+import {
+  EngineFactDocument,
+  EngineFactSchema,
+} from './schemas/engine-fact.schema';
+import {
+  EngineFactRunDocument,
+  EngineFactRunSchema,
+} from './schemas/engine-fact-run.schema';
 import { ContentEngineTasteController } from './presentation/content-engine-taste.controller';
+import { SongFinderService } from './application/song-finder.service';
+import { SongSourceReader } from './infrastructure/song-source.reader';
+import {
+  EngineSongSingerDocument,
+  EngineSongSingerSchema,
+  EngineSongSourceAnswerDocument,
+  EngineSongSourceAnswerSchema,
+} from './schemas/engine-song-source.schema';
 import { ContentEngineSongLibraryController } from './presentation/content-engine-song-library.controller';
 import {
   EngineSongLibraryDocument,
@@ -217,6 +240,12 @@ import {
   EngineInventoryFence,
   EngineInventoryFenceSchema,
 } from './schemas/engine-inventory-fence.schema';
+import { SongSoundClipService } from './application/song-sound-clip.service';
+import { SongSoundQuestionService } from './application/song-sound-question.service';
+import {
+  EngineSongCutDocument,
+  EngineSongCutSchema,
+} from './schemas/engine-song-cut.schema';
 
 /**
  * Akwaan Content Engine — Phase 1 implementation (roadmap §30).
@@ -260,6 +289,15 @@ import {
         name: EngineSongLibraryDocument.name,
         schema: EngineSongLibrarySchema,
       },
+      { name: EngineSongSingerDocument.name, schema: EngineSongSingerSchema },
+      {
+        name: EngineSongSourceAnswerDocument.name,
+        schema: EngineSongSourceAnswerSchema,
+      },
+      { name: EngineSongCutDocument.name, schema: EngineSongCutSchema },
+      // What the engine found itself, and the jobs that found it.
+      { name: EngineFactDocument.name, schema: EngineFactSchema },
+      { name: EngineFactRunDocument.name, schema: EngineFactRunSchema },
       { name: EngineTasteNoteDocument.name, schema: EngineTasteNoteSchema },
       {
         name: EngineDifferenceSceneDocument.name,
@@ -304,6 +342,7 @@ import {
     ContentEngineAutopilotController,
     ContentEngineMediaLibraryController,
     ContentEngineSongLibraryController,
+    ContentEngineFactsController,
     ContentEngineTasteController,
     YoutubeProbeController,
     ContentEngineAnswerAliasController,
@@ -606,6 +645,7 @@ import {
           ? new FirstNoteSongCatalogService(store, {
               pinnedSongs: () => library.firstNotePins(),
               decidedSongs: () => library.decided(),
+              isRefused: (song) => library.isRefused(song),
             })
           : null,
     },
@@ -620,6 +660,9 @@ import {
           ? new SongLengthQuestionService(catalogs, store ?? undefined)
           : null,
     },
+    BombClipQuestionService,
+    SongSoundQuestionService,
+    SongSoundClipService,
     MediaDiscoveryService,
     MediaVisualCheckService,
     MediaAudioCheckService,
@@ -628,6 +671,13 @@ import {
     MediaLibraryService,
     SongLibraryService,
     SongLibraryFeed,
+    SongSourceReader,
+    SongFinderService,
+    FactFeed,
+    FactExtractorService,
+    FactHarvestService,
+    FactTopupSweeper,
+    SafePageReader,
     OwnerTasteService,
     CandidateMediaEnrichmentService,
     GEMINI_IMAGE_TEXT_CLEANER_PROVIDER,

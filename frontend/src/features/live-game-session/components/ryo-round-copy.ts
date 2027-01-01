@@ -5,7 +5,11 @@
  * player ends in the name or calls it («يا فهد»); no singular verb ever follows
  * one, because the Match does not know who is a man and who is a woman.
  */
-import type { RyoDecision } from "../match/ryo-decision.presentation";
+import {
+  ryoDecisionRevealLabel,
+  type RyoDecision,
+} from "../match/ryo-decision.presentation";
+import { forName } from "./bomb-view-model";
 
 export type RyoSecret = "know" | "guess";
 
@@ -15,8 +19,16 @@ export const RYO_SECRETS: ReadonlyArray<{
   /** Under «مثّل على …!», once the answer is sent. */
   act: string;
 }> = [
-  { secret: "know", label: "أعرفها", act: "تعرفها، بس لا تبيّن" },
-  { secret: "guess", label: "بهبد", act: "هبدة، بس لا تبيّن" },
+  {
+    secret: "know",
+    label: "أعرفها",
+    act: "تعرفها، بس لا تبيّن",
+  },
+  {
+    secret: "guess",
+    label: "بهبد",
+    act: "هبدة، بس لا تبيّن",
+  },
 ];
 
 export const isRyoRead = (value: unknown): value is RyoDecision =>
@@ -71,6 +83,19 @@ export function ryoRoundOutcome(
         : null,
     secret: isRyoSecret(payload.secret) ? payload.secret : null,
   };
+}
+
+/** What each clip was, sent with the result alone; none for most questions. */
+export function ryoRevealNotes(json: unknown): string[] {
+  if (typeof json !== "string") return [];
+  try {
+    const notes: unknown = JSON.parse(json);
+    return Array.isArray(notes)
+      ? notes.filter((note): note is string => typeof note === "string")
+      : [];
+  } catch {
+    return [];
+  }
 }
 
 /** The read matched the answer. Nobody was read when nobody answered. */
@@ -204,6 +229,60 @@ export function ryoAfter(input: {
     readerPaid !== answererPaid &&
       took(readerPaid ? teams.reader : teams.answerer),
   );
+}
+
+/**
+ * The same phone when there is no TV and a side is one player: the line the
+ * room laughs at, whose point it is, and the facts the screen would have shown.
+ */
+export function ryoAfterAlone(input: {
+  mine: keyof RyoSides<unknown>;
+  outcome: RyoRoundOutcome;
+  selectedAnswer: string | undefined;
+  correctAnswer: string;
+  deltas: RyoSides<number>;
+  names: RyoSides<string>;
+}): {
+  title: string;
+  line?: string;
+  rows: Array<{ label: string; value: string; right?: boolean }>;
+} {
+  const { mine, outcome, selectedAnswer, correctAnswer, deltas, names } = input;
+  const other = mine === "reader" ? "answerer" : "reader";
+  const line =
+    deltas[mine] > 0
+      ? "النقطة لك"
+      : deltas[other] > 0
+        ? `النقطة ${forName(names[other])}`
+        : undefined;
+  const answering = mine === "answerer";
+  return {
+    title: ryoEnding(outcome, names.reader),
+    ...(line ? { line } : {}),
+    rows: [
+      { label: "الجواب الصح", value: correctAnswer, right: true },
+      {
+        label: answering ? "جوابك" : `جواب ${names.answerer}`,
+        value: selectedAnswer ?? "بدون جواب",
+      },
+      ...(outcome.answered
+        ? [
+            {
+              label: answering ? "سرك" : `سر ${names.answerer}`,
+              value: ryoSecretStamp(outcome.secret),
+            },
+          ]
+        : []),
+      ...(outcome.read
+        ? [
+            {
+              label: answering ? `توقّع ${names.reader}` : "توقّعك",
+              value: ryoDecisionRevealLabel(outcome.read),
+            },
+          ]
+        : []),
+    ],
+  };
 }
 
 /**

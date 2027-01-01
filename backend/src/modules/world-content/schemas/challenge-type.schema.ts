@@ -17,6 +17,7 @@ import {
   MechanicTutorialDefinition,
   SLUG_PATTERN,
 } from './world-content-shared.schema';
+import { announceChanges } from '../persistence/content-changes';
 
 /**
  * A reusable mechanic definition (roadmap 7). Deliberately global: a Challenge
@@ -84,3 +85,4 @@ export class ChallengeType extends Document {
 }
 
 export const ChallengeTypeSchema = SchemaFactory.createForClass(ChallengeType);
+announceChanges(ChallengeTypeSchema);

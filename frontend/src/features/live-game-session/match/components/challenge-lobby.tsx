@@ -73,6 +73,7 @@ export function ChallengeLobby({
 }) {
   const live = useContext(LiveSessionContext);
   const [openTeamId, setOpenTeamId] = useState<string | null>(null);
+  const watchOnly = live?.watchOnly === true;
   const ready = preflight.readyToLaunch;
 
   const startingTeamId =
@@ -134,7 +135,7 @@ export function ChallengeLobby({
               ) : (
                 <span />
               )}
-              {side === 0 && (
+              {side === 0 && !watchOnly && (
                 <button
                   type="button"
                   disabled={busy}
@@ -233,28 +234,30 @@ export function ChallengeLobby({
                     {waitingText}
                   </span>
                 </button>
-                <button
-                  type="button"
-                  aria-hidden={!ready || undefined}
-                  aria-busy={launching}
-                  tabIndex={ready ? undefined : -1}
-                  disabled={!ready || busy}
-                  onClick={onLaunch}
-                  data-testid="preflight-start"
-                  className={cn(
-                    "inline-flex h-[72px] w-full items-center justify-center gap-3 whitespace-nowrap rounded-full bg-[var(--look-gold)] px-6 text-[31px] font-normal leading-none text-[color:var(--look-ink)] [font-family:var(--look-title-font)] [grid-area:1/1] max-[1199px]:px-3 max-[1199px]:text-[25px]",
-                    "transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white",
-                    !ready && "invisible",
-                    busy && "opacity-80",
-                  )}
-                >
-                  <Play
-                    className="size-6 fill-[var(--look-ink)]"
-                    strokeWidth={2}
-                    aria-hidden
-                  />
-                  {launching ? "نبدأ الحين…" : "ابدأ التحدي"}
-                </button>
+                {!watchOnly && (
+                  <button
+                    type="button"
+                    aria-hidden={!ready || undefined}
+                    aria-busy={launching}
+                    tabIndex={ready ? undefined : -1}
+                    disabled={!ready || busy}
+                    onClick={onLaunch}
+                    data-testid="preflight-start"
+                    className={cn(
+                      "inline-flex h-[72px] w-full items-center justify-center gap-3 whitespace-nowrap rounded-full bg-[var(--look-gold)] px-6 text-[31px] font-normal leading-none text-[color:var(--look-ink)] [font-family:var(--look-title-font)] [grid-area:1/1] max-[1199px]:px-3 max-[1199px]:text-[25px]",
+                      "transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white",
+                      !ready && "invisible",
+                      busy && "opacity-80",
+                    )}
+                  >
+                    <Play
+                      className="size-6 fill-[var(--look-ink)]"
+                      strokeWidth={2}
+                      aria-hidden
+                    />
+                    {launching ? "نبدأ الحين…" : "ابدأ التحدي"}
+                  </button>
+                )}
               </div>
             </div>
           </section>
@@ -460,22 +463,24 @@ function LobbyTeam({
       </span>
       {/* Its place is kept while the team is empty, so nothing moves. */}
       <div className="flex h-[42px] w-full justify-center">
-        {players.length > 0 && (
-          <CaptainPicker
-            teamId={team.teamId}
-            teamName={team.teamName}
-            players={players}
-            captainId={players.find((player) => player.isCaptain)?.id}
-            disabled={pending}
-            {...(mayChoose
-              ? {
-                  onChoose: (id: string | null) => void choose(team.teamId, id),
-                }
-              : {})}
-            className="w-full justify-center"
-            listClassName="end-auto start-0 w-full"
-          />
-        )}
+        {players.length > 0 &&
+          (mayChoose || players.some((player) => player.isCaptain)) && (
+            <CaptainPicker
+              teamId={team.teamId}
+              teamName={team.teamName}
+              players={players}
+              captainId={players.find((player) => player.isCaptain)?.id}
+              disabled={pending}
+              {...(mayChoose
+                ? {
+                    onChoose: (id: string | null) =>
+                      void choose(team.teamId, id),
+                  }
+                : {})}
+              className="w-full justify-center"
+              listClassName="end-auto start-0 w-full"
+            />
+          )}
       </div>
       <button
         type="button"

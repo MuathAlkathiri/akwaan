@@ -13,12 +13,14 @@ import {
   AdminSelect,
 } from "@/components/admin";
 
+import { NewSingers } from "./new-singers";
 import { decideSong, getSongs, songLibraryKey, type LibrarySong, type SongStatus } from "./api";
 
 const OPENING_GIVES_TITLE = "opening-gives-title";
 
 const VIEWS: Array<[SongStatus, string]> = [
   ["proposed", "تنتظرك"],
+  ["sourced", "لقاها المحرك"],
   ["approved", "حلوة"],
   ["rejected", "لا"],
 ];
@@ -84,12 +86,22 @@ export function SongLibraryScreen() {
       status,
       ...(openingGivesTitle === undefined ? {} : { openingGivesTitle }),
     });
-    setLast(status === "proposed" ? null : { song, saved });
+    setLast(status === "proposed" || song.status !== "proposed" ? null : { song, saved });
     saved.catch(() => {
       show(song.id);
       setLast((current) => (current?.song.id === song.id ? null : current));
       toast.error(`ما انحفظ قرارك في «${titleOf(song)}». جرّب مرة ثانية.`);
     });
+  };
+
+  /** Known only as a trend: no Music question plays it. */
+  const markTrend = async (song: LibrarySong) => {
+    try {
+      await decideSong(song.id, { status: song.status, trendOnly: !song.trendOnly });
+      await page.refetch();
+    } catch {
+      toast.error(`ما انحفظ قرارك في «${titleOf(song)}». جرّب مرة ثانية.`);
+    }
   };
 
   const undo = async () => {
@@ -123,6 +135,7 @@ export function SongLibraryScreen() {
         subtitle="اسمع الأغنية واختر مرة وحدة."
         className="mb-4"
       />
+      <NewSingers />
       <div className="mb-3 grid grid-cols-2 gap-2">
         <AdminSelect
           aria-label="النطاق"
@@ -187,9 +200,31 @@ export function SongLibraryScreen() {
             <li key={song.id}>
               <AdminCard className="flex flex-wrap items-center justify-between gap-3 py-3">
                 <SongFacts song={song} place={scopeName(song.scopeKey)} />
-                <AdminButton size="sm" onClick={() => decide(song, "proposed")}>
-                  رجّعها للانتظار
-                </AdminButton>
+                <div className="flex flex-wrap gap-2">
+                  {view === "sourced" ? (
+                    <>
+                      <AdminButton size="sm" onClick={() => decide(song, "approved")}>
+                        حلوة
+                      </AdminButton>
+                      <AdminButton size="sm" onClick={() => decide(song, "rejected")}>
+                        لا
+                      </AdminButton>
+                    </>
+                  ) : (
+                    <AdminButton size="sm" onClick={() => decide(song, "proposed")}>
+                      رجّعها للانتظار
+                    </AdminButton>
+                  )}
+                  {view !== "rejected" && (
+                    <AdminButton
+                      size="sm"
+                      aria-pressed={Boolean(song.trendOnly)}
+                      onClick={() => void markTrend(song)}
+                    >
+                      {song.trendOnly ? "ترند بس ✓" : "ترند بس"}
+                    </AdminButton>
+                  )}
+                </div>
               </AdminCard>
             </li>
           ))}
@@ -200,6 +235,19 @@ export function SongLibraryScreen() {
 }
 
 const titleOf = (song: LibrarySong) => song.titleAr ?? song.titleStore;
+
+function fameText(fame: LibrarySong["fame"]): string {
+  switch (fame.source) {
+    case "saudi-chart":
+      return `${fame.days} يوم في القائمة السعودية`;
+    case "store-rank":
+      return `رقم ${fame.rank} بين أغاني الفنان في المتجر`;
+    case "youtube-views":
+      return `${Math.round(fame.views / 1_000_000)} مليون مشاهدة في يوتيوب`;
+    default:
+      return "من قائمتك";
+  }
+}
 
 function SongFacts({ song, place }: { song: LibrarySong; place: string }) {
   const missing = [
@@ -216,7 +264,7 @@ function SongFacts({ song, place }: { song: LibrarySong; place: string }) {
           song.singerAr,
           song.year,
           place,
-          song.fame.source === "saudi-chart" ? `${song.fame.days} يوم في القائمة السعودية` : "من قائمتك",
+          fameText(song.fame),
         ]
           .filter(Boolean)
           .join("، ")}

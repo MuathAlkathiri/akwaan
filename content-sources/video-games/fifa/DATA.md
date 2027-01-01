@@ -6,6 +6,7 @@
 | `launch-ratings.json` | before-the-fame «قبل لا يصير نجم» (مين أقرب) | a star's base rating in an old edition, the day the game was released | every row with `"bank": true` is a `bank` entry in `KNOWLEDGE.md` (`domain/family-bank.ts`): its prompt, its rating, and the family's one slider (50–95, step 1) |
 | `toty-lineups.json` | not-in-toty «مين مو من TOTY؟» (اقرأ خصمك) | the men's Team of the Year XI of FIFA 12 to FC 26, its 12th man, and the question rows | every question with `"bank": true` is a `bank` entry: three of one line and one player who was not in the XI |
 | `cover-stars.json` | cover-star «نجم الغلاف» (المرحلة) | who was on which cover | every row with `"bank": true` is a `bank` entry |
+| `old-cards.json` | card-rating (مين الأقرب), card-edition (اقرأ خصمك), card-edition-quick (القنبلة) | the ordinary launch cards of 39 famous players, FIFA 15 to FIFA 22 | `ai/scripts/build_fifa_old_cards.py` writes every row with a `family` into the catalog |
 
 The three families were approved by the owner on 2026-12-19 (F1, F2 and F4 in `docs/content/scopes/video-games/OWNER_IDEAS_COD_FIFA_2026-12-19.md`). All pages were read on 2026-12-19. In every quote « | » separates the page's own fields and «…» marks text left out. Difficulty, reasons and the Arabic spelling of names are judgements, not sourced facts.
 
@@ -48,3 +49,29 @@ The banks were judged with the `akwaan-content-critic` skill, by the same sessio
   - FIFA 19 after February 2019 (Neymar, De Bruyne, Dybala): Three stars on a replacement cover; the FIFA 19 question says «أول ما نزلت» instead.
   - FIFA 10, FIFA 11 and FIFA 12: Several stars and a different cover per country (owner's rule).
   - FIFA 21, 22 and 23 standard covers (Mbappé), FC 25 standard (Bellingham): Two sources agree, but these repeat an answer the bank already has in a better question.
+
+## old-cards.json
+
+Asked for by the owner on 2026-12-31: show an old card and ask its edition, or take the rating off and ask for it. No prices. The three families are **open** (his yes, 2027-01-01). All 221 pictures are drawn and stored (his yes, 2027-01-01).
+
+- **271 cards verified, 30 withheld.** 114 in card-rating, 75 in card-edition, 32 in card-edition-quick, 50 spare.
+- **FIFA 18 and FIFA 19 are only asked for their rating.** Their card art has «FUT 18» and «FUT 19» printed on it, which answers the edition question.
+- **القنبلة uses FIFA 15, 16, 17 and 22 only.** FIFA 20 and FIFA 21 look nearly the same.
+- **Two sources per card**, the same two as `launch-ratings.json`: FUT.GG's «FIFA History» (lowest Rare or Common card) and SoFIFA's launch roster. Read on 2026-12-31. The six small numbers, the position and the colours are FUT.GG's alone; no question asks for them.
+- **Withheld** (each with its reason in the file):
+  - 6: the two sources give another rating (5), or FUT.GG has no ordinary card (1).
+  - 18: FUT.GG shows a re-issued card (another version number), so its shirt or numbers may be a later update's.
+  - 6: the club on the card is not the club in the launch roster.
+- **One card, one question**, across these families and `before-the-fame`: a card shown whole gives its rating away.
+- **Not covered:** FIFA 14 and older, and FIFA 23 and newer, are on FUT.GG alone. They need a second source for the launch rating.
+- **To add players:** add them to `players`, then run the script with `--fetch` and again without. Cards already in a family stay in it.
+
+### The pictures
+
+FUT.GG draws each old card from separate layers, whose addresses are in each row: a blank frame, the face, the flag and the badge. The rating is text on top. `npm run build:fifa-old-cards` (in `backend`) draws the card the same way, and draws it without the rating for card-rating: the number is never written, so nothing is covered up.
+
+- **How many:** 463 layer files for the 221 cards in use (9 frames, 221 faces, 128 flags, 105 badges), about 3 MB in all. The 12 sample cards took 44 files, 648 KB on disk.
+- **Size on screen:** the frame address is 300 or 400 pixels wide and the face 300, so a card may look soft on a TV.
+- **Rights:** EA's game art, licence unknown.
+- **Arrangement:** checked with the real layers of 12 cards, one or two of each edition. Not laid beside FUT.GG's own drawing. The bundled Archivo font stands in for EA's.
+- `--download-pictures` for a card not yet stored needs the owner's yes. The files stay in `ai/workbench/artifacts/` and are never committed. A stored picture's address then goes in the row's `pictures`, and the script writes it into the question. A card asked for its rating has only `ratingErased`: its full card is stored nowhere.

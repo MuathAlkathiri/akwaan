@@ -157,6 +157,8 @@ import {
     WorldChallengeConfigurationRepository,
     // The Match builds each World occurrence's content pool from Scopes.
     ScopeRepository,
+    // A mini match opens only for some Worlds, named by slug.
+    WorldRepository,
     // The admin activity log shows permanent deletions alongside other writes.
     AdminDeletionLogReader,
     // «خمّن المخفي» plays its whole published animal list (D-138).

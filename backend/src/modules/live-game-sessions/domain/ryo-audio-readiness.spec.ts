@@ -20,8 +20,11 @@ import type { GameplayModeState } from './gameplay-mode.plugin';
  *  - `projectPrompt` must stop handing every phone a URL that no phone plays.
  */
 describe('RYO audio readiness projections', () => {
-  const AUDIO = { type: 'audio', url: 'https://cdn/clip.mp3' };
-  const IMAGE = { type: 'image', url: 'https://cdn/photo.png' };
+  // The ContentItem's own shape: the launcher stores `item.media` as it is, and
+  // the flattened one these specs once used let real audio go unrecognised.
+  const AUDIO_URL = 'https://cdn/clip.mp3';
+  const AUDIO = { type: 'audio', assets: [{ url: AUDIO_URL }] };
+  const IMAGE = { type: 'image', assets: [{ url: 'https://cdn/photo.png' }] };
 
   const teamActionJson = JSON.stringify({
     rotations: [
@@ -64,9 +67,14 @@ describe('RYO audio readiness projections', () => {
     });
 
     it('is false for audio with no URL, so a barrier never waits on nothing', () => {
-      expect(ryoItemHasAudio(runtimeState([{ type: 'audio' }]), 0)).toBe(false);
       expect(
-        ryoItemHasAudio(runtimeState([{ type: 'audio', url: '' }]), 0),
+        ryoItemHasAudio(runtimeState([{ type: 'audio', assets: [] }]), 0),
+      ).toBe(false);
+      expect(
+        ryoItemHasAudio(
+          runtimeState([{ type: 'audio', assets: [{ url: ' ' }] }]),
+          0,
+        ),
       ).toBe(false);
     });
 
@@ -82,7 +90,7 @@ describe('RYO audio readiness projections', () => {
 
   describe('ryoItemAudioUrl', () => {
     it('returns the clip the shared screen must buffer', () => {
-      expect(ryoItemAudioUrl(runtimeState([AUDIO]), 0)).toBe(AUDIO.url);
+      expect(ryoItemAudioUrl(runtimeState([AUDIO]), 0)).toBe(AUDIO_URL);
     });
 
     it('returns nothing for an image item, so no barrier preloads a picture', () => {
@@ -116,6 +124,9 @@ describe('RYO audio readiness projections', () => {
   });
 
   describe('projectPrompt media redaction', () => {
+    // A prompt's media is already narrowed; only the stored items are raw.
+    const SAFE_AUDIO = { type: 'audio', url: AUDIO_URL };
+    const SAFE_IMAGE = { type: 'image', url: 'https://cdn/photo.png' };
     const interaction = RYO_GAMEPLAY_PLUGIN.interaction!;
     const prompt = (media: unknown) =>
       ({
@@ -148,7 +159,12 @@ describe('RYO audio readiness projections', () => {
 
     const projectedMedia = (
       media: unknown,
-      actor: { controller: boolean; participantId?: string; teamId?: string },
+      actor: {
+        controller: boolean;
+        screen?: boolean;
+        participantId?: string;
+        teamId?: string;
+      },
     ) => {
       const result = interaction.projectPrompt!(
         prompt(media),
@@ -163,11 +179,19 @@ describe('RYO audio readiness projections', () => {
     };
 
     it('gives the shared screen the audio URL — it is the surface that plays it', () => {
-      expect(projectedMedia(AUDIO, { controller: true })).toEqual(AUDIO);
+      expect(projectedMedia(SAFE_AUDIO, { controller: true })).toEqual(
+        SAFE_AUDIO,
+      );
+    });
+
+    it('gives it to a copy of the TV, which plays it too', () => {
+      expect(
+        projectedMedia(SAFE_AUDIO, { controller: false, screen: true }),
+      ).toEqual(SAFE_AUDIO);
     });
 
     it('withholds the audio URL from a player on the answering team', () => {
-      const media = projectedMedia(AUDIO, {
+      const media = projectedMedia(SAFE_AUDIO, {
         controller: false,
         participantId: 'p',
         teamId: 'a',
@@ -181,7 +205,7 @@ describe('RYO audio readiness projections', () => {
 
     it('withholds the audio URL from a player on the opposing team', () => {
       expect(
-        projectedMedia(AUDIO, {
+        projectedMedia(SAFE_AUDIO, {
           controller: false,
           participantId: 'q',
           teamId: 'b',
@@ -190,13 +214,16 @@ describe('RYO audio readiness projections', () => {
     });
 
     it('still tells a phone that audio EXISTS, so it can offer «إعادة المقطع»', () => {
-      const media = projectedMedia(AUDIO, { controller: false, teamId: 'a' });
+      const media = projectedMedia(SAFE_AUDIO, {
+        controller: false,
+        teamId: 'a',
+      });
       expect(media?.type).toBe('audio');
     });
 
     it('withholds the audio caption too — nothing renders it, and it names the song', () => {
       const media = projectedMedia(
-        { ...AUDIO, altText: 'أم كلثوم — أنت عمري' },
+        { ...SAFE_AUDIO, altText: 'أم كلثوم — أنت عمري' },
         { controller: false, teamId: 'a' },
       );
       expect(media).toEqual({ type: 'audio' });
@@ -204,7 +231,7 @@ describe('RYO audio readiness projections', () => {
     });
 
     it('keeps the audio caption for the shared screen', () => {
-      const withCaption = { ...AUDIO, altText: 'مقطع' };
+      const withCaption = { ...SAFE_AUDIO, altText: 'مقطع' };
       expect(projectedMedia(withCaption, { controller: true })).toEqual(
         withCaption,
       );
@@ -213,9 +240,9 @@ describe('RYO audio readiness projections', () => {
     it('leaves image media untouched — only audio is withheld', () => {
       // A picture question is useless on a phone without its URL, and the phone
       // is not the surface the audio redaction protects.
-      expect(projectedMedia(IMAGE, { controller: false, teamId: 'a' })).toEqual(
-        IMAGE,
-      );
+      expect(
+        projectedMedia(SAFE_IMAGE, { controller: false, teamId: 'a' }),
+      ).toEqual(SAFE_IMAGE);
     });
 
     it('leaves a text-only item alone', () => {
@@ -226,7 +253,7 @@ describe('RYO audio readiness projections', () => {
 
     it('keeps the rest of the item intact when it redacts', () => {
       const result = interaction.projectPrompt!(
-        prompt(AUDIO),
+        prompt(SAFE_AUDIO),
         { controller: false, teamId: 'a' } as never,
         runtimeState([AUDIO, AUDIO, AUDIO]),
       ) as { itemJson: string };
@@ -239,7 +266,7 @@ describe('RYO audio readiness projections', () => {
     it('still assigns an actor role and the live assignments', () => {
       // The redaction must not have replaced the projection it wraps.
       const result = interaction.projectPrompt!(
-        prompt(AUDIO),
+        prompt(SAFE_AUDIO),
         { controller: false, teamId: 'a', participantId: 'p' } as never,
         runtimeState([AUDIO, AUDIO, AUDIO]),
       ) as Record<string, unknown>;

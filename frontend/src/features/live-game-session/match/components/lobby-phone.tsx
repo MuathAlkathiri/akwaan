@@ -8,12 +8,14 @@ import { cn, getApiErrorMessage } from "@/lib/utils";
 import { useLiveSession } from "../../hooks/live-session-context";
 import { InviteCodeContext } from "../../components/invite-friends";
 import { MicAsk } from "../../components/mic-ask";
+import { usePhonesOnly } from "../../hooks/use-phones-only";
 import { useMicPermission } from "../../mic-permission";
 import { playersInRoom } from "../../participants";
 import look from "@/components/look/look.module.css";
 import { LookCharacter, type LookPose } from "@/components/look/look-character";
 import { LookStage } from "@/components/look/look-stage";
 import { LookTitle } from "@/components/look/look-title";
+import { personPhrase } from "../person-phrases";
 import { CaptainBadge, CaptainCrown } from "./captain-crown";
 import { PhoneFrameBody, PhoneFrameHeader } from "./stage/phone-frame";
 import sideways from "./phone-sideways.module.css";
@@ -85,6 +87,7 @@ export function JoinWait({ participantId }: { participantId?: string }) {
   const { chooseOwnTeam } = useLiveSession();
   const joinCode = useContext(InviteCodeContext);
   const [switching, setSwitching] = useState(false);
+  const phonesOnly = usePhonesOnly(participantId);
   const mic = useMicPermission();
   if (!seat) return null;
   const { snapshot, me, team, other, slot } = seat;
@@ -179,7 +182,11 @@ export function JoinWait({ participantId }: { participantId?: string }) {
                 : "mb-[min(4.361cqh,34px)]",
             )}
           >
-            ننتظر الباقين، والمباراة تبدأ من الشاشة
+            {phonesOnly?.host ? (
+              <bdi>{personPhrase("start", phonesOnly.host.displayName)}</bdi>
+            ) : (
+              "ننتظر الباقين، والمباراة تبدأ من الشاشة"
+            )}
           </p>
           {mates.length > 0 && (
             <>
@@ -224,7 +231,7 @@ export function JoinWait({ participantId }: { participantId?: string }) {
           )}
         </div>
         <MicAsk explainBlocked className="mt-2 mb-[min(1.797cqh,14px)] flex-none" />
-        {joinCode && (
+        {joinCode && !phonesOnly && (
           <button
             type="button"
             data-testid="invite-friends"
@@ -234,7 +241,7 @@ export function JoinWait({ participantId }: { participantId?: string }) {
             نادِ أصحابك
           </button>
         )}
-        {other && chooseOwnTeam && (
+        {other && chooseOwnTeam && !phonesOnly && (
           <button
             type="button"
             data-testid="join-wait-switch"
@@ -273,6 +280,7 @@ export function PhoneOffline({ header }: { header?: ReactNode }) {
           <PhoneFrameHeader
             teamName={seat.team.name}
             slot={seat.slot}
+            alone={seat.snapshot.screens === "phones"}
             {...(seat.score ? { score: seat.score } : {})}
           />
         ))}

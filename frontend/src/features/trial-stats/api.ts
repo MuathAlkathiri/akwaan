@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import apiClient from "@/lib/api/client";
 
@@ -11,6 +11,7 @@ export type TrialCountEvent =
   | "finish-3"
   | "complete"
   | "share"
+  | "reply-x"
   | "with-friends"
   | "player-won"
   | "opponent-won"
@@ -45,3 +46,32 @@ export const useTrialStats = (params: TrialStatsQuery) =>
       ).data.data,
     refetchInterval: 60_000,
   });
+
+/** A pack's post on X, the one its results are replies to. */
+export interface TrialReplyPost {
+  packId: string;
+  postId: string;
+}
+
+const REPLY_POSTS = ["admin", "trial-reply-posts"];
+
+export const useTrialReplyPosts = () =>
+  useQuery({
+    queryKey: REPLY_POSTS,
+    queryFn: async () =>
+      (
+        await apiClient.get<{ data: TrialReplyPost[] }>(
+          "/admin/trial-reply-posts",
+        )
+      ).data.data,
+  });
+
+/** An empty link takes the post away. */
+export const useSaveTrialReplyPost = () => {
+  const queries = useQueryClient();
+  return useMutation({
+    mutationFn: ({ packId, link }: { packId: string; link: string }) =>
+      apiClient.put(`/admin/trial-reply-posts/${packId}`, { link }),
+    onSuccess: () => queries.invalidateQueries({ queryKey: REPLY_POSTS }),
+  });
+};

@@ -1,3 +1,8 @@
+import {
+  BANK_SONG_CLOSEST_FAMILY_KEYS,
+  BANK_SONG_FAMILY_KEYS,
+  SONG_SOUND_FAMILY_KEYS,
+} from '../domain/song-sound';
 import { scopeQuestionBansOf } from '../domain/scope-question-bans';
 import { playerVisibleTextsOf } from '../../world-content/domain/banned-mentions.policy';
 import { bombMaxAnswers } from '../../world-content/domain/bomb-content.policy';
@@ -50,6 +55,7 @@ import {
   expectsGameplayPicture,
   familyModalityOf,
   isBombTextCard,
+  FAMILY_AUDIO_SLOT_KEY,
 } from '../domain/media-requirements';
 import { readTextCard, TextCardError } from '../domain/bomb-text-card';
 import {
@@ -71,8 +77,11 @@ import {
   resolveAnswerLibraryEntry,
 } from '../../world-content/domain/answer-autocomplete.policy';
 import {
+  asksNumberOfPicture,
   extractContentIdentity,
   compareContentIdentities,
+  FC_CARD_ENTITY_PREFIX,
+  isSongEntity,
 } from '../domain/content-identity.policy';
 import {
   ContentIdentity,
@@ -583,6 +592,55 @@ const deferred = (code: string, message: string): ScreenFinding => ({
 });
 
 /**
+ * What makes a «مين أقرب» question the same one again inside a batch.
+ *
+ * Usually its words. Not where the engine asks one short sentence of many
+ * things: over a drawing («كم كرة؟») the drawing is the question, over an FC
+ * card the card and what is hidden on it, and over a song («بأي سنة نزلت؟»)
+ * the song. Those are read from marks the engine sets. A found photo has no
+ * such mark, so there it is the subject the photo was asked for by.
+ */
+function closestBatchIdentities(
+  draft: Record<string, unknown>,
+  authoring?: Record<string, unknown> | null,
+): string[] {
+  const words = normalizeAnswer(
+    ((draft.prompt as { ar?: string })?.ar ?? '').trim(),
+  );
+  if (!words) return [];
+  const entityId = (draft.metadata as { entityId?: unknown } | undefined)
+    ?.entityId;
+  const entity = typeof entityId === 'string' ? entityId : '';
+  const drawn = authoring?.composedVisual as
+    { familyKey?: unknown; variant?: unknown } | undefined;
+  if (drawn && typeof drawn.variant === 'string')
+    return [
+      entity.startsWith(FC_CARD_ENTITY_PREFIX)
+        ? `closest-drawn:${entity}`
+        : `closest-drawn:${String(drawn.familyKey)}:${drawn.variant}`,
+    ];
+  if (!isSongEntity(entity)) {
+    // «هذا القميص لُبس في أي موسم؟»: the photo is the question, as it is
+    // against history (owner, 2027-01-01).
+    const identity = extractContentIdentity({
+      prompt: draft.prompt as any,
+      answerPayload: (draft.answerPayload ?? {}) as any,
+      mechanicPayload: draft.mechanicPayload as any,
+      metadata: draft.metadata as any,
+      pictureSubject: questionPictureSubjectOf(authoring),
+    });
+    const { pictureSubject } = identity.mechanicPayload;
+    return pictureSubject && asksNumberOfPicture(identity)
+      ? [`closest-picture:${pictureSubject}:${words}`]
+      : [`closest:${words}`];
+  }
+  // A song asked about in writing is named in the words, so they count too.
+  return authoring?.songSound
+    ? [`closest-song:${entity}`]
+    : [`closest-song:${entity}`, `closest:${words}`];
+}
+
+/**
  * The cheap gate, run before a single judging token is spent.
  *
  * Everything here is deterministic and free. That is the point: the economics
@@ -1059,6 +1117,7 @@ export class DeterministicScreenService {
 
       // 2. Query publications for these canonical items to avoid double comparison
       const publishedCandidateIds = new Set<string>();
+      const candidateOfItem = new Map<string, string>();
       if (itemIds.length > 0) {
         const pubDocs = await useMongoSession(
           this.publications.find({ contentItemId: { $in: itemIds } }),
@@ -1069,8 +1128,38 @@ export class DeterministicScreenService {
         for (const pub of pubDocs) {
           if (pub.candidateId) {
             publishedCandidateIds.add(pub.candidateId);
+            candidateOfItem.set(String(pub.contentItemId), pub.candidateId);
           }
         }
+      }
+      // A live item keeps its picture's file but not what it was to show; the
+      // candidate it came from does. Read for the choices asked of a picture,
+      // the one comparison that needs it (`asksChoiceOfPicture`).
+      const pictureSubjects = new Map<string, string | undefined>();
+      const pictured = items.flatMap((item) => {
+        const candidateId = candidateOfItem.get(String(item._id));
+        return candidateId &&
+          (item.media as { assets?: unknown[] } | undefined)?.assets?.length &&
+          (item.answerPayload as { mode?: string } | undefined)?.mode ===
+            'multiple_choice'
+          ? [candidateId]
+          : [];
+      });
+      if (pictured.length > 0) {
+        const sources = await useMongoSession(
+          this.candidates.find(
+            { candidateId: { $in: pictured } },
+            { candidateId: 1, 'authoring.mediaIntent': 1 },
+          ),
+          mongoSession,
+        )
+          .lean()
+          .exec();
+        for (const source of sources)
+          pictureSubjects.set(
+            source.candidateId,
+            questionPictureSubjectOf(source.authoring),
+          );
       }
 
       const records: HistoricalContentRecord[] = [];
@@ -1098,6 +1187,9 @@ export class DeterministicScreenService {
           metadata: candidateIdentityMetadata({
             metadata: item.metadata,
           }) as any,
+          pictureSubject: pictureSubjects.get(
+            candidateOfItem.get(String(item._id)) ?? '',
+          ),
         });
 
         records.push({
@@ -1452,8 +1544,9 @@ export class DeterministicScreenService {
           )?.label?.ar ?? '',
         rawPrompt: prompt,
       });
-      if (payload?.mode === 'closest' && normalizeAnswer(prompt))
-        session.seenInBatch.set(`closest:${normalizeAnswer(prompt)}`, '');
+      if (payload?.mode === 'closest')
+        for (const identity of closestBatchIdentities(row.draft, row.authoring))
+          session.seenInBatch.set(identity, '');
       const animal = qassaAtharAnimalOfDraft(
         row.draft,
         options.scopeKey ?? session.scopeKey ?? '',
@@ -1754,6 +1847,7 @@ export class DeterministicScreenService {
         findings,
       };
     }
+    findings.push(...this.songSoundNamed(authoring));
     if (payload.mode !== 'multiple_choice') {
       findings.push(
         blocking(
@@ -2499,7 +2593,16 @@ export class DeterministicScreenService {
       mechanicKey: BOMB_SLUG,
       familyModality: familyModalityOf(authoring),
     });
-    if (!intent && !textCard) {
+    const sound = familyModalityOf(authoring) === 'audio';
+    if (sound && !audioIntentOf(authoring, FAMILY_AUDIO_SLOT_KEY)?.storedClip) {
+      findings.push(
+        blocking(
+          'BOMB_CLIP_SOURCE_REQUIRED',
+          'a Bomb sound question is cut from an approved «من أول نغمة» clip of its Music Scope, and this one names none',
+        ),
+      );
+    }
+    if (!intent && !textCard && !sound) {
       findings.push(
         warning(
           'BOMB_IMAGE_SUBJECT_MISSING',
@@ -2953,13 +3056,36 @@ export class DeterministicScreenService {
     return findings;
   }
 
+  /** A Music sound question names the songs its clip is joined from. */
+  private songSoundNamed(
+    authoring?: Record<string, unknown> | null,
+  ): ScreenFinding[] {
+    const familyKey = (
+      authoring?.assignedSlot as { familyKey?: string } | undefined
+    )?.familyKey;
+    return familyModalityOf(authoring) === 'audio' &&
+      [
+        ...SONG_SOUND_FAMILY_KEYS,
+        ...BANK_SONG_FAMILY_KEYS,
+        ...BANK_SONG_CLOSEST_FAMILY_KEYS,
+      ].some((key) => key === familyKey) &&
+      !audioIntentOf(authoring, FAMILY_AUDIO_SLOT_KEY)?.songSound
+      ? [
+          blocking(
+            'SONG_SOUND_SOURCE_REQUIRED',
+            'a Music sound question is joined from approved songs of its Scope, and this one names none',
+          ),
+        ]
+      : [];
+  }
+
   private screenClosest(
     draft: Record<string, unknown>,
     prompt: string,
     authoring?: Record<string, unknown> | null,
     options?: ScreenOptions,
   ): ScreenFinding[] {
-    const findings: ScreenFinding[] = [];
+    const findings: ScreenFinding[] = this.songSoundNamed(authoring);
     const payload = draft.answerPayload as {
       correctValue?: unknown;
       acceptedTolerance?: unknown;
@@ -3444,7 +3570,7 @@ export class DeterministicScreenService {
       }
     }
 
-    findings.push(...this.batchDuplicate(prompt, options, authoring));
+    findings.push(...this.batchDuplicate(draft, options, authoring));
     findings.push(...this.screenHistoricalOnly(draft, authoring, options));
     findings.push(
       ...this.exemplarImitation(
@@ -3879,22 +4005,13 @@ export class DeterministicScreenService {
    * Repeat prompts inside one batch.
    */
   private batchDuplicate(
-    prompt: string,
+    draft: Record<string, unknown>,
     options?: ScreenOptions,
     authoring?: Record<string, unknown> | null,
   ): ScreenFinding[] {
     const session = this.getActiveSession(options);
-    const normalized = normalizeAnswer(prompt);
-    if (!normalized) return [];
-    // A drawn family asks one short question of many drawings («كم كرة؟»):
-    // there the drawing is the question, and its wording says nothing.
-    const drawn = authoring?.composedVisual as
-      { familyKey?: unknown; variant?: unknown } | undefined;
-    const identity =
-      drawn && typeof drawn.variant === 'string'
-        ? `closest-drawn:${String(drawn.familyKey)}:${drawn.variant}`
-        : `closest:${normalized}`;
-    if (session.seenInBatch.has(identity)) {
+    const identities = closestBatchIdentities(draft, authoring);
+    if (identities.some((identity) => session.seenInBatch.has(identity))) {
       return [
         blocking(
           'DUPLICATE_PROMPT_IN_BATCH',
@@ -3902,7 +4019,7 @@ export class DeterministicScreenService {
         ),
       ];
     }
-    session.seenInBatch.set(identity, '');
+    for (const identity of identities) session.seenInBatch.set(identity, '');
     return [];
   }
 

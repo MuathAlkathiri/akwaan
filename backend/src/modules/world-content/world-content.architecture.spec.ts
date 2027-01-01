@@ -116,6 +116,10 @@ describe('World Content architecture', () => {
     // Everything left is the legacy question bridge or an existing challenge
     // launcher reading the content a mechanic is about to play.
     expect(legacyImporters.sort()).toEqual([
+      // «قنبلة أكوان» has its own questions. It reuses the banned-mentions rule
+      // alone, for them and for the names people type.
+      'modules/akwaan-bomb/domain/bomb-deck.spec.ts',
+      'modules/akwaan-bomb/domain/bomb-name.ts',
       // «تذكّر اللون» reads the question's own picture and its approval to cut
       // out the asked part. Read only.
       'modules/live-game-sessions/application/colour-part.service.spec.ts',
@@ -125,6 +129,10 @@ describe('World Content architecture', () => {
       // declaring a second copy of it.
       'modules/live-game-sessions/application/marhala-question-source.registry.ts',
       'modules/live-game-sessions/application/marhala-turn.supplier.ts',
+      // رائد's guess is read against the map's own regions, borders and country
+      // codes: a second copy could drift from the map the players see.
+      'modules/live-game-sessions/application/place-guess.service.spec.ts',
+      'modules/live-game-sessions/application/place-guess.service.ts',
       // Names the Scope behind each question a runtime plays, once at launch,
       // so the badge on the question card can change from question to
       // question without the snapshot ever reaching a database.
@@ -135,6 +143,7 @@ describe('World Content architecture', () => {
       'modules/live-game-sessions/application/start-combo-answer-autocomplete.spec.ts',
       'modules/live-game-sessions/application/start-combo-gameplay.use-case.ts',
       'modules/live-game-sessions/application/start-ekshifni-gameplay.use-case.ts',
+      'modules/live-game-sessions/application/start-eraser-gameplay.use-case.ts',
       'modules/live-game-sessions/application/start-first-note-gameplay.use-case.ts',
       'modules/live-game-sessions/application/start-la-tahriqha-gameplay.use-case.ts',
       'modules/live-game-sessions/application/start-laqatha-gameplay.use-case.ts',
@@ -158,6 +167,10 @@ describe('World Content architecture', () => {
       'modules/live-game-sessions/domain/ekshifni-captain.spec.ts',
       'modules/live-game-sessions/domain/ekshifni-gameplay.plugin.spec.ts',
       'modules/live-game-sessions/domain/ekshifni-gameplay.plugin.ts',
+      // «رسمسح» times its rounds, and compares two spellings, by the content
+      // contract's own constants and rule.
+      'modules/live-game-sessions/domain/eraser-gameplay.plugin.ts',
+      'modules/live-game-sessions/domain/eraser-ready-drawings.ts',
       'modules/live-game-sessions/domain/first-note-captain.spec.ts',
       'modules/live-game-sessions/domain/first-note-gameplay.plugin.spec.ts',
       'modules/live-game-sessions/domain/first-note-gameplay.plugin.ts',
@@ -180,6 +193,7 @@ describe('World Content architecture', () => {
       // أفضل 5's content shape and its card figure split.
       'modules/live-game-sessions/domain/top5-content.ts',
       'modules/live-game-sessions/domain/top5-keep-or-give.plugin.ts',
+      'modules/live-game-sessions/domain/top5-traps.plugin.ts',
       // «رسالة من المسافر» measures with the content contract's own distances.
       'modules/live-game-sessions/domain/travel-call-gameplay.plugin.ts',
       'modules/live-game-sessions/live-game-sessions.module.ts',

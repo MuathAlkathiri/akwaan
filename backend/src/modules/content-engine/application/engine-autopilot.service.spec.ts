@@ -83,9 +83,13 @@ interface State {
   holds?: Hold[];
   ended?: EndedBatch[];
   decisions?: Record<string, FamilyDecision[]>;
+  /** «مين أقرب» questions each World holds, by family. */
+  closestHeld?: Record<string, Record<string, number>>;
   /** What a cell's price check answers, instead of its price. */
   price?: Record<string, (asked: number) => Price>;
   lastRound?: RoundRecord;
+  /** Families the Scopes have besides the usual three. */
+  families?: Array<{ familyKey: string; name: string }>;
   /** The Worlds cannot be read. */
   noWorlds?: boolean;
 }
@@ -130,6 +134,8 @@ function world(state: State = {}) {
       holds.set(holdId(hold), hold);
     },
     decisions: async (cell: CellKey) => state.decisions?.[holdId(cell)] ?? [],
+    closestHeld: async (worldKey: string) =>
+      new Map(Object.entries(state.closestHeld?.[worldKey] ?? {})),
   };
   const stock = {
     inventory: async () => ({
@@ -194,6 +200,7 @@ function world(state: State = {}) {
         { familyKey: 'x', name: 'وين تعيش' },
         { familyKey: 'y', name: 'كم عمره' },
         { familyKey: 'z', name: 'موقوفة', pausedFor: ['closest'] },
+        ...(state.families ?? []),
       ] as unknown as CanonicalFamily[],
     }),
   };
@@ -343,6 +350,35 @@ describe('EngineAutopilotService', () => {
     const w = world({ ready: 80 });
     await w.service.runRound(NOW);
     expect(w.asked().map(([, count]) => count)).toEqual([10, 10]);
+  });
+
+  it('asks for as many questions as there are different ideas', async () => {
+    const w = world({
+      price: {
+        [FIRST]: (asked) =>
+          asked > 3
+            ? refusal('BATCH_REPEATS_ONE_IDEA', { maxTargetCount: 3 })
+            : priceOf(asked),
+      },
+    });
+    await w.service.runRound(NOW);
+    expect(w.asked()[0]).toEqual(['animals', 3]);
+  });
+
+  it('leaves out the families of an idea its World holds enough of', async () => {
+    const w = world({
+      families: [
+        { familyKey: 'battery-level', name: 'كم الشحن' },
+        { familyKey: 'clutter-count', name: 'كم واحد' },
+      ],
+      // Another name for what the battery asks.
+      closestHeld: { animals: { 'how-far-along': 6, 'dots-estimate': 5 } },
+    });
+    await w.service.runRound(NOW);
+    const leftOut =
+      w.admin.submit.mock.calls[0][0].automatic!.leaveOutFamilyKeys;
+    expect(leftOut).toContain('battery-level');
+    expect(leftOut).not.toContain('clutter-count');
   });
 
   it('asks for what the families still have', async () => {
@@ -509,6 +545,32 @@ describe('EngineAutopilotService', () => {
       ['animal-voice-mimic', 'voice-mimic', 'x'],
       ['animal-voice-mimic', 'voice-mimic'],
     ]);
+  });
+
+  it('never makes Bomb sounds by itself: the owner approves them by ear', async () => {
+    const w = world({
+      cells: [{ ...CELLS[0], mechanicKey: 'bomb' }],
+      settings: { mechanicKeys: ['bomb'] },
+      families: [{ familyKey: 'theme-clip', name: 'الشارة من أي كرتون؟' }],
+    });
+    await w.service.runRound(NOW);
+    expect(w.admin.submit.mock.calls[0][0].automatic).toEqual({
+      leaveOutFamilyKeys: ['animal-voice-mimic', 'theme-clip', 'voice-mimic'],
+    });
+  });
+
+  it('makes Music sounds: the review plays every clip', async () => {
+    const w = world({
+      cells: [{ ...CELLS[0], mechanicKey: 'closest' }],
+      settings: { mechanicKeys: ['closest'] },
+      families: [
+        { familyKey: 'view-count', name: 'كم مشاهدة؟' },
+        { familyKey: 'release-year', name: 'سنة نزول الأغنية' },
+      ],
+    });
+    await w.service.runRound(NOW);
+    const { leaveOutFamilyKeys } = w.admin.submit.mock.calls[0][0].automatic!;
+    expect(leaveOutFamilyKeys).toEqual(['animal-voice-mimic', 'voice-mimic']);
   });
 
   it('a weak family stops in this cell', async () => {

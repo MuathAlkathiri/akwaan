@@ -341,7 +341,9 @@ describe("the player's phone", () => {
   });
 
   it("offers the code again when it opens nothing (JoinCode)", async () => {
-    api.resolveJoinCode.mockRejectedValue({ response: { status: 404 } });
+    api.resolveJoinCode.mockRejectedValue({
+      response: { status: 404, data: { code: "JOIN_ACCESS_UNAVAILABLE" } },
+    });
     mount();
     expect(await screen.findByRole("heading", { name: "الكود ما ضبط" })).toBeInTheDocument();
     expect(screen.getByText("يمكن انتهى، أو فيه حرف غلط")).toBeInTheDocument();
@@ -545,6 +547,43 @@ describe("the player's phone", () => {
       await waitFor(() => expect(seat.shown).toHaveBeenCalledWith("p1"));
       expect(screen.queryByTestId("join-name")).toBeNull();
       expect(api.joinLiveSession).not.toHaveBeenCalled();
+    });
+
+    const seated = () =>
+      participantCredentialStorage.set("YQ6WBTN", {
+        ...JOINED,
+        credentialExpiresAt: "2999-01-01T00:00:00.000Z",
+      } as never);
+
+    // A crowd, or a server starting again: the seat is still this player's.
+    it.each([
+      ["a busy server", { response: { status: 429 } }],
+      ["a server starting again", { response: { status: 502 } }],
+      ["no connection", new Error("Network Error")],
+    ])("asks again for the seat after %s", async (_what, failure) => {
+      seated();
+      api.reconnectLiveParticipant
+        .mockRejectedValueOnce(failure)
+        .mockResolvedValue({
+          ...JOINED,
+          credentialExpiresAt: "2999-01-01T00:00:00.000Z",
+        });
+      mount(BLUE);
+      await waitFor(() => expect(seat.shown).toHaveBeenCalledWith("p1"), {
+        timeout: 4_000,
+      });
+      expect(participantCredentialStorage.get("YQ6WBTN")).toBeTruthy();
+    });
+
+    it("forgets the seat once the server says it is not this player's", async () => {
+      seated();
+      api.reconnectLiveParticipant.mockRejectedValue({
+        response: { status: 403, data: { code: "SESSION_FORBIDDEN" } },
+      });
+      mount(BLUE);
+      expect(await screen.findByLabelText("اسمك")).toBeInTheDocument();
+      expect(api.reconnectLiveParticipant).toHaveBeenCalledTimes(1);
+      expect(participantCredentialStorage.get("YQ6WBTN")).toBeUndefined();
     });
 
     it("leaves the placing to the host in a room that works that way", async () => {

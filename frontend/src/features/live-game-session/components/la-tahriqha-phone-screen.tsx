@@ -1,56 +1,45 @@
 "use client";
 
 import {
-  useContext,
   useEffect,
   useState,
-  type CSSProperties,
   type ReactNode,
   type RefObject,
 } from "react";
 import { BidiText } from "@/components/akwaan/bidi-text";
-import { LookStage } from "@/components/look/look-stage";
 import type { TeamSlot } from "@/lib/team-identity";
-import { cn } from "@/lib/utils";
-import sideways from "../match/components/phone-sideways.module.css";
 import { BurntPot } from "../match/components/stage/drawn-phone";
-import { PhoneFrameBody } from "../match/components/stage/phone-frame";
 import { PlayerAvatar } from "../match/components/stage/player-badge";
-import { RingTimer } from "../match/components/stage/ring-timer";
 import {
-  ChallengeTeamSlotContext,
-  useStageGlow,
-} from "../match/components/stage/stage-context";
-import { TeamMascot } from "../match/components/stage/team-mascot";
-import stageStyles from "../match/components/stage/stage.module.css";
+  QuestionButton,
+  QuestionFrame,
+  QuestionLine,
+  QuestionPrompt,
+  QuestionSheet,
+  QuestionStage,
+  QuestionTitle,
+  QuestionTray,
+  QuestionWaiting,
+  SeamRing,
+} from "../match/components/stage/question-frame";
+import { QuestionNavTray } from "../match/components/stage/question-moments";
 import {
   laTahriqhaDishPoints,
-  laTahriqhaPointsLabel,
+  type LaTahriqhaOutsideView,
   type LaTahriqhaPantryEntry,
+  type LaTahriqhaSlotView,
 } from "../match/la-tahriqha.presentation";
-import { FitLabel, type LabelSizes } from "./fit-label";
-import { LaTahriqhaFlame } from "./la-tahriqha-tv-screen";
-import styles from "./la-tahriqha.module.css";
-import { PHONE_FIELD, PHONE_GOLD, PHONE_SOFT, PHONE_TITLE } from "./phone-look";
 import { personPhrase } from "../match/person-phrases";
+import { useButtonLines } from "./button-lines";
+import { FitLabel, type LabelSizes } from "./fit-label";
+import { useLaTahriqhaCopy } from "./la-tahriqha-copy";
+import styles from "./la-tahriqha-phone.module.css";
+import type { PhoneNav } from "./ryo-phone-screen";
 
-/** An ingredient of the team's own dish. */
-const CHOSEN = "bg-[var(--look-gold)] text-[color:var(--look-ink)]";
-
-/** A card put in the dish: the team's own fill, as in every challenge. */
-const PICKED: Record<TeamSlot, string> = {
-  "1": "bg-team-1-fill text-team-1-fill-foreground",
-  "2": "bg-team-2-fill text-team-2-fill-foreground",
-};
-
-/** Names on the eight cards, and on the chosen tiles before the lock. */
+/** Names on the cards and on what was chosen. */
 const CARD_LABEL: LabelSizes = {
   oneLine: { max: 18, min: 15 },
-  twoLineMax: 18,
-};
-const TILE_LABEL: LabelSizes = {
-  oneLine: { max: 22, min: 15 },
-  twoLineMax: 18,
+  twoLineMax: 17,
 };
 
 /** One chosen ingredient on a phone. */
@@ -59,21 +48,66 @@ export interface LatChosen {
   label: string;
 }
 
-function CrossIcon({ size }: { size: number }) {
+export interface LatPhoneTimer {
+  seconds: number;
+  fraction: number;
+}
+
+/** What every open dish shows: its clock, its name, and the line under it. */
+export interface LatDish {
+  timer?: LatPhoneTimer;
+  name: string;
+  line: ReactNode;
+}
+
+const ring = (timer: LatPhoneTimer | undefined) =>
+  timer ? { timer: <SeamRing {...timer} /> } : {};
+
+function DishStage({ dish }: { dish: LatDish }) {
   return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="3.2"
-      strokeLinecap="round"
-      aria-hidden
-      className="flex-none"
-    >
-      <path d="M6 6l12 12M18 6L6 18" />
-    </svg>
+    <QuestionStage>
+      <QuestionPrompt testId="la-tahriqha-phone-dish">{dish.name}</QuestionPrompt>
+      <div className={styles.line}>{dish.line}</div>
+    </QuestionStage>
+  );
+}
+
+/** «لو كلها صح تاخذون 4 نقاط», over the button that keeps the dish. */
+function Stakes({ count, typed }: { count: number; typed: boolean }) {
+  const copy = useLaTahriqhaCopy();
+  return (
+    <span role="status" data-testid="la-tahriqha-phone-stakes">
+      {count >= 3 ? copy.pays(laTahriqhaDishPoints(count)) : copy.atLeast(typed)}
+    </span>
+  );
+}
+
+function LockTray({
+  count,
+  typed,
+  onLock,
+  disabled,
+}: {
+  count: number;
+  typed: boolean;
+  onLock?: (() => void) | undefined;
+  disabled: boolean;
+}) {
+  const copy = useLaTahriqhaCopy();
+  const lines = useButtonLines();
+  return (
+    <QuestionTray hint={<Stakes count={count} typed={typed} />}>
+      {onLock && (
+        <QuestionButton
+          data-testid="la-tahriqha-phone-lock"
+          onClick={onLock}
+          disabled={disabled}
+          note={lines.dishLock}
+        >
+          {copy.lock}
+        </QuestionButton>
+      )}
+    </QuestionTray>
   );
 }
 
@@ -115,86 +149,13 @@ export function useVisibleViewport(): {
   return value;
 }
 
-/** The phone's top: the clock, the dish's name and the line under it. */
-export function LatPhoneTop({
-  timer,
-  dishName,
-  line,
-  compact = false,
-}: {
-  timer?: { seconds: number; fraction: number };
-  dishName: string;
-  line?: ReactNode;
-  /** The keyboard is open: one short row. */
-  compact?: boolean;
-}) {
-  return (
-    <div
-      data-testid="la-tahriqha-phone-top"
-      className={cn(
-        "flex flex-none items-center px-[18px]",
-        compact ? "gap-2.5 pt-1" : "gap-3.5 pt-1",
-      )}
-    >
-      {timer && (
-        <span
-          className="flex-none"
-          style={compact ? ({ zoom: 0.58 } as CSSProperties) : undefined}
-        >
-          <RingTimer
-            seconds={timer.seconds}
-            fraction={timer.fraction}
-            size="phone-sm"
-          />
-        </span>
-      )}
-      <div className="min-w-0 flex-1">
-        <strong
-          data-testid="la-tahriqha-phone-dish"
-          className={cn(
-            PHONE_TITLE,
-            "block",
-            compact ? "text-[21px] leading-[30px]" : "text-[27px] leading-[36px]",
-          )}
-        >
-          <BidiText>{dishName}</BidiText>
-        </strong>
-        {line && !compact && (
-          <span className="flex min-w-0 items-center gap-2 text-[18px] leading-[27px] text-[color:var(--look-on-soft)]">
-            {line}
-          </span>
-        )}
-      </div>
-    </div>
-  );
-}
-
-/** «لو كلها صح تاخذون 4 نقاط» over «وحدة غلط وينحرق الطبق». */
-function PointsStatus({ count }: { count: number }) {
-  return (
-    <div
-      role="status"
-      data-testid="la-tahriqha-phone-stakes"
-      className="text-center text-[21px] font-bold leading-8"
-    >
-      {count >= 3
-        ? `لو كلها صح تاخذون ${laTahriqhaPointsLabel(laTahriqhaDishPoints(count))}`
-        : "اكتبوا 3 مكونات على الأقل"}
-      <span className="flex items-center justify-center gap-1.5 text-[18px] font-medium leading-7 text-[color:var(--look-wrong)]">
-        <LaTahriqhaFlame size={22} />
-        وحدة غلط وينحرق الطبق
-      </span>
-    </div>
-  );
-}
-
 /**
- * Typing (the keyboard open): what is chosen on top with its ×, the box, a
- * refused pick in gold under it, and the pantry's suggestions for what is
- * typed. Fits the visible part of the page, whatever the keyboard leaves.
+ * Typing: what is chosen (a tap takes it out), the box, a refused pick under
+ * it, and the pantry's suggestions for what is typed. The frame holds itself
+ * to what the keyboard leaves.
  */
 export function LatPhonePick({
-  top,
+  dish,
   chosen,
   max,
   query,
@@ -208,9 +169,8 @@ export function LatPhonePick({
   onPick,
   refusal,
   disabled,
-  compact,
 }: {
-  top: ReactNode;
+  dish: LatDish;
   chosen: readonly LatChosen[];
   max: number;
   query: string;
@@ -224,35 +184,27 @@ export function LatPhonePick({
   onPick: (entry: LaTahriqhaPantryEntry) => void;
   refusal?: { label: string; message: string; id: number };
   disabled: boolean;
-  compact: boolean;
 }) {
+  const copy = useLaTahriqhaCopy();
   // A tap on a chip or a suggestion keeps the box focused: the keyboard
   // stays up and the screen does not jump to the closed layout mid-tap.
   const keepFocus = (event: { preventDefault: () => void }) =>
     event.preventDefault();
   return (
-    <PhoneFrameBody>
-      {top}
-      <main
-        data-testid="la-tahriqha-phone-pick"
-        className={cn(
-          "box-border flex min-h-0 flex-1 flex-col overflow-hidden px-[18px]",
-          compact
-            ? "gap-[7px] pb-1.5 pt-1.5"
-            : "gap-[min(1.54dvh,12px)] pb-[min(1.3dvh,10px)] pt-[min(1.8dvh,14px)]",
-        )}
-      >
+    <QuestionFrame
+      testId="la-tahriqha-phone-pick"
+      {...(styles.typing ? { className: styles.typing } : {})}
+    >
+      <DishStage dish={dish} />
+      <QuestionSheet {...ring(dish.timer)}>
         {chosen.length > 0 && (
           <ul
-            aria-label="مكوناتكم"
+            aria-label={copy.mine}
             data-testid="la-tahriqha-phone-chips"
-            className={cn(
-              "m-0 flex flex-none list-none gap-2 p-0",
-              compact ? "flex-nowrap overflow-x-auto" : "flex-wrap",
-            )}
+            className={styles.chips}
           >
             {chosen.map((item) => (
-              <li key={item.key} className="flex-none">
+              <li key={item.key}>
                 <button
                   type="button"
                   aria-label={`شيل ${item.label}`}
@@ -261,27 +213,18 @@ export function LatPhonePick({
                   onMouseDown={keepFocus}
                   onClick={() => onRemove(item.key)}
                   disabled={disabled}
-                  className={cn(
-                    CHOSEN,
-                    "flex items-center gap-2 rounded-[14px] px-3.5 font-play font-bold disabled:opacity-60",
-                    compact ? "h-9 text-[17px]" : "h-11 text-[19px]",
-                  )}
                 >
                   <BidiText>{item.label}</BidiText>
-                  <CrossIcon size={16} />
+                  <small aria-hidden>شيل</small>
                 </button>
               </li>
             ))}
-            <li
-              className="ms-auto flex-none self-center ps-1 text-[18px] font-bold text-[color:var(--look-on-soft)]"
-              data-testid="la-tahriqha-phone-count"
-            >
+            <li data-testid="la-tahriqha-phone-count">
               <bdi dir="ltr">{`${chosen.length}/${max}`}</bdi>
             </li>
           </ul>
         )}
         <form
-          className="flex-none"
           onSubmit={(event) => {
             event.preventDefault();
             onSubmit();
@@ -303,85 +246,56 @@ export function LatPhonePick({
             onFocus={onFocus}
             onBlur={onBlur}
             disabled={disabled}
-            className={cn(
-              PHONE_FIELD,
-              "text-[22px]",
-              compact ? "h-[50px]" : "h-[min(7.7dvh,60px)] min-h-[50px]",
-            )}
+            className={styles.field}
           />
         </form>
         {refusal && (
-          <div
+          <p
             key={refusal.id}
             role="alert"
             data-testid="la-tahriqha-phone-refusal"
-            className={cn(
-              "box-border flex flex-none items-center gap-3 rounded-2xl bg-[color-mix(in_srgb,var(--look-gold)_50%,white)] px-4 text-[18px] leading-7",
-              compact ? "py-1.5" : "py-[min(1.4dvh,11px)]",
-              styles.no,
-            )}
+            className={styles.refusal}
           >
-            <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden className="flex-none">
-              <circle
-                cx="12"
-                cy="12"
-                r="10.5"
-                fill="var(--look-gold-deep)"
-              />
-              <path
-                d="M12 6.5v7M12 17.2v.1"
-                stroke="var(--look-ink)"
-                strokeWidth="2.8"
-                strokeLinecap="round"
-              />
-            </svg>
-            <span className="min-w-0">
-              <strong className="block">
-                «<BidiText>{refusal.label}</BidiText>»
-              </strong>
-              {refusal.message}
-            </span>
-          </div>
+            <strong>
+              «<BidiText>{refusal.label}</BidiText>»
+            </strong>
+            {refusal.message}
+          </p>
         )}
-        <ul
-          aria-label="اقتراحات"
-          data-testid="la-tahriqha-phone-suggestions"
-          className={cn(
-            "m-0 flex min-h-0 flex-1 list-none flex-col overflow-hidden p-0",
-            compact ? "gap-1.5" : "gap-[min(1dvh,8px)]",
-          )}
-        >
-          {suggestions.map((entry) => (
-            <li key={entry.key} className="flex-none">
-              <button
-                type="button"
-                data-testid={`la-tahriqha-suggestion-${entry.key}`}
-                onPointerDown={keepFocus}
-                onMouseDown={keepFocus}
-                onClick={() => onPick(entry)}
-                disabled={disabled}
-                className={cn(
-                  "box-border w-full rounded-[15px] bg-[var(--look-lavender-soft)] px-4 text-start font-play text-[20px] font-bold text-[color:var(--look-ink)] disabled:opacity-60",
-                  compact ? "h-[44px]" : "h-[clamp(46px,6.4dvh,50px)]",
-                )}
-              >
-                <BidiText>{entry.label}</BidiText>
-              </button>
-            </li>
-          ))}
-        </ul>
-      </main>
-    </PhoneFrameBody>
+        {suggestions.length > 0 && (
+          <ul
+            aria-label="اقتراحات"
+            data-testid="la-tahriqha-phone-suggestions"
+            className={styles.names}
+          >
+            {suggestions.map((entry) => (
+              <li key={entry.key}>
+                <button
+                  type="button"
+                  data-testid={`la-tahriqha-suggestion-${entry.key}`}
+                  onPointerDown={keepFocus}
+                  onMouseDown={keepFocus}
+                  onClick={() => onPick(entry)}
+                  disabled={disabled}
+                >
+                  <BidiText>{entry.label}</BidiText>
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </QuestionSheet>
+    </QuestionFrame>
   );
 }
 
 /**
- * The keyboard closed: what is chosen, big, each with its ×, «ضيف الخامس»
- * while there is room, what the set pays, and «ثبّتوا الطبق» from three.
- * A teammate of the captain sees the same set without a single button.
+ * The keyboard closed: what is chosen (a tap takes it out), «ضيف الخامس»
+ * while there is room, what the set pays, and the lock from three. A teammate
+ * of the captain sees the same set without a single button.
  */
 export function LatPhoneReady({
-  top,
+  dish,
   chosen,
   onRemove,
   add,
@@ -390,7 +304,7 @@ export function LatPhoneReady({
   busy,
   readOnly = false,
 }: {
-  top: ReactNode;
+  dish: LatDish;
   chosen: readonly LatChosen[];
   onRemove?: (key: string) => void;
   add?: { label: string; onAdd: () => void };
@@ -399,86 +313,66 @@ export function LatPhoneReady({
   busy?: boolean;
   readOnly?: boolean;
 }) {
-  const tile = cn(
-    CHOSEN,
-    "box-border flex h-[clamp(48px,10dvh,78px)] w-full items-center gap-2 rounded-[19px] px-4 font-play text-[22px] font-bold",
-  );
+  const copy = useLaTahriqhaCopy();
   return (
-    <PhoneFrameBody>
-      {top}
-      <main
-        data-testid={readOnly ? "la-tahriqha-phone-mate" : "la-tahriqha-phone-ready"}
-        className={cn(
-          "box-border flex min-h-0 flex-1 flex-col justify-between gap-[min(1.54dvh,12px)] px-[18px] pt-[min(2.3dvh,18px)]",
-          readOnly ? "pb-[min(5.1dvh,40px)]" : "pb-[min(3.3dvh,26px)]",
-          styles.play,
-        )}
+    <QuestionFrame
+      testId={readOnly ? "la-tahriqha-phone-mate" : "la-tahriqha-phone-ready"}
+    >
+      <DishStage dish={dish} />
+      <QuestionSheet
+        {...ring(dish.timer)}
+        tray={
+          <LockTray
+            count={chosen.length}
+            typed
+            onLock={readOnly ? undefined : onLock}
+            disabled={!canLock || Boolean(busy)}
+          />
+        }
       >
-        <div
-          role="group"
-          aria-label="مكوناتكم"
-          className="grid grid-cols-2 gap-[min(1.54dvh,12px)_12px]"
-        >
-          {chosen.map((item) =>
-            readOnly || !onRemove ? (
-              <div
-                key={item.key}
-                data-testid={`la-tahriqha-tile-${item.key}`}
-                className={cn(tile, "justify-center")}
-              >
-                <span className="flex min-w-0 flex-1 items-center justify-center self-stretch">
-                  <FitLabel text={item.label} sizes={TILE_LABEL} />
-                </span>
-              </div>
-            ) : (
-              <button
-                key={item.key}
-                type="button"
-                aria-label={`شيل ${item.label}`}
-                data-testid={`la-tahriqha-tile-${item.key}`}
-                disabled={busy}
-                onClick={() => onRemove(item.key)}
-                className={cn(
-                  tile,
-                  "justify-between disabled:opacity-60",
-                )}
-              >
-                <span className="flex min-w-0 flex-1 items-center self-stretch">
-                  <FitLabel text={item.label} sizes={TILE_LABEL} />
-                </span>
-                <CrossIcon size={19} />
-              </button>
-            ),
-          )}
-          {add && !readOnly && (
-            <button
-              type="button"
-              data-testid="la-tahriqha-phone-add"
-              onClick={add.onAdd}
-              disabled={busy}
-              className="col-span-full box-border flex h-[clamp(48px,8.2dvh,64px)] items-center justify-center gap-2.5 rounded-[19px] bg-[var(--look-lavender-soft)] font-play text-[21px] font-bold text-[color:var(--look-ink)]"
-            >
-              <span aria-hidden>+</span>
-              <span>{add.label}</span>
-            </button>
-          )}
-        </div>
-        <div className="flex flex-none flex-col gap-[min(1.54dvh,12px)]">
-          <PointsStatus count={chosen.length} />
-          {!readOnly && onLock && (
-            <button
-              type="button"
-              data-testid="la-tahriqha-phone-lock"
-              onClick={onLock}
-              disabled={!canLock || busy}
-              className={cn(PHONE_GOLD, "h-[clamp(48px,9.7dvh,76px)] text-[28px]")}
-            >
-              ثبّتوا الطبق
-            </button>
-          )}
-        </div>
-      </main>
-    </PhoneFrameBody>
+        <ul aria-label={copy.mine} className={styles.cards}>
+          {chosen.map((item) => (
+            <li key={item.key}>
+              {readOnly || !onRemove ? (
+                <div
+                  data-testid={`la-tahriqha-tile-${item.key}`}
+                  data-chosen="true"
+                  className={styles.card}
+                >
+                  <FitLabel text={item.label} sizes={CARD_LABEL} />
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  aria-label={`شيل ${item.label}`}
+                  data-testid={`la-tahriqha-tile-${item.key}`}
+                  data-chosen="true"
+                  disabled={busy}
+                  onClick={() => onRemove(item.key)}
+                  className={styles.card}
+                >
+                  <span className={styles.name}>
+                    <FitLabel text={item.label} sizes={CARD_LABEL} />
+                  </span>
+                  <small aria-hidden>شيل</small>
+                </button>
+              )}
+            </li>
+          ))}
+        </ul>
+        {add && !readOnly && (
+          <button
+            type="button"
+            data-testid="la-tahriqha-phone-add"
+            onClick={add.onAdd}
+            disabled={busy}
+            className={styles.add}
+          >
+            {add.label}
+          </button>
+        )}
+      </QuestionSheet>
+    </QuestionFrame>
   );
 }
 
@@ -504,61 +398,85 @@ export function LatDeciderLine({
 }
 
 /**
- * Locked in: «ثبّتوا طبقكم» over the other team's character while it is still
- * writing, and the team's own dish at the foot.
+ * Locked in: this side's dish on the stage, and the rival still choosing
+ * under it.
  */
 export function LatPhoneWait({
   otherSlot,
   line,
   chosen,
+  timer,
 }: {
   otherSlot: TeamSlot;
   line: ReactNode;
   chosen: readonly LatChosen[];
+  timer?: LatPhoneTimer;
 }) {
+  const copy = useLaTahriqhaCopy();
   return (
-    <PhoneFrameBody tone="lavender">
-      <main
-        data-testid="la-tahriqha-phone-wait"
-        className={cn(
-          "box-border flex min-h-0 flex-1 flex-col px-[18px] pb-[min(4.4dvh,34px)] pt-[min(2.6dvh,20px)]",
-          sideways.page,
-        )}
-      >
-        <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-[min(1.54dvh,12px)] text-center">
-          <span className="block h-[min(16.7dvh,130px)] w-[120px]">
-            <TeamMascot slot={otherSlot} className="size-full" />
-          </span>
-          <h1 className={cn(PHONE_TITLE, "text-[32px] leading-[44px]")}>
-            ثبّتوا طبقكم
-          </h1>
-          <span className={cn("text-[20px] leading-[31px]", PHONE_SOFT)}>
-            {line}
-          </span>
-        </div>
-        <div className={sideways.press}>
-          <strong className="mb-[min(1.3dvh,10px)] block text-[21px] font-normal leading-7 [font-family:var(--look-title-font)]">
-            طبقكم
-          </strong>
-          <ul
-            data-testid="la-tahriqha-phone-own-dish"
-            className="m-0 flex list-none flex-wrap gap-2 p-0"
-          >
-            {chosen.map((item) => (
-              <li
-                key={item.key}
-                className={cn(
-                  CHOSEN,
-                  "rounded-[13px] px-4 text-[20px] font-bold leading-[42px]",
-                )}
-              >
-                <BidiText>{item.label}</BidiText>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </main>
-    </PhoneFrameBody>
+    <QuestionFrame testId="la-tahriqha-phone-wait">
+      <QuestionStage>
+        <QuestionTitle main>{copy.locked}</QuestionTitle>
+        <ul
+          aria-label={copy.dish}
+          data-testid="la-tahriqha-phone-own-dish"
+          className={styles.own}
+        >
+          {chosen.map((item) => (
+            <li key={item.key}>
+              <BidiText>{item.label}</BidiText>
+            </li>
+          ))}
+        </ul>
+      </QuestionStage>
+      <QuestionSheet tone="theirs" slot={otherSlot} {...ring(timer)}>
+        <QuestionWaiting slot={otherSlot} title={line} />
+      </QuestionSheet>
+    </QuestionFrame>
+  );
+}
+
+/**
+ * The dish opened, on phones with no TV: every true ingredient with the
+ * colours of who picked it, then the picks that burn, in red.
+ */
+export function LatPhoneReveal({
+  slots,
+  outside,
+  slotOf,
+  nameOf,
+}: {
+  slots: readonly LaTahriqhaSlotView[];
+  outside: readonly LaTahriqhaOutsideView[];
+  slotOf: (teamId: string) => TeamSlot;
+  nameOf: (teamId: string) => string;
+}) {
+  const row = (key: string, label: string, teamIds: readonly string[], wrong: boolean) => (
+    <li key={key} data-wrong={wrong} data-nobody={teamIds.length === 0}>
+      <span>
+        <BidiText>{label}</BidiText>
+      </span>
+      {teamIds.map((id) => (
+        <i
+          key={id}
+          role="img"
+          aria-label={nameOf(id)}
+          className={slotOf(id) === "1" ? "bg-team-1-base" : "bg-team-2-base"}
+        />
+      ))}
+    </li>
+  );
+  return (
+    <ul
+      aria-label="مكونات الطبق"
+      data-testid="la-tahriqha-phone-truth"
+      className={styles.truth}
+    >
+      {slots.map((slot) => row(slot.key, slot.label, slot.teamIds, false))}
+      {outside.map((pick) =>
+        row(`${pick.teamId}-${pick.key}`, pick.label, [pick.teamId], true),
+      )}
+    </ul>
   );
 }
 
@@ -567,53 +485,50 @@ export function LatPhoneBurn({
   pick,
   correctCount,
   nav,
+  children,
 }: {
   pick: string;
   correctCount: number;
-  nav?: ReactNode;
+  nav?: PhoneNav;
+  /** `LatPhoneReveal`, with no TV. */
+  children?: ReactNode;
 }) {
+  const copy = useLaTahriqhaCopy();
+  const moves = nav && nav.kind !== "none";
   return (
-    <LookStage
-      glow={useStageGlow()}
-      className="flex min-h-0 flex-1 flex-col font-play"
-    >
-      <main
-        data-testid="la-tahriqha-phone-burn"
-        className={cn(
-          "box-border flex min-h-0 flex-1 flex-col px-[18px] pb-[min(4.4dvh,34px)] pt-[min(2.6dvh,20px)] text-center",
-          nav && sideways.page,
-        )}
-      >
-        <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-[min(2.3dvh,18px)]">
-          <BurntPot size={190} className="h-[min(190px,24dvh)] w-auto" />
-          <h1
-            className={cn(
-              PHONE_TITLE,
-              "text-[42px] leading-[56px] text-[color:var(--look-low)]",
-              stageStyles.stamp,
-            )}
-          >
-            انحرق طبقكم!
-          </h1>
-          <span className="text-[22px] leading-[35px]">
-            «<BidiText>{pick}</BidiText>» مو من مكونات الطبق
-            <br />
-            <span className={PHONE_SOFT}>
-              {correctCount > 0
-                ? `${correctCount} صح، بس الغلطة تحرق الطبق كله`
-                : "والغلطة تحرق الطبق كله"}
-            </span>
-          </span>
-        </div>
-        {nav && <div className={cn("flex-none", sideways.press)}>{nav}</div>}
-      </main>
-    </LookStage>
+    <QuestionFrame testId="la-tahriqha-phone-burn">
+      <QuestionStage>
+        <BurntPot size={150} className={styles.pot ?? ""} />
+        <QuestionTitle main>{copy.burnt}</QuestionTitle>
+        <QuestionLine>
+          «<BidiText>{pick}</BidiText>» مو من مكونات الطبق
+        </QuestionLine>
+        <QuestionLine>
+          {correctCount > 0
+            ? `${correctCount} صح، بس الغلطة تحرق الطبق كله`
+            : "والغلطة تحرق الطبق كله"}
+        </QuestionLine>
+      </QuestionStage>
+      {(moves || children) && (
+        <QuestionSheet
+          {...(moves
+            ? {
+                tray: (
+                  <QuestionNavTray nav={nav} testId="la-tahriqha-phone-next" />
+                ),
+              }
+            : {})}
+        >
+          {children}
+        </QuestionSheet>
+      )}
+    </QuestionFrame>
   );
 }
 
-/** Eight cards on the captain's phone: tap to put one in, tap again to take it out. */
+/** Eight cards on the captain's phone: a tap puts one in, another takes it out. */
 export function LatPhoneCards({
-  top,
+  dish,
   cards,
   chosen,
   onToggle,
@@ -624,7 +539,7 @@ export function LatPhoneCards({
   canLock,
   count,
 }: {
-  top: ReactNode;
+  dish: LatDish;
   cards: ReadonlyArray<{ localId: string; label: string }>;
   chosen: ReadonlySet<string>;
   onToggle?: (localId: string) => void;
@@ -635,33 +550,34 @@ export function LatPhoneCards({
   canLock?: boolean;
   count: number;
 }) {
-  const picked = PICKED[useContext(ChallengeTeamSlotContext) ?? "1"];
   return (
-    <PhoneFrameBody>
-      {top}
-      <main
-        data-testid={readOnly ? "la-tahriqha-phone-mate" : "la-tahriqha-phone-cards"}
-        className={cn(
-          "box-border flex min-h-0 flex-1 flex-col justify-between gap-[min(1.3dvh,10px)] px-[18px] pb-[min(3.3dvh,26px)] pt-[min(1.8dvh,14px)]",
-          styles.play,
-        )}
+    <QuestionFrame
+      testId={readOnly ? "la-tahriqha-phone-mate" : "la-tahriqha-phone-cards"}
+    >
+      <DishStage dish={dish} />
+      <QuestionSheet
+        {...ring(dish.timer)}
+        tray={
+          <LockTray
+            count={count}
+            typed={false}
+            onLock={readOnly ? undefined : onLock}
+            disabled={!canLock || busy}
+          />
+        }
       >
         <ul
           aria-label="المكونات"
           data-testid="la-tahriqha-cards"
-          className="m-0 grid min-h-0 list-none grid-cols-2 gap-[min(1.2dvh,9px)] p-0"
+          className={styles.cards}
         >
           {cards.map((card) => {
             const on = chosen.has(card.localId);
-            const className = cn(
-              "box-border flex h-[clamp(40px,7.4dvh,58px)] w-full items-center justify-center rounded-2xl px-2 text-center font-question text-[18px] font-bold leading-6 transition-colors motion-reduce:transition-none",
-              on ? picked : "bg-white text-[color:var(--look-ink)]",
-            );
             return (
               <li key={card.localId}>
                 {readOnly || !onToggle ? (
                   <div
-                    className={className}
+                    className={styles.card}
                     data-testid={`la-tahriqha-card-${card.localId}`}
                     data-chosen={String(on)}
                   >
@@ -675,7 +591,7 @@ export function LatPhoneCards({
                     data-chosen={String(on)}
                     disabled={busy || (!on && maxReached)}
                     onClick={() => onToggle(card.localId)}
-                    className={cn(className, "disabled:opacity-60")}
+                    className={styles.card}
                   >
                     <FitLabel text={card.label} sizes={CARD_LABEL} />
                   </button>
@@ -684,53 +600,7 @@ export function LatPhoneCards({
             );
           })}
         </ul>
-        <div className="flex flex-none flex-col gap-[min(1.54dvh,12px)]">
-          <PointsStatus count={count} />
-          {!readOnly && onLock && (
-            <button
-              type="button"
-              data-testid="la-tahriqha-phone-lock"
-              onClick={onLock}
-              disabled={!canLock || busy}
-              className={cn(PHONE_GOLD, "h-[clamp(48px,8.5dvh,68px)] text-[28px]")}
-            >
-              ثبّتوا الطبق
-            </button>
-          )}
-        </div>
-      </main>
-    </PhoneFrameBody>
-  );
-}
-
-/** The way on at a phone's foot: a button for the navigator, a line for the rest. */
-export function LatPhoneNav({
-  nav,
-}: {
-  nav:
-    | { kind: "button"; label: string; onClick: () => void; busy: boolean }
-    | { kind: "line"; text: string; slot: TeamSlot; avatarKey?: string };
-}) {
-  return nav.kind === "button" ? (
-    <button
-      type="button"
-      data-testid="la-tahriqha-phone-next"
-      disabled={nav.busy}
-      onClick={nav.onClick}
-      className={cn(PHONE_GOLD, "h-[clamp(56px,9.5dvh,72px)] text-[28px]")}
-    >
-      {nav.label}
-    </button>
-  ) : (
-    <span
-      data-testid="la-tahriqha-phone-navigator"
-      className={cn(
-        "flex min-h-[clamp(48px,8dvh,64px)] items-center justify-center gap-2.5 text-[18px] font-medium",
-        PHONE_SOFT,
-      )}
-    >
-      <PlayerAvatar avatarKey={nav.avatarKey} slot={nav.slot} size={36} />
-      <bdi>{nav.text}</bdi>
-    </span>
+      </QuestionSheet>
+    </QuestionFrame>
   );
 }

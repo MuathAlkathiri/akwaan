@@ -1,0 +1,92 @@
+[
+  {
+    "key": "nr-op-blue-bird",
+    "variant": "opening-views",
+    "difficulty": "easy",
+    "brief": "أوبننق «Blue Bird» (Ikimonogakari): 107,615,535 مشاهدة على يوتيوب يوم 31 ديسمبر 2026.",
+    "subject": [
+      "Blue Bird"
+    ],
+    "prompt": "كم مليون مشاهدة يوتيوب لـ«Blue Bird» بنهاية 2026؟",
+    "correctValue": 108,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 200,
+      "step": 1,
+      "unit": "مليون"
+    },
+    "readings": [
+      {
+        "source": "YouTube",
+        "url": "https://www.youtube.com/watch?v=KpsJWFuVTdI",
+        "quote": "いきものがかり 『ブルーバード』Music Video: 107615535 views on 2026-12-31"
+      }
+    ],
+    "song": {
+      "trackId": 1536256935,
+      "title": "Blue Bird",
+      "singer": "Ikimonogakari"
+    }
+  },
+  {
+    "key": "nr-op-silhouette",
+    "variant": "opening-views",
+    "difficulty": "easy",
+    "brief": "أوبننق «Silhouette» (KANA-BOON): 372,653,178 مشاهدة على يوتيوب يوم 31 ديسمبر 2026.",
+    "subject": [
+      "Silhouette"
+    ],
+    "prompt": "كم مليون مشاهدة يوتيوب لـ«Silhouette» بنهاية 2026؟",
+    "correctValue": 375,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 1000,
+      "step": 5,
+      "unit": "مليون"
+    },
+    "readings": [
+      {
+        "source": "YouTube",
+        "url": "https://www.youtube.com/watch?v=dlFA0Zq1k2A",
+        "quote": "KANA-BOON - Silhouette: 372653178 views on 2026-12-31"
+      }
+    ],
+    "song": {
+      "trackId": 1538157315,
+      "title": "Silhouette",
+      "singer": "KANA-BOON"
+    }
+  },
+  {
+    "key": "nr-op-haruka-kanata",
+    "variant": "opening-views",
+    "difficulty": "medium",
+    "brief": "أوبننق «Haruka Kanata» (Asian Kung-Fu Generation): 114,549,244 مشاهدة على يوتيوب يوم 31 ديسمبر 2026.",
+    "subject": [
+      "Haruka Kanata"
+    ],
+    "prompt": "كم مليون مشاهدة يوتيوب لـ«Haruka Kanata» بنهاية 2026؟",
+    "correctValue": 115,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 200,
+      "step": 1,
+      "unit": "مليون"
+    },
+    "readings": [
+      {
+        "source": "YouTube",
+        "url": "https://www.youtube.com/watch?v=nJ6A6GC_ki4",
+        "quote": "ASIAN KUNG-FU GENERATION - Haruka Kanata: 114549244 views on 2026-12-31"
+      }
+    ],
+    "song": {
+      "trackId": 1536394884,
+      "title": "Haruka Kanata",
+      "singer": "Asian Kung-Fu Generation"
+    }
+  }
+]

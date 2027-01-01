@@ -24,6 +24,7 @@ import {
   parseRecipeImage,
 } from './canonical-family.types';
 import { FamilyAnswerEntry, parseFamilyAnswers } from './catalog-answers';
+import { parseFactRecipe, type FactRecipe } from './fact-recipe';
 import { FamilyBankEntry, parseFamilyBank } from './family-bank';
 
 export * from './canonical-family.types';
@@ -589,6 +590,24 @@ export function parseFamilyBlock(
         }
         answers = parsed.entries;
       }
+      let answersFor: string[] | undefined;
+      if (item.answersFor !== undefined) {
+        const keys: unknown[] = Array.isArray(item.answersFor)
+          ? item.answersFor
+          : [];
+        if (
+          !answers ||
+          !keys.length ||
+          keys.some((key) => typeof key !== 'string' || !key.trim())
+        ) {
+          throw new FamilyResolutionError(
+            'INVALID_FAMILY_ANSWERS',
+            source,
+            `answersFor on family "${familyKey}" must list the mechanic keys its answers hold in`,
+          );
+        }
+        answersFor = keys as string[];
+      }
       // The family's fixed items (family-bank.ts).
       let bank: FamilyBankEntry[] | undefined;
       if (item.bank !== undefined) {
@@ -602,6 +621,21 @@ export function parseFamilyBlock(
         }
         bank = parsed.entries;
       }
+      let factRecipe: FactRecipe | undefined;
+      if (item.factRecipe !== undefined) {
+        const parsed = parseFactRecipe(item.factRecipe, {
+          answerModes,
+          variantKeys,
+        });
+        if ('error' in parsed) {
+          throw new FamilyResolutionError(
+            'INVALID_FAMILY_FACT_RECIPE',
+            source,
+            `factRecipe on family "${familyKey}": ${parsed.error}`,
+          );
+        }
+        factRecipe = parsed.recipe;
+      }
       if (
         item.photographOnly !== undefined &&
         (item.photographOnly !== true || item.evidenceType !== 'image')
@@ -610,6 +644,18 @@ export function parseFamilyBlock(
           'INVALID_FAMILY_PHOTOGRAPH_ONLY',
           source,
           `photographOnly on family "${familyKey}" must be true, on an image family`,
+        );
+      }
+      if (
+        item.realPicture !== undefined &&
+        (item.realPicture !== true ||
+          item.evidenceType !== 'image' ||
+          item.photographOnly !== undefined)
+      ) {
+        throw new FamilyResolutionError(
+          'INVALID_FAMILY_REAL_PICTURE',
+          source,
+          `realPicture on family "${familyKey}" must be true, on an image family without photographOnly`,
         );
       }
 
@@ -653,8 +699,11 @@ export function parseFamilyBlock(
         ...(variants?.length ? { variants } : {}),
         ...(capacity !== undefined ? { capacity } : {}),
         ...(answers ? { answers } : {}),
+        ...(answersFor ? { answersFor } : {}),
         ...(bank ? { bank } : {}),
+        ...(factRecipe ? { factRecipe } : {}),
         ...(item.photographOnly === true ? { photographOnly: true } : {}),
+        ...(item.realPicture === true ? { realPicture: true } : {}),
         source,
       });
     }
@@ -703,8 +752,11 @@ export function computeFamilyCatalogDigest(
     // What the engine writes over the model's, and what a picture must be:
     // added only when set, so every other catalog keeps its digest.
     ...(f.answers?.length ? { answers: f.answers } : {}),
+    ...(f.answersFor?.length ? { answersFor: f.answersFor } : {}),
     ...(f.bank?.length ? { bank: f.bank } : {}),
+    ...(f.factRecipe ? { factRecipe: f.factRecipe } : {}),
     ...(f.photographOnly ? { photographOnly: true } : {}),
+    ...(f.realPicture ? { realPicture: true } : {}),
   }));
 
   return createHash('sha256')

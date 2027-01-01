@@ -7,10 +7,23 @@ import {
 } from '../../world-content/domain/draw-tags';
 import {
   CLOSEST_ANSWER_LABEL_MAX_LENGTH,
+  CLOSEST_PICTURE_SECONDS,
   CLOSEST_UNIT_PLURAL_MAX_LENGTH,
 } from '../../world-content/domain/world-content.types';
 import { TEXT_CARD_MAX_LENGTH } from './bomb-text-card';
+import {
+  pinnedMediaOf,
+  type CandidateAudioIntent,
+  type CandidateMediaIntent,
+  type PinnedMedia,
+} from './candidate-media-intent';
 import { FAMILY_BANK_ENTITY_PREFIX } from './content-identity.policy';
+import {
+  familyBankSoundOf,
+  SOUND_LENGTH_TOLERANCE_SECONDS,
+  type FamilyBankSound,
+} from './sound-length';
+import type { FamilyBankSong } from './song-sound';
 import type {
   ClaimVerificationResult,
   FactVerificationResult,
@@ -77,6 +90,11 @@ export interface FamilyBankSlider {
    * bank writes it on the entry, beside `correctValue`.
    */
   answerLabel?: string;
+  /**
+   * A bare number line beside the entry's own `picture`: the picture is taken
+   * away after this many whole seconds, before anyone answers.
+   */
+  pictureSeconds?: number;
 }
 
 /** A slider whose two ends carry labels. */
@@ -146,6 +164,8 @@ export interface FamilyBankEntry {
    * or another (`draw-tags.ts`): one of them would answer the other.
    */
   tags?: string[];
+  /** The song that plays with the question (`BANK_SONG_FAMILY_KEYS`). */
+  song?: FamilyBankSong;
   /**
    * A photo question: what its picture must show, and what must not be in
    * it. Given, the photo check goes by these words, whatever the writer of
@@ -153,6 +173,18 @@ export interface FamilyBankEntry {
    */
   pictureShows?: string;
   pictureHides?: string[];
+  /**
+   * The exact picture the question is about, with the page that shows it: «how
+   * many are in it?» is true of one file only. It is fetched as it is; nothing
+   * is searched for and no other picture takes its place.
+   */
+  picture?: PinnedMedia;
+  /**
+   * «مين أقرب»: the exact recording the question is about. It plays only how
+   * the sound begins; the whole of it is heard at the reveal, and its length
+   * is the answer (`reveal-sound.ts`).
+   */
+  sound?: FamilyBankSound;
   /**
    * A colour question («تذكّر لون باص لندن»): the part of the photo whose
    * colour is the answer. Given, that part is measured, whatever part the
@@ -328,6 +360,29 @@ export function parseFamilyBank(
         };
       tags = words as string[];
     }
+    let song: FamilyBankSong | undefined;
+    if (value.song !== undefined) {
+      const named = (value.song ?? {}) as Record<string, unknown>;
+      const { trackId } = named;
+      const title = text(named.title);
+      const singer = text(named.singer);
+      if (
+        !Number.isInteger(trackId) ||
+        Number(trackId) <= 0 ||
+        !title ||
+        !singer
+      )
+        return {
+          error: `${at} (${key}) needs a song of {trackId, title, singer}`,
+        };
+      const check = text(named.check);
+      song = {
+        trackId: Number(trackId),
+        title,
+        singer,
+        ...(check ? { check } : {}),
+      };
+    }
     const pictureShows = text(value.pictureShows);
     const pictureHides = Array.isArray(value.pictureHides)
       ? value.pictureHides.map(text)
@@ -339,6 +394,23 @@ export function parseFamilyBank(
     )
       return {
         error: `${at} (${key}) needs a sentence on what its picture shows and a list of what it must not`,
+      };
+    const picture = pinnedMediaOf(value.picture);
+    if (value.picture !== undefined && !picture)
+      return {
+        error: `${at} (${key}) needs a picture of {url, pageUrl, licence, author?} with https addresses`,
+      };
+    const sound = familyBankSoundOf(value.sound);
+    if (
+      value.sound !== undefined &&
+      (!sound ||
+        picture ||
+        !finite(value.correctValue) ||
+        Math.abs(sound.fullSeconds - value.correctValue) >
+          SOUND_LENGTH_TOLERANCE_SECONDS)
+    )
+      return {
+        error: `${at} (${key}) needs a sound of {youtubeVideoId, startSeconds, fullSeconds} whose full length is within half a second of its correctValue`,
       };
     const colourTargetPart = text(value.colourTargetPart);
     if (value.colourTargetPart !== undefined && !colourTargetPart)
@@ -357,10 +429,13 @@ export function parseFamilyBank(
       ...(text(value.prompt) ? { prompt: text(value.prompt) } : {}),
       ...(cardText ? { cardText } : {}),
       ...(tags ? { tags } : {}),
+      ...(song ? { song } : {}),
       ...(pictureShows ? { pictureShows } : {}),
       ...(pictureHides.length
         ? { pictureHides: pictureHides as string[] }
         : {}),
+      ...(picture ? { picture } : {}),
+      ...(sound ? { sound } : {}),
       ...(colourTargetPart ? { colourTargetPart } : {}),
     };
 
@@ -511,6 +586,18 @@ export function parseFamilyBank(
           error: `${at} (${key}) needs a correctValue and a slider {min, max, step, unit}`,
         };
       }
+      const { pictureSeconds } = slider;
+      if (
+        pictureSeconds !== undefined &&
+        (!picture ||
+          anchored ||
+          !Number.isInteger(pictureSeconds) ||
+          pictureSeconds < CLOSEST_PICTURE_SECONDS.min ||
+          pictureSeconds > CLOSEST_PICTURE_SECONDS.max)
+      )
+        return {
+          error: `${at} (${key}): pictureSeconds is ${CLOSEST_PICTURE_SECONDS.min} to ${CLOSEST_PICTURE_SECONDS.max} whole seconds, on a bare number line beside the entry's own picture`,
+        };
       const leftAnchor = text(slider.leftAnchor);
       const rightAnchor = text(slider.rightAnchor);
       if (anchored) {
@@ -542,6 +629,7 @@ export function parseFamilyBank(
         ...(year ? { displayFormat: 'calendar-year' as const } : {}),
         ...(anchored ? { leftAnchor, rightAnchor } : {}),
         ...(answerLabel ? { answerLabel } : {}),
+        ...(pictureSeconds !== undefined ? { pictureSeconds } : {}),
       };
       if (
         value.correctValue < checked.min ||
@@ -610,6 +698,8 @@ const pick = <T>(items: readonly T[], seed: string): T =>
 interface BankFamily {
   familyKey: string;
   bank?: FamilyBankEntry[];
+  storeFed?: true;
+  factRecipe?: { opensWithFacts?: true };
   mechanicFit?: Readonly<Record<string, string>>;
   pausedFor?: readonly string[];
   variants?: ReadonlyArray<{
@@ -654,7 +744,10 @@ function isOtherHome(family: BankFamily, variantKey?: string): boolean {
 function drawsFromBank(
   family: BankFamily | undefined,
   variantKey?: string,
-): family is BankFamily & { bank: FamilyBankEntry[] } {
+): family is BankFamily {
+  // Its facts and nothing else: one stopped after the batch was approved
+  // leaves the slot empty, and never to a model's memory.
+  if (family?.storeFed || family?.factRecipe?.opensWithFacts) return true;
   if (!family?.bank?.length) return false;
   const serves = family.bank.some(
     (entry) => !entry.variant || !variantKey || entry.variant === variantKey,
@@ -739,7 +832,7 @@ export function planFamilyBank(input: {
     if (!drawsFromBank(family, slot?.variantKey)) return;
     const serves = (entry: FamilyBankEntry) =>
       !entry.variant || !slot?.variantKey || entry.variant === slot.variantKey;
-    const free = family.bank.filter((entry) => !taken.has(entry.key));
+    const free = (family.bank ?? []).filter((entry) => !taken.has(entry.key));
     const fresh = (entry: FamilyBankEntry) =>
       !input.used?.has(familyBankEntityId(family.familyKey, entry.key));
     const again = (entry: FamilyBankEntry) => !entry.once || fresh(entry);
@@ -778,7 +871,16 @@ export function planFamilyBank(input: {
       unplanned.push(ordinal);
       return;
     }
-    const entry = pick(pool, `${input.seed}:${ordinal}`);
+    // The longest sound first, whoever makes it: a short one is guessed by
+    // everybody (owner, 2026-12-31).
+    const longest = unseen.reduce<FamilyBankEntry | undefined>(
+      (best, one) =>
+        (one.sound?.fullSeconds ?? 0) > (best?.sound?.fullSeconds ?? 0)
+          ? one
+          : best,
+      undefined,
+    );
+    const entry = longest ?? pick(pool, `${input.seed}:${ordinal}`);
     taken.add(entry.key);
     if (entry.subject?.length) subjects.add(entry.subject[0]);
     plans.set(ordinal, {
@@ -819,6 +921,49 @@ export function familyBankLibraryNames(entry: FamilyBankEntry): {
     .slice(1)
     .filter((alias) => !names.includes(alias));
   return { names, aliases: [...new Set(aliases)] };
+}
+
+/**
+ * The exact picture or recording an entry is about, as the media step reads
+ * it. Neither is searched for, and nothing else is taken in its place.
+ */
+export function familyBankMediaIntents(entry: FamilyBankEntry): {
+  mediaIntent?: CandidateMediaIntent;
+  audioIntent?: CandidateAudioIntent;
+} {
+  const subject = entry.subject?.[0] ?? entry.brief;
+  const { picture, sound } = entry;
+  return {
+    ...(picture
+      ? {
+          mediaIntent: {
+            slotKey: 'item-image',
+            subject,
+            kind: 'other' as const,
+            mustNotShow: [],
+            pinned: picture,
+            exactPicture: true,
+          },
+        }
+      : {}),
+    ...(sound
+      ? {
+          audioIntent: {
+            slotKey: 'item-audio',
+            subject,
+            cue: entry.brief,
+            sourceContext: `https://www.youtube.com/watch?v=${sound.youtubeVideoId}`,
+            pinnedClip: {
+              key: entry.key,
+              youtubeVideoId: sound.youtubeVideoId,
+              startSeconds: sound.startSeconds,
+              durationSeconds: sound.fullSeconds,
+              exactLength: true,
+            },
+          },
+        }
+      : {}),
+  };
 }
 
 /** What the model is told about its slot. */
@@ -1245,6 +1390,9 @@ export function familyBankClosestSlider(
     ...(slider.mode === 'numeric-references'
       ? { leftAnchor: slider.leftAnchor, rightAnchor: slider.rightAnchor }
       : {}),
+    ...(slider.pictureSeconds !== undefined
+      ? { pictureSeconds: slider.pictureSeconds }
+      : {}),
   };
 }
 
@@ -1293,5 +1441,19 @@ export function isRyoBankDirectEntry(entry: FamilyBankEntry): boolean {
     entry.subject?.length &&
     !entry.slider &&
     !entry.accepted,
+  );
+}
+
+/**
+ * Whether an entry fixes a whole القنبلة question on its own: its question,
+ * its picture, the answers taken and a source. Such a slot needs no model.
+ */
+export function isBombPictureBankDirectEntry(entry: FamilyBankEntry): boolean {
+  return Boolean(
+    text(entry.prompt) &&
+    entry.picture &&
+    entry.accepted?.length &&
+    entry.readings?.length &&
+    entry.subject?.length,
   );
 }

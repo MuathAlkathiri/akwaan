@@ -88,7 +88,7 @@
 | 9 | `odd-one-out` | الشاذ من أربعة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
 | 10 | `rank-or-tier` | الرتبة أو الدرجة | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (character autocomplete) |
 | 11 | `first-appearance-order` | أيهم ظهر أولًا | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
-| 12 | `character-frame` | مين هذي الشخصية؟ | **GOOD** | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Image | Bomb & الكومبو: Match (character autocomplete) |
+| 12 | `character-frame` | مين هذي الشخصية؟ | **GOOD** | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Photo | Match (typed) |
 | 13 | `scene-recall` | وش هذا المشهد؟ | **GOOD** | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Image | Bomb: Match (paused) |
 | 14 | `card-quote` | بطاقة الجملة | **EXCELLENT** | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Bomb: Match (paused) |
 | 15 | `card-technique` | بطاقة التقنية | **EXCELLENT** | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Bomb: Match (paused) |
@@ -103,13 +103,19 @@
 | 24 | `power-scale` | مقياس القوة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider (paused) |
 | 25 | `saga-order` | ترتيب الساغا | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider (paused) |
 | 26 | `fusion-pair` | الاندماج | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (character autocomplete) |
-| 27 | `anime-estimation` | تقديرات من عالم الأنمي | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider (With Reference Anchors) |
+| 27 | `anime-estimation` | تقديرات من عالم الأنمي (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider (With Reference Anchors) |
 | 28 | `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Image | 1D Colour Slider |
 | 29 | `voice-mimic` | تقليد الصوت | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Audio | Voice Recording (AI Similarity 0–100%) |
 | 30 | `iconic-item-or-place` | الأداة أو المكان | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Image | Bomb: Match (typed or spoken) |
 | 31 | `episode-number` | في أي حلقة؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 | 32 | `character-height` | كم طوله؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 | 33 | `whose-eyes` | عيون مين؟ | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Photo | Match (typed) |
+| 34 | `fight-length` | كم حلقة طوّل القتال؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 35 | `opening-views` | كم مشاهدة للأوبننق؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Audio | 1D Numeric Slider |
+| 36 | `crowd-count` | كم واحد في الصورة؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Photo | 1D Numeric Slider |
+| 37 | `scream-length` | كم طوّلت الصرخة؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Audio | 1D Numeric Slider |
+| 38 | `technique-name` | وش اسم الحركة؟ | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Photo | Match (typed) |
+| 39 | `missing-part` | وش الناقص؟ (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Photo | Match (typed) |
 
 ---
 
@@ -667,7 +673,7 @@
     {
       "familyKey": "character-frame",
       "name": "مين هذي الشخصية؟",
-      "description": "لقطة أنمي أصلية نظيفة من دراغون بول / Z / سوبر / Broly / Super Hero لشخصية مميّزة (بما فيها الشخصيات أثناء تحوّلاتها الأيقونية مثل سوبر سايان والغريزة الفائقة وأشكال فريزا وبيست غوهان)، والسؤال سطر مجرّد ثابت: «مين هذي الشخصية؟» الجواب دائمًا اسم الشخصية فقط — ممنوع الكوسبلاي والمجسمات والمانجا وبطاقات الألعاب والبوسترات.",
+      "description": "لقطة أنمي أصلية نظيفة من دراغون بول / Z / سوبر / Broly / Super Hero لشخصية مميّزة (بما فيها الشخصيات أثناء تحوّلاتها الأيقونية مثل سوبر سايان والغريزة الفائقة وأشكال فريزا وبيست غوهان)، والسؤال سطر مجرّد ثابت: «مين هذي الشخصية؟» الجواب دائمًا اسم الشخصية فقط — ممنوع الكوسبلاي والمجسمات والمانجا وبطاقات الألعاب والبوسترات. في القنبلة: النجوم اللي يعرفهم كل متابع بس، وهم اللي في answers (Goku، Vegeta، Gohan، Piccolo، Krillin، Trunks، Bulma، Frieza، Cell، Majin Buu، Master Roshi، Beerus، Broly)، وأي غيرهم مرفوض.",
       "playerSolve": "اعرف الشخصية فورًا من الشكل والشعر والزي أو التحوّل؛ الصورة وحدها هي السؤال.",
       "modality": "image",
       "evidenceType": "image",
@@ -707,7 +713,114 @@
           "brief": "لقطة أنمي واضحة لشخصية بتصميمها الكلاسيكي في DB أو بدايات DBZ (مثل ماستر روشي، بولما، كريلين، تينشينهان، يامتشا، راديتز، نابا، كابتن غينيو، آندرويد 17 و18، ترانكس المستقبلي)"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "answersFor": [
+        "bomb"
+      ],
+      "answers": [
+        {
+          "answer": "Goku",
+          "accepted": [
+            "غوكو",
+            "قوكو",
+            "Son Goku",
+            "سون غوكو"
+          ],
+          "search": "Goku"
+        },
+        {
+          "answer": "Vegeta",
+          "accepted": [
+            "فيجيتا"
+          ],
+          "search": "Vegeta"
+        },
+        {
+          "answer": "Gohan",
+          "accepted": [
+            "غوهان",
+            "قوهان",
+            "Son Gohan",
+            "سون غوهان"
+          ],
+          "search": "Gohan"
+        },
+        {
+          "answer": "Piccolo",
+          "accepted": [
+            "بيكولو"
+          ],
+          "search": "Piccolo"
+        },
+        {
+          "answer": "Krillin",
+          "accepted": [
+            "كريلين"
+          ],
+          "search": "Krillin"
+        },
+        {
+          "answer": "Trunks",
+          "accepted": [
+            "ترانكس"
+          ],
+          "search": "Trunks"
+        },
+        {
+          "answer": "Bulma",
+          "accepted": [
+            "بولما"
+          ],
+          "search": "Bulma"
+        },
+        {
+          "answer": "Frieza",
+          "accepted": [
+            "فريزا",
+            "Freeza"
+          ],
+          "search": "Frieza"
+        },
+        {
+          "answer": "Cell",
+          "accepted": [
+            "سيل"
+          ],
+          "search": "Cell"
+        },
+        {
+          "answer": "Majin Buu",
+          "accepted": [
+            "ماجين بو",
+            "بو",
+            "Buu"
+          ],
+          "search": "Majin Buu"
+        },
+        {
+          "answer": "Master Roshi",
+          "accepted": [
+            "ماستر روشي",
+            "روشي",
+            "Roshi"
+          ],
+          "search": "Master Roshi"
+        },
+        {
+          "answer": "Beerus",
+          "accepted": [
+            "بيروس"
+          ],
+          "search": "Beerus"
+        },
+        {
+          "answer": "Broly",
+          "accepted": [
+            "برولي"
+          ],
+          "search": "Broly"
+        }
+      ]
     },
     {
       "familyKey": "scene-recall",
@@ -1351,7 +1464,9 @@
           "closestSliderMode": "numeric-references"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "قرار المالك 2026-12-31: أرقام من القصة ما يعرفها أحد، وانرفضت أسئلتها."
     },
     {
       "familyKey": "character-colour-recall",
@@ -1493,7 +1608,7 @@
           "brief": "The episode something happened in for the first time.",
           "closestSliderMode": "numeric-range",
           "evidenceType": "none",
-          "capacity": 6
+          "capacity": 5
         },
         {
           "key": "big-moment",
@@ -1501,10 +1616,10 @@
           "brief": "The episode of a moment everybody remembers.",
           "closestSliderMode": "numeric-range",
           "evidenceType": "none",
-          "capacity": 7
+          "capacity": 6
         }
       ],
-      "capacity": 13,
+      "capacity": 11,
       "bank": [
         {
           "key": "db-ep-first-kamehameha",
@@ -1534,37 +1649,6 @@
               "source": "Dragonball Fandom: The Kamehameha Wave",
               "url": "https://dragonball.fandom.com/wiki/The_Kamehameha_Wave",
               "quote": "is the eighth episode of Dragon Ball"
-            }
-          ]
-        },
-        {
-          "key": "db-ep-king-piccolo",
-          "variant": "big-moment",
-          "difficulty": "medium",
-          "brief": "انهزم King Piccolo في الحلقة 122 من Dragon Ball.",
-          "subject": [
-            "King Piccolo",
-            "بيكولو الكبير"
-          ],
-          "prompt": "في أي حلقة من Dragon Ball انهزم King Piccolo؟",
-          "correctValue": 122,
-          "slider": {
-            "mode": "numeric-range",
-            "min": 1,
-            "max": 153,
-            "step": 1,
-            "unit": "حلقة"
-          },
-          "readings": [
-            {
-              "source": "Wikipedia: List of Dragon Ball episodes",
-              "url": "https://en.wikipedia.org/wiki/List_of_Dragon_Ball_episodes",
-              "quote": "to punch a hole through King Piccolo's torso"
-            },
-            {
-              "source": "Dragonball Fandom: Final Showdown",
-              "url": "https://dragonball.fandom.com/wiki/Final_Showdown",
-              "quote": "the one hundred twenty-second episode in the Dragon Ball series … punches a hole clean through King Piccolo's torso"
             }
           ]
         },
@@ -1882,42 +1966,6 @@
           ]
         },
         {
-          "key": "db-ep-rose",
-          "variant": "first-time",
-          "difficulty": "medium",
-          "brief": "ظهر Rosé في الحلقة 56 من Dragon Ball Super.",
-          "subject": [
-            "Rosé",
-            "Super Saiyan Rosé"
-          ],
-          "prompt": "في أي حلقة من DB Super ظهر Rosé؟",
-          "correctValue": 56,
-          "slider": {
-            "mode": "numeric-range",
-            "min": 1,
-            "max": 131,
-            "step": 1,
-            "unit": "حلقة"
-          },
-          "readings": [
-            {
-              "source": "Wikipedia: List of Dragon Ball Super episodes",
-              "url": "https://en.wikipedia.org/wiki/List_of_Dragon_Ball_Super_episodes",
-              "quote": "56 10 \"Rematch With Goku Black! Super Saiyan Rosé Appears\""
-            },
-            {
-              "source": "Wikipedia: List of Dragon Ball Super episodes",
-              "url": "https://en.wikipedia.org/wiki/List_of_Dragon_Ball_Super_episodes",
-              "quote": "he transforms into a pink-haired form he dubbed"
-            },
-            {
-              "source": "Dragonball Fandom: Rematch with Goku Black! Enter Super Saiyan Rosé",
-              "url": "https://dragonball.fandom.com/wiki/Rematch_with_Goku_Black!_Enter_Super_Saiyan_Ros%C3%A9",
-              "quote": "is the fifty-sixth episode of Dragon Ball Super"
-            }
-          ]
-        },
-        {
           "key": "db-ep-ultra-instinct",
           "variant": "first-time",
           "difficulty": "easy",
@@ -1973,7 +2021,8 @@
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "قرار المالك 2026-12-31: «كم طول الشخصية» ممل.",
       "variants": [
         {
           "key": "height",
@@ -2311,6 +2360,600 @@
           "closeUpPart": "red-framed sunglasses with white eyebrows"
         }
       ]
+    },
+    {
+      "familyKey": "fight-length",
+      "name": "كم حلقة طوّل القتال؟",
+      "description": "كم حلقة أخذ قتال يعرفه كل متابع. العد من الحلقة اللي بدأ فيها للحلقة اللي انحسم فيها، والاثنتين محسوبتين. السؤال وجوابه من bank بالحرف (content-sources/anime/dragon-ball/fight-length.json).",
+      "playerSolve": "تذكّر كم ليلة استنيت نهايته.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "fight-length",
+          "name": "كم حلقة؟",
+          "brief": "How many episodes a fight every fan knows ran, first and last included.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 4
+        }
+      ],
+      "capacity": 4,
+      "bank": [
+        {
+          "key": "db-fight-vegeta",
+          "variant": "fight-length",
+          "difficulty": "medium",
+          "brief": "أول قتال بين Goku وVegeta: من الحلقة 30 إلى الحلقة 35، يعني 6 حلقات. العد من الحلقة اللي بدأ فيها القتال للحلقة اللي انحسم فيها، والاثنتين محسوبتين.",
+          "subject": [
+            "Goku",
+            "Vegeta",
+            "غوكو",
+            "فيجيتا"
+          ],
+          "prompt": "كم حلقة طوّل أول قتال بين Goku وVegeta؟",
+          "correctValue": 6,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 20,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Dragon Ball Z season 1",
+              "url": "https://en.wikipedia.org/wiki/Dragon_Ball_Z_season_1",
+              "quote": "30: Goku and Vegeta begin their fight for the fate of the Earth"
+            },
+            {
+              "source": "Wikipedia: Dragon Ball Z season 1",
+              "url": "https://en.wikipedia.org/wiki/Dragon_Ball_Z_season_1",
+              "quote": "35: The Battle for Earth ends in victory for the Z Fighters"
+            }
+          ]
+        },
+        {
+          "key": "db-fight-frieza",
+          "variant": "fight-length",
+          "difficulty": "easy",
+          "brief": "قتال Goku وFrieza في Namek: من الحلقة 87 إلى الحلقة 105، يعني 19 حلقة. العد من الحلقة اللي بدأ فيها القتال للحلقة اللي انحسم فيها، والاثنتين محسوبتين.",
+          "subject": [
+            "Goku",
+            "Frieza",
+            "غوكو",
+            "فريزا"
+          ],
+          "prompt": "كم حلقة طوّل قتال Goku وFrieza في Namek؟",
+          "correctValue": 19,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 50,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Dragon Ball Z season 3",
+              "url": "https://en.wikipedia.org/wiki/Dragon_Ball_Z_season_3",
+              "quote": "87: The Curtain Rises over the Ultimate Battle!! I Am Going to Defeat You!"
+            },
+            {
+              "source": "Wikipedia: Dragon Ball Z season 3",
+              "url": "https://en.wikipedia.org/wiki/Dragon_Ball_Z_season_3",
+              "quote": "105: Freeza Defeated!! A Single Blast Packed with a Totality of Rage"
+            },
+            {
+              "source": "CBR: 10 Longest Fights In Shonen Anime, Ranked By Number Of Episodes",
+              "url": "https://www.cbr.com/shonen-anime-longest-fights-number-of-episodes-naruto-one-piece/",
+              "quote": "Goku Vs Frieza (Dragon Ball Z) 19 Episodes"
+            }
+          ]
+        },
+        {
+          "key": "db-fight-cell",
+          "variant": "fight-length",
+          "difficulty": "medium",
+          "brief": "قتال Gohan وCell: من الحلقة 181 إلى الحلقة 191، يعني 11 حلقة. العد من الحلقة اللي بدأ فيها القتال للحلقة اللي انحسم فيها، والاثنتين محسوبتين.",
+          "subject": [
+            "Gohan",
+            "Cell",
+            "غوهان",
+            "سيل"
+          ],
+          "prompt": "كم حلقة طوّل قتال Gohan وCell؟",
+          "correctValue": 11,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 50,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Dragon Ball Z season 6",
+              "url": "https://en.wikipedia.org/wiki/Dragon_Ball_Z_season_6",
+              "quote": "181: Gohan then powers up and begins his battle with Cell"
+            },
+            {
+              "source": "Wikipedia: Dragon Ball Z season 6",
+              "url": "https://en.wikipedia.org/wiki/Dragon_Ball_Z_season_6",
+              "quote": "191: Gohan to make the final push and defeat Cell"
+            },
+            {
+              "source": "CBR: 10 Longest Fights In Shonen Anime, Ranked By Number Of Episodes",
+              "url": "https://www.cbr.com/shonen-anime-longest-fights-number-of-episodes-naruto-one-piece/",
+              "quote": "Gohan Vs Cell (Dragon Ball Z) 11 Episodes"
+            }
+          ]
+        },
+        {
+          "key": "db-fight-kid-buu",
+          "variant": "fight-length",
+          "difficulty": "medium",
+          "brief": "القتال الأخير مع Kid Buu: من الحلقة 279 إلى الحلقة 286، يعني 8 حلقات. العد من الحلقة اللي بدأ فيها القتال للحلقة اللي انحسم فيها، والاثنتين محسوبتين.",
+          "subject": [
+            "Kid Buu",
+            "Goku",
+            "كيد بو",
+            "غوكو"
+          ],
+          "prompt": "كم حلقة طوّل القتال الأخير مع Kid Buu؟",
+          "correctValue": 8,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 20,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Dragon Ball Z season 9",
+              "url": "https://en.wikipedia.org/wiki/Dragon_Ball_Z_season_9",
+              "quote": "279: Seize the Future!! A Decisive Battle with the Universe at Stake"
+            },
+            {
+              "source": "Wikipedia: Dragon Ball Z season 9",
+              "url": "https://en.wikipedia.org/wiki/Dragon_Ball_Z_season_9",
+              "quote": "286: The Super Spirit Bomb hits with full force, finally destroying Kid Buu"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "opening-views",
+      "name": "كم مشاهدة للأوبننق؟",
+      "description": "كم مليون مشاهدة للرفعة الرسمية لأوبننق أيقوني، بتاريخ القراءة. ما يدخل إلا الأوبننق اللي رفعته الرسمية هي الأعلى مشاهدة. الأغنية تشتغل مع السؤال. السؤال وجوابه من bank بالحرف (content-sources/anime/dragon-ball/opening-views.json).",
+      "playerSolve": "اسمعه وقدّر كم واحد عاده مثلك.",
+      "modality": "audio",
+      "evidenceType": "audio",
+      "closestSliderMode": "numeric-range",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "opening-views",
+          "name": "كم مليون؟",
+          "brief": "The views of an iconic opening's official upload on the day they were read.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "audio",
+          "capacity": 1
+        }
+      ],
+      "capacity": 1,
+      "bank": [
+        {
+          "key": "db-op-limit-break",
+          "variant": "opening-views",
+          "difficulty": "easy",
+          "brief": "أوبننق «Limit Break x Survivor» (Kiyoshi Hikawa): 45,213,145 مشاهدة على يوتيوب يوم 31 ديسمبر 2026.",
+          "subject": [
+            "Limit Break x Survivor"
+          ],
+          "prompt": "كم مليون مشاهدة يوتيوب لـ«Limit Break x Survivor» بنهاية 2026؟",
+          "correctValue": 45,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 200,
+            "step": 1,
+            "unit": "مليون"
+          },
+          "readings": [
+            {
+              "source": "YouTube",
+              "url": "https://www.youtube.com/watch?v=S7QsHpLU1Sw",
+              "quote": "【ドラゴンボール超】新主題歌「限界突破×サバイバー」（歌：氷川きよし）: 45213145 views on 2026-12-31"
+            }
+          ],
+          "song": {
+            "trackId": 1296690341,
+            "title": "Limit Break x Survivor",
+            "singer": "Kiyoshi Hikawa"
+          }
+        }
+      ]
+    },
+    {
+      "familyKey": "crowd-count",
+      "name": "كم واحد في الصورة؟",
+      "description": "صورة رسمية زحمة، 15 شخصية أو أكثر، تطلع كم ثانية وتختفي. العدد من عدّين منفصلين اتفقوا. السؤال وجوابه من bank بالحرف (content-sources/anime/dragon-ball/crowd-count.json).",
+      "playerSolve": "لقّطهم بعينك قبل ما تختفي الصورة.",
+      "modality": "image",
+      "evidenceType": "image",
+      "closestSliderMode": "numeric-range",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "crowd-count",
+          "name": "كم واحد؟",
+          "brief": "How many characters are in a crowded official picture shown for a few seconds.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "image",
+          "capacity": 2
+        }
+      ],
+      "capacity": 2,
+      "bank": [
+        {
+          "key": "db-crowd-super-poster",
+          "variant": "crowd-count",
+          "brief": "الملصق الرسمي لـ Dragon Ball Super فيها 16 شخصية.",
+          "subject": [
+            "Dragon Ball Super"
+          ],
+          "prompt": "كم شخصية في ملصق Dragon Ball Super؟",
+          "correctValue": 16,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 5,
+            "max": 40,
+            "step": 1,
+            "unit": "شخصية",
+            "unitPlural": "شخصيات",
+            "pictureSeconds": 5
+          },
+          "picture": {
+            "url": "https://static.tvmaze.com/uploads/images/original_untouched/569/1424513.jpg",
+            "pageUrl": "https://www.tvmaze.com/shows/2368/dragon-ball-super",
+            "licence": "Official promotional artwork, all rights reserved",
+            "author": "Toei Animation"
+          },
+          "readings": [
+            {
+              "source": "العدّ الأول",
+              "url": "https://www.tvmaze.com/shows/2368/dragon-ball-super",
+              "quote": "16: Beerus, Champa, Whis, Vados, Buu, Gohan, Videl, Mr. Satan, Goten, Trunks, Piccolo, Vegeta, Goku, Krillin, Chi-Chi, Bulma"
+            },
+            {
+              "source": "العدّ الثاني، من شخص ما عرف نتيجة الأول",
+              "url": "https://www.tvmaze.com/shows/2368/dragon-ball-super",
+              "quote": "16"
+            }
+          ]
+        },
+        {
+          "key": "db-crowd-z-family",
+          "variant": "crowd-count",
+          "brief": "الصورة الرسمية لأبطال Dragon Ball Z مع الكلب Bee فيها 18 شخصية.",
+          "subject": [
+            "Dragon Ball Z"
+          ],
+          "prompt": "كم شخصية في صورة Dragon Ball Z مع الكلب؟",
+          "correctValue": 18,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 5,
+            "max": 40,
+            "step": 1,
+            "unit": "شخصية",
+            "unitPlural": "شخصيات",
+            "pictureSeconds": 5
+          },
+          "picture": {
+            "url": "https://cdn.myanimelist.net/images/anime/1868/121646l.jpg",
+            "pageUrl": "https://myanimelist.net/anime/813/Dragon_Ball_Z/pics",
+            "licence": "Official promotional artwork, all rights reserved",
+            "author": "Toei Animation"
+          },
+          "readings": [
+            {
+              "source": "العدّ الأول",
+              "url": "https://myanimelist.net/anime/813/Dragon_Ball_Z/pics",
+              "quote": "18: Yamcha, Mr. Satan, Ox King, Buu, Marron, Android 18, Krillin, Bulma, Piccolo, Chi-Chi, Roshi, Gohan, Goku, Vegeta, Videl, Goten, Trunks, Bee"
+            },
+            {
+              "source": "العدّ الثاني، من شخص ما عرف نتيجة الأول",
+              "url": "https://myanimelist.net/anime/813/Dragon_Ball_Z/pics",
+              "quote": "18"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "scream-length",
+      "name": "كم طوّلت الصرخة؟",
+      "description": "صرخة مشهورة تشتغل كاملة من أولها لآخرها، واللاعب يخمّن كم ثانية طوّلت. السؤال وجوابه من bank بالحرف (content-sources/anime/dragon-ball/scream-length.json).",
+      "playerSolve": "اسمعها وعدّ معها في راسك.",
+      "modality": "audio",
+      "evidenceType": "audio",
+      "closestSliderMode": "numeric-range",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "scream-length",
+          "name": "كم ثانية؟",
+          "brief": "How many seconds a famous scream lasts, heard whole.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "audio",
+          "capacity": 5
+        }
+      ],
+      "capacity": 5,
+      "bank": [
+        {
+          "key": "db-scream-goku-ssj3-third",
+          "variant": "scream-length",
+          "brief": "ثالث صرخة لـ Goku وهو يتحول SSJ3 أول مرة طوّلت 21 ثانية تقريبًا.",
+          "subject": [
+            "Goku",
+            "قوكو"
+          ],
+          "prompt": "كم ثانية طوّلت ثالث صرخة لـ Goku SSJ3؟",
+          "correctValue": 21,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 30,
+            "step": 1,
+            "unit": "ثانية",
+            "unitPlural": "ثواني"
+          },
+          "sound": {
+            "youtubeVideoId": "GEbGa2JvdYw",
+            "startSeconds": 92.5,
+            "fullSeconds": 20.5
+          },
+          "readings": [
+            {
+              "source": "قياس من موجة الصوت بطريقتين",
+              "url": "https://www.youtube.com/watch?v=GEbGa2JvdYw",
+              "quote": "92.5s → 113.0s = 20.5s"
+            }
+          ]
+        },
+        {
+          "key": "db-scream-goku-ssj3-fifth",
+          "variant": "scream-length",
+          "brief": "خامس صرخة لـ Goku وهو يتحول SSJ3 أول مرة طوّلت 16 ثواني تقريبًا.",
+          "subject": [
+            "Goku",
+            "قوكو"
+          ],
+          "prompt": "كم ثانية طوّلت خامس صرخة لـ Goku SSJ3؟",
+          "correctValue": 16,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 30,
+            "step": 1,
+            "unit": "ثانية",
+            "unitPlural": "ثواني"
+          },
+          "sound": {
+            "youtubeVideoId": "GEbGa2JvdYw",
+            "startSeconds": 166.3,
+            "fullSeconds": 16.0
+          },
+          "readings": [
+            {
+              "source": "قياس من موجة الصوت بطريقتين",
+              "url": "https://www.youtube.com/watch?v=GEbGa2JvdYw",
+              "quote": "166.3s → 182.3s = 16.0s"
+            }
+          ]
+        },
+        {
+          "key": "db-scream-goku-ssj3-first",
+          "variant": "scream-length",
+          "brief": "أول صرخة لـ Goku وهو يتحول SSJ3 أول مرة طوّلت 11 ثانية تقريبًا.",
+          "subject": [
+            "Goku",
+            "قوكو"
+          ],
+          "prompt": "كم ثانية طوّلت أول صرخة لـ Goku SSJ3؟",
+          "correctValue": 11,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 30,
+            "step": 1,
+            "unit": "ثانية",
+            "unitPlural": "ثواني"
+          },
+          "sound": {
+            "youtubeVideoId": "GEbGa2JvdYw",
+            "startSeconds": 60.3,
+            "fullSeconds": 10.8
+          },
+          "readings": [
+            {
+              "source": "قياس من موجة الصوت بطريقتين",
+              "url": "https://www.youtube.com/watch?v=GEbGa2JvdYw",
+              "quote": "60.3s → 71.1s = 10.8s"
+            }
+          ]
+        },
+        {
+          "key": "db-scream-goku-ssj3-second",
+          "variant": "scream-length",
+          "brief": "ثاني صرخة لـ Goku وهو يتحول SSJ3 أول مرة طوّلت 9 ثواني تقريبًا.",
+          "subject": [
+            "Goku",
+            "قوكو"
+          ],
+          "prompt": "كم ثانية طوّلت ثاني صرخة لـ Goku SSJ3؟",
+          "correctValue": 9,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 30,
+            "step": 1,
+            "unit": "ثانية",
+            "unitPlural": "ثواني"
+          },
+          "sound": {
+            "youtubeVideoId": "GEbGa2JvdYw",
+            "startSeconds": 72.8,
+            "fullSeconds": 8.6
+          },
+          "readings": [
+            {
+              "source": "قياس من موجة الصوت بطريقتين",
+              "url": "https://www.youtube.com/watch?v=GEbGa2JvdYw",
+              "quote": "72.8s → 81.4s = 8.6s"
+            }
+          ]
+        },
+        {
+          "key": "db-scream-broly",
+          "variant": "scream-length",
+          "brief": "صرخة Broly طوّلت 6 ثواني تقريبًا.",
+          "subject": [
+            "Broly",
+            "برولي"
+          ],
+          "prompt": "كم ثانية طوّلت صرخة Broly؟",
+          "correctValue": 6,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 30,
+            "step": 1,
+            "unit": "ثانية",
+            "unitPlural": "ثواني"
+          },
+          "sound": {
+            "youtubeVideoId": "2Hcfr9Dxc0I",
+            "startSeconds": 14.6,
+            "fullSeconds": 6.2
+          },
+          "readings": [
+            {
+              "source": "قياس من موجة الصوت بطريقتين",
+              "url": "https://www.youtube.com/watch?v=2Hcfr9Dxc0I",
+              "quote": "14.6s → 20.8s = 6.2s"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "technique-name",
+      "name": "وش اسم الحركة؟",
+      "description": "صورة أصلية من الأنمي لحركة مشهورة وهي تنسوى، بس من القائمة. بلا كتابة ولا اسم.",
+      "playerSolve": "اعرف الحركة من شكلها.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "technique",
+          "name": "الحركة",
+          "brief": "A real anime frame of the listed technique being done.",
+          "prompt": "وش اسم الحركة؟",
+          "capacity": 10
+        }
+      ],
+      "capacity": 10
+    },
+    {
+      "familyKey": "missing-part",
+      "name": "وش الناقص؟ (موقوفة)",
+      "description": "صورة أصلية انمسح منها شي واحد معروف (خطوط خد ناروتو، نقاط راس كريلين). المحرك ما يرسم الشخصية، بس يمسح من صورتها الحقيقية.",
+      "playerSolve": "اعرف وش انمسح من الصورة.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "scalability": "LOW",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "paused",
+      "pausedReason": "تجربة 2026-12-31 على أربع صور: المسح المجاني يضبط على البشرة السادة، بس كل صورة تحتاج تحديد باليد، والقبعة وأي شي وراه رسم ما ينمسح مجانًا. تنتظر قرار المالك بعد صور قبل وبعد.",
+      "variants": [
+        {
+          "key": "erased",
+          "name": "الشي الناقص",
+          "brief": "The real picture with one known mark erased.",
+          "prompt": "وش الناقص؟",
+          "capacity": 4
+        }
+      ],
+      "capacity": 4
     }
   ]
 }

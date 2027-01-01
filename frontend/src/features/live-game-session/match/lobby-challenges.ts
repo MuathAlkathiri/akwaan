@@ -20,6 +20,7 @@ export const LOBBY_CHALLENGE_KEYS: readonly string[] = [
   "ekshifni",
   "la-tahriqha",
   "travel-call",
+  "eraser",
   "marhala",
   "odd-piece",
   "qassa-athar",
@@ -60,13 +61,15 @@ export const LOBBY_MIN_WIDTH = 1024;
  * its header, so the two can never disagree.
  */
 export function useChallengeLobby(actor: MatchActor | undefined): boolean {
-  const { snapshot } = useLiveSession();
+  const { snapshot, watchOnly } = useLiveSession();
   const wide = useMinWidth(LOBBY_MIN_WIDTH);
   const match = snapshot?.match;
   const preflight = match?.unified?.preflight;
   return (
     wide &&
-    actor === "controller" &&
+    (actor === "controller" ||
+      // A copy of the TV shows the TV's own screen.
+      (watchOnly === true && actor === "shared-screen")) &&
     match?.stage?.key === "preflight" &&
     Boolean(preflight) &&
     usesChallengeLobby(preflight!.challengeKey)

@@ -5,9 +5,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { LookButton } from "@/components/look/look-button";
 import { LookTitle } from "@/components/look/look-title";
+import { PHONE_GOLD_BUTTON } from "@/features/live-game-session/components/bomb-phone-screen";
 import { TeamMascot } from "@/features/live-game-session/match/components/stage/team-mascot";
 import { downloadBlob, shareImageOrDownload, shareOrCopy } from "@/lib/share";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { xReplyUrl } from "@/lib/x-reply";
 import { cn } from "@/lib/utils";
 import {
   OpponentSays,
@@ -16,12 +18,16 @@ import {
   useScreen,
 } from "./challenges/shared";
 import type { TrialPack } from "./pack";
+import { resultPath } from "./result-link";
 import type { Side, TrialResult } from "./rules";
 import { resultTaunt } from "./taunts";
 import type { TrialEvent } from "./track";
 import { renderTrialCardPng, trialShareText } from "./trial-card-image";
 
 const SITE_LABEL = `${new URL(SITE_URL).host}/try`;
+
+/** What gives way to the reply button where the screen is short. */
+const SHORT_PHONE_HIDES = "[@media(max-height:740px)]:hidden";
 
 export interface Round {
   name: string;
@@ -81,6 +87,7 @@ export function ResultScreen({
   pack,
   result,
   shared,
+  replyTo,
   rounds,
   onReplay,
   onEvent,
@@ -88,6 +95,8 @@ export function ResultScreen({
   pack: TrialPack;
   result: TrialResult;
   shared: TrialResult;
+  /** The post on X results are gathered under; no button without one. */
+  replyTo?: string;
   /** Who took each challenge, in the order they were played. */
   rounds: readonly Round[];
   onReplay: () => void;
@@ -178,11 +187,12 @@ export function ResultScreen({
       </Link>
       <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-[1.2dvh]">
         {/* The card, once on screen, says all of this itself. A short phone
-            has room for the characters on the challenges only. */}
+            has room for the characters on the challenges only, and so does any
+            phone once the reply button is there. */}
         <div
           className={cn(
             "flex items-end justify-center gap-5 [@media(max-height:700px)]:hidden",
-            cardUrl && "hidden",
+            (cardUrl || replyTo) && "hidden",
           )}
           aria-hidden
         >
@@ -238,10 +248,12 @@ export function ResultScreen({
           من {result.max}
         </p>
         {!cardUrl && (
-          <OpponentSays
-            opponentName={opponentName}
-            line={resultTaunt(result)}
-          />
+          <div className={cn(replyTo && SHORT_PHONE_HIDES)}>
+            <OpponentSays
+              opponentName={opponentName}
+              line={resultTaunt(result)}
+            />
+          </div>
         )}
       </div>
 
@@ -267,6 +279,22 @@ export function ResultScreen({
         </section>
       ) : (
         <div className="flex flex-none flex-col gap-[min(1.6dvh,14px)]">
+          {replyTo && (
+            // A real link: on a phone it is what opens the X app.
+            <a
+              href={xReplyUrl(
+                replyTo,
+                `${resultPath(pack.id, shared)}?from=friends`,
+                trialShareText(shared, opponentName),
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => onEvent("reply-x")}
+              className={PHONE_GOLD_BUTTON}
+            >
+              ردّ بنتيجتك على X
+            </a>
+          )}
           <TrialButton onClick={publish} disabled={card === undefined}>
             انشر نتيجتك
           </TrialButton>
@@ -282,7 +310,12 @@ export function ResultScreen({
                 العب أكوان مع أصحابك
               </Link>
             </LookButton>
-            <p className="m-0 mt-1.5 text-[16px] leading-6 text-[color:var(--look-on-soft)]">
+            <p
+              className={cn(
+                "m-0 mt-1.5 text-[16px] leading-6 text-[color:var(--look-on-soft)]",
+                replyTo && SHORT_PHONE_HIDES,
+              )}
+            >
               عوالم وتحديات أكثر، على شاشة كبيرة وجوالاتكم
             </p>
           </div>

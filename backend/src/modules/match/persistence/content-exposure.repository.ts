@@ -66,6 +66,11 @@ export class ContentExposureRepository {
     return new Set(rows.map((row) => row.contentItemId));
   }
 
+  /** Whether this account has any history at all: in a crowd, most have none. */
+  async hasAny(ownerAccountId: string): Promise<boolean> {
+    return Boolean(await this.model.exists({ ownerAccountId }));
+  }
+
   /**
    * Claim these items for one Match without disturbing anything already there.
    *

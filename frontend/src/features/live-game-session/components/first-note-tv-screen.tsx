@@ -74,6 +74,9 @@ export function ClipBars({
           <i
             key={index}
             data-bought={bought ? "true" : "false"}
+            {...(!bought && locked !== undefined && index + 1 >= locked
+              ? { "data-locked": "true" }
+              : {})}
             className={cn(
               "block flex-1 rounded-full",
               note.bar,

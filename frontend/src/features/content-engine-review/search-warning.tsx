@@ -45,3 +45,20 @@ export function SearchWarning({
     </section>
   );
 }
+
+/** What the checks could not settle about a question, before it is accepted. */
+export function CheckNotes({ notes }: { notes: ReviewCandidate["checkNotes"] }) {
+  if (!notes?.length) return null;
+  return (
+    <ul
+      aria-label="انتبه قبل ما تقبل"
+      className="space-y-1 rounded-xl bg-brand-gold-tint px-3 py-2 text-small font-bold text-brand-bronze"
+    >
+      {notes.map(({ text }) => (
+        <li key={text} dir="auto" className="[overflow-wrap:anywhere]">
+          {text}
+        </li>
+      ))}
+    </ul>
+  );
+}

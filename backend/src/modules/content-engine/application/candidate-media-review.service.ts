@@ -40,6 +40,7 @@ import {
   mediaIntentOf,
 } from '../domain/candidate-media-intent';
 import { isMediaFetchService } from '../domain/media-fetch-actor';
+import { SOUND_LENGTH_TOLERANCE_SECONDS } from '../domain/sound-length';
 import { REVIEWABLE_PIPELINE_STATUSES } from '../domain/content-engine.constants';
 import {
   AudioTrimmerService,
@@ -51,6 +52,7 @@ import {
   youtubeVideoIdOf,
 } from '../infrastructure/youtube-song-search.provider';
 import { MediaAudioCheckService } from './media-audio-check.service';
+import { BOMB_MAX_CLIP_SECONDS } from '../../world-content/domain/bomb-content.policy';
 import { cutSongOpening } from './song-opening-cutter';
 import { EngineImageIngestionService } from '../infrastructure/engine-image-ingestion.service';
 import { EngineAudioIngestionService } from '../infrastructure/engine-audio-ingestion.service';
@@ -98,6 +100,8 @@ const FETCHED_CLIP_SECONDS = 20;
 const GAME_SOUND_CLIP_SECONDS = 8;
 /** How far past a recording's real end a chosen window may reach. */
 const RECORDING_END_SLACK_SECONDS = 0.75;
+/** An MP3 plays a frame or two longer than what was cut into it. */
+const MP3_PADDING_SECONDS = 0.15;
 const hundredth = (seconds: number): number => Math.round(seconds * 100) / 100;
 /** A prepared voice clip is cut to 8 s; anything much longer is not one. */
 const PREPARED_CLIP_MAX_SECONDS = 12;
@@ -251,9 +255,22 @@ export class CandidateMediaReviewService {
             actor,
           )
         : null;
+    if (
+      requirement.mediaType === 'audio' &&
+      audioIntentOf(candidate.authoring, slotKey)?.storedClip
+    ) {
+      await this.assertBombClipLength(fetched?.clip ?? file.buffer);
+    }
+    const pinned = audioIntentOf(candidate.authoring, slotKey)?.pinnedClip;
+    // The answer is this recording's length: no other sound can stand here.
+    if (pinned?.exactLength) {
+      if (!fetched) throw this.soundIsFixed();
+      await this.assertExactLength(fetched.clip, pinned.durationSeconds);
+    }
+    const clipBytes = fetched?.clip ?? file.buffer;
     const ingested =
       requirement.mediaType === 'audio'
-        ? await this.audio!.ingestBytes(fetched?.clip ?? file.buffer)
+        ? await this.audio!.ingestBytes(clipBytes)
         : await this.ingestion.ingestBytes({
             bytes: file.buffer,
             acquisition: 'upload',
@@ -330,7 +347,8 @@ export class CandidateMediaReviewService {
     // The reviewer listened on YouTube and said where the clip starts: that
     // was the decision, so the clip is approved as it lands (owner,
     // 2026-12-11). A start the server or the model found waits for a listen.
-    if (fetched?.reviewerChoseStart) {
+    // The catalog's sound was timed by eye on its waveform, so it waits too.
+    if (fetched?.reviewerChoseStart && !pinned?.exactLength) {
       attached = this.transition(() =>
         recordMediaReview(attached, {
           slotKey,
@@ -379,6 +397,19 @@ export class CandidateMediaReviewService {
       requirement.mediaType === 'image' &&
       requirement.acquisition.includes('retrieve');
     const isAudioSlot = requirement.mediaType === 'audio';
+    const pinned = audioIntentOf(candidate.authoring, slotKey)?.pinnedClip;
+    if (
+      pinned?.exactLength &&
+      (dto.startSeconds !== pinned.startSeconds ||
+        dto.durationSeconds !== pinned.durationSeconds)
+    )
+      throw this.soundIsFixed();
+    const picture = mediaIntentOf(candidate.authoring, slotKey);
+    if (picture?.exactPicture && dto.downloadUrl !== picture.pinned?.url)
+      throw new BadRequestException({
+        code: 'PICTURE_IS_FIXED',
+        message: 'العدد محسوب من صورة وحدة بعينها، فما تتبدل بصورة ثانية.',
+      });
     if (!isImageRetrieve && !isAudioSlot) {
       throw new BadRequestException({
         code: 'MEDIA_ACQUISITION_NOT_ALLOWED',
@@ -534,6 +565,54 @@ export class CandidateMediaReviewService {
     return this.review.detail(candidateId);
   }
 
+  private soundIsFixed() {
+    return new BadRequestException({
+      code: 'SOUND_IS_FIXED',
+      message: 'جواب هذا السؤال هو طول مقطعه، فما يتبدل بمقطع ثاني.',
+    });
+  }
+
+  /** «كم طوّلت الصرخة؟» (`sound-length.ts`): the length is the answer. */
+  private async assertExactLength(clip: Buffer, expected: number) {
+    const seconds = await this.trimmer!.durationSeconds(clip).catch(
+      (error: unknown) => {
+        throw new UnprocessableEntityException({
+          code: 'AUDIO_CUT_FAILED',
+          message: error instanceof Error ? error.message : String(error),
+        });
+      },
+    );
+    if (Math.abs(seconds - expected) > SOUND_LENGTH_TOLERANCE_SECONDS) {
+      throw new UnprocessableEntityException({
+        code: 'SOUND_LENGTH_MISMATCH',
+        message: `The sound is ${seconds}s long, not ${expected}s`,
+      });
+    }
+  }
+
+  /** A Bomb question's sound is three seconds at most, however it came. */
+  private async assertBombClipLength(clip: Buffer): Promise<void> {
+    if (!this.trimmer?.isAvailable()) {
+      throw new ServiceUnavailableException({
+        code: 'AUDIO_TRIMMER_UNAVAILABLE',
+        message: 'The clip cannot be measured on this server',
+      });
+    }
+    const seconds = await this.trimmer.durationSeconds(clip).catch(() => null);
+    if (seconds === null) {
+      throw new UnprocessableEntityException({
+        code: 'AUDIO_UNREADABLE',
+        message: 'The clip could not be read',
+      });
+    }
+    if (seconds > BOMB_MAX_CLIP_SECONDS + MP3_PADDING_SECONDS) {
+      throw new UnprocessableEntityException({
+        code: 'BOMB_CLIP_TOO_LONG',
+        message: `مقطع القنبلة ما يزيد عن ${BOMB_MAX_CLIP_SECONDS} ثواني.`,
+      });
+    }
+  }
+
   /**
    * A YouTube result was chosen. This host is refused the sound itself, so
    * the choice is recorded and the owner's fetch tool brings the recording.
@@ -553,10 +632,15 @@ export class CandidateMediaReviewService {
         });
       }
       // من أول نغمة: a team can win with the longest bid, and hears that long.
-      const least = audioIntentOf(
-        candidate.authoring,
-        slotKey,
-      )?.openingClipSeconds;
+      const intent = audioIntentOf(candidate.authoring, slotKey);
+      // القنبلة: the same number is the most a clip may last, not the least.
+      if (intent?.storedClip && dto.durationSeconds > BOMB_MAX_CLIP_SECONDS) {
+        throw new BadRequestException({
+          code: 'BOMB_CLIP_TOO_LONG',
+          message: `مقطع القنبلة ما يزيد عن ${BOMB_MAX_CLIP_SECONDS} ثواني.`,
+        });
+      }
+      const least = intent?.storedClip ? undefined : intent?.openingClipSeconds;
       if (least && dto.durationSeconds < least) {
         throw new BadRequestException({
           code: 'CLIP_TOO_SHORT',

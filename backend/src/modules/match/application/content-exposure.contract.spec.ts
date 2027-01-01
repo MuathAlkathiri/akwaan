@@ -378,7 +378,8 @@ const FIXTURES: Record<string, Fixture> = {
     second: { runtime: { currentItemIndex: 1 }, round: { itemIndex: 1 } },
   },
   'top-5': {
-    count: 1,
+    // Two topics, and the third only when they end level.
+    count: 3,
     item: (index) => ({
       answerPayload: { mode: ChallengeAnswerMode.TOP_5 },
       mechanicPayload: {
@@ -392,7 +393,7 @@ const FIXTURES: Record<string, Fixture> = {
           rank: at < 5 ? at + 1 : null,
         })),
       },
-    }),
+    }),    second: { runtime: { topicIndex: 1 } },
   },
   'travel-call': {
     count: 3,
@@ -422,6 +423,36 @@ const FIXTURES: Record<string, Fixture> = {
     // The first place opens when the count's own clock ends.
     open: [{ type: 'expire-travel-call', payload: {} }],
     second: { runtime: { roundIndex: 1 } },
+  },
+  eraser: {
+    count: 8,
+    // Two offered in each of four rounds; only the drawn one is spent.
+    shownAtEnd: 4,
+    item: (index) => ({
+      // Never on a screen; it also may not say the word.
+      prompt: { ar: 'ارسموا' },
+      answerPayload: { mode: ChallengeAnswerMode.ERASER },
+      mechanicPayload: {
+        variant: 'eraser',
+        word: 'كلمة',
+        // The mark is on what only a word being drawn puts on a screen: the
+        // word passed over beside it is seen by one player and not spent.
+        accepted: [mark(index)],
+        difficulty: 'easy',
+      },
+    }),
+    // The first drawer chooses when the count's own clock ends.
+    open: [
+      { type: 'expire-eraser', payload: {} },
+      { type: 'pick-eraser-word', payload: { roundIndex: 0, index: 0 } },
+    ],
+    second: {
+      runtime: {
+        roundIndex: 1,
+        wordId: 'item-1',
+        resultsJson: JSON.stringify([{ contentItemId: 'item-0', points: {} }]),
+      },
+    },
   },
 };
 

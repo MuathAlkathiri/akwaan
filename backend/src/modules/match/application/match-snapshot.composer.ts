@@ -34,7 +34,7 @@ import {
 import { Match } from '../domain/match';
 import {
   MATCH_STAGE_PRESENTATION,
-  MATCH_UNIFIED_BOARD_POSITION_COUNT,
+  matchBoardPositionCount,
   MatchSlotLaunchability,
   MatchSlotStatus,
   MatchStage,
@@ -55,7 +55,11 @@ import { EVERY_TEAM_NEEDS_A_PLAYER } from '../domain/match-challenge-readiness';
 import { ChallengeLauncherRegistry } from './challenge-launcher.registry';
 import { MatchChallengeReadinessService } from './match-challenge-readiness.service';
 import { MatchReconciliationService } from './match-reconciliation.service';
-import { MatchContentPool } from './match-content-pool.service';
+import {
+  MatchContentPool,
+  MatchSelectableScope,
+} from './match-content-pool.service';
+import { SharedContentReads } from '../../world-content/application/shared-content-reads';
 import {
   MatchContentAvailability,
   PositionContentState,
@@ -79,6 +83,9 @@ export class MatchSnapshotComposer
   implements SessionSnapshotEnricher, OnModuleInit
 {
   readonly name = 'match-projection';
+
+  /** Scope names, read once for every screen that shows them. */
+  private readonly scopesOf = new SharedContentReads<MatchSelectableScope[]>();
 
   constructor(
     private readonly observers: GameplayObserverRegistry,
@@ -282,7 +289,9 @@ export class MatchSnapshotComposer
   ): Promise<Array<{ scopeId: string; name: string }>> {
     if (!scopeIds.length) return [];
     try {
-      const selectable = await this.contentPool.listSelectableScopes(worldId);
+      const selectable = await this.scopesOf.get(worldId, () =>
+        this.contentPool.listSelectableScopes(worldId),
+      );
       const byId = new Map(
         selectable.map((scope) => [scope.scopeId, scope.name]),
       );
@@ -365,7 +374,7 @@ export class MatchSnapshotComposer
         positions: positions.map((position) =>
           this.unifiedPosition(match, position, contentState),
         ),
-        totalPositionCount: MATCH_UNIFIED_BOARD_POSITION_COUNT,
+        totalPositionCount: matchBoardPositionCount(match.size),
         completedPositionCount:
           unifiedMatchBoardPolicy.completedCount(positions),
       },
@@ -686,6 +695,7 @@ export class MatchSnapshotComposer
       results: match.challengeResults,
       roster,
       matchWinnerTeamId: match.result().winnerTeamId,
+      playerMoves: match.playerMoves,
     });
   }
 
@@ -752,13 +762,18 @@ export class MatchSnapshotComposer
           'match:arm-double',
           'match:adjust-score',
           'match:switch-turn',
+          'match:move-player',
           'match:cancel',
         ];
       case MatchStage.CHALLENGE:
         return ['match:pause-challenge', 'match:cancel'];
       case MatchStage.CHALLENGE_RESULT:
-        // One action, and it is the only way off this stage.
-        return ['match:continue-from-result', 'match:cancel'];
+        // One action is the way off this stage; moving a player stays on it.
+        return [
+          'match:continue-from-result',
+          'match:move-player',
+          'match:cancel',
+        ];
       default:
         return [];
     }

@@ -1,0 +1,106 @@
+[
+  {
+    "key": "nr-fight-pain",
+    "variant": "fight-length",
+    "difficulty": "easy",
+    "brief": "قتال Naruto وPain: من الحلقة 163 إلى الحلقة 169، يعني 7 حلقات. العد من الحلقة اللي بدأ فيها القتال للحلقة اللي انحسم فيها، والاثنتين محسوبتين.",
+    "subject": [
+      "Naruto",
+      "Pain",
+      "ناروتو",
+      "بين"
+    ],
+    "prompt": "كم حلقة طوّل قتال Naruto وPain؟",
+    "correctValue": 7,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 1,
+      "max": 20,
+      "step": 1,
+      "unit": "حلقة"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia: Naruto: Shippuden season 8",
+        "url": "https://en.wikipedia.org/wiki/Naruto:_Shippuden_season_8",
+        "quote": "163: Naruto confronts Pain as his other Five Paths reappear"
+      },
+      {
+        "source": "Wikipedia: Naruto: Shippuden season 8",
+        "url": "https://en.wikipedia.org/wiki/Naruto:_Shippuden_season_8",
+        "quote": "169: Naruto finally defeats Pain with his final Rasengan"
+      },
+      {
+        "source": "CBR: 10 Longest Fights In Shonen Anime, Ranked By Number Of Episodes",
+        "url": "https://www.cbr.com/shonen-anime-longest-fights-number-of-episodes-naruto-one-piece/",
+        "quote": "Naruto Vs Pain (Naruto: Shippuden) 7 Episodes"
+      }
+    ]
+  },
+  {
+    "key": "nr-fight-itachi",
+    "variant": "fight-length",
+    "difficulty": "medium",
+    "brief": "قتال Sasuke وItachi الأخير: من الحلقة 135 إلى الحلقة 138، يعني 4 حلقات. العد من الحلقة اللي بدأ فيها القتال للحلقة اللي انحسم فيها، والاثنتين محسوبتين.",
+    "subject": [
+      "Sasuke",
+      "Itachi",
+      "ساسكي",
+      "إيتاشي"
+    ],
+    "prompt": "كم حلقة طوّل قتال Sasuke وItachi الأخير؟",
+    "correctValue": 4,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 1,
+      "max": 20,
+      "step": 1,
+      "unit": "حلقة"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia: Naruto: Shippuden season 6",
+        "url": "https://en.wikipedia.org/wiki/Naruto:_Shippuden_season_6",
+        "quote": "135: the fated battle between the two brothers begins"
+      },
+      {
+        "source": "Wikipedia: Naruto: Shippuden season 6",
+        "url": "https://en.wikipedia.org/wiki/Naruto:_Shippuden_season_6",
+        "quote": "138: Itachi taps Sasuke on his forehead and collapses onto the ground, dead"
+      }
+    ]
+  },
+  {
+    "key": "nr-fight-lee-gaara",
+    "variant": "fight-length",
+    "difficulty": "medium",
+    "brief": "قتال Rock Lee وGaara: من الحلقة 48 إلى الحلقة 50، يعني 3 حلقات. العد من الحلقة اللي بدأ فيها القتال للحلقة اللي انحسم فيها، والاثنتين محسوبتين.",
+    "subject": [
+      "Rock Lee",
+      "Gaara",
+      "روك لي",
+      "غارا"
+    ],
+    "prompt": "كم حلقة طوّل قتال Rock Lee وGaara؟",
+    "correctValue": 3,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 1,
+      "max": 20,
+      "step": 1,
+      "unit": "حلقة"
+    },
+    "readings": [
+      {
+        "source": "Fandom: Gaara vs. Rock Lee: The Power of Youth Explodes!",
+        "url": "https://naruto.fandom.com/wiki/Gaara_vs._Rock_Lee:_The_Power_of_Youth_Explodes!",
+        "quote": "48: Rock Lee is set to fight against Gaara"
+      },
+      {
+        "source": "Fandom: The Fifth Gate: A Splendid Ninja is Born",
+        "url": "https://naruto.fandom.com/wiki/The_Fifth_Gate:_A_Splendid_Ninja_is_Born",
+        "quote": "50: Lee opens the Fifth Gate, and uses his most powerful attack"
+      }
+    ]
+  }
+]

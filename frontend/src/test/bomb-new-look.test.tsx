@@ -85,8 +85,10 @@ describe("a reload in the middle lands on the current step", () => {
     phone(variant);
     const step = screen.getByTestId(testId);
     expect(step).toHaveTextContent(text);
-    // Cream like the phone's own frame, never a grey card on a white page.
-    expect(step.closest(`.${look.light}`)).not.toBeNull();
+    // Cream for what this phone does; a question's frame holds its own cream.
+    expect(
+      step.closest(`.${look.light}`) ?? step.querySelector("[data-look-stage]"),
+    ).not.toBeNull();
   });
 });
 
@@ -156,13 +158,16 @@ describe("the phone's controls", () => {
     expect(list.parentElement).toHaveClass(own.names!);
   });
 
-  it("skips with one full-width button that says what it costs", () => {
+  it("skips from the tray, beside the throw, and says what it costs", () => {
     phone("holder");
     const skip = screen.getByTestId("bomb-phone-skip");
-    expect(skip).toHaveTextContent("تخطي السؤال، يروح منك 3 ثواني");
-    expect(skip.className).toContain("w-full");
+    expect(skip).toHaveTextContent("تخطي");
+    expect(screen.getByTestId("question-tray")).toContainElement(skip);
+    expect(screen.getByTestId("question-tray")).toContainElement(
+      screen.getByTestId("bomb-phone-submit"),
+    );
     expect(screen.getByTestId("bomb-phone-skip-cost")).toHaveTextContent(
-      "يروح منك 3 ثواني",
+      "سؤال جديد، ويروح منكم 3 ثواني",
     );
   });
 

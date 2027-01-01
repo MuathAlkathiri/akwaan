@@ -1,5 +1,6 @@
 "use client";
 
+import { useOnePlayer } from "../../components/button-lines";
 import { MovingXoMark, markOf } from "../../components/moving-xo-board";
 import type { LiveSessionSnapshot } from "../../model";
 import {
@@ -28,6 +29,7 @@ export function MovingXoResultRecap({
   snapshot: LiveSessionSnapshot;
   sound?: boolean;
 }) {
+  const one = useOnePlayer();
   const exhausted = result.details.endedBy === "content-exhausted";
   const correct = correctByTeamOf(result.details.correctByTeam);
   const winnerId = result.tie ? null : result.winnerTeamId;
@@ -74,14 +76,19 @@ export function MovingXoResultRecap({
               )}
               <span className="min-w-0">
                 <strong className="block text-[21px] font-bold leading-[30px]">
-                  {winnerId
+                  {one
                     ? team.id === winnerId
-                      ? "كمّلوا 3 على خط"
-                      : "ما لحقوا يكمّلون"
-                    : "ما كمّلوا خط"}
+                      ? "3 على خط!"
+                      : "ما اكتمل الخط"
+                    : winnerId
+                      ? team.id === winnerId
+                        ? "كمّلوا 3 على خط"
+                        : "ما لحقوا يكمّلون"
+                      : "ما كمّلوا خط"}
                 </strong>
                 <span className="text-[18px] font-medium leading-[26px] text-brand-slate">
-                  جاوبوا {correct[team.id] ?? 0} صح
+                  {one ? "" : "جاوبوا "}
+                  {correct[team.id] ?? 0} صح
                 </span>
               </span>
             </li>

@@ -47,6 +47,7 @@ import {
   qassaAtharAnswerLine,
   qassaAtharCellSound,
   qassaAtharChips,
+  qassaAtharClueText,
   qassaAtharFlipMs,
   qassaAtharNearLine,
   qassaAtharPointsLabel,
@@ -56,14 +57,22 @@ import {
   type QassaAtharView,
 } from "../match/qassa-athar.presentation";
 import { navigatorName, readNavigator } from "./closest-view-model";
-import { RyoPhoneAfter, RyoPhoneWaiting } from "./ryo-phone-screen";
 import { QassaAtharTable, QassaAtharTvScreen } from "./qassa-athar-tv-screen";
 import {
+  QuestionAfter,
+  QuestionPlain,
+} from "../match/components/stage/question-moments";
+import { usePhonesOnly } from "../hooks/use-phones-only";
+import {
+  QassaAtharChips,
   QassaAtharDecider,
-  QassaAtharGuessButton,
+  QassaAtharPhoneEnd,
   QassaAtharPhoneGuess,
+  QassaAtharPhoneTable,
   QassaAtharPhoneWait,
 } from "./qassa-athar-phone-screen";
+import { QASSA_ATHAR_ALONE, useQassaAtharCopy } from "./qassa-athar-copy";
+import type { PhoneNav } from "./ryo-phone-screen";
 import { personPhrase } from "../match/person-phrases";
 
 /**
@@ -78,7 +87,7 @@ type GuessRow = Extract<QassaAtharRowView, { kind: "guess" }>;
  * «خمّن المخفي»'s sounds on the room's screen: a `cell` for each cell of a
  * new row as it turns over, `right` when the row found the animal, and the
  * count before the first table. Only rows this screen saw land are heard.
- * Phones never sound: `usePlaySound` is silent off the stage.
+ * A phone sounds them only in a game with no TV (`usePlaySound`).
  */
 function useQassaAtharTvSounds(input: {
   enabled: boolean;
@@ -161,6 +170,8 @@ export function QassaAtharGameplayPanel({
   const participantId = useMobileParticipantId();
   const rayColor = useStageRayColor();
   const phone = actor ? actor === "participant" : mobile;
+  const alone = Boolean(usePhonesOnly());
+  const copy = useQassaAtharCopy();
   const view = useMemo(
     () => readQassaAtharView(runtime.modeState),
     [runtime.modeState],
@@ -205,7 +216,10 @@ export function QassaAtharGameplayPanel({
     setSending(undefined);
   }, [runtime.revision]);
 
-  const { onCountStep } = useQassaAtharTvSounds({ enabled: !phone, view });
+  const { onCountStep } = useQassaAtharTvSounds({
+    enabled: !phone || alone,
+    view,
+  });
 
   // ── Shared reads ─────────────────────────────────────────────────────────
   const allTeams = snapshot?.teams ?? [];
@@ -255,7 +269,7 @@ export function QassaAtharGameplayPanel({
     : undefined;
   const canAdvance = ended && can(QASSA_ATHAR_ADVANCE_COMMAND);
   const isLast = view.roundNumber >= view.roundCount;
-  const nextLabel = isLast ? "شوفوا النتيجة" : `الجولة ${view.roundNumber + 1}`;
+  const nextLabel = isLast ? copy.result : `الجولة ${view.roundNumber + 1}`;
   const advance = () => {
     if (sending) return;
     setSending("advance");
@@ -289,6 +303,7 @@ export function QassaAtharGameplayPanel({
         title={QASSA_ATHAR_CHALLENGE_NAME}
         startAt={startAt}
         testId="qassa-athar-phone-count"
+        onStep={onCountStep}
       />
     ) : stageTeamIds.length === 2 ? (
       <ChallengeTvCount
@@ -307,49 +322,102 @@ export function QassaAtharGameplayPanel({
     const ownTeamId =
       view.actorTeamId ?? person(participantId)?.teamId ?? undefined;
     const ownSlot = slotOf(ownTeamId);
+    // With no TV the phone holds the room's table too.
+    const table = alone ? (
+      <QassaAtharPhoneTable
+        columns={view.columns}
+        rows={view.rows}
+        slotOf={slotOf}
+        freshGuess={freshGuess?.guessNumber}
+      />
+    ) : undefined;
     if (ended && reveal) {
       const won = reveal.winnerTeamId;
-      const delta = won && won === ownTeamId ? reveal.points : 0;
-      return (
-        <RyoPhoneAfter
+      const mine = Boolean(won) && won === ownTeamId;
+      const delta = mine ? reveal.points : 0;
+      const title = won ? `${reveal.nameAr}!` : `محد عرفه! ${reveal.nameAr}`;
+      const line = won
+        ? (mine ? copy.foundByUs : copy.foundByThem)(
+            reveal.guessesUsed,
+            teamName(won),
+          )
+        : qassaAtharAnswerLine(reveal.answerCells ?? []);
+      const nav: PhoneNav = canAdvance
+        ? {
+            kind: "button",
+            label: nextLabel,
+            onClick: advance,
+            busy: sending === "advance",
+          }
+        : navName && navigator
+          ? {
+              kind: "line",
+              text: personPhrase("moving", navName),
+              slot: slotOf(navigator.teamId),
+              ...(navigatorPerson?.avatarKey
+                ? { avatarKey: navigatorPerson.avatarKey }
+                : {}),
+            }
+          : { kind: "none" };
+      return table ? (
+        <QassaAtharPhoneEnd
+          delta={delta}
+          title={title}
+          line={line}
+          table={table}
+          nav={nav}
+        />
+      ) : (
+        <QuestionAfter
           slot={ownSlot}
           delta={delta}
-          title={won ? `${reveal.nameAr}!` : `محد عرفه! ${reveal.nameAr}`}
-          line={
-            won
-              ? `${teamName(won)} عرفوه من التخمين ${reveal.guessesUsed}`
-              : qassaAtharAnswerLine(reveal.answerCells ?? [])
-          }
-          nav={
-            canAdvance
-              ? {
-                  kind: "button",
-                  label: nextLabel,
-                  onClick: advance,
-                  busy: sending === "advance",
-                }
-              : navName && navigator
-                ? {
-                    kind: "line",
-                    text: personPhrase("moving", navName),
-                    slot: slotOf(navigator.teamId),
-                    ...(navigatorPerson?.avatarKey
-                      ? { avatarKey: navigatorPerson.avatarKey }
-                      : {}),
-                  }
-                : { kind: "none" }
-          }
+          title={title}
+          line={line}
+          nav={nav}
         />
       );
     }
     if (view.phase === "awaiting_guess") {
-      const canGuess =
-        view.isActiveTeam &&
-        view.isAssignedActor &&
-        connected &&
-        can(QASSA_ATHAR_GUESS_COMMAND);
+      const clock =
+        remainingMs !== undefined
+          ? {
+              seconds,
+              fraction: Math.min(1, remainingMs / QASSA_ATHAR_TURN_MS),
+            }
+          : undefined;
+      const known = (
+        <QassaAtharChips
+          chips={chips.map((chip) => {
+            // «مو طيور»: what is ruled out says so in words.
+            const clue = view.clues.find(
+              (entry) =>
+                entry.kind === "excluded" &&
+                chip.key === `x-${entry.column}-${entry.value}`,
+            );
+            return clue
+              ? { ...chip, text: qassaAtharClueText(clue, view.columns) }
+              : chip;
+          })}
+        />
+      );
+      const count = `الجولة ${view.roundNumber} من ${view.roundCount}، التخمين ${view.guessNumber} من ${view.maxGuesses}، وقيمته ${qassaAtharPointsLabel(view.pointsNow)}`;
+      const landed =
+        alone && freshGuess
+          ? {
+              title: (freshGuess.teamId === ownTeamId
+                ? QASSA_ATHAR_ALONE.mine
+                : QASSA_ATHAR_ALONE.theirs)(freshGuess.nameAr),
+              line: qassaAtharNearLine(freshGuess.cells, view.columns).replace(
+                "قريبين!",
+                QASSA_ATHAR_ALONE.close,
+              ),
+            }
+          : alone
+            ? { line: count }
+            : {};
       if (view.isActiveTeam) {
-        const results = searchQassaAtharAnimals(view.animals, query);
+        const canGuess =
+          view.isAssignedActor && connected && can(QASSA_ATHAR_GUESS_COMMAND);
         const selected = view.animals.find(
           (animal) => animal.id === selectedId && !guessedIds.has(animal.id),
         );
@@ -365,54 +433,62 @@ export function QassaAtharGameplayPanel({
         };
         return (
           <QassaAtharPhoneGuess
-            chips={chips}
-            {...(remainingMs !== undefined
-              ? {
-                  timer: {
-                    seconds,
-                    fraction: Math.min(1, remainingMs / QASSA_ATHAR_TURN_MS),
-                  },
-                }
-              : {})}
-            query={query}
-            onQuery={setQuery}
-            animals={results}
-            guessedIds={guessedIds}
-            {...(selected ? { selectedId: selected.id } : {})}
-            onSelect={setSelectedId}
-            readOnly={!canGuess}
-            footer={
-              canGuess ? (
-                <QassaAtharGuessButton
-                  {...(selected ? { name: selected.nameAr } : {})}
-                  onSubmit={submit}
-                  disabled={!connected || Boolean(sending)}
-                  sending={sending === "guess"}
+            {...landed}
+            // The rival's row for a moment, then what the whole table says.
+            clues={
+              alone && freshGuess ? (
+                <QassaAtharPhoneTable
+                  columns={view.columns}
+                  rows={[freshGuess]}
+                  slotOf={slotOf}
+                  freshGuess={freshGuess.guessNumber}
                 />
               ) : (
-                <QassaAtharDecider
-                  name={holderName}
-                  avatarKey={holder?.avatarKey}
-                  slot={ownSlot}
-                />
+                known
               )
             }
+            clock={clock}
+            query={query}
+            onQuery={setQuery}
+            animals={searchQassaAtharAnimals(view.animals, query)}
+            guessedIds={guessedIds}
+            selected={selected}
+            onSelect={setSelectedId}
+            {...(canGuess
+              ? {}
+              : {
+                  decider: (
+                    <QassaAtharDecider
+                      name={personPhrase("decision", holderName)}
+                      avatarKey={holder?.avatarKey}
+                      slot={ownSlot}
+                    />
+                  ),
+                })}
+            onSubmit={submit}
+            disabled={!connected || Boolean(sending)}
+            sending={sending === "guess"}
           />
         );
       }
       return (
         <QassaAtharPhoneWait
           slot={slotOf(view.activeTeamId)}
-          title={<bdi>{personPhrase("turn", teamName(view.activeTeamId))}</bdi>}
-          line="فكروا في تخمينكم الجاي"
-          chips={chips}
+          {...landed}
+          turn={<bdi>{personPhrase("turn", teamName(view.activeTeamId))}</bdi>}
+          clues={table ?? known}
+          {...(alone ? { clock, crowded: view.rows.length > 5 } : {})}
         />
       );
     }
     return (
-      <RyoPhoneWaiting testId="qassa-athar-phone-waiting">
-        عيونكم على الشاشة
-      </RyoPhoneWaiting>
+      <QuestionPlain testId="qassa-athar-phone-waiting">
+        {!alone
+          ? "عيونكم على الشاشة"
+          : view.phase === "completed"
+            ? "نحسب النتيجة..."
+            : "نجهّز الجولة..."}
+      </QuestionPlain>
     );
   }
 

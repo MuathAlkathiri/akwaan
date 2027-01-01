@@ -7,6 +7,7 @@ import type {
   LiveSessionSnapshot,
 } from "../model";
 import type { CommandOutcome } from "../realtime/live-session-socket";
+import type { DrawingChannel } from "../eraser/eraser-client";
 
 export interface LiveSessionCommandOptions {
   teamId?: string;
@@ -46,7 +47,26 @@ export interface GameplayCommandDelivery {
   canResend?: (latest: LiveSessionSnapshot) => boolean;
 }
 
+export interface MiniMatchCommands {
+  /** The first player starts the game. */
+  begin: () => Promise<void>;
+  /** The first player changes the World's four Scopes. */
+  changeScopes: (input: {
+    commandId: string;
+    selectedScopeIds: string[];
+  }) => Promise<void>;
+  /** From the last challenge's result to the end. */
+  finish: () => Promise<void>;
+  /** Ends the game when the other player has been gone two minutes. */
+  end: () => Promise<void>;
+}
+
 export interface LiveSessionContextValue {
+  /**
+   * A copy of the TV for a friend who is far away. Everything that would act on
+   * the Match is absent or does nothing, and the server refuses it anyway.
+   */
+  watchOnly?: boolean;
   snapshot?: LiveSessionSnapshot;
   connection: LiveSessionConnectionState;
   error?: LiveSessionError;
@@ -90,6 +110,8 @@ export interface LiveSessionContextValue {
     optionId?: string;
     decision?: string;
   }) => Promise<{ ok: true } | { ok: false; code: string }>;
+  /** «رسمسح» only: the live drawing, which no snapshot carries. */
+  drawing?: DrawingChannel;
   /**
    * Fair-start: acknowledge this surface can present the runtime at exactly these
    * revisions. The caller supplies the revisions from the snapshot it is looking
@@ -154,6 +176,11 @@ export interface LiveSessionContextValue {
   startPickedChallenge?: (input: { commandId: string }) => Promise<void>;
   /** «بدّل فريقك»: this phone's player moves to `teamId`. Phone only. */
   chooseOwnTeam?: (participantId: string, teamId: string) => Promise<void>;
+  /**
+   * A Match on phones only: what its players ask for in place of a host. Phone
+   * only; the server refuses it in every other room.
+   */
+  miniMatch?: MiniMatchCommands;
 }
 
 export const LiveSessionContext = createContext<LiveSessionContextValue | null>(

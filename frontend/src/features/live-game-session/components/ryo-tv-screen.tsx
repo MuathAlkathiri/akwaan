@@ -173,6 +173,7 @@ export function RyoTvQuestion({
   fraction,
   rayColor,
   audio,
+  clip,
 }: {
   item: RyoItem;
   itemIndex: number;
@@ -183,13 +184,15 @@ export function RyoTvQuestion({
   rayColor: string;
   /** The audio question's player and replay, exactly as before. */
   audio?: ReactNode;
+  /** The video question's player and replay, after its first run. */
+  clip?: ReactNode;
 }) {
   const glow = useStageGlow(rayColor);
   const prompt = authoredText(item.prompt);
   const options = item.options ?? [];
   const image =
     item.media?.type === "image" && item.media.url ? item.media : undefined;
-  const side = Boolean(image || audio);
+  const side = Boolean(image || audio || clip);
   const letters = options.length
     ? OPTION_LETTERS.slice(0, Math.min(4, options.length))
     : OPTION_LETTERS.slice(0, 4);
@@ -265,6 +268,8 @@ export function RyoTvQuestion({
               data-testid="ryo-tv-image"
               className="box-border block h-[236px] w-auto max-w-[520px] rounded-[22px] bg-[var(--look-cream)] object-contain p-1.5"
             />
+          ) : clip ? (
+            clip
           ) : (
             <div
               data-testid="ryo-tv-audio"

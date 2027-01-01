@@ -66,6 +66,7 @@ export function usePhoneNextPick(participantId: string | undefined) {
       name={person.displayName}
       avatarKey={person.avatarKey}
       slot={teamIdentityOf(picker.teamId, snapshot.teams).slot}
+      alone={snapshot.screens === "phones"}
     />
   );
 }
@@ -127,6 +128,7 @@ function PhoneNextPick() {
       )}
       {...(pendingKey !== undefined ? { pendingKey } : {})}
       {...(error ? { error } : {})}
+      alone={snapshot?.screens === "phones"}
       onPick={(group, key) => void pick(group, key)}
     />
   );
@@ -190,7 +192,10 @@ function PhonePickerStart() {
   // Enabled, disabled and the reason are read from the snapshot every render;
   // a refusal's own line stays only while nothing it depended on has changed,
   // and never doubles the reason the snapshot already gives.
-  const blockedLine = startBlockedLine(preflight.blockingReasons);
+  const blockedLine = startBlockedLine(
+    preflight.blockingReasons,
+    snapshot?.screens === "phones",
+  );
   // Once the state moves on, the refusal is history, even if it moves back.
   const stale = failure !== undefined && failure.key !== startStateKey(match);
   if (stale) setFailure(undefined);

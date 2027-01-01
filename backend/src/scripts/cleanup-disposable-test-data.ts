@@ -182,6 +182,11 @@ async function planGameplayHistory(db: Db): Promise<CategoryPlan> {
   const specs: Array<[string, string, Filter<Document>]> = [
     ['live_session_presence', 'Presence of non-live sessions', notLive],
     ['live_session_join_access', 'Join codes of non-live sessions', notLive],
+    [
+      'live_session_viewer_links',
+      'Far-away links of non-live sessions',
+      notLive,
+    ],
     ['gameplay_runtimes', 'Runtimes of non-live sessions', notLive],
     [
       'content_exposures',

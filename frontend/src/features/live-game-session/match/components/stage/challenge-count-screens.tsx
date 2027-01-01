@@ -71,14 +71,17 @@ export function ChallengePhoneCount({
   title,
   startAt,
   testId = "challenge-phone-count",
+  onStep,
 }: {
   title: string;
   startAt: number;
   testId?: string;
+  /** Called once per face as it appears, for a phone that is the screen. */
+  onStep?: (step: CountStep) => void;
 }) {
   const slot = useContext(ChallengeTeamSlotContext);
   const glow = useStageGlow();
-  const step = useCountStep(startAt);
+  const step = useCountStep(startAt, onStep);
   return (
     <PhoneFrameBody>
       <CountScene

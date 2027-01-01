@@ -15,6 +15,8 @@ import {
   EKSHIFNI_SLUG,
   LA_TAHRIQHA_SLUG,
   LA_TAHRIQHA_DEFAULT_DISH_SECONDS,
+  ERASER_ROUND_SECONDS,
+  ERASER_SLUG,
   TRAVEL_CALL_ROUND_SECONDS,
   TRAVEL_CALL_SLUG,
   MOVING_XO_SLUG,
@@ -324,6 +326,25 @@ export const PRODUCTION_MECHANICS: readonly ProductionMechanicDefinition[] = [
       defaultPresentation: {
         inputType: 'phone-choice',
         timerSeconds: TRAVEL_CALL_ROUND_SECONDS,
+        soundPack: null,
+        revealStyle: null,
+      },
+    },
+  }),
+  definition({
+    // «رسمسح» — the «كشكول» Signature. Continuous because it takes eight words,
+    // two offered in each of four rounds, not one item a round.
+    slug: ERASER_SLUG,
+    family: ChallengeFamily.SIGNATURE,
+    itemStructure: ChallengeItemStructure.CONTINUOUS,
+    answerMode: ChallengeAnswerMode.ERASER,
+    seed: {
+      name: 'رسمسح',
+      description:
+        'واحد يرسم الكلمة وفريقه يخمّن، وواحد من الخصم يمسح الرسمة وهي تنرسم.',
+      defaultPresentation: {
+        inputType: 'phone-text',
+        timerSeconds: ERASER_ROUND_SECONDS,
         soundPack: null,
         revealStyle: null,
       },

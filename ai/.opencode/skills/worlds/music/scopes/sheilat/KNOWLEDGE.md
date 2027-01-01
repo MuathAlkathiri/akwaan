@@ -68,7 +68,8 @@ associations are deterministic and safe for flagship material.
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "قرار المالك 2026-12-31: أسئلة الأغاني لازم يكون فيها صوت، وهذي نص بس. الصوت في «وين الأغنية؟» و«الدخيل».",
       "variants": [
         {
           "key": "song-to-artist",
@@ -682,7 +683,8 @@ associations are deterministic and safe for flagship material.
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "قرار المالك 2026-12-31: أسئلة الأغاني لازم يكون فيها صوت، وتكملة العنوان نص بس.",
       "variants": [
         {
           "key": "complete-last-word",
@@ -1125,9 +1127,19 @@ associations are deterministic and safe for flagship material.
       "variants": [
         {
           "key": "song-year",
+          "status": "paused",
+          "pausedReason": "قرار المالك 2026-12-31: سؤال السنة بدون صوت انرفض. الباقي «متى نزلت؟» والأغنية شغالة.",
           "name": "سنة الشيلة",
           "brief": "سنة نزول شيلة مشهورة",
           "closestSliderMode": "numeric-references"
+        },
+        {
+          "key": "song-year-by-ear",
+          "name": "سنة الشيلة بصوتها",
+          "brief": "تشتغل الشيلة نفسها، والفريق يخمّن سنة نزولها. السنة الأصلية مؤكدة من مصدر غير المتجر، والمحرك يكتب السؤال والجواب",
+          "evidenceType": "audio",
+          "closestSliderMode": "numeric-range",
+          "prompt": "بأي سنة نزلت؟"
         }
       ],
       "capacity": 140,
@@ -1151,7 +1163,8 @@ associations are deterministic and safe for flagship material.
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "قرار المالك 2026-12-31: «وين صدرت الأغنية بين الأغنيتين» غامض وما ينفهم. عوائل الصوت بداله.",
       "variants": [
         {
           "key": "between-songs",
@@ -2032,6 +2045,175 @@ associations are deterministic and safe for flagship material.
         }
       ],
       "capacity": 5
+    },
+    {
+      "familyKey": "where-is-the-song",
+      "name": "وين الأغنية؟",
+      "description": "السؤال يعطي اسم الأغنية، وتشتغل أربعة مقاطع ورا بعض: أي واحد منها؟ ما تدخل أغنية بدايتها تغني اسمها. الأغاني من الأغاني المعتمدة في السكوب بس (مكتبة الأغاني، ثم أغاني «من أول نغمة» المثبّتة والمنشورة)، والمحرك يكتب السؤال ويركّب الصوت، والمراجعة بالأذن دايم، وصانع الأسئلة التلقائي ما يسحب من هالعائلة.",
+      "playerSolve": "تذكّر بداية الأغنية، وطابقها مع المقاطع الأربعة.",
+      "modality": "audio",
+      "evidenceType": "audio",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "name-to-clip",
+          "name": "من الاسم للمقطع",
+          "brief": "اسم أغنية وأربعة مقاطع، والجواب رقم المقطع"
+        }
+      ],
+      "capacity": 60
+    },
+    {
+      "familyKey": "mixed-songs",
+      "name": "الأغاني المخلوطة",
+      "description": "ثلاث أغاني تشتغل مع بعض في نفس الوقت، والخيارات أربعة أسماء: أي وحدة ما كانت معها؟ الأغاني من الأغاني المعتمدة في السكوب بس (مكتبة الأغاني، ثم أغاني «من أول نغمة» المثبّتة والمنشورة)، والمحرك يكتب السؤال ويركّب الصوت، والمراجعة بالأذن دايم، وصانع الأسئلة التلقائي ما يسحب من هالعائلة.",
+      "playerSolve": "افصل الأصوات عن بعض، وشطّب اللي سمعته.",
+      "modality": "audio",
+      "evidenceType": "audio",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "not-playing",
+          "name": "اللي ما اشتغلت",
+          "brief": "ثلاث أغاني مع بعض وأربعة أسماء، والجواب الاسم اللي ما اشتغل",
+          "prompt": "ثلاث شيلات مخلوطة، أي وحدة ما اشتغلت؟"
+        }
+      ],
+      "capacity": 60
+    },
+    {
+      "familyKey": "song-in-reverse",
+      "name": "بالمقلوب",
+      "description": "مقطع من أغنية مشهورة يشتغل بالمقلوب، والخيارات أربعة أسماء. الأغاني من الأغاني المعتمدة في السكوب بس (مكتبة الأغاني، ثم أغاني «من أول نغمة» المثبّتة والمنشورة)، والمحرك يكتب السؤال ويركّب الصوت، والمراجعة بالأذن دايم، وصانع الأسئلة التلقائي ما يسحب من هالعائلة.",
+      "playerSolve": "امسك اللحن والإيقاع، لأن الكلام ما ينفهم.",
+      "modality": "audio",
+      "evidenceType": "audio",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "name-the-reversed",
+          "name": "وش المقلوبة",
+          "brief": "مقطع مقلوب وأربعة أسماء",
+          "prompt": "وش هالشيلة بالمقلوب؟"
+        }
+      ],
+      "capacity": 60
+    },
+    {
+      "familyKey": "oldest-by-ear",
+      "name": "أي وحدة الأقدم؟",
+      "description": "أربعة مقاطع من أربع أغاني، والجواب أقدمها نزولًا. لازم تكون السنة الأصلية للأربع مؤكدة من مصدر غير المتجر، وما يتعادل اثنان على الأقدم. الأغاني من الأغاني المعتمدة في السكوب بس (مكتبة الأغاني، ثم أغاني «من أول نغمة» المثبّتة والمنشورة)، والمحرك يكتب السؤال ويركّب الصوت، والمراجعة بالأذن دايم، وصانع الأسئلة التلقائي ما يسحب من هالعائلة.",
+      "playerSolve": "قارن جودة التسجيل والتوزيع وصوت الفنان بين المقاطع.",
+      "modality": "audio",
+      "evidenceType": "audio",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "oldest-of-four",
+          "name": "أقدم مقطع",
+          "brief": "أربعة مقاطع، والجواب رقم الأقدم",
+          "prompt": "أي وحدة الأقدم؟"
+        }
+      ],
+      "capacity": 60
+    },
+    {
+      "familyKey": "odd-singer-out",
+      "name": "الدخيل",
+      "description": "ثلاثة مقاطع لنفس الفنان ومقطع لفنان ثاني. بدون دويتو ولا أغنية معادة بصوت غير صاحبها. الأغاني من الأغاني المعتمدة في السكوب بس (مكتبة الأغاني، ثم أغاني «من أول نغمة» المثبّتة والمنشورة)، والمحرك يكتب السؤال ويركّب الصوت، والمراجعة بالأذن دايم، وصانع الأسئلة التلقائي ما يسحب من هالعائلة.",
+      "playerSolve": "ثبّت الصوت المتكرر، ودوّر اللي ما يشبهه.",
+      "modality": "audio",
+      "evidenceType": "audio",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "paused",
+      "pausedReason": "قرار المالك 2026-12-31: «الدخيل» صار بأغاني كوفر بصوت واحد، وما فيه مغنّي كوفر متأكد من أغانيه لهالسكوب. النسخة القديمة بالأصوات الأصلية ما تتولّد.",
+      "variants": [
+        {
+          "key": "not-the-same-singer",
+          "name": "المقطع الدخيل",
+          "brief": "أربعة مقاطع، والجواب رقم اللي مو لنفس الفنان",
+          "prompt": "أي مقطع مو لنفس الفنان؟"
+        }
+      ],
+      "capacity": 60
+    },
+    {
+      "familyKey": "phrase-count",
+      "name": "كم مرة قالها؟",
+      "description": "تشتغل الأغنية، والفريق يخمّن كم مرة تتكرر عبارة قصيرة فيها كاملة. العدد من بنك عدّه شخص وكتب مصدره (song-phrase-counts.data.ts)، والبنك فاضي إلى أن يُضاف له. ما نحفظ الكلمات كاملة ولا نعرضها. الأغاني من الأغاني المعتمدة في السكوب بس (مكتبة الأغاني، ثم أغاني «من أول نغمة» المثبّتة والمنشورة)، والمحرك يكتب السؤال ويركّب الصوت، والمراجعة بالأذن دايم، وصانع الأسئلة التلقائي ما يسحب من هالعائلة.",
+      "playerSolve": "غنّها في راسك، وعدّ كم مرة يرجع المذهب.",
+      "modality": "audio",
+      "evidenceType": "audio",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "phrase-repeats",
+          "name": "تكرار العبارة",
+          "brief": "كم مرة تتكرر عبارة قصيرة في الأغنية كاملة",
+          "closestSliderMode": "numeric-range"
+        }
+      ],
+      "capacity": 40,
+      "closestSliderMode": "numeric-range"
     }
   ]
 }

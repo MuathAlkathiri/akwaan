@@ -48,6 +48,15 @@ export const RESOLVE_LIMIT_PER_MINUTE = 480;
  */
 export const JOIN_LIMIT_PER_MINUTE = 30;
 
+/**
+ * Returns to a seat, per player. Every phone that opens a mini room comes
+ * through here on its way in, and a mobile network is one address: counted by
+ * address, ten in a minute was the whole network's.
+ */
+export const RECONNECT_LIMIT_PER_MINUTE = 10;
+/** The same per public IP: only a flood, not a crowd, gets here. */
+export const RECONNECT_ADDRESS_LIMIT_PER_MINUTE = 600;
+
 @ApiTags('live-game-session-join')
 @UseFilters(LiveSessionHttpExceptionFilter)
 @Controller('live-game-session-join')
@@ -118,7 +127,18 @@ export class LiveGameParticipantsController {
     },
     @Req() request: Request,
   ) {
-    this.limiter.consume(`reconnect:${request.ip}`, 10);
+    this.limiter.consumeAll([
+      {
+        key: `reconnect:player:${participant.actor.actorId}`,
+        maximum: RECONNECT_LIMIT_PER_MINUTE,
+        windowMs: 60_000,
+      },
+      {
+        key: `reconnect:${request.ip}`,
+        maximum: RECONNECT_ADDRESS_LIMIT_PER_MINUTE,
+        windowMs: 60_000,
+      },
+    ]);
     return this.reconnectParticipant.execute(participant.credential);
   }
 

@@ -195,6 +195,76 @@ describe("مين أقرب — تذكّر اللون", () => {
       expect(img.className).not.toContain("grayscale");
     });
 
+    it("takes a counted picture off the TV, and brings it back at the reveal", () => {
+      const crowd = JSON.stringify({
+        ...colourItem,
+        slider: { mode: "numeric-range", min: 0, max: 60, step: 1, pictureSeconds: 6 },
+      });
+      const HIDDEN_AT = "2026-01-01T00:00:06.000Z";
+      const tv = (state: Record<string, unknown>) =>
+        render(
+          <ClosestGameplayPanel
+            runtime={runtime({ currentItemJson: crowd, mediaGreyAt: undefined, ...state })}
+          />,
+        );
+      mocks.remaining[HIDDEN_AT] = 2_000;
+      const up = tv({ mediaHiddenAt: HIDDEN_AT });
+      expect(picture()).toBeInTheDocument();
+      up.unmount();
+      mocks.remaining[HIDDEN_AT] = 0;
+      const gone = tv({ mediaHiddenAt: HIDDEN_AT });
+      expect(screen.queryByTestId("closest-question-image")).toBeNull();
+      gone.unmount();
+      tv({
+        mediaHiddenAt: null,
+        phase: "revealed",
+        revealedResultJson: JSON.stringify({
+          correctValue: 22,
+          answers: { "team-1": 20, "team-2": 30 },
+          distances: { "team-1": 2, "team-2": 8 },
+          winnerTeamId: "team-1",
+          tie: false,
+        }),
+      });
+      expect(picture()).toBeInTheDocument();
+    });
+
+    it("shows no clock on any screen while a sound asked for its length may play", () => {
+      const scream = JSON.stringify({
+        id: "scream",
+        prompt: "كم ثانية طوّلت الصرخة؟",
+        media: { type: "audio", url: "https://cdn/scream.mp3" },
+        slider: { mode: "numeric-range", min: 1, max: 30, step: 1 },
+      });
+      const SHOWN_AT = "2026-01-01T00:00:15.000Z";
+      const drawn = (phone: boolean, clockShownAt: string | null = SHOWN_AT) => {
+        mocks.phone = phone;
+        const view = render(
+          <ClosestGameplayPanel
+            runtime={runtime({
+              currentItemJson: scream,
+              mediaGreyAt: undefined,
+              currentItemIndex: 1,
+              clockShownAt,
+            })}
+          />,
+        );
+        const { textContent, innerHTML } = view.container;
+        view.unmount();
+        return { clock: /45|22/.test(textContent ?? ""), html: innerHTML };
+      };
+      for (const phone of [false, true]) {
+        mocks.remaining = { [DEADLINE]: 45_000, [SHOWN_AT]: 15_000 };
+        const hidden = drawn(phone);
+        expect(hidden.clock).toBe(false);
+        // Nothing of the player is drawn either: no bar, no length.
+        expect(hidden.html).not.toMatch(/<audio[^>]* controls|<progress|progressbar/);
+        expect(drawn(phone, null).clock).toBe(false);
+        mocks.remaining = { [DEADLINE]: 22_000, [SHOWN_AT]: 0 };
+        expect(drawn(phone).clock).toBe(true);
+      }
+    });
+
     it("leaves an ordinary picture question alone", () => {
       render(
         <ClosestGameplayPanel
@@ -225,12 +295,12 @@ describe("مين أقرب — تذكّر اللون", () => {
       const slider = screen.getByTestId(
         "closest-estimate-slider",
       ) as HTMLInputElement;
-      expect(slider.style.getPropertyValue("--pointer-track")).toBe(HUE_TRACK);
+      expect(slider.style.getPropertyValue("--track")).toBe(HUE_TRACK);
       expect(slider.min).toBe("0");
       expect(slider.max).toBe("360");
 
       fireEvent.change(slider, { target: { value: "210" } });
-      expect(slider.style.getPropertyValue("--pointer-knob")).toBe(
+      expect(slider.style.getPropertyValue("--knob")).toBe(
         hueColour(210),
       );
       const swatch = screen.getByTestId("closest-colour-swatch");

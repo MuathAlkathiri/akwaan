@@ -190,6 +190,24 @@ export function switchUnifiedMatchTurn(input: {
   });
 }
 
+/** The host moves a player to the other team, between challenges only. */
+export async function moveMatchPlayer(input: {
+  sessionId: string;
+  participantId: string;
+  teamId: string;
+  expectedMatchRevision: number;
+}): Promise<LiveSessionSnapshot> {
+  const response = await apiClient.post<LiveSessionSnapshot>(
+    `/live-game-sessions/${input.sessionId}/match/unified/players/${input.participantId}/team`,
+    {
+      commandId: crypto.randomUUID(),
+      expectedMatchRevision: input.expectedMatchRevision,
+      teamId: input.teamId,
+    },
+  );
+  return response.data;
+}
+
 /**
  * «العودة إلى اللوحة»: puts the challenge in play aside, whole. Nothing is
  * cancelled; reopening its position resumes it — same questions, same round,

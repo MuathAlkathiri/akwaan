@@ -113,7 +113,7 @@ async function main(): Promise<void> {
     let changed = 0;
     for (const { scopeKey, trackId, status } of plan.decide) {
       const { modifiedCount } = await songs.updateOne(
-        { scopeKey, trackId, status: 'proposed' },
+        { scopeKey, trackId, status: { $in: ['proposed', 'sourced'] } },
         { $set: { status, ...decided(status), updatedAt: now } },
       );
       changed += modifiedCount;

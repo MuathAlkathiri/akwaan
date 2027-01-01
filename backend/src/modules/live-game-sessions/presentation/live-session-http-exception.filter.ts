@@ -29,6 +29,8 @@ const statuses: Record<string, HttpStatus> = {
   // and picks again, which it can only do if this is distinguishable from a
   // malformed request.
   AVATAR_TAKEN: HttpStatus.CONFLICT,
+  VIEWER_LINK_UNAVAILABLE: HttpStatus.NOT_FOUND,
+  VIEWER_MATCH_OVER: HttpStatus.GONE,
   JOIN_RATE_EXCEEDED: HttpStatus.TOO_MANY_REQUESTS,
 };
 

@@ -1,3 +1,5 @@
+import { CLIP_MAX_DURATION_MS } from '../../../common/uploads/mp4-clip';
+
 /**
  * Domain vocabulary for the World Content architecture
  * (World -> Scope -> ChallengeType -> ContentItem).
@@ -78,6 +80,11 @@ export enum ChallengeAnswerMode {
    */
   TRAVEL_CALL = 'travel_call',
   /**
+   * «كشكول» Signature «رسمسح»: one word, drawn live while a rival erases it. The
+   * word lives in the mechanic payload, where nothing public reads it.
+   */
+  ERASER = 'eraser',
+  /**
    * Puzzles Signature: a 3×3 board played through puzzles. The item keeps its
    * own answer contract — the mechanic only needs a binary verdict from it.
    */
@@ -123,11 +130,14 @@ export const MATCH_WORLD_SELECTION_COUNT = 3;
 export const MATCH_MINIMUM_RELATIONAL_CHALLENGE_COUNT = 1;
 
 /**
- * "أفضل 5" (top-5): ten playable entries handed out one at a time — five real
- * ranked entries and five traps — with every entry ending up owned by exactly
- * one team.
+ * "أفضل 5" (top-5): ten names on screen, five real ranked ones and five that
+ * are not. Since 2026-12-31 it is played as «ازرعوا الفخ».
  */
 export const TOP5_SLUG = 'top-5';
+/**
+ * The content shape's stored name. It outlived the rules it was named after:
+ * every live item carries it, so it stays.
+ */
 export const TOP5_VARIANT = 'keep-or-give';
 /** Every Top 5 challenge plays exactly this many entries. */
 export const TOP5_ENTRY_COUNT = 10;
@@ -135,13 +145,34 @@ export const TOP5_ENTRY_COUNT = 10;
 export const TOP5_RANKED_COUNT = 5;
 /** The ranks those five must hold, exactly once each. */
 export const TOP5_RANKS: readonly number[] = [1, 2, 3, 4, 5];
-/** The remaining five score nothing. */
+/** The remaining five are the wrong names. */
 export const TOP5_TRAP_COUNT = TOP5_ENTRY_COUNT - TOP5_RANKED_COUNT;
+/** The topics every challenge plays, and the third that settles a level one. */
+export const TOP5_TOPIC_COUNT = 2;
+export const TOP5_MAX_TOPIC_COUNT = 3;
+/** The traps each team plants on every topic. */
+export const TOP5_TRAPS_PER_TEAM = 3;
 /** The most cards one team may hold; both teams always end with five. */
 export const TOP5_TEAM_PLACES = TOP5_ENTRY_COUNT / 2;
 /** Seconds one team has to decide keep-or-give on the card in front of it. */
 /** Each card waits this long; on expiry it stays with the team deciding it. */
 export const TOP5_TURN_SECONDS = Number(process.env.TOP5_TURN_SECONDS ?? 30);
+
+/** «اقرأ خصمك», the one challenge that plays a video clip before its question. */
+export const READ_YOUR_OPPONENT_SLUG = 'read-your-opponent';
+/** Where the clip upload stores its files, and so where a clip must come from. */
+export const CONTENT_VIDEO_DIRECTORY = [
+  'world-content',
+  'content-items',
+  'video',
+];
+/** The longest clip a question may open with. */
+export const RYO_CLIP_MAX_DURATION_MS = CLIP_MAX_DURATION_MS;
+export const isRyoClipDuration = (value: unknown): value is number =>
+  typeof value === 'number' &&
+  Number.isInteger(value) &&
+  value > 0 &&
+  value <= RYO_CLIP_MAX_DURATION_MS;
 
 /**
  * "ركّبها" — asymmetric visual assembly. Each puzzle has one private reference
@@ -468,6 +499,45 @@ export const TRAVEL_CALL_GATHER_SECONDS = 15;
 export const TRAVEL_CALL_GATHER_CHECK_SECONDS = 3;
 /** The longest the clock waits for the two travellers' photos. */
 export const TRAVEL_CALL_BRIEFING_SECONDS = 10;
+/** How long a round waits for رائد to read what the players wrote. */
+export const TRAVEL_CALL_READING_SECONDS = 10;
+/** A round that turns gives its players this long to see that it has. */
+export const TRAVEL_CALL_TURN_SECONDS = 4;
+export const TRAVEL_CALL_DESCRIBE_REVEAL_SECONDS = 14;
+
+/** «كشكول» Signature: «رسمسح». */
+export const ERASER_SLUG = 'eraser';
+/** Teams alternate, so each draws twice. */
+export const ERASER_ROUND_COUNT = 4;
+/** The drawer picks one of two. */
+export const ERASER_WORDS_PER_ROUND = 2;
+export const ERASER_WORD_COUNT = ERASER_ROUND_COUNT * ERASER_WORDS_PER_ROUND;
+export const ERASER_CHOICE_SECONDS = 12;
+/** With a character drawing there is nothing to pick; the room only reads it. */
+export const ERASER_CHARACTER_READY_SECONDS = 4;
+export const ERASER_ROUND_SECONDS = 60;
+/** The last second that pays 3, then 2. Later pays 1. */
+export const ERASER_THREE_POINT_SECONDS = 25;
+export const ERASER_TWO_POINT_SECONDS = 45;
+/**
+ * When the room sees the word's first letter and how long the word is, both
+ * for the first time. `null` gives no hint at all.
+ */
+export const ERASER_LETTER_SECONDS: number | null = 55;
+export const ERASER_TAKEOVER_SECONDS = 8;
+/** A drawer lost later than this is not replaced: the drawing goes on. */
+export const ERASER_RESTART_SECONDS = 15;
+export const ERASER_REVEAL_HOLD_SECONDS = 12;
+export const ERASER_GATHER_SECONDS = 15;
+export const ERASER_GATHER_CHECK_SECONDS = 3;
+export const ERASER_GUESS_CHARACTERS = 40;
+/** Two guesses of one player are at least this far apart. */
+export const ERASER_GUESS_GAP_MS = 400;
+/** An end found later than this means the server was away for part of it. */
+export const ERASER_INTERRUPTED_SECONDS = 5;
+export const ERASER_WORD_CHARACTERS = 30;
+export const ERASER_DIFFICULTIES = ['easy', 'medium', 'hard'] as const;
+export type EraserDifficulty = (typeof ERASER_DIFFICULTIES)[number];
 
 /** Music Signature: من أول نغمة. */
 export const FIRST_NOTE_SLUG = 'first-note';
@@ -511,7 +581,8 @@ export type ContentPattern =
   | 'first_note'
   | 'ekshifni'
   | 'la_tahriqha'
-  | 'travel_call';
+  | 'travel_call'
+  | 'eraser';
 
 /** Mechanic-owned authoring structure, distinct from its answer contract. */
 export function contentPatternForChallengeAnswerMode(
@@ -526,6 +597,7 @@ export function contentPatternForChallengeAnswerMode(
   if (mode === ChallengeAnswerMode.EKSHIFNI) return 'ekshifni';
   if (mode === ChallengeAnswerMode.LA_TAHRIQHA) return 'la_tahriqha';
   if (mode === ChallengeAnswerMode.TRAVEL_CALL) return 'travel_call';
+  if (mode === ChallengeAnswerMode.ERASER) return 'eraser';
   // Moving XO is deliberately absent: it owns no authoring structure. Its items
   // are ordinary match / multiple_choice content, so they stay `generic` and the
   // mechanic adds no second content shape.
@@ -596,6 +668,7 @@ export const ANSWER_MODE_COMPATIBLE_ITEM_MODES: Readonly<
   [ChallengeAnswerMode.LAQATHA]: [ChallengeAnswerMode.MATCH],
   [ChallengeAnswerMode.FIRST_NOTE]: [ChallengeAnswerMode.MATCH],
   [ChallengeAnswerMode.EKSHIFNI]: [ChallengeAnswerMode.MATCH],
+  [ChallengeAnswerMode.ERASER]: [ChallengeAnswerMode.ERASER],
   // The five correct ingredients are the answer, so the item answers in its own
   // mode rather than borrowing MATCH — exactly as القطعة الدخيلة does.
   [ChallengeAnswerMode.LA_TAHRIQHA]: [ChallengeAnswerMode.LA_TAHRIQHA],

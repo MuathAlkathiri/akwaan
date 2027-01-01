@@ -5,15 +5,25 @@ import {
   ClaimVerificationResult,
   FactEvidenceRetriever,
   FactEvidenceState,
+  FactQuestion,
   FactVerificationResult,
   RetrievedFactEvidence,
 } from '../domain/fact-verification.types';
+import {
+  asksWhichNever,
+  isCurrentSource,
+  isSocialSource,
+  questionStatesNumberOf,
+  writerDoubts,
+} from '../domain/fact-question';
 import { FactEvidenceAssessorService } from './fact-evidence-assessor.service';
 
 /** Which candidate a verification is for: names its paid reads. */
 export interface FactVerificationContext {
   jobId: string;
   candidateId: string;
+  /** What is asked and answered, so a side detail blocks nothing. */
+  question?: FactQuestion;
 }
 
 /** Factual verification is retrieval-backed and independent from quality. */
@@ -60,7 +70,27 @@ export class FactVerificationService {
         reason: 'CLAIM_LIMIT_REACHED',
       });
     }
-    const state = this.aggregate(results.map((result) => result.state));
+    // «Which one did they never make?» is right only if every other option is
+    // real, and each needs its own claim: three real options and the «never».
+    const question = context?.question;
+    if (
+      question?.options?.length &&
+      asksWhichNever(question.prompt) &&
+      normalized.length < question.options.length
+    ) {
+      results.push({
+        claim: `[${question.options.length - normalized.length} options without a claim]`,
+        state: 'UNRESOLVED',
+        evidence: [],
+        attempts: 0,
+        reason: 'OPTIONS_WITHOUT_CLAIMS',
+      });
+    }
+    const state = this.aggregate(
+      results
+        .filter((result) => result.critical !== false)
+        .map((result) => result.state),
+    );
     return {
       state,
       claims: results,
@@ -73,6 +103,35 @@ export class FactVerificationService {
     context?: FactVerificationContext,
     claimIndex = 0,
   ): Promise<ClaimVerificationResult> {
+    const result = await this.searchClaim(claim, context, claimIndex);
+    return context?.question && this.isSide(result, context.question)
+      ? { ...result, critical: false }
+      : result;
+  }
+
+  /**
+   * A detail the question does not rest on: the year MSN Messenger closed,
+   * under a picture that asks its name (kashkool trial 2026-12-29). Every
+   * read must say so, and a number the question itself states never is one:
+   * the glove sold in 2009, in a prompt that says 2010.
+   */
+  private isSide(
+    result: ClaimVerificationResult,
+    question: FactQuestion,
+  ): boolean {
+    return (
+      result.evidence.length > 0 &&
+      result.evidence.every((row) => row.claimIsSide === true) &&
+      !questionStatesNumberOf(result.claim, question) &&
+      !asksWhichNever(question.prompt)
+    );
+  }
+
+  private async searchClaim(
+    claim: string,
+    context: FactVerificationContext | undefined,
+    claimIndex: number,
+  ): Promise<ClaimVerificationResult> {
     if (!this.retriever) {
       return {
         claim,
@@ -82,10 +141,30 @@ export class FactVerificationService {
         reason: 'EVIDENCE_RETRIEVER_UNAVAILABLE',
       };
     }
+    // Nothing is paid to look up what its own writer was not sure of.
+    if (writerDoubts(claim)) {
+      return {
+        claim,
+        state: 'UNRESOLVED',
+        evidence: [],
+        attempts: 0,
+        reason: 'WRITER_DOUBTS_CLAIM',
+      };
+    }
     const evidence: RetrievedFactEvidence[] = [];
     let attempts = 0;
     let retrievalFailed = false;
     let failure: string | undefined;
+    // A post is kept for the owner to read, and decides nothing either way.
+    const decisive = () =>
+      evidence.filter(
+        (row) => row.relation !== 'mentions' && !isSocialSource(row),
+      );
+    // WhatsApp's «30 seconds» was SUPPORTED by old pages while its help page
+    // says 90: a value that can change needs a source that speaks for today.
+    const changes = () => evidence.some((row) => row.claimChanges);
+    const settled = () =>
+      decisive().some((row) => !changes() || isCurrentSource(row));
     for (let attempt = 1; attempt <= this.maxAttempts(); attempt += 1) {
       attempts = attempt;
       try {
@@ -93,6 +172,7 @@ export class FactVerificationService {
           claim,
           attempt,
           maxResults: this.maxResults(),
+          ...(changes() ? { current: true } : {}),
         });
         // Each attempt may add up to maxResults sources it has not seen: a
         // second search in other words is only worth making if what it finds
@@ -109,17 +189,11 @@ export class FactVerificationService {
                 reservationKey: `${context.candidateId}:${claimIndex}:${attempt}`,
                 claim,
                 evidence: fresh,
+                ...(context.question ? { question: context.question } : {}),
               })
             : fresh),
         );
-        if (
-          evidence.some(
-            (row) =>
-              row.relation === 'supports' || row.relation === 'contradicts',
-          )
-        ) {
-          break;
-        }
+        if (settled()) break;
       } catch (error) {
         // Recorded, not swallowed: on 2026-12-05 forty Call of Duty claims
         // failed here with nothing in the logs to say why.
@@ -136,10 +210,10 @@ export class FactVerificationService {
         });
       }
     }
-    const contradicts = evidence.filter(
+    const contradicts = decisive().filter(
       (row) => row.relation === 'contradicts',
     );
-    const supporting = evidence.some((row) => row.relation === 'supports');
+    const supporting = decisive().some((row) => row.relation === 'supports');
     // Sources that disagree are a question for a person, not a verdict: a
     // Black Ops Cold War weapon page "contradicted" that the Stoner 63 is in
     // Black Ops while the Call of Duty Wiki said it is.
@@ -152,6 +226,15 @@ export class FactVerificationService {
         reason: 'RETRIEVED_EVIDENCE_CONFLICTS',
       };
     }
+    if (decisive().length && !settled()) {
+      return {
+        claim,
+        state: 'UNRESOLVED',
+        evidence,
+        attempts,
+        reason: 'CHANGING_VALUE_WITHOUT_CURRENT_SOURCE',
+      };
+    }
     if (contradicts.length) {
       return {
         claim,
@@ -161,14 +244,22 @@ export class FactVerificationService {
         reason: 'RETRIEVED_EVIDENCE_CONTRADICTS_CLAIM',
       };
     }
-    const supports = evidence.filter((row) => row.relation === 'supports');
-    if (supports.length) {
+    if (supporting) {
       return {
         claim,
         state: 'SUPPORTED',
         evidence,
         attempts,
         reason: 'RETRIEVED_EVIDENCE_SUPPORTS_CLAIM',
+      };
+    }
+    if (evidence.some((row) => row.relation !== 'mentions')) {
+      return {
+        claim,
+        state: 'UNRESOLVED',
+        evidence,
+        attempts,
+        reason: 'ONLY_SOCIAL_SOURCES',
       };
     }
     if (retrievalFailed && !evidence.length) {
@@ -210,6 +301,8 @@ export class FactVerificationService {
   }
 
   private aggregate(states: FactEvidenceState[]): FactEvidenceState {
+    // Side details alone prove nothing about the answer.
+    if (!states.length) return 'UNRESOLVED';
     if (states.includes('CONTRADICTED')) return 'CONTRADICTED';
     if (states.includes('UNRESOLVED')) return 'UNRESOLVED';
     if (states.includes('UNSUPPORTED')) return 'UNSUPPORTED';

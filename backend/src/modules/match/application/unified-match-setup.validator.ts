@@ -1,4 +1,8 @@
 import { Injectable } from '@nestjs/common';
+import {
+  MATCH_WORLD_OCCURRENCE_COUNT,
+  MatchSize,
+} from '../domain/match.constants';
 import { ConfiguredWorldOccurrence } from '../domain/configured-world-occurrence';
 import {
   MatchBoardPositionConfiguration,
@@ -39,8 +43,9 @@ export class UnifiedMatchSetupValidator {
 
   async validate(
     occurrences: readonly ConfiguredWorldOccurrence[],
+    size: MatchSize = MATCH_WORLD_OCCURRENCE_COUNT,
   ): Promise<ValidatedUnifiedMatchSetup> {
-    const configured = this.setupPolicy.assertConfiguration(occurrences);
+    const configured = this.setupPolicy.assertConfiguration(occurrences, size);
 
     const slotsByOccurrenceIndex = new Map<
       number,
@@ -82,6 +87,7 @@ export class UnifiedMatchSetupValidator {
         configured,
         slotsByOccurrenceIndex,
         worldsById,
+        size,
       ),
     };
   }

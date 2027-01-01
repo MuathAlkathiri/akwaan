@@ -33,6 +33,11 @@ export interface GeminiImageTextCleanInput {
   gameTitle?: string;
   forbiddenTerms: readonly string[];
   leakedEvidence?: string;
+  /**
+   * The picture is the real logo, icon or product the question asks about
+   * (`realPicture`): only a written name is painted over, never the mark.
+   */
+  nameOnly?: boolean;
 }
 
 export interface GeminiImageTextCleanResult {
@@ -150,7 +155,12 @@ function sniffImageMimetype(bytes: Buffer, fallback = 'image/png'): string {
 export function buildGeminiTextCleanPrompt(
   input: Pick<
     GeminiImageTextCleanInput,
-    'subject' | 'subjectAr' | 'gameTitle' | 'forbiddenTerms' | 'leakedEvidence'
+    | 'subject'
+    | 'subjectAr'
+    | 'gameTitle'
+    | 'forbiddenTerms'
+    | 'leakedEvidence'
+    | 'nameOnly'
   >,
 ): string {
   const uniqueForbidden = [
@@ -165,6 +175,24 @@ export function buildGeminiTextCleanPrompt(
         .filter(Boolean),
     ),
   ].slice(0, 12);
+
+  // The mark is the question: «no logos anywhere» would paint it out and
+  // leave the model to invent another.
+  if (input.nameOnly) {
+    return [
+      'Make a version of this picture without its written name, for a picture-guessing party game, so players have to recognise the subject from the picture alone.',
+      `Paint over only the lettering that spells the name, using the colours and textures of the surface around it: ${uniqueForbidden.join(', ')}.`,
+      ...(input.leakedEvidence?.trim()
+        ? [
+            `An earlier check still read this in the picture; paint over the lettering in it: ${input.leakedEvidence.trim()}.`,
+          ]
+        : []),
+      'RULES:',
+      '- The logo, emblem, symbol, icon or product itself stays exactly as it is: the same shape, proportions, colours, position and details. Never redraw, restyle, move, simplify or replace it.',
+      '- Do not add anything: no new lettering, symbols, borders, blur boxes, black bars, or stickers.',
+      '- Everything else in the picture stays identical.',
+    ].join('\n');
+  }
 
   // Gemini's safety filter refuses any request framed as removing
   // watermarks or erasing text from an image (403 SAFETY on every prod call,
@@ -442,6 +470,12 @@ export class GeminiImageTextCleanerProvider {
       throw new MediaProviderError(
         'GEMINI_IMAGE_CLEAN_HTTP_ERROR',
         `Gemini image text cleaning responded ${response.status}: ${sanitizedBody}`,
+        undefined,
+        // Read 2026-12-30: Google bills no tokens for an HTTP 4xx
+        // (aistudio.google.com/docs/billing), and OpenRouter charges nothing
+        // for an image request that returned no image (zero completion
+        // insurance).
+        response.status >= 400 && response.status < 500,
       );
     }
 

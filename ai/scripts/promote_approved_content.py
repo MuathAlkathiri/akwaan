@@ -638,6 +638,7 @@ CANONICAL_WORLD_ALIASES: dict[str, tuple[str, ...]] = {
     "animals": ("animals", "الحيوانات", "عالم الحيوانات"),
     # عالم الدول (owner, 2026-12-22) — no runtime World yet; expected on the canonical slug.
     "world": ("world", "عالم الدول", "الدول"),
+    "kashkool": ("kashkool", "كشكول", "عالم كشكول"),
 }
 
 CANONICAL_SCOPE_ALIASES: dict[str, tuple[str, ...]] = {
@@ -710,6 +711,14 @@ CANONICAL_SCOPE_ALIASES: dict[str, tuple[str, ...]] = {
     "africa": ("africa", "أفريقيا", "افريقيا"),
     "north-america": ("north-america", "أمريكا الشمالية", "امريكا الشمالية"),
     "south-america": ("south-america", "أمريكا الجنوبية", "امريكا الجنوبية"),
+    # كشكول — its seven Scopes; mirrored in authoring-target-aliases.ts.
+    "brands": ("brands", "ماركات"),
+    "tech": ("tech", "تقنية", "تقنيه"),
+    "inventions": ("inventions", "اختراعات"),
+    "aviation": ("aviation", "طيران"),
+    "space-nature": ("space-nature", "الكون والطبيعة", "الكون والطبيعه"),
+    "trends": ("trends", "ترندات"),
+    "ramadan": ("ramadan", "رمضان"),
 }
 
 CANONICAL_CHALLENGE_TYPE_ALIASES: dict[str, tuple[str, ...]] = {

@@ -22,7 +22,7 @@ import {
  * The phone's way into a room (batch 3): two short screens instead of one long
  * form — your name and character (JoinName), then your team (JoinTeam), where
  * one tap is the join. Plus the screen for a code that did not work
- * (JoinCode).
+ * (JoinCode), and the one for a server that could not be reached.
  *
  * Each is the whole phone: a 100dvh root that is its own size container, so
  * pictures, buttons and gaps shrink with the height (`cqh`, as in the
@@ -149,6 +149,7 @@ export function JoinNameStep({
   characterLost,
   notice,
   team,
+  onlyStep = false,
   onChangeTeam,
   nextLabel = "التالي",
   busy,
@@ -166,6 +167,8 @@ export function JoinNameStep({
   notice?: string;
   /** The team this player's QR already chose: this screen is then the join. */
   team?: { name: string; slot: TeamSlot };
+  /** No team is asked for after it, so there is no second step to count. */
+  onlyStep?: boolean;
   /** Left out when there is no other team with room. */
   onChangeTeam?: () => void;
   nextLabel?: string;
@@ -174,7 +177,7 @@ export function JoinNameStep({
 }) {
   return (
     <JoinPhone testId="join-name">
-      <JoinHeader {...(team ? {} : { step: 1 as const })} />
+      <JoinHeader {...(team || onlyStep ? {} : { step: 1 as const })} />
       <form
         noValidate
         onSubmit={(event) => {
@@ -542,6 +545,39 @@ export function JoinCodeScreen({
           أو امسح الباركود من الشاشة
         </p>
       </form>
+    </JoinPhone>
+  );
+}
+
+/** The server could not be reached, which says nothing about the code. */
+export function JoinConnectionScreen({ onAgain }: { onAgain: () => void }) {
+  return (
+    <JoinPhone testId="join-connection">
+      <JoinHeader />
+      <div
+        role="alert"
+        className={cn(
+          "mx-auto box-border flex w-full max-w-[560px] flex-1 flex-col px-[18px] pb-[min(3.848cqh,30px)] pt-[min(1.284cqh,10px)] text-center",
+          sideways.code,
+        )}
+      >
+        <div className="flex flex-1 flex-col items-center justify-center gap-[min(1.284cqh,10px)]">
+          <LookCharacter
+            characterKey="robot"
+            pose="sad"
+            className="block h-[min(24cqh,188px)] w-auto"
+          />
+          <LookTitle
+            mark="مرة ثانية"
+            className="!mt-[min(1.797cqh,14px)] text-balance text-[32px] leading-[48px]"
+          >
+            تأكد من اتصالك وجرّب{" "}
+          </LookTitle>
+        </div>
+        <LookButton onClick={onAgain} className={PRIMARY}>
+          جرّب مرة ثانية
+        </LookButton>
+      </div>
     </JoinPhone>
   );
 }

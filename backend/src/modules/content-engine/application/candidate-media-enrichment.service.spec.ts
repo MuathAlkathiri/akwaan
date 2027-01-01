@@ -739,6 +739,41 @@ describe('CandidateMediaEnrichmentService', () => {
       });
     });
 
+    it('searches and looks for what a listed subject says it shows', async () => {
+      const { service, discover, check } = build({
+        web: [webShot('cloud')],
+        looks: {},
+      });
+      const authoring = cod('Akatsuki');
+      await service.enrich(
+        input({
+          ...checked(),
+          authoring: {
+            ...authoring,
+            mediaIntent: {
+              ...authoring.mediaIntent,
+              kind: 'club-or-brand-mark',
+              mustShow: 'the red cloud symbol of the Akatsuki',
+              webPhrase: 'the red cloud symbol of the Akatsuki',
+              pictureSubject: { realm: 'in-anime', title: 'Naruto' },
+            },
+          },
+        }),
+      );
+      expect(discover).toHaveBeenCalledWith(
+        expect.objectContaining({
+          subject: 'the red cloud symbol of the Akatsuki Naruto anime',
+        }),
+      );
+      expect(check.mock.calls[0][0]).toMatchObject({
+        inGameSubject: {
+          name: 'Akatsuki',
+          description: 'the red cloud symbol of the Akatsuki',
+          listedKind: 'club-or-brand-mark',
+        },
+      });
+    });
+
     it('attaches an in-game picture a model confirmed', async () => {
       const { service, ingestRemote } = build({
         web: [webShot('m1911')],
@@ -1043,6 +1078,17 @@ describe('CandidateMediaEnrichmentService', () => {
       ).toContain('CC BY-SA 4.0');
       expect(outcome.resolved).toEqual(['item-image']);
     });
+
+    it.each([true, false])(
+      'takes the library’s picture in its place only when not exact (%s)',
+      async (exactPicture) => {
+        const { service, find } = build({});
+        const asked = pinnedInput();
+        Object.assign(asked.authoring!.mediaIntent as object, { exactPicture });
+        await service.enrich(asked);
+        expect(find).toHaveBeenCalledTimes(exactPicture ? 0 : 1);
+      },
+    );
 
     it('waits with the reason when the pinned file cannot be fetched, without searching', async () => {
       const { service, discover } = build({
@@ -2336,5 +2382,82 @@ describe('a place photo (placePhoto)', () => {
       'place-photo',
     ]);
     expect(licensed.check).toHaveBeenCalledTimes(1);
+  });
+});
+
+/** «كشكول»: a logo, an icon, a product or a device (realPicture). */
+describe('a real thing with one true look (realPicture)', () => {
+  const real = (over: Record<string, unknown> = {}) =>
+    input({
+      check: {
+        jobId: 'job-1',
+        candidateId: 'cand-1',
+        question: 'شعار مين؟',
+        acceptedAnswers: ['تويتر'],
+      },
+      authoring: {
+        ...authoring,
+        mediaIntent: { ...authoring.mediaIntent, realPicture: true, ...over },
+      },
+    });
+
+  it('asks whether the picture is the real one', async () => {
+    const { service, check } = build({ looks: {} });
+    await service.enrich(real({ pictureRule: 'One charger head.' }));
+    expect(check.mock.calls[0][0]).toMatchObject({
+      subject: { realPicture: true, pictureRule: 'One charger head.' },
+      sourceTitle: expect.any(String),
+    });
+  });
+
+  it('shows the look what the page says too («…Sand Dune», on Mars)', async () => {
+    const dune = {
+      ...media('dune'),
+      title: 'PIA21268 - Sand Dune.jpg',
+      description: "From NASA's Curiosity Mars rover",
+    };
+    const { service, check } = build({ found: [dune], looks: {} });
+    await service.enrich(real());
+    expect(check.mock.calls[0][0]).toMatchObject({
+      sourceTitle:
+        "PIA21268 - Sand Dune.jpg — From NASA's Curiosity Mars rover",
+    });
+  });
+
+  it('attaches nothing nobody looked at, however the file is named', async () => {
+    const unseen = build({
+      looks: { a: 'unchecked', b: 'unchecked', c: 'unchecked' },
+    });
+    expect((await unseen.service.enrich(real())).resolved).toEqual([]);
+    expect(unseen.ingestRemote).not.toHaveBeenCalled();
+    const off = build({});
+    expect((await off.service.enrich(real())).resolved).toEqual([]);
+    expect(off.ingestRemote).not.toHaveBeenCalled();
+  });
+
+  it('asks it of a picture kept from another question, not of the owner’s', async () => {
+    const url = 'https://media.example/one.jpg';
+    const context = {
+      purpose: 'gameplay',
+      realm: null,
+      framing: null,
+      photographOnly: false,
+    };
+    const kept = build({
+      held: [{ url, visualCheck: { status: 'clear' }, approval: { context } }],
+      found: [],
+      looks: { one: 'off-subject' },
+    });
+    expect((await kept.service.enrich(real())).resolved).toEqual([]);
+    expect(kept.check.mock.calls[0][0]).toMatchObject({
+      imageUrl: url,
+      subject: { realPicture: true },
+    });
+
+    const owned = build({ owned: { url }, looks: {} });
+    expect((await owned.service.enrich(real())).resolved).toEqual([
+      'item-image',
+    ]);
+    expect(owned.check.mock.calls[0][0]).not.toHaveProperty('subject');
   });
 });

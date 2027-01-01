@@ -72,6 +72,36 @@ describe('Bomb gameplay rules', () => {
       } as never,
     );
 
+  it('shows a grey picture grey only on its own question', () => {
+    const mixed = [{ ...items[0], grey: true }, items[1]];
+    const state = {
+      ...runtimeState,
+      questionsJson: JSON.stringify([
+        { id: 'q1', prompt: items[0].prompt, items: mixed },
+      ]),
+    };
+    const first = BOMB_GAMEPLAY_PLUGIN.createInitialRoundState!({
+      runtimeState: state,
+    } as never);
+    expect(BOMB_GAMEPLAY_PLUGIN.projectRoundState!(first)).toMatchObject({
+      pictureGrey: true,
+    });
+    const next = BOMB_GAMEPLAY_PLUGIN.handleCommand!(
+      {} as never,
+      {
+        type: 'skip',
+        payload: {},
+        runtimeState: state,
+        roundState: first,
+      } as never,
+    );
+    expect(
+      BOMB_GAMEPLAY_PLUGIN.projectRoundState!(next.roundState!),
+    ).not.toHaveProperty('pictureGrey');
+    // The closed question comes back in its own colours.
+    expect(String(next.runtimeState!.beatJson)).not.toContain('grey');
+  });
+
   it('keeps the stable runtime key', () => {
     expect(BOMB_MODE_KEY).toBe('bomb');
     expect(BOMB_GAMEPLAY_PLUGIN.key).toBe('bomb');

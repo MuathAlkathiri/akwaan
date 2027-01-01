@@ -32,11 +32,7 @@ import {
 } from '../domain/live-game-session';
 import { ScoringService } from '../../scoring/application/scoring.service';
 import { SCORING_RULE_IDS } from '../../scoring/domain/scoring-rule';
-import {
-  TOP5_MODE_KEY,
-  Top5Ownership,
-  Top5Result,
-} from '../domain/top5-keep-or-give.plugin';
+import { TOP5_MODE_KEY } from '../domain/top5-keep-or-give.plugin';
 import { eligibleParticipantsOf } from './start-top5.use-case';
 import { RAKKIBHA_MODE_KEY, RakkibhaResult } from '../domain/rakkibha.plugin';
 import { GameplayObserverRegistry } from './gameplay-observer.registry';
@@ -62,6 +58,7 @@ import { ODD_PIECE_MODE_KEY } from '../domain/odd-piece-hotspot-gameplay.plugin'
 import { LAQATHA_MODE_KEY } from '../domain/laqatha-gameplay.plugin';
 import { EKSHIFNI_MODE_KEY } from '../domain/ekshifni-gameplay.plugin';
 import { LA_TAHRIQHA_MODE_KEY } from '../domain/la-tahriqha-gameplay.plugin';
+import { ERASER_MODE_KEY } from '../domain/eraser-gameplay.plugin';
 import { TRAVEL_CALL_MODE_KEY } from '../domain/travel-call-gameplay.plugin';
 import { FIRST_NOTE_MODE_KEY } from '../domain/first-note-gameplay.plugin';
 import { MOVING_XO_MODE_KEY } from '../domain/moving-xo-board';
@@ -342,6 +339,13 @@ export class SubmitGameplayCommand {
                 ),
               }
             : {}),
+          ...(round.interaction?.prompt?.visibleFrom
+            ? {
+                interactionVisibleFrom: new Date(
+                  round.interaction.prompt.visibleFrom,
+                ),
+              }
+            : {}),
           ...(clockRanOutAt ? { clockRanOutAt } : {}),
           now,
         },
@@ -367,9 +371,10 @@ export class SubmitGameplayCommand {
         handled.roundState.phase === 'completed' &&
         !handled.runtimeState.scoreEventsJson
       ) {
-        const top5 = JSON.parse(
+        // Either version of the rules names its winner in the result.
+        const { winnerTeamId } = JSON.parse(
           String(handled.runtimeState.resultJson),
-        ) as Top5Result;
+        ) as { winnerTeamId: string | null };
         const events = this.scoring.score(
           SCORING_RULE_IDS.TOP5_RESULT,
           {
@@ -377,11 +382,9 @@ export class SubmitGameplayCommand {
               string,
               string,
             ],
-            top5Counts: top5.top5Counts,
-            trapCounts: top5.trapCounts,
+            winnerTeamId,
             contentItemId: String(handled.runtimeState.contentItemId),
             startingTeamId: String(handled.runtimeState.startingTeamId),
-            ownership: top5.ownership as Top5Ownership[],
           },
           {
             matchId: session.id,
@@ -600,6 +603,11 @@ export class SubmitGameplayCommand {
         command,
         now,
       );
+      const eraserTerminal = this.completeEraserIfTerminal(
+        runtime,
+        command,
+        now,
+      );
       const movingXoTerminal = this.completeMovingXoIfTerminal(
         runtime,
         command,
@@ -629,6 +637,7 @@ export class SubmitGameplayCommand {
           ekshifniTerminal ||
           laTahriqhaTerminal ||
           travelCallTerminal ||
+          eraserTerminal ||
           movingXoTerminal ||
           qassaAtharTerminal,
       };
@@ -1245,6 +1254,36 @@ export class SubmitGameplayCommand {
         commandId: `${command.commandId}:round-complete`,
         actorId: command.actor.actorId,
         reason: 'travel-call-three-rounds-completed',
+        result: {
+          resultJson: state.runtimeState.resultJson,
+          resultsJson: state.runtimeState.resultsJson,
+        },
+        now,
+      });
+    }
+    runtime.complete(
+      `${command.commandId}:runtime-complete`,
+      command.actor.actorId,
+      now,
+    );
+    return true;
+  }
+
+  private completeEraserIfTerminal(
+    runtime: import('../domain/gameplay-runtime').GameplayRuntime,
+    command: GameplayRuntimeCommand,
+    now: Date,
+  ): boolean {
+    if (runtime.modeKey !== ERASER_MODE_KEY) return false;
+    const state = runtime.serialize();
+    if (state.runtimeState.phase !== 'completed') return false;
+    const round = state.activeRound;
+    if (round) {
+      runtime.completeRound({
+        roundId: round.id,
+        commandId: `${command.commandId}:round-complete`,
+        actorId: command.actor.actorId,
+        reason: 'eraser-four-rounds-completed',
         result: {
           resultJson: state.runtimeState.resultJson,
           resultsJson: state.runtimeState.resultsJson,

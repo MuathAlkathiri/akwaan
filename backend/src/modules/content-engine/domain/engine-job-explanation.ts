@@ -126,6 +126,21 @@ const RUN_RULES: Rule[] = [
     message: 'خلصت الأغاني اللي نقدر نسأل عن طولها.',
   },
   {
+    code: 'BOMB_CLIP_SOURCES_EXHAUSTED',
+    message:
+      'خلصت المقاطع المعتمدة في «من أول نغمة» لهذا النطاق. اعتمد أغاني زيادة أول.',
+  },
+  {
+    code: 'SONG_SOUND_SONGS_EXHAUSTED',
+    message:
+      'أغاني هذا النطاق ما تكفي لهذي الدفعة حتى بعد البحث. جرّب بعد شوي أو اطلب عدد أقل.',
+  },
+  {
+    code: 'SONG_SOUND_STORE_INCOMPLETE',
+    message:
+      'متجر الأغاني ما عطانا صوت بعض أغاني هذا النطاق، والباقي ما يكفي الدفعة. جرّب بعد شوي.',
+  },
+  {
     code: 'FIRST_NOTE_SONGS_EXHAUSTED',
     message: 'خلصت الأغاني الحقيقية في هذا النطاق.',
   },

@@ -39,7 +39,9 @@ const fit = (value: number | null, range: Range | null | undefined): number =>
     : Number(value >= range[0] && value <= range[1]);
 
 export function songTaste(songs: readonly TasteSong[]): SongScore {
-  const decided = songs.filter(({ status }) => status !== 'proposed');
+  const decided = songs.filter(
+    ({ status }) => status === 'approved' || status === 'rejected',
+  );
   const approved = decided.filter(({ status }) => status === 'approved');
   const usual = decided.length ? approved.length / decided.length : 0.5;
 

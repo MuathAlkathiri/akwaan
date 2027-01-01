@@ -1,4 +1,4 @@
-import { drawTagsOf, withDrawTags } from './draw-tags';
+import { drawTagsOf, songTagsOf, withDrawTags } from './draw-tags';
 
 describe('draw tags: questions that must not meet in one challenge', () => {
   const choice = (mechanicPayload?: Record<string, unknown>) => ({
@@ -49,5 +49,21 @@ describe('draw tags: questions that must not meet in one challenge', () => {
     expect(drawTagsOf({ drawTags: 'pair:a+b' })).toEqual([]);
     expect(drawTagsOf({})).toEqual([]);
     expect(drawTagsOf(undefined)).toEqual([]);
+  });
+});
+
+describe('songTagsOf: one song, whichever challenge asks it', () => {
+  it('names a store track and a cartoon theme the same way a tag does', () => {
+    expect(songTagsOf({ metadata: { entityId: 'itunes:track:42' } })).toEqual([
+      'song:42',
+    ]);
+    const theme = 'first-note:theme:spacetoon:conan';
+    expect(songTagsOf({ metadata: { entityId: theme } })).toEqual([
+      `song:${theme}`,
+    ]);
+    expect(
+      songTagsOf({ mechanicPayload: { drawTags: [`song:${theme}`, 'x'] } }),
+    ).toEqual([`song:${theme}`]);
+    expect(songTagsOf({ metadata: { entityId: 'other:1' } })).toEqual([]);
   });
 });

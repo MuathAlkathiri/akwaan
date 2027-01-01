@@ -5,6 +5,7 @@ import {
   Post,
   UseFilters,
   UseGuards,
+  UseInterceptors,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { GetLiveGameSession } from '../../live-game-sessions/application/get-live-game-session.use-case';
@@ -14,6 +15,7 @@ import {
   ParticipantCredentialGuard,
 } from '../../live-game-sessions/presentation/participant-auth';
 import { LiveSessionHttpExceptionFilter } from '../../live-game-sessions/presentation/live-session-http-exception.filter';
+import { RefusedCommandInterceptor } from '../../live-game-sessions/presentation/refused-command.interceptor';
 import { MatchUseCases } from '../application/match.use-cases';
 import { MatchChallengePauseUseCases } from '../application/match-challenge-pause.use-cases';
 import { MatchCommandDto, SetMatchDoubleDto } from './match.dto';
@@ -23,6 +25,7 @@ import { PickUnifiedChallengeDto } from './unified-match.dto';
 @ApiBearerAuth()
 @UseGuards(ParticipantCredentialGuard)
 @UseFilters(LiveSessionHttpExceptionFilter)
+@UseInterceptors(RefusedCommandInterceptor)
 @Controller('live-game-sessions/:sessionId/match')
 export class MatchParticipantController {
   constructor(

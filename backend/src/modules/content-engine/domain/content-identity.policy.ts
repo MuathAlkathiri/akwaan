@@ -1,3 +1,4 @@
+import { guessKey } from '../../world-content/domain/eraser-content.policy';
 import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
 import {
   ChallengeAnswerMode,
@@ -320,7 +321,10 @@ export function inferCognitiveTask(
     taskType = 'clue_progression';
   } else if (mode === ChallengeAnswerMode.ODD_PIECE) {
     taskType = 'visual_anomaly_detection';
-  } else if (mode === ChallengeAnswerMode.TRAVEL_CALL) {
+  } else if (
+    mode === ChallengeAnswerMode.TRAVEL_CALL ||
+    mode === ChallengeAnswerMode.ERASER
+  ) {
     taskType = 'clue_deduction';
   } else if (mode === ChallengeAnswerMode.LA_TAHRIQHA) {
     taskType = 'recipe_discrimination';
@@ -497,6 +501,20 @@ export function extractSemanticTarget(
       : { targetType: 'unspecified', normalizedValue: '', semanticFact };
   }
 
+  if (mode === ChallengeAnswerMode.ERASER) {
+    const { word } = (input.mechanicPayload ?? {}) as { word?: unknown };
+    const key = typeof word === 'string' ? guessKey(word) : '';
+    return key
+      ? {
+          targetType: 'target_entity',
+          normalizedValue: key,
+          acceptedAnswers: [key],
+          subject: key,
+          semanticFact,
+        }
+      : { targetType: 'unspecified', normalizedValue: '', semanticFact };
+  }
+
   if (mode === ChallengeAnswerMode.LA_TAHRIQHA) {
     const mech = input.mechanicPayload as
       | {
@@ -659,6 +677,10 @@ export function extractMechanicPayloadIdentity(
       options,
       mediaSubjectKeys:
         mediaSubjectKeys.length > 0 ? mediaSubjectKeys : undefined,
+      questionPictureKeys: questionPictureKeys.length
+        ? questionPictureKeys
+        : undefined,
+      pictureSubject: normalizeAnswer(input.pictureSubject ?? '') || undefined,
     };
   }
 
@@ -855,6 +877,25 @@ export const COMPOSED_ENTITY_PREFIX = 'composed:';
  */
 export const BOMB_PICTURE_ENTITY_PREFIX = 'bomb-picture:';
 
+/**
+ * How a Music question asked by ear is marked (`domain/song-sound.ts`):
+ * `composed:song-sound:<family>:<the songs it is spent by>`.
+ */
+export const SONG_SOUND_ENTITY_PREFIX = `${COMPOSED_ENTITY_PREFIX}song-sound:`;
+
+/** The sound families no written question can repeat. */
+const ASKED_ONLY_BY_EAR = new RegExp(
+  `^${SONG_SOUND_ENTITY_PREFIX}(?:song-in-reverse|mixed-songs|where-is-the-song|oldest-by-ear|odd-singer-out):`,
+);
+
+const songSoundOf = (identity: ContentIdentity): string | null => {
+  const entityId = identity.metadata?.entityId;
+  return typeof entityId === 'string' &&
+    entityId.startsWith(SONG_SOUND_ENTITY_PREFIX)
+    ? entityId
+    : null;
+};
+
 export const SOURCED_NUMBER_ENTITY_PREFIX = `${COMPOSED_ENTITY_PREFIX}numbers:`;
 
 /** Latin names as the sourced entity id spells them: «PCJ 600» → `pcj-600`. */
@@ -877,6 +918,30 @@ const bankEntryOf = (identity: ContentIdentity): string | null => {
     ? entityId
     : null;
 };
+
+/** The families that show one old Ultimate Team card and ask its edition. */
+const OLD_CARD_ENTRY = new RegExp(
+  `^${FAMILY_BANK_ENTITY_PREFIX}card-edition(?:-quick)?:`,
+);
+const isOldCardEntry = (entityId: string): boolean =>
+  OLD_CARD_ENTRY.test(entityId);
+
+/** One song in one family, as the engine marks it, heard or read. */
+export const isSongEntity = (entityId: string): boolean =>
+  entityId.startsWith(SONG_SOUND_ENTITY_PREFIX) ||
+  /^family-bank:[^:]+:song-\d+$/.test(entityId);
+
+/**
+ * «بأي سنة نزلت؟» while the song plays: the entry names the song and the
+ * words do not. A question that is read always quotes the song's name.
+ */
+const asksOfSongHeard = (
+  { metadata }: ContentIdentity,
+  bankEntry: string,
+): boolean =>
+  isSongEntity(bankEntry) &&
+  typeof metadata?.rawPrompt === 'string' &&
+  !metadata.rawPrompt.includes('«');
 
 const sourcedEntityOf = (identity: ContentIdentity): string | null => {
   const entityId = identity.metadata?.entityId;
@@ -956,7 +1021,7 @@ const POINTS_AT_PICTURE =
  * still to be found. Drawn pictures, bank entries and cards carry an entity,
  * and voices and colours are read by their part: each has its own check.
  */
-const asksNumberOfPicture = ({
+export const asksNumberOfPicture = ({
   mechanicPayload,
   metadata,
   cognitiveTask,
@@ -981,6 +1046,52 @@ const showsSamePicture = (a: ContentIdentity, b: ContentIdentity): boolean => {
         right.questionPictureKeys?.includes(key),
       ),
     )
+  );
+};
+
+/**
+ * «الكثبان الرملية هذي وين؟», asked of its own picture with a family's fixed
+ * options: the words and the options repeat by design (`earth-or-mars`).
+ */
+const asksChoiceOfPicture = ({
+  mechanicPayload,
+  metadata,
+  cognitiveTask,
+}: ContentIdentity): boolean =>
+  mechanicPayload.answerMode === ChallengeAnswerMode.MULTIPLE_CHOICE &&
+  !metadata?.entityId &&
+  Boolean(
+    mechanicPayload.questionPictureKeys?.length ||
+    mechanicPayload.pictureSubject,
+  ) &&
+  POINTS_AT_PICTURE.test(cognitiveTask.normalizedStemPrompt ?? '');
+
+const PICTURE_SUBJECT_FILLER = new Set(['the', 'of', 'on', 'in', 'at', 'and']);
+
+const pictureWords = (subject: string): string[] =>
+  subject
+    .split(/[^\p{L}\p{N}]+/u)
+    .filter((word) => word && !PICTURE_SUBJECT_FILLER.has(word));
+
+/**
+ * Whether two such pictures are known to show different things: other files,
+ * and subjects that are not one inside the other («Namib Dune», «Namib Dune on
+ * Mars»). A side that cannot be compared proves nothing.
+ */
+const showsOtherPicture = (a: ContentIdentity, b: ContentIdentity): boolean => {
+  if (showsSamePicture(a, b)) return false;
+  const [left, right] = [a.mechanicPayload, b.mechanicPayload];
+  if (left.pictureSubject && right.pictureSubject) {
+    const [one, two] = [left.pictureSubject, right.pictureSubject].map(
+      pictureWords,
+    );
+    return (
+      one.some((word) => !two.includes(word)) &&
+      two.some((word) => !one.includes(word))
+    );
+  }
+  return Boolean(
+    left.questionPictureKeys?.length && right.questionPictureKeys?.length,
   );
 };
 
@@ -1115,6 +1226,50 @@ export function compareContentIdentities(
     };
   }
 
+  // 0a'. The Music World's sound questions share their words and even their
+  // answer («أي وحدة الأقدم؟» → «المقطع الأول»): the songs heard are the
+  // question, and the entity id names them.
+  const soundA = songSoundOf(a);
+  const soundB = songSoundOf(b);
+  // One song asked in one way is one question, whatever stands beside it.
+  if (soundA && soundA === soundB) {
+    return {
+      result: 'DUPLICATE',
+      reasonCode: 'SAME_SONG_SOUND',
+      explanation: 'Both items ask the same thing by ear of the same song.',
+      dimensions: {
+        semanticTarget: 'MATCH',
+        cognitiveTask: 'MATCH',
+        mechanicPayload: 'UNKNOWN',
+      },
+      isCrossScope,
+    };
+  }
+  // The same song reversed, mixed, placed or read about is another question
+  // (owner, 2026-12-31). Only these families decide it against an item that is
+  // not asked by ear: a number asked by ear may be asked in writing too.
+  if (
+    (soundA && soundB) ||
+    (soundA && ASKED_ONLY_BY_EAR.test(soundA)) ||
+    (soundB && ASKED_ONLY_BY_EAR.test(soundB))
+  ) {
+    return {
+      result: 'DISTINCT',
+      reasonCode: 'DISTINCT_SONG_SOUND',
+      explanation:
+        'What is asked by ear is the question, and the other item does not ask it.',
+      dimensions: {
+        semanticTarget: 'UNKNOWN',
+        cognitiveTask:
+          a.cognitiveTask.taskType === b.cognitiveTask.taskType
+            ? 'MATCH'
+            : 'MISMATCH',
+        mechanicPayload: 'MISMATCH',
+      },
+      isCrossScope,
+    };
+  }
+
   // 0b. Two different pictures the owner picked are two questions, even with
   // one answer: in a picture-file family (bomb-pictures.json) the picture is
   // the question — two HUD shots of Resident Evil 6 (prod job 6b247189,
@@ -1203,6 +1358,30 @@ export function compareContentIdentities(
       dimensions: {
         semanticTarget: 'UNKNOWN',
         cognitiveTask: bothVote ? 'MATCH' : 'MISMATCH',
+        mechanicPayload: 'UNKNOWN',
+      },
+      isCrossScope,
+    };
+  }
+
+  // رسمسح asks for every word the same way, so the word is the whole question.
+  if (
+    a.mechanicPayload.answerMode === ChallengeAnswerMode.ERASER &&
+    b.mechanicPayload.answerMode === ChallengeAnswerMode.ERASER &&
+    a.semanticTarget.normalizedValue &&
+    b.semanticTarget.normalizedValue
+  ) {
+    const same =
+      a.semanticTarget.normalizedValue === b.semanticTarget.normalizedValue;
+    return {
+      result: same ? 'DUPLICATE' : 'DISTINCT',
+      reasonCode: same ? 'SAME_ANSWER_SUBJECT' : 'DISTINCT_WORD',
+      explanation: same
+        ? 'Both ask for the same word to be drawn.'
+        : 'Two different words are two different drawings.',
+      dimensions: {
+        semanticTarget: same ? 'MATCH' : 'MISMATCH',
+        cognitiveTask: 'MATCH',
         mechanicPayload: 'UNKNOWN',
       },
       isCrossScope,
@@ -1365,7 +1544,8 @@ export function compareContentIdentities(
   // different numbers; the family and the number they share prove nothing
   // (production, 2026-12-22: 11 approved Movies questions refused). The entry
   // decides before the wording does, since one template words many entries;
-  // the same words twice are still the same question.
+  // the same words twice are still the same question, unless a song plays
+  // under them: two songs of 1995 are two questions.
   const bankA = bankEntryOf(a);
   const bankB = bankEntryOf(b);
   if (
@@ -1374,8 +1554,9 @@ export function compareContentIdentities(
     bankA !== bankB &&
     a.mechanicPayload.answerMode === ChallengeAnswerMode.CLOSEST &&
     b.mechanicPayload.answerMode === ChallengeAnswerMode.CLOSEST &&
-    a.cognitiveTask.normalizedStemPrompt !==
-      b.cognitiveTask.normalizedStemPrompt
+    (a.cognitiveTask.normalizedStemPrompt !==
+      b.cognitiveTask.normalizedStemPrompt ||
+      (asksOfSongHeard(a, bankA) && asksOfSongHeard(b, bankB)))
   ) {
     return {
       result: 'DISTINCT',
@@ -1405,6 +1586,54 @@ export function compareContentIdentities(
       reasonCode: 'DISTINCT_PICTURE',
       explanation:
         'Each question asks for a number about its own picture, and the pictures differ.',
+      dimensions: {
+        semanticTarget: 'UNKNOWN',
+        cognitiveTask: 'MATCH',
+        mechanicPayload: 'MISMATCH',
+      },
+      isCrossScope,
+    };
+  }
+
+  // 1b'''. The same of a choice: «الكثبان الرملية هذي وين؟» over a dune on
+  // Mars was refused beside one over a dune on Earth, as one puzzle with two
+  // answers (kk1230c-earth-or-mars, 2026-12-30). القنبلة never met this: its
+  // answers are typed, so two answers are two questions there. One picture or
+  // one subject twice goes on, and so do two different sets of options.
+  if (
+    asksChoiceOfPicture(a) &&
+    asksChoiceOfPicture(b) &&
+    a.mechanicPayload.structureKey === b.mechanicPayload.structureKey &&
+    showsOtherPicture(a, b)
+  ) {
+    return {
+      result: 'DISTINCT',
+      reasonCode: 'DISTINCT_PICTURE',
+      explanation:
+        'Each question asks what its own picture shows, and the pictures differ.',
+      dimensions: {
+        semanticTarget: 'UNKNOWN',
+        cognitiveTask: 'MATCH',
+        mechanicPayload: 'MISMATCH',
+      },
+      isCrossScope,
+    };
+  }
+
+  // 1b''''. «هذي البطاقة من أي جزء؟» is one sentence over many old FIFA cards,
+  // and its answer is one of eight editions: the card shown is the question.
+  // Each bank entry is one card, so two entries are two questions.
+  if (
+    bankA &&
+    bankB &&
+    bankA !== bankB &&
+    isOldCardEntry(bankA) &&
+    isOldCardEntry(bankB)
+  ) {
+    return {
+      result: 'DISTINCT',
+      reasonCode: 'DISTINCT_OWNER_PICTURE',
+      explanation: 'Each question is asked of its own card.',
       dimensions: {
         semanticTarget: 'UNKNOWN',
         cognitiveTask: 'MATCH',

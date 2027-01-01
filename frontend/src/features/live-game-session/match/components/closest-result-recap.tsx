@@ -8,10 +8,12 @@ import {
   ResultPoints,
   ResultQuiet,
 } from "./challenge-result-canvas";
+import { usePhoneResult } from "./phone-result";
 import { TeamDot } from "./stage/play-field";
 import { hueColour } from "../../closest-colour";
 import {
   CLOSEST_VOICE_MIMIC_MODE,
+  closestUnitFor,
   formatClosestValue,
   type ClosestSlider,
 } from "../../closest-value";
@@ -124,11 +126,20 @@ function renderValue(
   if (isAnchors(item) && item.slider) {
     return <AnchorPlace slider={item.slider} value={value} testId={testId} />;
   }
-  // As during play: grouped, with the item's unit when the server sent it.
+  // As during play: grouped, with the item's unit when the server sent it. The
+  // unit stays outside the numeral, which is written left to right.
+  const year = item.slider?.displayFormat === "calendar-year";
+  const unit = year ? undefined : closestUnitFor(value, item.slider);
   return (
-    <span className="akwaan-numeral" data-testid={testId}>
-      {formatClosestValue(value, item.slider)}
-    </span>
+    <bdi dir="rtl" data-testid={testId}>
+      <span className="akwaan-numeral">
+        {formatClosestValue(
+          value,
+          item.slider && { ...item.slider, unit: undefined },
+        )}
+      </span>
+      {unit && ` ${unit}`}
+    </bdi>
   );
 }
 
@@ -146,6 +157,7 @@ export function ClosestResultRecap({
   snapshot: LiveSessionSnapshot;
   sound?: boolean;
 }) {
+  const phone = Boolean(usePhoneResult());
   const items = Array.isArray(result.details.items)
     ? (result.details.items as unknown as ClosestRecapItem[])
     : [];
@@ -207,14 +219,17 @@ export function ClosestResultRecap({
                   <span
                     key={team.id}
                     className={cn(
-                      "flex items-center gap-2 text-[20px]",
+                      "flex items-center gap-2",
+                      phone ? "text-[17px]" : "text-[20px]",
                       item.winnerTeamId === team.id &&
                         "font-bold text-[color:var(--look-ink)]",
                     )}
                   >
                     <TeamDot slot={teamIdentityOf(team.id, snapshot.teams).slot} />
                     {item.answers[team.id] == null
-                      ? "ما جاوبوا"
+                      ? phone
+                        ? "بدون جواب"
+                        : "ما جاوبوا"
                       : renderValue(item, item.answers[team.id], `لون ${team.name}`)}
                   </span>
                 ))}

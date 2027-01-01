@@ -1,3 +1,14 @@
+import {
+  bankSongNote,
+  bankSongSound,
+  isBankSongFamily,
+  isSongSoundSlot,
+  songSoundTags,
+  type SongSoundFamilyKey,
+  type SongSoundPlan,
+} from '../domain/song-sound';
+import { SongSoundQuestionService } from './song-sound-question.service';
+import { SongFinderService } from './song-finder.service';
 import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
 import { withDistinctAcceptedAnswers } from '../domain/accepted-answers';
 import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
@@ -63,12 +74,14 @@ import { CLOSEST_VOICE_MIMIC_DEFAULT_MAX_RECORD_SECONDS } from '../../world-cont
 import { isMarhalaDifficulty } from '../../world-content/domain/marhala-content.policy';
 import { bombMaxAnswers } from '../../world-content/domain/bomb-content.policy';
 import { withDrawTags } from '../../world-content/domain/draw-tags';
+import { songDrawTag } from '../domain/song-library-bank';
 import {
   familyPictureKind,
   withSubjectPresentation,
 } from '../../world-content/domain/subject-presentation';
 import { TEXT_CARD_MAX_LENGTH } from '../domain/bomb-text-card';
 import {
+  FAMILY_AUDIO_SLOT_KEY,
   FIRST_NOTE_AUDIO_SLOT,
   bombTextCardText,
   isBombTextCard,
@@ -90,6 +103,12 @@ import { FcCardQuestionService } from './fc-card-question.service';
 import { SourcedNumberQuestionService } from './sourced-number-question.service';
 import { BombPictureService } from './bomb-picture.service';
 import type { BombPicturePlan } from '../domain/bomb-pictures';
+import {
+  BombClipQuestionService,
+  LYRIC_LINE_FAMILY_KEY,
+  type BombClipPlan,
+} from './bomb-clip-question.service';
+import { isBombClipSlot } from '../domain/bomb-clip';
 import {
   SongLengthQuestionService,
   isSongLengthSlot,
@@ -123,12 +142,14 @@ import {
   colourTargetNote,
   bankEntryCardText,
   familyBankSliderMode,
+  isBombPictureBankDirectEntry,
   isClosestBankDirectEntry,
   isRyoBankDirectEntry,
   type FamilyBankEntry,
   familyBankBrief,
   familyBankClaims,
   familyBankEntityId,
+  familyBankMediaIntents,
   familyBankLibraryNames,
   familyBankRationale,
   familyBankSubjectCheck,
@@ -180,10 +201,10 @@ import {
   type FirstNoteSongFame,
 } from '../domain/first-note-songs';
 import {
-  FIRST_NOTE_THEME_PROMPT_AR,
   firstNoteThemesOf,
   formatThemeBatch,
   themeAnswers,
+  themePrompt,
   themeBatchEntries,
   themeClue,
   themeEntityId,
@@ -435,7 +456,7 @@ export const RYO_CANDIDATE_SCHEMA: Record<string, unknown> = {
             minItems: 1,
             items: { type: 'string' },
             description:
-              'The answer-critical factual or logical claim(s) that justify why the correct answer is true. Write each knowledge claim in concise English using canonical Latin-script entity names (never shown to players) so automated web fact-verification can reliably retrieve evidence. For self-contained puzzles, state the core mathematical, lexical, or logical rule/derivation proving the answer.',
+              'The answer-critical factual or logical claim(s) that justify why the correct answer is true. Write each knowledge claim in concise English using canonical Latin-script entity names (never shown to players) so automated web fact-verification can reliably retrieve evidence. For self-contained puzzles, state the core mathematical, lexical, or logical rule/derivation proving the answer. Leave out side details the question does not ask about (the year a program closed, under a question about its name). When the question asks which option something NEVER made, sold or did, write four claims: one per other option saying it really did, then the "never" itself; an option you cannot claim is real does not belong there. Write only what you are sure of: a claim you would mark "??" or "unverified" means the option, or the whole question, is replaced by one you are sure of.',
           },
         },
       },
@@ -707,7 +728,7 @@ export const COMBO_CANDIDATE_SCHEMA: Record<string, unknown> = {
             type: 'array',
             items: { type: 'string' },
             description:
-              'The answer-critical claim(s) that make the accepted answer the correct one. Write each knowledge claim in concise English using canonical Latin-script entity names (never shown to players) so automated web fact-verification can reliably retrieve evidence.',
+              'The answer-critical claim(s) that make the accepted answer the correct one. Write each knowledge claim in concise English using canonical Latin-script entity names (never shown to players) so automated web fact-verification can reliably retrieve evidence. Leave out side details the question does not ask about (the year a program closed, under a question about its name).',
           },
         },
       },
@@ -2402,6 +2423,9 @@ export class CandidateGeneratorService {
     @Optional() private readonly recipes?: RecipeQuestionService,
     @Optional() private readonly bombPictures?: BombPictureService,
     @Optional() private readonly travelPlaces?: TravelCallPlaceService,
+    @Optional() private readonly bombClips?: BombClipQuestionService,
+    @Optional() private readonly songSounds?: SongSoundQuestionService,
+    @Optional() private readonly songFinder?: SongFinderService,
   ) {}
   maxBatchSize(): number {
     return resolveMaxBatchSize(this.config);
@@ -2545,7 +2569,9 @@ export class CandidateGeneratorService {
     // A batch whose every slot is drawn by the engine has nothing for a
     // model to write: what it returned would be discarded slot by slot. So
     // nobody is asked, nothing is reserved, and the batch costs nothing.
-    const plannedSlots = input.generationPlan?.slots ?? [];
+    let plannedSlots = input.generationPlan?.slots ?? [];
+    // The plan slot each candidate stands for, where it is not its own.
+    let slotIndexes = replacement?.slotIndexes;
     // A song-length slot is the engine's too: its question and answer come
     // from the store track (`SongLengthQuestionService`).
     const fullyComposed =
@@ -2556,13 +2582,15 @@ export class CandidateGeneratorService {
           (slot) =>
             (Boolean(this.composedVisuals) &&
               isComposedFamily(slot.familyKey)) ||
-            isSongLengthSlot(input.context.mechanicKey, slot.familyKey),
+            isSongLengthSlot(input.context.mechanicKey, slot.familyKey) ||
+            isBombClipSlot(input.context.mechanicKey, slot.familyKey) ||
+            isSongSoundSlot(input.context.mechanicKey, slot),
         );
     // FC card questions (video-games/fifa): the engine picks each slot's
     // card and answer BEFORE the model is asked, so the model words a
     // question about a card that exists, and nothing is spent on a batch
     // whose cards cannot be found.
-    const fcSlots = plannedSlots.slice(0, count);
+    let fcSlots = plannedSlots.slice(0, count);
     const hasFcSlots = fcSlots.some((slot) => isFcCardFamily(slot?.familyKey));
     if (hasFcSlots && !this.fcCards) {
       throw new CandidateParseError(
@@ -2649,7 +2677,10 @@ export class CandidateGeneratorService {
     // fixes afterwards. Families without one are untouched.
     const bank = planFamilyBank({
       families: input.context.canonicalFamilies?.families ?? [],
-      slots: fcSlots,
+      // «متى نزلت؟» with the song playing takes no text question of its bank.
+      slots: fcSlots.map((slot) =>
+        isSongSoundSlot(input.context.mechanicKey, slot) ? undefined : slot,
+      ),
       seed: seedId,
       used: new Set(input.existingEntityIds ?? []),
       mechanicKey: input.context.mechanicKey,
@@ -2692,6 +2723,150 @@ export class CandidateGeneratorService {
         `no unused bank entry fits slot(s) ${bank.unplanned.join(', ')} — the family's bank holds no entry for the template, or the batch asks for more than it holds`,
       );
     }
+    // A bank question that plays its song: its wording and its recording are
+    // the entry's, so the engine writes it whole, whatever else the batch asks.
+    const bankSongs = new Map(
+      [...bank.plans].flatMap(([ordinal, { familyKey, entry }]) =>
+        isBankSongFamily(input.context.mechanicKey, familyKey) &&
+        entry.song &&
+        (isRyoBankDirectEntry(entry) || isClosestBankDirectEntry(entry))
+          ? [[ordinal, { entry, song: entry.song }] as const]
+          : [],
+      ),
+    );
+    // القنبلة's sound questions: each is written from a live «من أول نغمة»
+    // question and its approved clip. A batch the Scope cannot fill is
+    // refused here, before anything is spent.
+    const bombClipSlots = fcSlots.flatMap((slot, ordinal) =>
+      isBombClipSlot(input.context.mechanicKey, slot?.familyKey)
+        ? [{ ordinal, familyKey: slot.familyKey }]
+        : [],
+    );
+    if (bombClipSlots.length && !this.bombClips) {
+      throw new CandidateParseError(
+        'BOMB_CLIP_NOT_CONFIGURED',
+        'a Bomb sound question was planned and no clip service is bound',
+      );
+    }
+    const bombClip: {
+      plans: Map<number, BombClipPlan>;
+      unplanned: number[];
+    } =
+      bombClipSlots.length && this.bombClips
+        ? await this.bombClips.planBatch({
+            jobId: seedId,
+            worldKey: input.context.worldKey ?? '',
+            scopeKey: input.context.scopeKey,
+            slots: bombClipSlots,
+            lines: input.context.canonicalFamilies?.families?.find(
+              ({ familyKey }) => familyKey === LYRIC_LINE_FAMILY_KEY,
+            )?.bank,
+            usedEntityIds: input.existingEntityIds,
+          })
+        : { plans: new Map(), unplanned: [] };
+    if (bombClip.unplanned.length) {
+      throw new CandidateParseError(
+        'BOMB_CLIP_SOURCES_EXHAUSTED',
+        `no unused live «من أول نغمة» clip fits slot(s) ${bombClip.unplanned.join(', ')}: approve more of them in this Scope first`,
+      );
+    }
+    // The Music World's sound questions: the engine puts real songs of the
+    // Scope together and at most one cheap call chooses the wrong options. A
+    // batch the Scope can make nothing for is refused before that call.
+    const songSoundSlots = fcSlots.flatMap((slot, ordinal) =>
+      isSongSoundSlot(input.context.mechanicKey, slot)
+        ? [{ ordinal, familyKey: slot.familyKey as SongSoundFamilyKey }]
+        : [],
+    );
+    if (songSoundSlots.length && !this.songSounds) {
+      throw new CandidateParseError(
+        'SONG_SOUND_NOT_CONFIGURED',
+        'a Music sound question was planned and no song service is bound',
+      );
+    }
+    const songSound: {
+      plans: Map<number, SongSoundPlan>;
+      unplanned: number[];
+      withoutSound: number;
+    } =
+      songSoundSlots.length && this.songSounds
+        ? await this.songSounds.planBatch({
+            seed: seedId,
+            jobId: input.jobId,
+            callKey: replacement
+              ? `r${replacement.round}:${input.attempt}`
+              : String(input.attempt),
+            worldKey: input.context.worldKey ?? '',
+            scopeKey: input.context.scopeKey,
+            slots: songSoundSlots,
+            usedEntityIds: [
+              ...(input.existingEntityIds ?? []),
+              // A year read in this batch is not also heard in it.
+              ...[...bank.plans.values()].map(({ familyKey, entry }) =>
+                familyBankEntityId(familyKey, entry.key),
+              ),
+            ],
+          })
+        : { plans: new Map(), unplanned: [], withoutSound: 0 };
+    const songless = new Set(songSound.unplanned);
+    if (songless.size && songless.size === fcSlots.length) {
+      if (songSound.withoutSound)
+        throw new CandidateParseError(
+          'SONG_SOUND_STORE_INCOMPLETE',
+          `the store gave no sound for ${songSound.withoutSound} songs of Scope "${input.context.scopeKey}", and the others make ${songSoundSlots.length - songSound.unplanned.length} of the ${songSoundSlots.length} sound questions asked for: the log names the tracks`,
+        );
+      throw new CandidateParseError(
+        'SONG_SOUND_SONGS_EXHAUSTED',
+        `the songs of Scope "${input.context.scopeKey}", those found just now included, make ${songSoundSlots.length - songSound.unplanned.length} of the ${songSoundSlots.length} sound questions asked for: try again later, approve more songs or ask for fewer`,
+      );
+    }
+    // Fewer songs than slots: the questions there are songs for are made, and
+    // the slots without one are left to the job's shortfall.
+    if (songless.size) {
+      this.logger.warn({
+        event: 'engine_song_sound_short',
+        jobId: input.jobId,
+        scopeKey: input.context.scopeKey,
+        asked: songSoundSlots.length,
+        unplanned: songless.size,
+        withoutSound: songSound.withoutSound,
+      });
+      const kept = fcSlots.flatMap((_, ordinal) =>
+        songless.has(ordinal) ? [] : [ordinal],
+      );
+      const standsFor = slotIndexes;
+      slotIndexes = kept.map(
+        (ordinal) => standsFor?.[ordinal] ?? fcSlots[ordinal].slotIndex,
+      );
+      count = kept.length;
+      input = {
+        ...input,
+        generationPlan: replacementPlan(input.generationPlan!, {
+          count,
+          slotIndexes: kept.map((ordinal) => fcSlots[ordinal].slotIndex),
+        }),
+      };
+      plannedSlots = input.generationPlan!.slots!;
+      fcSlots = plannedSlots;
+      const place = new Map(kept.map((ordinal, at) => [ordinal, at]));
+      for (const plans of [
+        fc.plans,
+        sourced.plans,
+        pictures.plans,
+        bank.plans,
+        bankSongs,
+        bombClip.plans,
+        songSound.plans,
+      ] as Array<Map<number, unknown>>) {
+        const held = [...plans];
+        plans.clear();
+        for (const [ordinal, plan] of held)
+          plans.set(place.get(ordinal)!, plan);
+      }
+      pictures.unplanned = pictures.unplanned.map((ordinal) =>
+        place.get(ordinal)!,
+      );
+    }
     // Bank-Direct fast path: when every slot in a Bomb text-card batch is
     // backed by a fully specified catalog bank entry (fixed variantPrompt,
     // explicit cardText, accepted answers, >= 2 sourced readings, and subject),
@@ -2707,9 +2882,11 @@ export class CandidateGeneratorService {
       fcSlots.every((slot, ordinal) => {
         if (isComposedFamily(slot?.familyKey))
           return Boolean(this.composedVisuals);
+        if (bombClip.plans.has(ordinal)) return true;
+        const banked = bank.plans.get(ordinal);
+        if (banked && isBombPictureBankDirectEntry(banked.entry)) return true;
         if (slot?.evidenceType !== 'none') return false;
         if (!slot.variantPrompt?.trim()) return false;
-        const banked = bank.plans.get(ordinal);
         if (!banked) return false;
         const { entry } = banked;
         return (
@@ -2729,11 +2906,18 @@ export class CandidateGeneratorService {
       count > 0 &&
       fcSlots.length === count &&
       fcSlots.every((slot, ordinal) => {
-        if (slot?.evidenceType !== 'none') return false;
+        if (songSound.plans.has(ordinal) || bankSongs.has(ordinal)) return true;
+        // A picture or a sound the entry names itself needs no writer.
+        const banked = bank.plans.get(ordinal);
+        if (
+          slot?.evidenceType !== 'none' &&
+          !(slot?.evidenceType === 'image' && banked?.entry.picture) &&
+          !(slot?.evidenceType === 'audio' && banked?.entry.sound)
+        )
+          return false;
         if (isComposedFamily(slot.familyKey)) return false;
         if (isSongLengthSlot(input.context.mechanicKey, slot.familyKey))
           return false;
-        const banked = bank.plans.get(ordinal);
         if (!banked || !isClosestBankDirectEntry(banked.entry)) return false;
         return (
           (slot.closestSliderMode ?? 'numeric-range') ===
@@ -2751,10 +2935,12 @@ export class CandidateGeneratorService {
       fcSlots.length === count &&
       fcSlots.every((slot, ordinal) => {
         // Drawn by the engine: it needs no writer either.
+        if (songSound.plans.has(ordinal) || bankSongs.has(ordinal)) return true;
         if (isComposedFamily(slot?.familyKey))
           return Boolean(this.composedVisuals);
-        if (slot?.evidenceType !== 'none') return false;
         const banked = bank.plans.get(ordinal);
+        if (slot?.evidenceType !== 'none' && !banked?.entry.picture)
+          return false;
         return Boolean(banked && isRyoBankDirectEntry(banked.entry));
       });
     // «تقليد الصوت» from the Scope's pinned clips (voice-mimic-clips.data.ts):
@@ -2950,6 +3136,18 @@ export class CandidateGeneratorService {
         searchSuffixAr: themeScope.searchSuffixAr,
       };
     } else if (input.context.mechanicKey === FIRST_NOTE_SLUG) {
+      if (this.songFinder && this.songCatalogs) {
+        const unasked = this.songCatalogs.unusedCount(
+          input.context.scopeKey,
+          input.existingEntityIds ?? [],
+        );
+        if (unasked < count)
+          await this.songFinder.refill({
+            scopeKey: input.context.scopeKey,
+            songs: count - unasked,
+            jobId: input.jobId,
+          });
+      }
       songCatalog =
         (await this.songCatalogs?.build({
           scopeKey: input.context.scopeKey,
@@ -2958,6 +3156,10 @@ export class CandidateGeneratorService {
             .slice(0, count)
             .map((slot) => slot?.variantKey),
           usedEntityIds: input.existingEntityIds,
+          songUses: await this.songSounds?.songUses(
+            input.context.worldKey ?? '',
+            input.context.scopeKey,
+          ),
         })) ?? null;
       const songs = songCatalog?.songs.length ?? 0;
       if (!songs) {
@@ -2995,6 +3197,8 @@ export class CandidateGeneratorService {
         pictures.plans.size ||
         pictures.unplanned.length ||
         songLength.plans.size ||
+        bombClip.plans.size ||
+        songSound.plans.size ||
         pinnedVoice.plans.size ||
         bank.plans.size) &&
       input.generationPlan?.slots
@@ -3006,7 +3210,12 @@ export class CandidateGeneratorService {
                   ...slot,
                   creativeAngle: this.songLengths!.brief(),
                 };
-              if (pinnedVoice.plans.has(ordinal))
+              if (
+                pinnedVoice.plans.has(ordinal) ||
+                bombClip.plans.has(ordinal) ||
+                songSound.plans.has(ordinal) ||
+                bankSongs.has(ordinal)
+              )
                 return {
                   ...slot,
                   creativeAngle:
@@ -3290,7 +3499,10 @@ export class CandidateGeneratorService {
         : bankDirectClosest || bankDirectRyo
           ? fcSlots.map((slot, ordinal) => {
               // Drawn below, with its own options.
-              if (isComposedFamily(slot.familyKey))
+              if (
+                isComposedFamily(slot.familyKey) ||
+                songSound.plans.has(ordinal)
+              )
                 return { draft: {}, factualClaims: [] };
               const { entry } = bank.plans.get(ordinal)!;
               return bankDirectRyo
@@ -3300,9 +3512,22 @@ export class CandidateGeneratorService {
           : bankDirectBombTextCards
             ? fcSlots.map((slot, ordinal) => {
                 // Drawn below, with its own answer.
-                if (isComposedFamily(slot.familyKey))
+                if (
+                  isComposedFamily(slot.familyKey) ||
+                  bombClip.plans.has(ordinal)
+                )
                   return { draft: {}, factualClaims: [] };
                 const entry = bank.plans.get(ordinal)!.entry;
+                if (isBombPictureBankDirectEntry(entry))
+                  return {
+                    draft: applyFamilyBankEntry({}, entry, seedId),
+                    factualClaims: familyBankClaims(entry),
+                    authoring: {
+                      concept: entry.brief,
+                      angle: 'identify',
+                      bankDirect: true,
+                    },
+                  };
                 const cardText = bankEntryCardText(entry)!;
                 const slotPrompt = slot.variantPrompt!.trim();
                 return {
@@ -3346,6 +3571,9 @@ export class CandidateGeneratorService {
                     .concat([...sourced.plans.keys()])
                     .concat([...recipeSlots.plans.keys()])
                     .concat([...songLength.plans.keys()])
+                    .concat([...bombClip.plans.keys()])
+                    .concat([...songSound.plans.keys()])
+                    .concat([...bankSongs.keys()])
                     .concat([...pinnedVoice.plans.keys()])
                     .concat([...(travelPlans ?? []).keys()]),
                 ),
@@ -3354,6 +3582,9 @@ export class CandidateGeneratorService {
                   ...sourced.plans.keys(),
                   ...recipeSlots.plans.keys(),
                   ...songLength.plans.keys(),
+                  ...bombClip.plans.keys(),
+                  ...songSound.plans.keys(),
+                  ...bankSongs.keys(),
                   ...(travelPlans ?? []).keys(),
                 ]),
                 bombTextCardOrdinals: bombTextCards,
@@ -3572,6 +3803,55 @@ export class CandidateGeneratorService {
         factualClaims = built.factualClaims;
         authoring = built.authoring as CandidateAuthoring;
       }
+      const clipPlan = bombClip.plans.get(ordinal);
+      if (clipPlan && this.bombClips) {
+        const built = this.bombClips.build(clipPlan);
+        draft = built.draft;
+        factualClaims = built.factualClaims;
+        authoring = built.authoring as CandidateAuthoring;
+      }
+      const soundPlan = songSound.plans.get(ordinal);
+      if (soundPlan && this.songSounds) {
+        const built = this.songSounds.build(soundPlan);
+        draft = built.draft as typeof draft;
+        factualClaims = built.factualClaims;
+        authoring = built.authoring as CandidateAuthoring;
+      }
+      const bankSong = bankSongs.get(ordinal);
+      if (bankSong) {
+        const { entry } = bankSong;
+        const built = entry.slider
+          ? this.bankDirectClosestCandidate(entry)
+          : this.bankDirectRyoCandidate(entry, `${seedId}:${ordinal}`);
+        draft = built.draft;
+        factualClaims = built.factualClaims;
+        authoring = {
+          ...built.authoring,
+          audioIntent: {
+            slotKey: FAMILY_AUDIO_SLOT_KEY,
+            subject: bankSong.song.title,
+            cue: 'single: 1 song(s)',
+            sourceContext: 'the store track named on the bank entry',
+            songSound: bankSongSound(bankSong.song),
+          },
+          // What the reviewer reads beside the clip.
+          songSound: {
+            // Nobody sings a view count: there is nothing to listen for.
+            answer: entry.slider
+              ? entry.brief
+              : bankSongNote(entry.options![0], bankSong.song),
+            songs: [
+              {
+                title: bankSong.song.title,
+                singer: bankSong.song.singer,
+                source: 'pin',
+                trackId: bankSong.song.trackId,
+                url: `https://music.apple.com/sa/song/${bankSong.song.trackId}`,
+              },
+            ],
+          },
+        } as CandidateAuthoring;
+      }
       const pinnedClip = pinnedVoice.plans.get(ordinal);
       if (pinnedClip) {
         const built = this.pinnedVoiceMimicCandidate(pinnedClip);
@@ -3758,8 +4038,14 @@ export class CandidateGeneratorService {
         };
       }
       // What keeps two questions out of one challenge is the bank's to say, or
-      // the engine's own drawing's.
-      draft = withDrawTags(draft, banked?.entry.tags ?? composed?.drawTags);
+      // the engine's own drawing's, or the songs it plays.
+      draft = withDrawTags(
+        draft,
+        banked?.entry.tags ??
+          composed?.drawTags ??
+          (soundPlan ? songSoundTags(soundPlan) : clipPlan?.source.songTags) ??
+          (bankSong ? [songDrawTag(bankSong.song.trackId)] : undefined),
+      );
       // A picture family's names and difficulty are the catalog's
       // (catalog-answers.ts): the model only chose which animal.
       let catalogAnswer: CatalogAnswerStamp | undefined;
@@ -3772,7 +4058,11 @@ export class CandidateGeneratorService {
         assignedSlot?.difficulty;
       const answerPayload = draft.answerPayload as
         { mode?: unknown; acceptedAnswers?: unknown } | undefined;
-      if (slotFamily?.answers?.length && answerPayload?.mode === 'match') {
+      if (
+        slotFamily?.answers?.length &&
+        (slotFamily.answersFor?.includes(input.context.mechanicKey) ?? true) &&
+        answerPayload?.mode === 'match'
+      ) {
         const match = matchCatalogAnswer(
           Array.isArray(answerPayload.acceptedAnswers)
             ? answerPayload.acceptedAnswers
@@ -3813,8 +4103,7 @@ export class CandidateGeneratorService {
         ...(assignedSlot
           ? {
               assignedSlot: {
-                slotIndex:
-                  replacement?.slotIndexes[ordinal] ?? assignedSlot.slotIndex,
+                slotIndex: slotIndexes?.[ordinal] ?? assignedSlot.slotIndex,
                 familyKey: assignedSlot.familyKey,
                 familyNameAr: assignedSlot.familyNameAr,
                 // Read downstream by the media contract: a family whose
@@ -3865,6 +4154,10 @@ export class CandidateGeneratorService {
             }
           : {}),
       };
+      // The exact picture or recording the entry is about, whoever wrote the
+      // item: the model's own search would bring another one.
+      if (banked)
+        Object.assign(mergedAuthoring, familyBankMediaIntents(banked.entry));
       // A Scope about a game wants its pictures from inside the game. The
       // prompt already says so; the search and the vision check that run
       // later read it from here, so a found real-world photograph of the
@@ -3945,12 +4238,19 @@ export class CandidateGeneratorService {
         pictureIntent &&
         typeof pictureIntent === 'object' &&
         (slotFamily?.photographOnly ||
+          slotFamily?.realPicture ||
           slotVariant?.pictureFraming === 'detail' ||
           closeUpSearch)
       ) {
         (mergedAuthoring as { mediaIntent?: unknown }).mediaIntent = {
           ...(pictureIntent as Record<string, unknown>),
           ...(slotFamily?.photographOnly ? { photographOnly: true } : {}),
+          ...(slotFamily?.realPicture
+            ? {
+                realPicture: true,
+                pictureRule: slotVariant?.brief ?? slotFamily.description,
+              }
+            : {}),
           ...(slotFamily?.photographOnly && catalogSearch
             ? { species: catalogSearch }
             : {}),
@@ -4502,6 +4802,7 @@ export class CandidateGeneratorService {
       );
     }
     const { theme } = entry;
+    const channelSong = theme.kind === 'channel-song';
     const entityId = themeEntityId(batch.scopeKey, theme.key);
     const miss = picked.has(entityId) ? `${theme.titleAr} (twice)` : '';
     picked.add(entityId);
@@ -4522,7 +4823,9 @@ export class CandidateGeneratorService {
         )
       : [];
     const factualClaims = [
-      `«${theme.titleAr}» هو الاسم العربي لـ ${theme.originalTitle} كما عُرض على سبيستون`,
+      channelSong
+        ? `«${theme.titleAr}» أغنية عرضتها قناة سبيستون`
+        : `«${theme.titleAr}» هو الاسم العربي لـ ${theme.originalTitle} كما عُرض على سبيستون`,
       ...(shown.kind === 'artist'
         ? [`شارة «${theme.titleAr}» العربية بصوت ${shown.clue}`]
         : []),
@@ -4530,10 +4833,14 @@ export class CandidateGeneratorService {
     ];
     const audioIntent: CandidateAudioIntent = {
       slotKey: FIRST_NOTE_AUDIO_SLOT,
-      subject: `${theme.originalTitle} Arabic opening - Spacetoon`,
-      subjectAr: `شارة ${theme.titleAr} - ${batch.searchSuffixAr}`,
-      cue: "the original Arabic theme as aired, with no word of the cartoon's name sung",
-      sourceContext: `original Arabic Spacetoon theme of ${theme.titleAr}${theme.version ? ` (${theme.version})` : ''}; not a remake, cover, piano version or medley`,
+      subject: channelSong
+        ? `${theme.titleAr} song - Spacetoon`
+        : `${theme.originalTitle} Arabic opening - Spacetoon`,
+      subjectAr: `${channelSong ? 'أغنية' : 'شارة'} ${theme.titleAr} - ${batch.searchSuffixAr}`,
+      cue: channelSong
+        ? 'the original song as aired, with no word of its name sung'
+        : "the original Arabic theme as aired, with no word of the cartoon's name sung",
+      sourceContext: `original Arabic Spacetoon ${channelSong ? 'song' : 'theme of'} ${theme.titleAr}${theme.version ? ` (${theme.version})` : ''}; not a remake, cover, piano version or medley`,
       songPreview: true,
       openingClipSeconds: FIRST_NOTE_MAX_BID_SECONDS,
       skipStore: true,
@@ -4542,7 +4849,7 @@ export class CandidateGeneratorService {
     return {
       factualClaims,
       draft: {
-        prompt: { ar: FIRST_NOTE_THEME_PROMPT_AR },
+        prompt: { ar: themePrompt(theme) },
         answerPayload: { mode: 'match', acceptedAnswers },
         mechanicPayload: {
           variant: 'first-note',
@@ -6079,15 +6386,22 @@ export function filterKnowledgeToAssignedFamilies(
         if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.families)) {
           return fullMatch;
         }
-        const filtered = parsed.families.filter(
-          (family) =>
-            family &&
-            typeof family === 'object' &&
-            typeof (family as { familyKey?: unknown }).familyKey === 'string' &&
-            assignedFamilyKeys.has(
-              (family as { familyKey: string }).familyKey,
-            ),
-        );
+        const filtered = parsed.families
+          .filter(
+            (family) =>
+              family &&
+              typeof family === 'object' &&
+              typeof (family as { familyKey?: unknown }).familyKey ===
+                'string' &&
+              assignedFamilyKeys.has(
+                (family as { familyKey: string }).familyKey,
+              ),
+          )
+          // How the engine searches is no part of how a question is written.
+          .map((family) => ({
+            ...(family as Record<string, unknown>),
+            factRecipe: undefined,
+          }));
         if (filtered.length === 0) return fullMatch;
         return [
           '```akwaan-families',

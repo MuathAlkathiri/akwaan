@@ -120,6 +120,8 @@ export class MediaProviderError extends Error {
     readonly code: string,
     message: string,
     readonly cause?: unknown,
+    /** The provider's own terms say a request it refused this way is free. */
+    readonly definitelyNotBilled?: boolean,
   ) {
     super(message);
     this.name = 'MediaProviderError';

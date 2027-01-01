@@ -162,6 +162,8 @@ interface BombRuntimeQuestion {
     altText?: string;
     acceptedAnswers: string[];
     rivals?: SpokenRivals;
+    /** Shown in black and white while asked; its colours come with the answer. */
+    grey?: boolean;
   }>;
 }
 
@@ -314,6 +316,8 @@ function withoutBeat(state: GameplayModeState): GameplayModeState {
   delete next.beatJson;
   delete next.itemVisibleFrom;
   delete next.lastBeatUntil;
+  delete next.clipHold;
+  delete next.clipHeldAgain;
   return next;
 }
 
@@ -430,6 +434,9 @@ function validateRuntime(state: GameplayModeState): GameplayModeState {
     ...(typeof state.itemVisibleFrom === 'string'
       ? { itemVisibleFrom: state.itemVisibleFrom }
       : {}),
+    // A sound question waiting for the room's screen (see `openItem`).
+    ...(typeof state.clipHold === 'string' ? { clipHold: state.clipHold } : {}),
+    ...(state.clipHeldAgain === true ? { clipHeldAgain: true } : {}),
     // Until when the last question's answer stays before the result.
     ...(typeof state.lastBeatUntil === 'string'
       ? { lastBeatUntil: state.lastBeatUntil }
@@ -492,6 +499,7 @@ function validateRound(state: GameplayModeState): GameplayModeState {
     mediaUrl,
     imageUrl,
     altText,
+    ...(state.pictureGrey === true ? { pictureGrey: true } : {}),
     answersJson: state.answersJson,
   };
 }
@@ -527,6 +535,7 @@ function initialRound(context: GameplayPluginContext): GameplayModeState {
     mediaUrl,
     imageUrl: item.imageUrl ?? (mediaType === 'image' ? mediaUrl : ''),
     altText,
+    pictureGrey: item.grey === true,
     answersJson: JSON.stringify(item.acceptedAnswers),
   });
 }
@@ -555,6 +564,7 @@ function advance(
         mediaUrl: '',
         imageUrl: '',
         altText: '',
+        pictureGrey: false,
         answersJson: '[]',
       }),
     };
@@ -576,6 +586,7 @@ function advance(
       mediaUrl,
       imageUrl: item.imageUrl ?? (mediaType === 'image' ? mediaUrl : ''),
       altText,
+      pictureGrey: item.grey === true,
       answersJson: JSON.stringify(item.acceptedAnswers),
     }),
   };
@@ -600,15 +611,15 @@ function openBeat(
   const until = new Date(now.getTime() + BOMB_BEAT_MS);
   const next = advance(runtimeState, round);
   const last = next.roundState.phase === 'completed';
+  const opening = openItem(next.roundState, until);
   return {
-    until,
+    /** When the next question's clock starts. */
+    opensAt: opening.opensAt,
     last,
     runtimeState: {
       ...withoutBeat(last ? runtimeState : next.runtimeState),
       beatJson: beatJson(round, teamId, until),
-      ...(last
-        ? { lastBeatUntil: until.toISOString() }
-        : { itemVisibleFrom: until.toISOString() }),
+      ...(last ? { lastBeatUntil: until.toISOString() } : opening.state),
     } as GameplayModeState,
     roundState: last
       ? validateRound({ ...round, phase: BOMB_LAST_BEAT_PHASE })
@@ -616,7 +627,159 @@ function openBeat(
   };
 }
 
-/** Is the room between two questions, looking at the closed one's answer? */
+const isClip = (round: GameplayModeState): boolean =>
+  round.mediaType === 'audio' && Boolean(round.mediaUrl);
+
+/**
+ * When a question that may appear from `floor` opens, and what the runtime
+ * keeps about it.
+ *
+ * A picture opens at `floor`. A sound question opens `BOMB_CLIP_WAIT_MS` later,
+ * and the screen's «ready» brings that forward to the moment it can play. The
+ * clock is given the same instant, so a clip still loading costs nobody a
+ * second, and a screen that never answers cannot hold the room: the question
+ * simply opens by itself. No timer is involved.
+ */
+function openItem(
+  round: GameplayModeState,
+  floor: Date,
+): { opensAt: Date; state: GameplayModeState } {
+  const held = isClip(round);
+  const opensAt = held
+    ? new Date(floor.getTime() + BOMB_CLIP_WAIT_MS)
+    : new Date(floor);
+  return {
+    opensAt,
+    state: {
+      itemVisibleFrom: opensAt.toISOString(),
+      ...(held ? { clipHold: 'loading' } : {}),
+    },
+  };
+}
+
+/** The earliest the question may appear: after the count and the beat. */
+function itemFloor(runtimeState: GameplayModeState, now: Date): Date {
+  const beat = JSON.parse(String(runtimeState.beatJson ?? 'null')) as {
+    until?: string;
+  } | null;
+  const instants = [runtimeState.visibleFrom, beat?.until]
+    .map((value) => Date.parse(String(value ?? '')))
+    .filter(Number.isFinite);
+  return new Date(Math.max(now.getTime(), ...instants));
+}
+
+/**
+ * What the room's screen says about the clip it has to play.
+ *
+ * `ready` opens the question. `blocked` (the browser wants a tap first) holds
+ * the clock a while longer, also once for a question already open: a screen
+ * that was just refreshed. `failed` drops the question at nobody's cost: it is
+ * not asked, not listed, and the same team gets the next one.
+ */
+function reportClip(
+  runtimeState: GameplayModeState,
+  round: GameplayModeState,
+  report: { itemIndex: number; state: string },
+  now: Date,
+): GameplayCommandResult {
+  const waiting =
+    Boolean(runtimeState.clipHold) && isBombBeat(runtimeState, now);
+  const refused =
+    !isClip(round) ||
+    report.itemIndex !== Number(round.itemIndex) ||
+    // A question already being asked is not taken away: the team can skip it.
+    (report.state !== 'blocked' && !waiting) ||
+    (report.state === 'blocked' &&
+      (waiting
+        ? runtimeState.clipHold === 'blocked'
+        : runtimeState.clipHeldAgain === true));
+  if (refused) {
+    throw new LiveSessionDomainError(
+      'BOMB_ITEM_MOVED_ON',
+      'This report is not about a clip the room is waiting for',
+    );
+  }
+  const floor = itemFloor(runtimeState, now);
+  const base = { ...runtimeState };
+  delete base.clipHold;
+  let opensAt = floor;
+  let nextRuntime: GameplayModeState;
+  let nextRound = round;
+  if (report.state === 'failed') {
+    const next = advance(runtimeState, round);
+    nextRound = next.roundState;
+    if (nextRound.phase === 'completed') {
+      return {
+        runtimeState: withoutBeat(next.runtimeState),
+        roundState: nextRound,
+        eventType: 'bomb-clip-failed',
+        eventPayload: { itemIndex: report.itemIndex },
+        effects: [{ type: 'pause-active-turn' }],
+      };
+    }
+    const opening = openItem(nextRound, floor);
+    opensAt = opening.opensAt;
+    nextRuntime = {
+      ...withoutBeat(next.runtimeState),
+      ...(runtimeState.beatJson ? { beatJson: runtimeState.beatJson } : {}),
+      ...opening.state,
+    };
+  } else {
+    if (report.state === 'blocked') {
+      opensAt = new Date(floor.getTime() + BOMB_CLIP_TAP_WAIT_MS);
+    }
+    nextRuntime = {
+      ...base,
+      itemVisibleFrom: opensAt.toISOString(),
+      ...(report.state === 'blocked'
+        ? {
+            clipHold: 'blocked',
+            ...(waiting ? {} : { clipHeldAgain: true }),
+          }
+        : {}),
+    };
+  }
+  return {
+    runtimeState: nextRuntime,
+    roundState: nextRound,
+    eventType: `bomb-clip-${report.state}`,
+    eventPayload: { itemIndex: report.itemIndex },
+    // Not a change of time: only of when the clock begins to burn.
+    effects: [
+      { type: 'adjust-active-team-time', deltaMs: 0, clockStartsAt: opensAt },
+    ],
+  };
+}
+
+/** Could the mic be hearing the room's own clip at `now`? */
+function clipMayBeHeard(
+  runtimeState: GameplayModeState,
+  round: GameplayModeState,
+  now: Date,
+): boolean {
+  const shown = itemShownAt(runtimeState);
+  return (
+    isClip(round) &&
+    shown !== undefined &&
+    now.getTime() < shown + BOMB_CLIP_MAX_MS + BOMB_CLIP_ECHO_MS
+  );
+}
+
+/** Whether the phone said this came from its mic, not its keyboard. */
+function wasSpoken(clientJson: unknown): boolean {
+  if (typeof clientJson !== 'string') return false;
+  try {
+    const source = (JSON.parse(clientJson) as { src?: unknown } | null)?.src;
+    return typeof source === 'string' && source !== 'typed';
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Is the question on screen not open yet? Between two questions, looking at
+ * the closed one's answer, or waiting for a clip.
+ */
 export function isBombBeat(
   runtimeState: GameplayModeState,
   now: Date,
@@ -726,6 +889,34 @@ export const BOMB_LAST_BEAT_PHASE = 'last-beat';
 /** The server's own command that ends that beat and completes the challenge. */
 export const BOMB_FINISH_BEAT_COMMAND = 'finish-bomb-beat';
 
+/**
+ * Sound questions (Music World, owner 2026-12-27). The room's screen reports
+ * on the clip with this command; see `reportClip`.
+ */
+export const BOMB_CLIP_REPORT_COMMAND = 'report-bomb-clip';
+export const BOMB_CLIP_STATES = ['ready', 'blocked', 'failed'] as const;
+/**
+ * How long a clip question waits for the room's screen before it opens by
+ * itself, in ms. The screen gives up sooner and says so (`BOMB_CLIP_GIVE_UP_MS`
+ * on the page), so this only covers a screen that is not there.
+ */
+export const BOMB_CLIP_WAIT_MS = Number(process.env.BOMB_CLIP_WAIT_MS ?? 6000);
+/** How long it waits for a tap when the browser refuses to sound. */
+export const BOMB_CLIP_TAP_WAIT_MS = Number(
+  process.env.BOMB_CLIP_TAP_WAIT_MS ?? 15000,
+);
+/**
+ * The longest a clip may be. Restated from the authoring policy
+ * (`BOMB_MAX_CLIP_SECONDS`), like the answer bound above; a spec keeps the two
+ * equal.
+ */
+export const BOMB_CLIP_MAX_MS = 3000;
+/**
+ * After a clip opens, how long what a mic hears may be the clip itself: its
+ * longest length, then the recogniser's own delay.
+ */
+export const BOMB_CLIP_ECHO_MS = 1500;
+
 export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
   key: BOMB_MODE_KEY,
   version: 1,
@@ -782,16 +973,28 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
     if (!context.activeTeamId) return state;
     const counted = context.presentationKind !== 'recurring';
     const visibleFrom = counted ? challengeCountVisibleFrom(now) : undefined;
+    // Bomb creates one round per challenge, so this is the first question.
+    const first = initialRound({
+      sessionId: '',
+      runtimeId: '',
+      runtimeState: state,
+    });
+    const opening = isClip(first)
+      ? openItem(first, visibleFrom ?? now)
+      : undefined;
+    const clockStartsAt = opening?.opensAt ?? visibleFrom;
     return {
-      runtimeState: visibleFrom
-        ? { ...state, visibleFrom: visibleFrom.toISOString() }
-        : state,
+      runtimeState: {
+        ...state,
+        ...(visibleFrom ? { visibleFrom: visibleFrom.toISOString() } : {}),
+        ...opening?.state,
+      },
       effects: [
         {
           type: 'start-team-turn',
           teamId: context.activeTeamId,
           reason: 'bomb-round-start',
-          ...(visibleFrom ? { clockStartsAt: visibleFrom } : {}),
+          ...(clockStartsAt ? { clockStartsAt } : {}),
         },
       ],
     };
@@ -917,6 +1120,32 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
             ...(via ? { via } : {}),
             ...(clientJson ? { clientJson } : {}),
           };
+        },
+      };
+    }
+    if (type === BOMB_CLIP_REPORT_COMMAND) {
+      return {
+        type,
+        // The room's screen alone plays the clip.
+        authorization: 'controller',
+        allowedRoundStatuses: ['active'],
+        validatePayload(payload): GameplayCommandPayload {
+          const itemIndex = parseOptionalItemIndex(
+            payload.itemIndex,
+            'INVALID_GAMEPLAY_COMMAND',
+          );
+          const state = BOMB_CLIP_STATES.find((one) => one === payload.state);
+          if (
+            itemIndex === undefined ||
+            !state ||
+            Object.keys(payload).length !== 2
+          ) {
+            throw new LiveSessionDomainError(
+              'INVALID_GAMEPLAY_COMMAND',
+              'A Bomb clip report names one item and ready, blocked or failed',
+            );
+          }
+          return { itemIndex, state };
         },
       };
     }
@@ -1112,9 +1341,20 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
         ],
       };
     }
+    const now = _context.now ?? new Date();
+    if (command.type === BOMB_CLIP_REPORT_COMMAND) {
+      return reportClip(
+        command.runtimeState,
+        round,
+        {
+          itemIndex: Number(command.payload.itemIndex),
+          state: String(command.payload.state),
+        },
+        now,
+      );
+    }
     // An answer or a skip during the count could only come from a client that
     // skipped it: the picture is not on any screen yet.
-    const now = _context.now ?? new Date();
     assertChallengeItemVisible(
       command.runtimeState.visibleFrom as string | undefined,
       now,
@@ -1142,6 +1382,15 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
       throw new LiveSessionDomainError(
         'BOMB_ITEM_MOVED_ON',
         'This Bomb item has only just appeared',
+      );
+    }
+    // The holder's mic also hears the song. A skip word in it must not cost
+    // the team time; the button still skips.
+    const echo = clipMayBeHeard(command.runtimeState, round, now);
+    if (command.type === 'skip' && command.payload.via === 'voice' && echo) {
+      throw new LiveSessionDomainError(
+        'BOMB_ITEM_MOVED_ON',
+        'A skip heard while the clip plays may be the clip itself',
       );
     }
     const mic = compactMicEvidence(command.payload.clientJson);
@@ -1181,7 +1430,7 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
             deltaMs: -BOMB_SKIP_PENALTY_SECONDS * 1_000,
             // The penalty is charged now; what is left starts burning again
             // when the next question appears.
-            clockStartsAt: next.until,
+            clockStartsAt: next.opensAt,
           },
           ...(next.last ? [{ type: 'pause-active-turn' as const }] : []),
           { type: 'emit-runtime-event', eventType: 'bomb-item-skipped' },
@@ -1198,6 +1447,13 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
     ];
     const matched = matchBombAnswer(command.runtimeState, round, heard);
     const correct = matched !== undefined;
+    // Nor may its words be called a wrong answer. A right one counts at once.
+    if (!correct && echo && wasSpoken(command.payload.clientJson)) {
+      throw new LiveSessionDomainError(
+        'BOMB_ITEM_MOVED_ON',
+        'What was heard while the clip plays may be the clip itself',
+      );
+    }
     // The bomb goes to the receiving team's chosen holder on EVERY arrival,
     // not only the first (owner, 2026-12-08: the player a team picked holds
     // its bomb for the whole challenge). Only when that holder is away does
@@ -1300,7 +1556,7 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
                 type: 'switch-active-team',
                 teamId: '',
                 reason: 'bomb-answer-correct',
-                clockStartsAt: next.until,
+                clockStartsAt: next.opensAt,
               },
             ]
         : [{ type: 'emit-runtime-event', eventType: 'bomb-answer-incorrect' }],
@@ -1390,6 +1646,9 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
         typeof valid.itemVisibleFrom === 'string'
           ? valid.itemVisibleFrom
           : null,
+      // «loading» or «blocked» while a sound question waits for the screen;
+      // it opens at `itemVisibleFrom` whatever this says.
+      clipHold: typeof valid.clipHold === 'string' ? valid.clipHold : null,
       // The phone keeps its skip button off until then.
       skipOpensAt: skipOpensAt(valid)?.toISOString() ?? null,
     };
@@ -1407,6 +1666,7 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
       mediaUrl: valid.mediaUrl,
       imageUrl: valid.imageUrl,
       altText: valid.altText,
+      ...(valid.pictureGrey ? { pictureGrey: true } : {}),
     };
   },
 };

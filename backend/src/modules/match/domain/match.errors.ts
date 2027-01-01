@@ -105,6 +105,16 @@ export function isCatalogueShortage(error: unknown): boolean {
   return response.code === 'MATCH_INSUFFICIENT_PLAYABLE_CONTENT';
 }
 
+/** A mini game's command from another room, or from the wrong player. */
+export class MiniMatchForbiddenError extends ForbiddenException {
+  constructor() {
+    super({
+      code: 'MINI_MATCH_FORBIDDEN',
+      message: 'This player cannot do that in this room',
+    });
+  }
+}
+
 /** A phone that is not the picker tried to choose or start the next challenge. */
 export class MatchPickForbiddenError extends ForbiddenException {
   constructor() {

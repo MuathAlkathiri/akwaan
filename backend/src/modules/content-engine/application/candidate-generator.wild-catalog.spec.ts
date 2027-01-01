@@ -176,6 +176,24 @@ describe('a wild picture question takes the catalog’s names and difficulty', (
     expect(rhino.authoring.assignedSlot.difficulty).toBe('medium');
   });
 
+  it('leaves a challenge outside `answersFor` its own names', async () => {
+    const ask = (challenge: string) =>
+      run({
+        mechanicKey: BOMB_SLUG,
+        familyKey: 'animal-full-photo',
+        item: picture({ acceptedAnswers: ['كوالا', 'Koala'] }),
+        catalog: (catalog) => {
+          catalog.families.find(
+            ({ familyKey }) => familyKey === 'animal-full-photo',
+          )!.answersFor = [challenge];
+        },
+      });
+    expect((await ask('combo')).authoring.catalogAnswer).toBeUndefined();
+    expect((await ask(BOMB_SLUG)).authoring.catalogAnswer).toEqual({
+      status: 'unknown',
+    });
+  });
+
   it('stamps an answer the catalog does not list, and keeps the model’s names', async () => {
     const stored = await run({
       mechanicKey: BOMB_SLUG,
@@ -556,5 +574,30 @@ describe('a wild estimate takes its question and number from the bank', () => {
       mode: 'closest',
       correctValue: entry.correctValue,
     });
+  });
+});
+
+describe('a family whose pictures are the real thing (realPicture)', () => {
+  it('tells the search and the vision check so', async () => {
+    const marked = (realPicture: boolean) =>
+      run({
+        mechanicKey: BOMB_SLUG,
+        familyKey: 'animal-full-photo',
+        variantKey: 'adult',
+        item: picture(),
+        catalog: (catalog) => {
+          for (const family of catalog.families) {
+            delete family.photographOnly;
+            if (realPicture) family.realPicture = true;
+          }
+        },
+      });
+    expect((await marked(true)).authoring.mediaIntent).toMatchObject({
+      realPicture: true,
+      pictureRule: expect.stringMatching(/\S/),
+    });
+    expect((await marked(false)).authoring.mediaIntent).not.toHaveProperty(
+      'realPicture',
+    );
   });
 });

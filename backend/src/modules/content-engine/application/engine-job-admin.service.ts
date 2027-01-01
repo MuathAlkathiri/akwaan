@@ -1,4 +1,21 @@
 import {
+  isVariantPausedFor,
+  type CanonicalFamily,
+  isFamilyPausedFor,
+} from '../domain/canonical-family.types';
+import { resolveBankGenerationModel } from '../domain/generation-specification';
+import {
+  SONG_SOUND_FAMILIES,
+  YEAR_BY_EAR_VARIANT,
+  isSongSoundFamily,
+  isSongSoundSlot,
+  isSoundOnlyFamily,
+  pickTokens,
+  type SongSoundFamilyKey,
+} from '../domain/song-sound';
+import { SongSoundQuestionService } from './song-sound-question.service';
+import { SongFinderService } from './song-finder.service';
+import {
   BadRequestException,
   ConflictException,
   Inject,
@@ -17,6 +34,7 @@ import { ScopeCompatibilityPolicy } from '../../world-content/domain/scope-compa
 import {
   ANSWER_MODE_COMPATIBLE_ITEM_MODES,
   ChallengeAnswerMode,
+  FIRST_NOTE_SLUG,
   MARHALA_CONSUMABLE_ITEM_MODES,
   MARHALA_SLUG,
   WorldContentStatus,
@@ -171,6 +189,7 @@ export interface SubmitJobRequest extends PreflightRequest {
 }
 
 const BATCH_EXCEEDS_FAMILY_ROOM = 'BATCH_EXCEEDS_FAMILY_ROOM';
+const BATCH_REPEATS_ONE_IDEA = 'BATCH_REPEATS_ONE_IDEA';
 const ALL_FAMILIES_PAUSED = 'ALL_FAMILIES_PAUSED';
 const ALL_FAMILIES_FULL = 'ALL_FAMILIES_FULL';
 /** Automatic batches only, as `NO_FAMILIES` is: a manual one may repeat. */
@@ -246,16 +265,30 @@ function noFamilyForAutomaticBatch(details?: Record<string, unknown>) {
   );
 }
 
-/** More questions were asked for than the Scope's families have answers left. */
-class BatchExceedsFamilyRoomError extends Error {
+/** More questions were asked for than the Scope can give without repeating. */
+class BatchTooBigError extends Error {
   constructor(
+    readonly code:
+      typeof BATCH_EXCEEDS_FAMILY_ROOM | typeof BATCH_REPEATS_ONE_IDEA,
     message: string,
     readonly maxTargetCount: number,
   ) {
     super(message);
-    this.name = 'BatchExceedsFamilyRoomError';
+    this.name = 'BatchTooBigError';
   }
 }
+
+const repeatsOneIdea = (details?: Record<string, unknown>) => {
+  const fits = Number(details?.maxTargetCount ?? 0);
+  const names = (
+    (details?.families ?? []) as Array<{ familyKey: string; name?: string }>
+  ).map((family) => family.name ?? family.familyKey);
+  return new BatchTooBigError(
+    BATCH_REPEATS_ONE_IDEA,
+    `أفكار «مين أقرب» المختلفة هنا تكفي لدفعة من ${fits}، وأكثر من كذا تتكرر نفس الفكرة بشكل ثاني (${names.join('، ')}). اطلب ${fits}، أو أضف عوائل شكلها مختلف.`,
+    fits,
+  );
+};
 
 export interface PreflightDiagnostic {
   code: string;
@@ -358,6 +391,8 @@ export class EngineJobAdminService {
     /** The verified numbers an automatic batch counts what is left of. */
     @Optional() private readonly sourcedNumbers?: SourcedNumberQuestionService,
     @Optional() private readonly ownerTaste?: OwnerTasteService,
+    @Optional() private readonly songSounds?: SongSoundQuestionService,
+    @Optional() private readonly songFinder?: SongFinderService,
   ) {}
 
   /**
@@ -405,13 +440,16 @@ export class EngineJobAdminService {
     }
   }
 
-  /** Only an automatic batch is planned from the questions themselves. */
+  /**
+   * Only an automatic batch is planned from the questions themselves, and one
+   * of a Scope with a store-fed family: its room is what it has not asked.
+   */
   private async historyFor(
     input: PreflightRequest,
     worldKey: string,
     scopeKey: string,
   ): ReturnType<EngineJobAdminService['loadScopeHistory']> {
-    return input.automatic
+    return input.automatic || this.hasStoreFed(worldKey, scopeKey)
       ? this.loadScopeHistory(worldKey, scopeKey)
       : {
           gap: await this.historicalInventoryGap(worldKey, scopeKey),
@@ -419,32 +457,117 @@ export class EngineJobAdminService {
         };
   }
 
-  /** What each family with a fixed list has never asked (`familyRoomLeft`). */
-  private roomLeft(
-    { mechanicKey, worldKey, scopeKey }: GenerationSpecification,
+  private hasStoreFed(worldKey: string, scopeKey: string): boolean {
+    try {
+      return this.contexts
+        .resolveCanonicalFamiliesForScope({ worldKey, scopeKey })
+        .families.some(({ storeFed }) => storeFed);
+    } catch {
+      // A catalog that cannot be read is the planner's to report.
+      return false;
+    }
+  }
+
+  /**
+   * What each family with a fixed list has never asked (`familyRoomLeft`). A
+   * batch a person starts is held to it for store-fed families alone.
+   */
+  private async roomLeft(
+    { mechanicKey, worldKey, scopeKey, automatic }: GenerationSpecification,
     history: readonly HistoricalContentRecord[],
-  ): Record<string, FamilyRoomLeft> {
+  ): Promise<Record<string, FamilyRoomLeft>> {
     const used = new Set(
-      usedEntityIds(mechanicKey, history, { automatic: true }),
+      usedEntityIds(mechanicKey, history, { automatic: Boolean(automatic) }),
     );
     const sourcedNumbers = this.sourcedNumbers;
     const left: Record<string, FamilyRoomLeft> = {};
+    const findsSongs =
+      mechanicKey === FIRST_NOTE_SLUG &&
+      ((await this.songFinder?.covers(scopeKey)) ?? false);
     for (const family of this.contexts.resolveCanonicalFamiliesForScope({
       worldKey,
       scopeKey,
     }).families) {
+      if (!automatic && !family.storeFed) continue;
       const room = familyRoomLeft({
         family,
         mechanicKey,
         scopeKey,
         used,
         songPins: this.contexts.firstNotePins?.(),
+        findsSongs,
         sourcedRecords:
           sourcedNumbers && ((path) => sourcedNumbers.records(path)),
       });
       if (room) left[family.familyKey] = room;
     }
     return left;
+  }
+
+  /**
+   * `left` with the Music sound families, which no list in the catalog counts:
+   * their room is the Scope's real songs. An automatic batch draws them in the
+   * Music World alone.
+   */
+  private async withSongSoundRoom(
+    { mechanicKey, worldKey, scopeKey, automatic }: GenerationSpecification,
+    history: readonly HistoricalContentRecord[],
+    left: Record<string, FamilyRoomLeft>,
+  ): Promise<Record<string, FamilyRoomLeft>> {
+    if (!this.songSounds) return left;
+    let catalog: CanonicalFamily[];
+    try {
+      catalog = this.contexts.resolveCanonicalFamiliesForScope({
+        worldKey,
+        scopeKey,
+      }).families;
+    } catch {
+      // A catalog that cannot be read is the planner's to report.
+      return left;
+    }
+    const families = catalog.filter(
+      (family) =>
+        isSongSoundFamily(mechanicKey, family.familyKey) &&
+        (family.evidenceType === 'audio' ||
+          family.variants?.some(
+            ({ evidenceType }) => evidenceType === 'audio',
+          )),
+    );
+    if (!families.length) return left;
+    const songs =
+      automatic && worldKey !== 'music'
+        ? {}
+        : await this.songSounds.room({
+            worldKey,
+            scopeKey,
+            mechanicKey,
+            used: new Set(
+              usedEntityIds(mechanicKey, history, {
+                automatic: Boolean(automatic),
+              }),
+            ),
+          });
+    const all = { ...left };
+    for (const family of families) {
+      const sounds = songs[family.familyKey as SongSoundFamilyKey] ?? 0;
+      if (isSoundOnlyFamily(mechanicKey, family.familyKey)) {
+        all[family.familyKey] = { total: sounds };
+        continue;
+      }
+      const text = family.variants?.some(
+        (variant) =>
+          (variant.evidenceType ?? family.evidenceType) !== 'audio' &&
+          !isVariantPausedFor(variant, mechanicKey),
+      )
+        ? (left[family.familyKey]?.total ?? Number.MAX_SAFE_INTEGER)
+        : 0;
+      all[family.familyKey] = {
+        // A song's year is one question, heard or read.
+        total: Math.max(text, sounds),
+        byVariant: { [YEAR_BY_EAR_VARIANT]: sounds },
+      };
+    }
+    return all;
   }
 
   /** The spent search service this batch needs; see `EngineCreditCheckService`. */
@@ -494,6 +617,15 @@ export class EngineJobAdminService {
     const planner =
       this.planner ??
       new GenerationPlannerService(this.contexts, this.historicalCoverage);
+    const fedRoom =
+      !generationSpec.automatic &&
+      this.hasStoreFed(generationSpec.worldKey, generationSpec.scopeKey)
+        ? await this.roomLeft(generationSpec, history)
+        : null;
+    const manualRoom = generationSpec.automatic
+      ? {}
+      : await this.withSongSoundRoom(generationSpec, history, fedRoom ?? {});
+    const hasManualRoom = Object.keys(manualRoom).length > 0;
     const input = {
       worldKey: generationSpec.worldKey,
       scopeKey: generationSpec.scopeKey,
@@ -504,10 +636,13 @@ export class EngineJobAdminService {
       seed: computeGenerationPlanSeed(generationSpec),
       // The owner's own choice of families, when they made one. The allocator
       // has always accepted it; nothing ever passed it.
-      ...(generationSpec.familyKeys?.length
+      ...(generationSpec.familyKeys?.length || hasManualRoom
         ? {
             scopeDiversityConstraints: {
-              allowedFamilyKeys: [...generationSpec.familyKeys],
+              ...(generationSpec.familyKeys?.length
+                ? { allowedFamilyKeys: [...generationSpec.familyKeys] }
+                : {}),
+              ...(hasManualRoom ? { roomLeft: manualRoom } : {}),
             },
           }
         : {}),
@@ -524,7 +659,11 @@ export class EngineJobAdminService {
                     ],
                   }
                 : {}),
-              roomLeft: this.roomLeft(generationSpec, history),
+              roomLeft: await this.withSongSoundRoom(
+                generationSpec,
+                history,
+                await this.roomLeft(generationSpec, history),
+              ),
             },
           }
         : {}),
@@ -545,16 +684,33 @@ export class EngineJobAdminService {
         error instanceof CreativePlannerError &&
         error.code === 'BATCH_EXCEEDS_FAMILY_ROOM'
       ) {
-        throw new BatchExceedsFamilyRoomError(
+        throw new BatchTooBigError(
+          BATCH_EXCEEDS_FAMILY_ROOM,
           error.message,
           Number(error.details?.maxTargetCount ?? 0),
         );
+      }
+      if (
+        error instanceof CreativePlannerError &&
+        error.code === BATCH_REPEATS_ONE_IDEA
+      ) {
+        throw repeatsOneIdea(error.details);
       }
       if (generationSpec.automatic) {
         throw error instanceof CreativePlannerError &&
           error.code === 'NO_COMPATIBLE_FAMILIES_FOR_MECHANIC'
           ? noFamilyForAutomaticBatch(error.details)
           : error;
+      }
+      // A store-fed family asked every fact it has: more are collected, and
+      // nothing is priced or repeated.
+      if (
+        error instanceof CreativePlannerError &&
+        error.code === 'NO_COMPATIBLE_FAMILIES_FOR_MECHANIC' &&
+        Array.isArray(error.details?.usedUpFamilyKeys) &&
+        error.details.usedUpFamilyKeys.length > 0
+      ) {
+        throw noFamilyForAutomaticBatch(error.details);
       }
       // Every fitting family is paused or full: that is a product state, not a
       // plan to price. The V1 fallback below would happily price it and the
@@ -681,12 +837,28 @@ export class EngineJobAdminService {
     const fullyComposed =
       composerReady &&
       isFullyComposedPlan(plannedSlots, generationSpec.targetCount);
-    const composedCount = composerReady
-      ? composedSlotCount(plannedSlots, generationSpec.targetCount)
-      : 0;
-    const generationEstimatedMicros = fullyComposed
-      ? 0
-      : this.budget.estimate({
+    // A Music sound question is the engine's too: at most one cheap call
+    // chooses the wrong options of the whole batch, and none is judged.
+    const soundSlots = this.songSounds
+      ? plannedSlots
+          .slice(0, generationSpec.targetCount)
+          .filter((slot) => isSongSoundSlot(generationSpec.mechanicKey, slot))
+      : [];
+    const composedCount =
+      (composerReady
+        ? composedSlotCount(plannedSlots, generationSpec.targetCount)
+        : 0) + soundSlots.length;
+    const pickEstimatedMicros = this.songPickMicros(
+      generationSpec.provider,
+      soundSlots,
+    );
+    const nobodyWrites =
+      fullyComposed ||
+      (soundSlots.length > 0 && composedCount >= generationSpec.targetCount);
+    const generationEstimatedMicros = nobodyWrites
+      ? pickEstimatedMicros
+      : pickEstimatedMicros +
+        this.budget.estimate({
           provider: generationSpec.provider,
           model: generationModelFor(
             generationSpec,
@@ -754,6 +926,28 @@ export class EngineJobAdminService {
       judgePromptTokensPerCall,
       judgeMaxOutputTokensPerCall,
     };
+  }
+
+  /** The most the one call that groups a batch's songs may cost. */
+  private songPickMicros(
+    provider: string,
+    slots: ReadonlyArray<{ familyKey?: string | null }>,
+  ): number {
+    const tasteful = slots.filter(
+      ({ familyKey }) =>
+        SONG_SOUND_FAMILIES[familyKey as SongSoundFamilyKey].needsTaste,
+    ).length;
+    const model = tasteful
+      ? resolveBankGenerationModel(this.config, provider, '')
+      : undefined;
+    return model
+      ? this.budget.estimate({
+          provider,
+          model,
+          callsExpected: 1,
+          expected: pickTokens(tasteful),
+        })
+      : 0;
   }
 
   maxBatchSize(): number {
@@ -1238,6 +1432,8 @@ export class EngineJobAdminService {
       scopeKey: input.scopeKey,
     });
     const families = (catalog.families ?? [])
+      // Nothing is drawn from a paused one, so choosing it only fails.
+      .filter((family) => !isFamilyPausedFor(family, input.mechanicKey))
       .map((family) => ({
         familyKey: family.familyKey,
         name: family.name,
@@ -2014,7 +2210,7 @@ export class EngineJobAdminService {
         ...(creditNotices.length ? { creditNotices } : {}),
       };
     } catch (error) {
-      if (error instanceof BatchExceedsFamilyRoomError) {
+      if (error instanceof BatchTooBigError) {
         return {
           resolvable: true,
           submissionReady: false,
@@ -2032,10 +2228,10 @@ export class EngineJobAdminService {
           budget,
           generatorSupported: true,
           diagnostic: {
-            code: BATCH_EXCEEDS_FAMILY_ROOM,
+            code: error.code,
             message: error.message,
           },
-          blockedCode: BATCH_EXCEEDS_FAMILY_ROOM,
+          blockedCode: error.code,
           blockedReason: error.message,
           maxTargetCount: error.maxTargetCount,
         };
@@ -2258,9 +2454,9 @@ export class EngineJobAdminService {
       const { plan: generationPlan, resolved: planResolved } =
         await this.resolveGenerationPlan(generationSpec, history).catch(
           (error) => {
-            if (error instanceof BatchExceedsFamilyRoomError) {
+            if (error instanceof BatchTooBigError) {
               throw new BadRequestException({
-                code: BATCH_EXCEEDS_FAMILY_ROOM,
+                code: error.code,
                 message: error.message,
                 maxTargetCount: error.maxTargetCount,
               });
@@ -2585,6 +2781,7 @@ export class EngineJobAdminService {
       shortfall: job.shortfall ?? null,
       // Which paid service ran out, or was low, while it ran.
       creditNotices: job.creditNotices ?? [],
+      notes: job.notes ?? [],
       // Null on a job from before searches were counted.
       searchUsage: job.searchUsage ?? null,
       lastError: job.lastError ?? null,

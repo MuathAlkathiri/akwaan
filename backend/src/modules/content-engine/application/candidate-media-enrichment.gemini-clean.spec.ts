@@ -7,6 +7,7 @@ import {
   GeminiImageTextCleanerProvider,
 } from '../infrastructure/gemini-image-text-cleaner.provider';
 import { DiscoveredMedia } from '../domain/media-discovery';
+import { MediaProviderError } from '../domain/media-acquisition.ports';
 import { MediaVisualCheck } from '../domain/candidate-media-plan';
 
 const FAKE_ORIGINAL_BYTES = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3, 4]);
@@ -115,14 +116,18 @@ function makeHarness(options: {
     cleanLeakedText,
   } as unknown as GeminiImageTextCleanerProvider;
 
-  const reserve = jest.fn(
-    typeof options.budget === 'function'
-      ? options.budget
-      : async () => ({ reservedMicros: 150000 }),
-  );
+  const reserved: string[] = [];
+  const reserve = jest.fn(async (input: { reservationId: string }) => {
+    if (typeof options.budget === 'function') return options.budget();
+    reserved.push(input.reservationId);
+    return { reservedMicros: 150000 };
+  });
+  const reservationIds = jest.fn(async () => [...reserved]);
   const settle = jest.fn(async () => ({ actualMicros: 150000 }));
   const budget =
-    options.budget === false ? undefined : ({ reserve, settle } as never);
+    options.budget === false
+      ? undefined
+      : ({ reserve, settle, reservationIds } as never);
 
   const service = new CandidateMediaEnrichmentService(
     discovery,
@@ -304,7 +309,7 @@ describe('CandidateMediaEnrichmentService — Gemini text-clean fallback', () =>
 
     expect(h.reserve).toHaveBeenCalledWith(
       expect.objectContaining({
-        reservationId: 'job-9:cand-9:item-image:gemini-clean',
+        reservationId: 'job-9:cand-9:gemini-clean',
         jobId: 'job-9',
         stage: 'media_edit',
         provider: GEMINI_IMAGE_CLEAN_PROVIDER,
@@ -316,7 +321,7 @@ describe('CandidateMediaEnrichmentService — Gemini text-clean fallback', () =>
       h.cleanLeakedText.mock.invocationCallOrder[0],
     );
     expect(h.settle).toHaveBeenCalledWith({
-      reservationId: 'job-9:cand-9:item-image:gemini-clean',
+      reservationId: 'job-9:cand-9:gemini-clean',
       imageCount: 1,
     });
   });
@@ -383,7 +388,7 @@ describe('CandidateMediaEnrichmentService — Gemini text-clean fallback', () =>
     const outcome = await h.service.enrich(baseInput('job-f', 'cand-f'));
 
     expect(h.settle).toHaveBeenCalledWith({
-      reservationId: 'job-f:cand-f:item-image:gemini-clean',
+      reservationId: 'job-f:cand-f:gemini-clean',
       timedOut: true,
     });
     expect(outcome.resolved).toEqual([]);
@@ -501,5 +506,102 @@ describe('a place photo is never cleaned of its writing', () => {
     expect(outcome.resolved).toEqual([]);
     expect(cleanLeakedText).not.toHaveBeenCalled();
     expect(reserve).not.toHaveBeenCalled();
+  });
+});
+
+describe('a real logo or product (realPicture)', () => {
+  it('has only its written name painted over, and is looked at again', async () => {
+    const h = makeHarness({
+      candidates: [discovered()],
+      visualCheck: (url) =>
+        url.includes('cleaned')
+          ? { status: 'off-subject', evidence: 'redrawn' }
+          : {
+              status: 'leaks',
+              hasReadableText: true,
+              depictsSubject: true,
+              cleanable: true,
+            },
+    });
+    const base = baseInput();
+    const outcome = await h.service.enrich({
+      ...base,
+      authoring: {
+        mediaIntent: { ...base.authoring.mediaIntent, realPicture: true },
+      },
+    });
+    expect(h.cleanLeakedText).toHaveBeenCalledWith(
+      expect.objectContaining({ nameOnly: true }),
+    );
+    // The edit changed the mark: it is not the real picture any more.
+    expect(outcome.resolved).toEqual([]);
+  });
+
+  // Job kk1230-brands-bomb: 7 edits, 1.05 SAR, no usable picture.
+  describe('what is worth a paid edit (kk1230-brands-bomb)', () => {
+    const bag = (candidateId: string, slotIndex?: number) => {
+      const base = baseInput('kk1230', candidateId);
+      return {
+        ...base,
+        authoring: {
+          mediaIntent: { ...base.authoring.mediaIntent, realPicture: true },
+          ...(slotIndex === undefined ? {} : { assignedSlot: { slotIndex } }),
+        },
+      };
+    };
+    const named = (cleanable?: boolean): MediaVisualCheck => ({
+      status: 'leaks',
+      hasReadableText: true,
+      depictsSubject: true,
+      ...(cleanable === undefined ? {} : { cleanable }),
+    });
+
+    it.each([
+      ['a HERMÈS bag for the answer Tiffany', named(false)],
+      ['a look that never answered', named()],
+    ])('pays nothing for %s', async (_case, verdict) => {
+      const h = makeHarness({
+        candidates: [discovered()],
+        visualCheck: () => verdict,
+      });
+      await h.service.enrich(bag('q1'));
+      expect(h.reserve).not.toHaveBeenCalled();
+      expect(h.cleanLeakedText).not.toHaveBeenCalled();
+    });
+
+    it('takes a refusal as final: no retry, no second picture, no edit for its replacement', async () => {
+      const h = makeHarness({
+        candidates: [
+          discovered(),
+          discovered({
+            rank: 2,
+            downloadUrl: 'https://images.example.com/second.jpg',
+            originalUrl: 'https://images.example.com/second.jpg',
+          }),
+        ],
+        visualCheck: () => named(true),
+        cleanerFn: jest.fn(async () => {
+          throw new MediaProviderError(
+            'GEMINI_IMAGE_CLEAN_HTTP_ERROR',
+            '403 SAFETY',
+            undefined,
+            true,
+          );
+        }),
+      });
+
+      const first = await h.service.enrich(bag('q1', 3));
+      await h.service.enrich({ ...bag('q1', 3), retryAfter: first.tried });
+      await h.service.enrich(bag('q1-replacement', 3));
+      expect(h.cleanLeakedText).toHaveBeenCalledTimes(1);
+      expect(h.settle).toHaveBeenCalledWith({
+        reservationId: 'kk1230:slot-3:gemini-clean',
+        providerRejected: true,
+      });
+
+      // Another question of the batch still has its own.
+      await h.service.enrich(bag('q2', 4));
+      expect(h.cleanLeakedText).toHaveBeenCalledTimes(2);
+    });
   });
 });

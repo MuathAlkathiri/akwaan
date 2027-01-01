@@ -174,7 +174,9 @@ export type CreativePlannerErrorCode =
   | 'SCOPE_CONSTRAINTS_UNSATISFIABLE'
   | 'HISTORICAL_COVERAGE_INCOMPLETE'
   /** More questions asked for than the eligible families can hold; details.maxTargetCount says how many fit. */
-  | 'BATCH_EXCEEDS_FAMILY_ROOM';
+  | 'BATCH_EXCEEDS_FAMILY_ROOM'
+  /** More questions asked for than there are different-looking ideas; details.maxTargetCount says how many fit. */
+  | 'BATCH_REPEATS_ONE_IDEA';
 
 export class CreativePlannerError extends Error {
   constructor(

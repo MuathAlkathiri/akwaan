@@ -350,6 +350,11 @@ export interface ReviewCandidate {
     concept?: string;
     /** رسالة من المسافر: the article its clues were written from. */
     travelCallPlace?: { article?: string };
+    /** Music asked by ear: the answer, and the songs in the clip as they play. */
+    songSound?: {
+      answer: string;
+      songs: Array<{ title: string; singer: string; source: string; url?: string; trackId?: number }>;
+    };
     answerBasis?: "reasoning" | "knowledge-anchored";
     playerReasoningStrategy?: string;
     difficultyJustification?: string;
@@ -359,6 +364,7 @@ export interface ReviewCandidate {
       subjectAr?: string;
       cue: string;
       sourceContext: string;
+      songTrack?: { trackId: number; trackName: string };
     };
     mediaIntent?: {
       slotKey: string;
@@ -387,6 +393,8 @@ export interface ReviewCandidate {
   searchContradiction?: {
     sources: Array<{ name: string | null; url: string | null; excerpt: string }>;
   } | null;
+  /** What the checks could not settle; `alone`: never accepted with the whole batch. */
+  checkNotes?: Array<{ text: string; alone: boolean }>;
   factualClaims: string[];
   findings: ScreenFinding[];
   factVerification: Record<string, unknown> | null;

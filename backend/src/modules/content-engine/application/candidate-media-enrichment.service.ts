@@ -1,3 +1,8 @@
+import type { SongSoundIntent } from '../domain/song-sound';
+import {
+  SONG_SOUND_PROVIDER,
+  SongSoundClipService,
+} from './song-sound-clip.service';
 import { createHash } from 'node:crypto';
 import { Injectable, Logger, Optional } from '@nestjs/common';
 import {
@@ -6,6 +11,7 @@ import {
   isVoiceClipIntent,
   CandidateMediaIntent,
   CandidatePinnedAudioClip,
+  CandidateStoredClip,
   mediaIntentOf,
 } from '../domain/candidate-media-intent';
 import {
@@ -60,7 +66,11 @@ import {
   ITUNES_SONG_PREVIEW_PROVIDER,
   ItunesSongPreviewDiscoveryProvider,
 } from '../infrastructure/itunes-song-preview.discovery';
-import { AudioTrimmerService } from '../infrastructure/audio-trimmer.service';
+import { BOMB_MAX_CLIP_SECONDS } from '../../world-content/domain/bomb-content.policy';
+import {
+  AudioTrimmerService,
+  SilentClipError,
+} from '../infrastructure/audio-trimmer.service';
 import {
   clearYoutubeLead,
   rankVoiceVideos,
@@ -310,13 +320,15 @@ export class CandidateMediaEnrichmentService {
     private readonly imageTextCleaner?: GeminiImageTextCleanerProvider,
     @Optional() private readonly budget?: EngineBudgetService,
     @Optional() private readonly youtubeListen?: YoutubeListenService,
+    @Optional() private readonly songSounds?: SongSoundClipService,
   ) {}
 
   /**
    * One Gemini text-clean, paid through the job's budget like every other
    * paid call: reserved before (failing closed on a missing price or an
    * exhausted cap, so nothing is sent), settled after. A failure settles as
-   * billable, since the provider may have run the edit.
+   * billable, since the provider may have run the edit, unless the provider
+   * refused the request.
    */
   private async budgetedGeminiClean<T>(
     jobId: string,
@@ -349,9 +361,13 @@ export class CandidateMediaEnrichmentService {
       );
       return result;
     } catch (error) {
-      await this.budget!.settle({ reservationId, timedOut: true }).catch(
-        () => undefined,
-      );
+      const refused =
+        (error as { definitelyNotBilled?: unknown })?.definitelyNotBilled ===
+        true;
+      await this.budget!.settle({
+        reservationId,
+        ...(refused ? { providerRejected: true } : { timedOut: true }),
+      }).catch(() => undefined);
       throw error;
     }
   }
@@ -614,7 +630,12 @@ export class CandidateMediaEnrichmentService {
                   name: intent.subject,
                   ...(intent.subjectAr ? { nameAr: intent.subjectAr } : {}),
                   title: inGame.title,
-                  ...(intent.altText ? { description: intent.altText } : {}),
+                  // A listed subject says itself what its picture shows.
+                  ...(intent.webPhrase && intent.mustShow
+                    ? { description: intent.mustShow, listedKind: intent.kind }
+                    : intent.altText
+                      ? { description: intent.altText }
+                      : {}),
                 },
               }
             : ownerChosen
@@ -634,6 +655,10 @@ export class CandidateMediaEnrichmentService {
                       : intent.photographOnly
                         ? { photographOnly: true }
                         : {}),
+                    ...(intent.realPicture ? { realPicture: true } : {}),
+                    ...(intent.pictureRule
+                      ? { pictureRule: intent.pictureRule }
+                      : {}),
                     ...(intent.placePhoto ? { realPhoto: true } : {}),
                     ...(intent.partFillsFrame ? { partFillsFrame: true } : {}),
                     ...(intent.closeUp ? { closeUp: true } : {}),
@@ -649,7 +674,10 @@ export class CandidateMediaEnrichmentService {
                       : {}),
                   },
                 }),
-          ...(!inGame && !ownerChosen && intent.species && sourceTitle
+          ...(!inGame &&
+          !ownerChosen &&
+          (intent.species || intent.realPicture) &&
+          sourceTitle
             ? { sourceTitle }
             : {}),
           ...(colourTargetPart ? { colourTargetPart } : {}),
@@ -659,12 +687,16 @@ export class CandidateMediaEnrichmentService {
       };
       const shown = (media: DiscoveredMedia) =>
         media.previewUrl ?? media.downloadUrl;
+      const titleOf = (media: DiscoveredMedia) =>
+        intent.realPicture && media.description
+          ? `${media.title} — ${media.description}`
+          : media.title;
       const look = (media: DiscoveredMedia) => {
         tried.add(media.downloadUrl);
         return lookAt(
           shown(media),
           media.provider === PINNED_MEDIA_PROVIDER,
-          media.title,
+          titleOf(media),
         );
       };
       const suggest = async (
@@ -708,22 +740,24 @@ export class CandidateMediaEnrichmentService {
       // spellings (GTA prod 2026-12-13: «Ganton locator map GTA San Andreas»
       // missed the Admin's «Ganton» map).
       const asked = pictureContextOf(intent, requirement.purpose);
-      const held =
-        (await this.library?.findAll(
-          [
-            ...(intent.libraryNames ?? []),
-            intent.subject,
-            intent.subjectAr,
-            ...(intent.libraryAliases ?? []),
-          ],
-          intent.kind,
-          {
-            scopeKey: input.scopeKey,
-            mechanicKey: input.mechanicKey,
-            context: asked,
-            ...(input.check ? { candidateId: input.check.candidateId } : {}),
-          },
-        )) ?? [];
+      // A question about one exact picture takes no other of the same name.
+      const held = intent.exactPicture
+        ? []
+        : ((await this.library?.findAll(
+            [
+              ...(intent.libraryNames ?? []),
+              intent.subject,
+              intent.subjectAr,
+              ...(intent.libraryAliases ?? []),
+            ],
+            intent.kind,
+            {
+              scopeKey: input.scopeKey,
+              mechanicKey: input.mechanicKey,
+              context: asked,
+              ...(input.check ? { candidateId: input.check.candidateId } : {}),
+            },
+          )) ?? []);
       let fromLibrary = false;
       for (const owned of held) {
         const { url } = owned.asset;
@@ -748,10 +782,14 @@ export class CandidateMediaEnrichmentService {
         // reach an entry holds it.
         if (!this.claimEntry(input.check, owned.id)) continue;
         tried.add(url);
+        // The owner's own upload is the owner's word that it is the real one.
+        // A picture kept from another question was never asked.
+        const askIfReal = Boolean(intent.realPicture && owned.approval);
         const clean =
           owned.approval &&
           !colourTargetPart &&
           !ownLook &&
+          !askIfReal &&
           verdictStillHolds(owned.visualCheck, owned.approval.context, asked)
             ? owned.visualCheck
             : undefined;
@@ -765,6 +803,7 @@ export class CandidateMediaEnrichmentService {
                 url,
                 // Approved for a looser family, it is asked what this one asks.
                 !ownLook &&
+                  !askIfReal &&
                   (!owned.approval ||
                     owned.approval.context.photographOnly ||
                     !asked.photographOnly),
@@ -773,7 +812,7 @@ export class CandidateMediaEnrichmentService {
         const usableOwned =
           seen?.status !== 'leaks' &&
           seen?.status !== 'off-subject' &&
-          (!ownLook || seen?.status === 'clear') &&
+          (!(ownLook || askIfReal) || seen?.status === 'clear') &&
           (!colourTargetPart ||
             !isPublic ||
             typeof seen?.extractedHue === 'number');
@@ -926,7 +965,9 @@ export class CandidateMediaEnrichmentService {
             }
           }
           if (found.length === 0) {
-            const fromWeb = (await this.webSearch(intent, reach)).filter(usable);
+            const fromWeb = (await this.webSearch(intent, reach)).filter(
+              usable,
+            );
             webAsked = true;
             found = fromWeb;
             // "Nobody could be asked" and "nothing exists" need different
@@ -965,13 +1006,13 @@ export class CandidateMediaEnrichmentService {
         (media) =>
           media.provider === PINNED_MEDIA_PROVIDER ||
           (!inGame &&
-          !colourTargetPart &&
-          (media.subjectVerified === true ||
-            (nameIsEnough &&
-              titleNamesSubject(media.title, [
-                intent.subject,
-                intent.subjectAr,
-              ])))),
+            !colourTargetPart &&
+            (media.subjectVerified === true ||
+              (nameIsEnough &&
+                titleNamesSubject(media.title, [
+                  intent.subject,
+                  intent.subjectAr,
+                ])))),
       );
       // A look cannot tell one lake from another, so a place's photo is
       // attached only when its file names the place.
@@ -1121,10 +1162,14 @@ export class CandidateMediaEnrichmentService {
       // A «which place, which dish?» picture is looked at before it is
       // attached, even when its title names the place: prod 6b2961cc
       // attached a Papa John's banner and a Hardee's sign unseen
-      // (Food, 2026-12-21).
+      // (Food, 2026-12-21). A logo's file name says whose logo it is, never
+      // that it is the real one.
       await tryAttach(
         pool,
-        guessed || strict || Boolean(intent.distinctiveOf),
+        guessed ||
+          strict ||
+          Boolean(intent.distinctiveOf) ||
+          intent.realPicture === true,
         () => [...pool, ...others],
       );
       // Every file named after the subject was refused for what it shows. The
@@ -1185,7 +1230,9 @@ export class CandidateMediaEnrichmentService {
           return (
             seen?.status === 'leaks' &&
             seen.hasReadableText === true &&
-            seen.depictsSubject !== false
+            seen.depictsSubject !== false &&
+            // A real logo or product: confirmed, and wrong only by its name.
+            (!intent.realPicture || Boolean(inGame) || seen.cleanable === true)
           );
         });
         const leakingMedia =
@@ -1194,7 +1241,28 @@ export class CandidateMediaEnrichmentService {
           ) ?? textLeaks[0];
         if (leakingMedia && this.imageTextCleaner) {
           const leakingSeen = looks.get(shown(leakingMedia));
+          // One paid edit for each question the batch was asked for: its
+          // second look and the questions written to replace it share the slot
+          // number, so they share the edit, refused or not. The ledger keeps
+          // the count, so a restart does not forget it.
+          const slotIndex = (
+            input.authoring as {
+              assignedSlot?: { slotIndex?: unknown } | null;
+            } | null
+          )?.assignedSlot?.slotIndex;
+          const editId = `${cleanJobId}:${
+            typeof slotIndex === 'number'
+              ? `slot-${slotIndex}`
+              : (input.check?.candidateId ?? 'candidate')
+          }:gemini-clean`;
           try {
+            const edited = await this.budget.reservationIds(
+              cleanJobId,
+              'media_edit',
+            );
+            if (edited.includes(editId)) {
+              throw new Error('this question has had its one paid edit');
+            }
             if (downloads > 0) await this.pause(DEFAULT_PAUSE_MS);
             downloads += 1;
             const originalIngested = await this.ingestion.ingestRemote({
@@ -1220,7 +1288,7 @@ export class CandidateMediaEnrichmentService {
                 const cleaner = this.imageTextCleaner;
                 const cleaned = await this.budgetedGeminiClean(
                   cleanJobId,
-                  `${cleanJobId}:${input.check?.candidateId ?? 'candidate'}:${requirement.slotKey}${reach > 1 ? ':retry' : ''}:gemini-clean`,
+                  editId,
                   () =>
                     cleaner.cleanLeakedText({
                       imageBytes: originalStored.bytes,
@@ -1233,6 +1301,7 @@ export class CandidateMediaEnrichmentService {
                         ...(input.check?.acceptedAnswers ?? []),
                       ],
                       leakedEvidence: leakingSeen?.evidence,
+                      ...(intent.realPicture ? { nameOnly: true } : {}),
                     }),
                 );
                 const cleanedIngested = await this.ingestion.ingestBytes({
@@ -1254,7 +1323,7 @@ export class CandidateMediaEnrichmentService {
                   const cleanedSeen = await lookAt(
                     visionUrl,
                     false,
-                    leakingMedia.title,
+                    titleOf(leakingMedia),
                   );
                   const cleanedVerified = this.visual?.isAvailable()
                     ? cleanedSeen?.status === 'clear'
@@ -1397,6 +1466,19 @@ export class CandidateMediaEnrichmentService {
   } | null> {
     const intent = audioIntentOf(input.authoring, requirement.slotKey);
     if (!intent) return null;
+    if (intent.songSound) {
+      return this.offerSongSound(requirement, plan, revision, intent.songSound);
+    }
+    if (intent.storedClip) {
+      return this.offerBombClip(
+        input,
+        requirement,
+        plan,
+        revision,
+        intent,
+        intent.storedClip,
+      );
+    }
     // A pinned «تقليد الصوت» clip: a person chose the recording and the
     // second. Nothing is searched and nothing is located, by ear or by model.
     if (intent.pinnedClip) {
@@ -1460,6 +1542,163 @@ export class CandidateMediaEnrichmentService {
       : { suggestions, failureReason: 'AUDIO_PICK_REQUIRED' };
   }
 
+  /** A Music sound question: its songs joined by the engine, nothing heard. */
+  private async offerSongSound(
+    requirement: ReturnType<typeof resolveMediaRequirements>[number],
+    plan: CandidateMediaSlot[],
+    revision: number,
+    sound: SongSoundIntent,
+  ): Promise<{
+    suggestions: CandidateMediaSuggestion[];
+    failureReason: string;
+    attached?: {
+      mediaPlan: CandidateMediaSlot[];
+      mediaReviewRevision: number;
+      assetUrl: string;
+    };
+  }> {
+    const none = (failureReason: string) => ({
+      suggestions: [],
+      failureReason,
+    });
+    if (!this.songSounds || !this.audioIngestion)
+      return none('SONG_AUDIO_UNAVAILABLE');
+    const made = await this.songSounds.make(sound);
+    if (made.status === 'failed') return none(made.failureReason);
+    const ingested = await this.audioIngestion.ingestBytes(made.clip);
+    if (ingested.status !== 'resolved') return none(ingested.failureReason);
+    const state = replaceMediaSlotAsset(
+      { mediaPlan: plan, mediaReviewRevision: revision },
+      {
+        requirement,
+        expectedMediaReviewRevision: revision,
+        asset: ingested.asset,
+        provenance: {
+          ...ingested.provenance,
+          acquisition: 'retrieve',
+          provider: SONG_SOUND_PROVIDER,
+          licenceNote: made.licenceNote,
+        },
+        rights: ingested.rights,
+      },
+    );
+    return {
+      suggestions: [],
+      failureReason: '',
+      attached: { ...state, assetUrl: ingested.asset.url },
+    };
+  }
+
+  /**
+   * القنبلة's three seconds, cut from the clip a person approved for the same
+   * song's «من أول نغمة» question. Heard twice: once to choose the window,
+   * once on the finished clip, so no answer is sung in what the room hears.
+   * Anything unheard or doubtful gets no clip, and the question is dropped.
+   */
+  private async offerBombClip(
+    input: MediaEnrichmentInput,
+    requirement: ReturnType<typeof resolveMediaRequirements>[number],
+    plan: CandidateMediaSlot[],
+    revision: number,
+    intent: NonNullable<ReturnType<typeof audioIntentOf>>,
+    source: CandidateStoredClip,
+  ): Promise<{
+    suggestions: CandidateMediaSuggestion[];
+    failureReason: string;
+    attached?: {
+      mediaPlan: CandidateMediaSlot[];
+      mediaReviewRevision: number;
+      assetUrl: string;
+    };
+  }> {
+    const none = (failureReason: string) => ({
+      suggestions: [],
+      failureReason,
+    });
+    const answers = intent.avoidSungTitles ?? [];
+    if (
+      !this.trimmer?.isAvailable() ||
+      !this.audioIngestion ||
+      !this.audioCheck?.isAvailable() ||
+      !answers.length
+    ) {
+      return none('BOMB_CLIP_UNCHECKED');
+    }
+    const heard = {
+      jobId: input.check?.jobId,
+      mimetype: 'audio/mpeg' as const,
+      clipTitle: intent.subject,
+      answers,
+    };
+    const scope = `${input.check?.candidateId ?? 'cand'}:${requirement.slotKey}`;
+    let clip: Buffer;
+    let window: { startSeconds: number; seconds: number };
+    try {
+      const stored = await this.ingestion.readStoredBytes(source.url);
+      if (!stored) return none('BOMB_CLIP_SOURCE_MISSING');
+      const recording = await this.trimmer.toMp3(stored.bytes);
+      const located = await this.audioCheck.locateBombClip({
+        ...heard,
+        reservationKey: `${scope}:bomb-clip:${source.contentItemId}`,
+        audioBytes: recording,
+        mode: source.mode,
+        line: source.line,
+        sourceSeconds: await this.trimmer.durationSeconds(recording),
+      });
+      if (located.status !== 'located') return none(located.reason);
+      window = located;
+      clip = await this.trimmer.cutMp3(recording, {
+        startSeconds: located.startSeconds,
+        durationSeconds: Math.min(located.seconds, BOMB_MAX_CLIP_SECONDS),
+      });
+    } catch (error) {
+      this.logger.warn(
+        `bomb clip cut failed (${intent.subject}): ${error instanceof Error ? error.message : String(error)}`,
+      );
+      return none(
+        error instanceof SilentClipError
+          ? 'SONG_CLIP_SILENT'
+          : 'PINNED_CLIP_CUT_FAILED',
+      );
+    }
+    const clear = await this.audioCheck.bombClipIsClear({
+      ...heard,
+      reservationKey: `${scope}:bomb-clip-clear:${source.contentItemId}`,
+      audioBytes: clip,
+    });
+    if (!clear) {
+      return none(
+        clear === null ? 'BOMB_CLIP_UNCHECKED' : 'BOMB_CLIP_ANSWER_HEARD',
+      );
+    }
+    const ingested = await this.audioIngestion.ingestBytes(clip);
+    if (ingested.status !== 'resolved') return none(ingested.failureReason);
+    const next = replaceMediaSlotAsset(
+      { mediaPlan: plan, mediaReviewRevision: revision },
+      {
+        requirement,
+        expectedMediaReviewRevision: revision,
+        asset: ingested.asset,
+        provenance: {
+          ...ingested.provenance,
+          acquisition: 'retrieve',
+          provider: 'first-note-clip',
+          licenceNote: `cut from the approved clip of question ${source.contentItemId} · ${intent.subject} · ${window.startSeconds}s +${window.seconds}s`,
+        },
+        rights: ingested.rights,
+      },
+    );
+    return {
+      suggestions: [],
+      failureReason: '',
+      attached: {
+        mediaPlan: next.mediaPlan,
+        mediaReviewRevision: next.mediaReviewRevision,
+        assetUrl: ingested.asset.url,
+      },
+    };
+  }
+
   /**
    * A pinned clip (`voice-mimic-clips.data.ts`), cut at its own window.
    *
@@ -1511,7 +1750,7 @@ export class CandidateMediaEnrichmentService {
           title,
           startSeconds: pinned.startSeconds,
           durationSeconds: pinned.durationSeconds,
-          chosenBy: `pinned-voice-mimic:${pinned.key}`,
+          chosenBy: `${pinned.exactLength ? 'pinned-exact-sound' : 'pinned-voice-mimic'}:${pinned.key}`,
           chosenAt: new Date().toISOString(),
         },
       };
@@ -1742,7 +1981,9 @@ export class CandidateMediaEnrichmentService {
       }
     }
 
-    clips = clips.filter(({ suggestion }) => !heard.has(suggestion.downloadUrl));
+    clips = clips.filter(
+      ({ suggestion }) => !heard.has(suggestion.downloadUrl),
+    );
     if (clips.length === 0) {
       return {
         suggestions: [],
@@ -2377,7 +2618,10 @@ export class CandidateMediaEnrichmentService {
     if (intent.placePhoto || !this.discovery.hasFallback()) return [];
     try {
       const basePhrase = intent.pictureSubject
-        ? inGamePhrase(intent.subject, intent.pictureSubject.title)
+        ? inGamePhrase(
+            intent.webPhrase ?? intent.subject,
+            intent.pictureSubject.title,
+          )
         : intent.subject;
       const subject =
         intent.pictureSubject?.realm === 'in-anime' &&

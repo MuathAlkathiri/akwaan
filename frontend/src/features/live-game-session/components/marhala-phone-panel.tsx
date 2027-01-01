@@ -18,9 +18,9 @@ import {
   MARHALA_DIFFICULTY_MS,
   MARHALA_FINISH_POSITION,
   MARHALA_QUESTION_MS,
+  MARHALA_ROLL_MS,
   marhalaPositionOf,
   marhalaPromptText,
-  marhalaSteps,
   readMarhalaView,
   type MarhalaDifficulty,
 } from "../match/marhala.presentation";
@@ -28,33 +28,34 @@ import type { GameplayRuntimeSnapshot } from "../model";
 import {
   marhalaCountWindow,
   marhalaCurrentBeat,
-  marhalaDiceLine,
-  useMarhalaServerNow,
+  marhalaBeatOnBoard,
   marhalaLevelStations,
+  marhalaPromptTextOf,
+  useMarhalaServerNow,
+  useMarhalaTvSounds,
 } from "./marhala-screen";
+import { MarhalaBoard } from "../match/components/marhala-board";
 import {
-  MarhalaQuestionAudio,
-  MarhalaQuestionImage,
-} from "./marhala-question-media";
-import {
-  MarhalaHolderLine,
-  MarhalaPhoneAnswer,
-  MarhalaPhoneLevel,
-  MarhalaPhoneMoved,
-  MarhalaPhoneThrow,
-  MarhalaPhoneWait,
-  MarhalaTypedAnswer,
-} from "./marhala-phone-screen";
-import { RyoPhoneWaiting } from "./ryo-phone-screen";
+  QuestionLine,
+  QuestionTitle,
+} from "../match/components/stage/question-frame";
+import { QuestionPlain } from "../match/components/stage/question-moments";
+import { PlayerLine } from "../match/components/stage/player-badge";
+import { usePhonesOnly } from "../hooks/use-phones-only";
 import { personPhrase } from "../match/person-phrases";
-
-const VOICE_NOTE: Partial<Record<string, string>> = {
-  listening: "نسمعكم…",
-  processing: "لحظة، نفهم اللي قلتوه…",
-  "no-speech": "ما سمعنا شي، جربوا مرة ثانية أو اكتبوها.",
-  "permission-denied": "المايك مقفل، اكتبوا الإجابة.",
-  error: "ما قدرنا نسمع، اكتبوا الإجابة.",
-};
+import { raceLevelLine, useOnePlayer } from "./button-lines";
+import { MARHALA_RIVAL, marhalaRange, useMarhalaCopy } from "./marhala-copy";
+import {
+  MarhalaPhoneAsk,
+  MarhalaPhoneChoose,
+  MarhalaPhoneHanded,
+  MarhalaPhoneLanded,
+  MarhalaPhoneMissed,
+  MarhalaPhoneRoll,
+  MarhalaPhoneSent,
+  MarhalaPhoneWatch,
+} from "./marhala-phone-question";
+import styles from "./marhala-phone.module.css";
 
 /**
  * "المرحلة" on a player's phone (batch 5) — a controller, not a small board.
@@ -64,6 +65,10 @@ const VOICE_NOTE: Partial<Record<string, string>> = {
  * a right answer, «ارموا النرد». Teammates see the same screens without the
  * controls; the other team watches the TV. While the room's screen narrates a
  * resolved turn, the phones show where it left their team.
+ *
+ * In a game with no TV (`usePhonesOnly`) each phone also has what the room
+ * would see: the board, the question while the other side answers it, the right
+ * answer after it, and the other side's move.
  *
  * Authorization is the server's: a control exists only when this actor's own
  * `availableActions` holds the command and the projection says this phone
@@ -95,7 +100,11 @@ function MarhalaPhonePanelBody({
   const { gameplayCommand, connection, snapshot } = useLiveSession();
   const participantId = useMobileParticipantId();
   const reducedMotion = usePrefersReducedMotion();
+  const alone = Boolean(usePhonesOnly());
+  const one = useOnePlayer();
+  const copy = useMarhalaCopy();
   const [answer, setAnswer] = useState("");
+  const [picked, setPicked] = useState<string>();
   const [sending, setSending] = useState<
     "choice" | "answer" | "roll" | undefined
   >();
@@ -112,6 +121,7 @@ function MarhalaPhonePanelBody({
   const { serverNowMs, anchorMs, receivedAtMs } = useMarhalaServerNow();
   const countWindow = marhalaCountWindow(view, serverNowMs);
   const beat = countWindow ? undefined : marhalaCurrentBeat(view, serverNowMs);
+  const { onCountStep } = useMarhalaTvSounds({ enabled: alone, view, beat });
   const live = connection === "connected";
   const waitingForNext = useWaitingForNextQuestion();
   const can = (action: string) =>
@@ -121,6 +131,7 @@ function MarhalaPhonePanelBody({
   // Any authoritative move releases the guard and clears a typed answer.
   useEffect(() => {
     setAnswer("");
+    setPicked(undefined);
     setSending(undefined);
   }, [runtime.runtimeId, round?.id, view.turnNumber, view.phase]);
   // A command the server refused moves nothing, so nothing above releases
@@ -193,14 +204,30 @@ function MarhalaPhonePanelBody({
           fraction: Math.min(1, remainingMs / windowMs),
         }
       : undefined;
-  const waitFor = (teamId: string) => (
-    <MarhalaPhoneWait
-      slot={slotOf(teamId)}
-      title={<bdi>{personPhrase("turn", teamName(teamId))}</bdi>}
-      position={ownPosition}
-      remaining={remainingFor(ownPosition)}
-    />
+  const position = (
+    <QuestionLine testId="marhala-phone-position">
+      {copy.standing(ownPosition)}، باقي {remainingFor(ownPosition)} للنهاية
+    </QuestionLine>
   );
+  const teamIds = (
+    view.teamIds.length >= 2 ? view.teamIds : allTeams.map((team) => team.id)
+  ).slice(0, 2);
+  const board = alone ? (
+    <div className={styles.board}>
+      <MarhalaBoard
+        teams={teamIds.map((id) => ({ id, slot: slotOf(id) }))}
+        {...(beat
+          ? marhalaBeatOnBoard(view, beat)
+          : {
+              positions: view.positions,
+              activeTeamId: view.activeTeamId,
+              candidates: view.phase === "rolling" ? view.possibleLandings : [],
+            })}
+        reducedMotion={reducedMotion}
+      />
+    </div>
+  ) : undefined;
+  const mediaOf = (media: typeof view.media) => (media ? { media } : {});
 
   // ── The count before the first choice ────────────────────────────────────
   if (countWindow) {
@@ -209,124 +236,194 @@ function MarhalaPhonePanelBody({
         title={MARHALA_CHALLENGE_NAME}
         startAt={countStartOnDevice(countWindow, anchorMs, receivedAtMs)}
         testId="marhala-phone-count"
+        onStep={onCountStep}
       />
     );
   }
 
   if (view.phase === "completed") {
     return (
-      <RyoPhoneWaiting testId="marhala-phone-completed">
-        النتيجة على الشاشة
-      </RyoPhoneWaiting>
+      <QuestionPlain testId="marhala-phone-completed">
+        {alone ? "نحسب النتيجة..." : "النتيجة على الشاشة"}
+      </QuestionPlain>
     );
   }
+
+  const turnOf = (teamId: string) => (
+    <bdi>{personPhrase("turn", teamName(teamId))}</bdi>
+  );
+  const watch = (
+    teamId: string,
+    more: Pick<
+      Parameters<typeof MarhalaPhoneWatch>[0],
+      "clock" | "question"
+    > = {},
+  ) => (
+    <MarhalaPhoneWatch
+      slot={slotOf(teamId)}
+      title={turnOf(teamId)}
+      position={position}
+      board={board}
+      {...more}
+    />
+  );
 
   // ── A resolved turn, while the room's screen narrates it ─────────────────
   if (beat) {
     const turn = beat.turn;
-    if (turn.teamId !== ownTeamId) {
-      return beat.kind === "miss" ? (
-        <MarhalaPhoneWait
-          slot={slotOf(ownTeamId)}
-          title="جاكم الدور"
-          line={<bdi>{`${teamName(turn.teamId)} غلطوا`}</bdi>}
-          position={ownPosition}
-          remaining={remainingFor(ownPosition)}
-          testId="marhala-phone-next"
-        />
-      ) : (
-        waitFor(turn.teamId)
-      );
-    }
+    const mine = turn.teamId === ownTeamId;
+    // Only a phone with no TV is told what the room would read.
+    if (!mine && !alone && beat.kind !== "miss") return watch(turn.teamId);
+    const reveal = alone ? view.revealQuestion : undefined;
+    const asked = marhalaPromptTextOf(reveal);
+    const question = asked
+      ? { question: { prompt: asked, ...mediaOf(reveal?.media) } }
+      : {};
     if (beat.kind === "miss") {
       const timedOut =
         turn.resolvedBy === "timeout" &&
         !turn.submittedOptionId &&
         !turn.submittedAnswer;
+      if (!mine) {
+        const name = teamName(turn.teamId);
+        return (
+          <MarhalaPhoneHanded
+            line={
+              alone && timedOut ? copy.theyRanOut(name) : copy.theyMissed(name)
+            }
+            position={position}
+            {...(alone ? { answer: turn.correctAnswer } : {})}
+            {...question}
+          />
+        );
+      }
+      const said =
+        reveal?.options?.find((option) => option.id === turn.submittedOptionId)
+          ?.label ??
+        turn.submittedAnswer ??
+        undefined;
       return (
-        <MarhalaPhoneMoved
-          kind="miss"
-          title={timedOut ? "خلص الوقت" : "ما تتحركون"}
-          line={
-            turn.correctAnswer ? (
-              <>
-                الجواب <bdi>{turn.correctAnswer}</bdi>
-              </>
-            ) : (
-              "الدور راح للفريق الثاني"
-            )
-          }
-          testId="marhala-phone-wrong"
+        <MarhalaPhoneMissed
+          title={timedOut ? "خلص الوقت" : copy.stay}
+          answer={turn.correctAnswer}
+          {...question}
+          {...(alone ? { picked: said, next: turnOf(view.activeTeamId) } : {})}
         />
       );
     }
     if (beat.kind === "dice" || beat.kind === "hop") {
+      const rolled = turn.movement ?? 0;
       return (
-        <MarhalaPhoneThrow
-          range={view.movementRanges[turn.difficulty]}
-          rolled={turn.movement ?? 0}
-          sending={false}
-          disabled
-          reducedMotion={reducedMotion}
+        <MarhalaPhoneRoll
+          mine={mine}
+          title={mine ? copy.right : MARHALA_RIVAL.right}
+          range={mine ? copy.rolled(rolled) : MARHALA_RIVAL.rolled(rolled)}
+          shown={rolled}
+          rolled={rolled}
+          board={board}
+          {...(alone ? { answer: turn.correctAnswer } : {})}
         />
       );
     }
     const to = beat.to;
-    const remaining = remainingFor(to);
-    if (to >= MARHALA_FINISH_POSITION) {
-      return (
-        <MarhalaPhoneMoved
-          kind="finish"
-          to={to}
-          title="وصلتوا النهاية!"
-          line="التحدي لكم"
-          testId="marhala-phone-up"
-        />
-      );
-    }
-    if (to > beat.base) {
-      return (
-        <MarhalaPhoneMoved
-          kind="up"
-          from={beat.base}
-          to={to}
-          title={`صرتوا على ${to}`}
-          line={`باقي لكم ${marhalaSteps(remaining)}`}
-          testId="marhala-phone-up"
-        />
-      );
-    }
-    if (to < beat.base) {
-      return (
-        <MarhalaPhoneMoved
-          kind="down"
-          from={beat.base}
-          to={to}
-          title={`رجعتوا لـ ${to}`}
-          line={`باقي لكم ${marhalaSteps(remaining)}`}
-          testId="marhala-phone-down"
-        />
-      );
-    }
+    const left = remainingFor(to);
+    const kind =
+      to >= MARHALA_FINISH_POSITION
+        ? "finish"
+        : to > beat.base
+          ? "up"
+          : to < beat.base
+            ? "down"
+            : "plain";
+    const done = kind === "finish";
+    const landed = mine
+      ? {
+          title: done
+            ? copy.finish
+            : kind === "down"
+              ? copy.back(to)
+              : copy.at(to),
+          line: done ? copy.finishLine : copy.left(left),
+          stamp: done ? copy.arrived : copy.right,
+        }
+      : {
+          title: done ? MARHALA_RIVAL.finish : MARHALA_RIVAL.at(to),
+          line: done ? copy.standing(ownPosition) : MARHALA_RIVAL.left(left),
+          stamp: MARHALA_RIVAL.right,
+        };
     return (
-      <MarhalaPhoneMoved
-        kind="plain"
+      <MarhalaPhoneLanded
+        mine={mine}
+        kind={kind}
+        {...landed}
         to={to}
-        title={`صرتوا على ${to}`}
-        line={`باقي لكم ${marhalaSteps(remaining)}`}
+        {...(kind === "up" || kind === "down" ? { from: beat.base } : {})}
+        board={board}
+        testId={
+          !mine
+            ? "marhala-phone-rival"
+            : kind === "plain"
+              ? "marhala-phone-moved"
+              : kind === "down"
+                ? "marhala-phone-down"
+                : "marhala-phone-up"
+        }
       />
     );
   }
 
-  // ── The other team's turn ────────────────────────────────────────────────
-  if (!view.isActiveTeam || !ownTeamId) return waitFor(view.activeTeamId);
+  const clock = waitingForNext
+    ? undefined
+    : view.phase === "question"
+      ? timerOf(MARHALA_QUESTION_MS)
+      : view.phase === "rolling"
+        ? timerOf(MARHALA_ROLL_MS)
+        : view.phase === "difficulty-choice"
+          ? timerOf(MARHALA_DIFFICULTY_MS)
+          : undefined;
+  const pending = view.pendingTurn;
+  const rollRange =
+    view.movementRanges[
+      pending?.difficulty ?? view.selectedDifficulty ?? "medium"
+    ];
+  const rollAnswer = alone ? { answer: pending?.correctAnswer } : {};
 
-  const holderLine = (text: string) => (
-    <MarhalaHolderLine
-      avatarKey={holder?.avatarKey}
-      slot={slotOf(ownTeamId)}
-      text={text}
-    />
+  // ── The other team's turn ────────────────────────────────────────────────
+  if (!view.isActiveTeam || !ownTeamId) {
+    if (!alone) return watch(view.activeTeamId);
+    if (view.phase === "rolling") {
+      return (
+        <MarhalaPhoneRoll
+          mine={false}
+          title={MARHALA_RIVAL.right}
+          range={personPhrase("dice", teamName(view.activeTeamId))}
+          shown={rollRange.max}
+          board={board}
+          clock={clock}
+          {...rollAnswer}
+        />
+      );
+    }
+    return watch(view.activeTeamId, {
+      clock,
+      ...(view.phase === "question" && !waitingForNext
+        ? {
+            question: {
+              prompt: marhalaPromptText(view),
+              ...mediaOf(view.media),
+              options: view.questionOptions,
+            },
+          }
+        : {}),
+    });
+  }
+
+  const holderLine = (text: string, testId = "marhala-phone-decides") => (
+    <div data-testid={testId} className={styles.holder}>
+      <PlayerLine avatarKey={holder?.avatarKey} slot={slotOf(ownTeamId)}>
+        {text}
+      </PlayerLine>
+    </div>
   );
 
   if (view.phase === "difficulty-choice") {
@@ -338,54 +435,56 @@ function MarhalaPhonePanelBody({
         difficulty: difficulty as MarhalaDifficulty,
       });
     };
-    const timer = timerOf(MARHALA_DIFFICULTY_MS);
     return (
-      <MarhalaPhoneLevel
-        {...(timer ? { timer } : {})}
-        position={ownPosition}
-        remaining={remainingFor(ownPosition)}
+      <MarhalaPhoneChoose
+        clock={clock}
+        position={position}
+        board={board}
         levels={MARHALA_BANDS.map((band) => {
           const range = view.movementRanges[band.difficulty] ?? band;
           return {
             difficulty: band.difficulty,
             label: band.label,
-            dice: marhalaDiceLine(range),
+            line: raceLevelLine(one, marhalaRange(range)),
             available: view.availableDifficulties.includes(band.difficulty),
             stations: marhalaLevelStations(ownPosition, range),
           };
         })}
-        {...(mayChoose ? { onChoose: choose } : {})}
+        {...(mayChoose
+          ? { onChoose: choose }
+          : { holder: holderLine(personPhrase("decision", holderName)) })}
         disabled={!live || Boolean(sending)}
-        {...(!mayChoose
-          ? { holderLine: holderLine(personPhrase("decision", holderName)) }
-          : {})}
       />
     );
   }
 
   if (waitingForNext && view.phase === "question") {
     return (
-      <RyoPhoneWaiting testId="marhala-phone-next-question">
+      <QuestionPlain testId="marhala-phone-next-question">
         السؤال الجاي بعد لحظة…
-      </RyoPhoneWaiting>
+      </QuestionPlain>
     );
   }
 
   if (view.phase === "question-pending") {
     return (
-      <RyoPhoneWaiting testId="marhala-phone-pending">
+      <QuestionPlain testId="marhala-phone-pending">
         نجهّز السؤال…
-      </RyoPhoneWaiting>
+      </QuestionPlain>
     );
   }
 
   if (view.phase === "rolling") {
     const mayRoll = can("roll-marhala-dice") && holdsTurn;
-    const pending = view.pendingTurn;
-    const difficulty = pending?.difficulty ?? view.selectedDifficulty ?? "medium";
     return (
-      <MarhalaPhoneThrow
-        range={view.movementRanges[difficulty]}
+      <MarhalaPhoneRoll
+        mine
+        title={copy.right}
+        range={copy.range(marhalaRange(rollRange))}
+        shown={rollRange.max}
+        board={board}
+        clock={clock}
+        {...rollAnswer}
         {...(mayRoll
           ? {
               onThrow: () => {
@@ -394,37 +493,29 @@ function MarhalaPhonePanelBody({
                 send("roll-marhala-dice");
               },
             }
-          : { holderLine: holderLine(personPhrase("dice", holderName)) })}
+          : {
+              holder: holderLine(
+                personPhrase("dice", holderName),
+                "marhala-roll-holder",
+              ),
+            })}
         sending={sending === "roll"}
         disabled={!live || Boolean(sending)}
-        reducedMotion={reducedMotion}
       />
     );
   }
 
-  // The question.
-  if (mayAnswer && sending === "answer") {
-    return (
-      <MarhalaPhoneWait
-        slot={slotOf(ownTeamId)}
-        title="وصلت إجابتكم"
-        position={ownPosition}
-        remaining={remainingFor(ownPosition)}
-        testId="marhala-phone-submitted"
-      />
-    );
+  // The question. With no TV to look at, the sent answer stays where it is.
+  if (mayAnswer && sending === "answer" && !alone) {
+    return <MarhalaPhoneSent position={position} />;
   }
   const difficulty = view.selectedDifficulty;
-  const timer = timerOf(MARHALA_QUESTION_MS);
-  const media = view.media;
-  const mediaNode =
-    media?.type === "image" && media.url ? (
-      <MarhalaQuestionImage url={media.url} altText={media.altText} />
-    ) : media?.type === "audio" && media.url ? (
-      <MarhalaQuestionAudio url={media.url} />
-    ) : undefined;
+  const level = difficulty
+    ? `سؤال ${MARHALA_DIFFICULTY_LABEL[difficulty]}`
+    : "السؤال";
   const pick = (optionId: string) => {
     if (!live || sending || !mayAnswer) return;
+    setPicked(optionId);
     setSending("answer");
     send("submit-marhala-answer", { optionId });
   };
@@ -432,54 +523,62 @@ function MarhalaPhonePanelBody({
     if (!answer.trim() || !live || !mayAnswer || sending) return;
     setSending("answer");
     send("submit-marhala-answer", { answer: answer.trim() });
-    setAnswer("");
+    if (!alone) setAnswer("");
+  };
+  const voiceNote: Partial<Record<string, string>> = {
+    listening: copy.listening,
+    processing: copy.understanding,
+    "no-speech": copy.silence,
+    "permission-denied": copy.micBlocked,
+    error: copy.micFailed,
   };
   return (
-    <MarhalaPhoneAnswer
-      {...(timer ? { timer } : {})}
-      levelLabel={
-        difficulty ? `سؤال ${MARHALA_DIFFICULTY_LABEL[difficulty]}` : "السؤال"
-      }
+    <MarhalaPhoneAsk
+      clock={clock}
       line={
-        mayAnswer ? "جاوبوا صح وارموا النرد" : holderLine(personPhrase("turn", holderName))
+        mayAnswer ? (
+          copy.ask(level)
+        ) : (
+          <>
+            <QuestionTitle>{level}</QuestionTitle>
+            {holderLine(personPhrase("turn", holderName))}
+          </>
+        )
       }
       prompt={marhalaPromptText(view)}
-      {...(mediaNode ? { media: mediaNode } : {})}
-      {...(options ? { options } : {})}
-      {...(mayAnswer ? { onPick: pick } : {})}
-      disabled={!live || Boolean(sending)}
-      {...(!options && mayAnswer
-        ? {
-            typed: (
-              <MarhalaTypedAnswer
-                value={answer}
-                onChange={setAnswer}
-                onSubmit={submitTyped}
-                disabled={!live || Boolean(sending)}
-                inputRef={answerInput}
-                {...(voiceAllowed && voice.state !== "unsupported"
-                  ? {
-                      voice: {
-                        state: voice.state,
-                        disabled:
-                          !live ||
-                          Boolean(sending) ||
-                          voice.state === "processing" ||
-                          voice.state === "permission-denied",
-                        onToggle: () =>
-                          voice.state === "listening"
-                            ? voice.stop("idle")
-                            : voice.start(),
-                        ...(VOICE_NOTE[voice.state]
-                          ? { note: VOICE_NOTE[voice.state] }
-                          : {}),
-                      },
-                    }
-                  : {})}
-              />
-            ),
-          }
-        : {})}
+      {...mediaOf(view.media)}
+      options={options}
+      picked={picked}
+      onPick={pick}
+      disabled={!live || Boolean(sending) || !mayAnswer}
+      typed={
+        !options && mayAnswer
+          ? {
+              value: answer,
+              onChange: setAnswer,
+              onSubmit: submitTyped,
+              sending: sending === "answer",
+              inputRef: answerInput,
+              ...(voiceAllowed && voice.state !== "unsupported"
+                ? {
+                    voice: {
+                      state: voice.state,
+                      disabled:
+                        !live ||
+                        Boolean(sending) ||
+                        voice.state === "processing" ||
+                        voice.state === "permission-denied",
+                      onToggle: () =>
+                        voice.state === "listening"
+                          ? voice.stop("idle")
+                          : voice.start(),
+                      note: voiceNote[voice.state],
+                    },
+                  }
+                : {}),
+            }
+          : undefined
+      }
     />
   );
 }

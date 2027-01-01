@@ -39,10 +39,16 @@
 | 24 | `power-scale` | مقياس القوة | Text only | `closest` |
 | 25 | `saga-order` | ترتيب الساغا | Text only | `closest` |
 | 26 | `fusion-pair` | الاندماج | Text Layout | `multiple_choice, match` |
-| 27 | `anime-estimation` | تقديرات من عالم الأنمي | Text only | `closest` |
+| 27 | `anime-estimation` | تقديرات من عالم الأنمي (موقوفة) | Text only | `closest` |
 | 28 | `character-colour-recall` | تذكّر اللون | Image | `closest` |
 | 29 | `voice-mimic` | تقليد الصوت | Audio | `closest` |
 | 30 | `iconic-item-or-place` | الأداة أو المكان | Image | `match` |
 | 31 | `episode-number` | في أي حلقة؟ | Text only | `closest` |
 | 32 | `character-height` | كم طوله؟ | Text only | `closest` |
 | 33 | `whose-eyes` | عيون مين؟ | Photo | `match` |
+| 34 | `fight-length` | كم حلقة طوّل القتال؟ | Text only | `closest` |
+| 35 | `opening-views` | كم مشاهدة للأوبننق؟ | Audio | `closest` |
+| 36 | `crowd-count` | كم واحد في الصورة؟ | Photo | `closest` |
+| 37 | `scream-length` | كم طوّلت الصرخة؟ | Audio | `closest` |
+| 38 | `technique-name` | وش اسم الحركة؟ | Photo | `match` |
+| 39 | `missing-part` | وش الناقص؟ (موقوفة) | Photo | `match` |

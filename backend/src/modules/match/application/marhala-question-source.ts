@@ -20,6 +20,8 @@ import {
 import { ContentItemRepository } from '../../world-content/persistence/content-item.repository';
 import { ScopeRepository } from '../../world-content/persistence/scope.repository';
 import { WorldChallengeConfigurationRepository } from '../../world-content/persistence/world-challenge-configuration.repository';
+import { MatchScreens } from '../domain/match.constants';
+import { playsOnPhones, requirementsOnScreens } from '../domain/phones-content';
 import { MATCH_CLOCK, MatchClock } from './match-clock';
 import { buildAnswerGuard } from '../../../common/utils/answer-collision-guard.util';
 import { C4_GUARDED_V1 } from '../../../common/utils/answer-matching.util';
@@ -177,14 +179,17 @@ export class MarhalaQuestionSourceProvider
       selectedScopeIds: context.selectedScopeIds,
       slotKey: context.slotKey,
       challengeTypeId: context.challengeTypeId,
-      requirements: {
-        contentItemCount: 1,
-        requiresPhones: true,
-        // The hard difficulty filter, declared to the shared selector rather than
-        // applied afterwards, so the draw can never hand back the wrong band.
-        isPlayableItem: (item: { marhalaDifficulty?: string }) =>
-          item.marhalaDifficulty === request.difficulty,
-      } as never,
+      requirements: requirementsOnScreens(
+        {
+          contentItemCount: 1,
+          requiresPhones: true,
+          // The hard difficulty filter, declared to the shared selector rather than
+          // applied afterwards, so the draw can never hand back the wrong band.
+          isPlayableItem: (item) =>
+            item.marhalaDifficulty === request.difficulty,
+        },
+        context.screens,
+      ),
       // Everything this race has already shown is off the table for the rest of it.
       usedContentItemIds: [...request.playedContentItemIds],
       exposureScope: {
@@ -341,6 +346,10 @@ export class MarhalaQuestionSourceProvider
     });
     const spentHere = new Set(played);
     const candidates = documents
+      // A level whose only questions are sounds is not offered on phones.
+      .filter(
+        ({ media }) => context.screens === 'tv' || playsOnPhones({ media }),
+      )
       .map((document) => ({
         id: String(document._id),
         difficulty: marhalaDifficultyOf(document.mechanicPayload),
@@ -552,6 +561,7 @@ export class MarhalaQuestionSourceProvider
       occurrenceIndex: challenge.occurrenceIndex,
       slotKey: challenge.slotKey,
       worldId: occurrence.worldId,
+      screens: match.screens,
       challengeTypeId: String(configuration.challengeTypeId),
       selectedScopeIds: match.selectedScopeIds(challenge.occurrenceIndex),
       ...(match.isReplay ? { replay: replayedTurnSequence(match) ?? [] } : {}),
@@ -565,6 +575,7 @@ interface MarhalaDrawContext {
   occurrenceIndex: number;
   slotKey: MarhalaDrawContextSlot;
   worldId: string;
+  screens: MatchScreens;
   challengeTypeId: string;
   selectedScopeIds: string[];
   /** Set on a replay: the only questions this position may serve, in order. */

@@ -26,7 +26,7 @@ const COUNTS: Record<string, number> = {
   minecraft: 21,
   gta: 27,
   overwatch: 18,
-  fifa: 18,
+  fifa: 21,
   'god-of-war': 20,
   'resident-evil': 17,
 };
@@ -80,6 +80,10 @@ const RETRIEVE_PAUSED = new Set([
 ]);
 
 const RETRIEVE_OPENED = new Set([
+  // Old Ultimate Team cards, each with its stored picture (owner, 2027-01-01).
+  'fifa/card-rating',
+  'fifa/card-edition',
+  'fifa/card-edition-quick',
   'call-of-duty/place-and-map',
   'call-of-duty/visual-recognition',
   'call-of-duty/weapon-from-image',
@@ -201,7 +205,7 @@ describe('approved Video Games family catalogs', () => {
     scopes: Record<string, unknown>;
   };
 
-  it('registers exactly the nine approved scopes and 176 scoped families', () => {
+  it('registers exactly the nine approved scopes and 179 scoped families', () => {
     expect(manifest.worlds['video-games'].scopes).toEqual(
       Object.keys(COUNTS).sort(),
     );
@@ -337,7 +341,7 @@ describe('approved Video Games family catalogs', () => {
         }
       }
     }
-    expect(total).toBe(176);
+    expect(total).toBe(179);
     expect(sharedUses).toBe(28);
   });
 
@@ -664,7 +668,10 @@ describe('approved Video Games family catalogs', () => {
           if (
             family.closestSliderMode === 'colour-hue' &&
             // Album covers from a list, beside the Scope's own (2026-12-26).
-            `${world}/${family.familyKey}` !== 'music/cover-colour'
+            // Two listed-picture families of Music keep their own keys.
+            !['music/cover-colour', 'music/planet-colour-recall'].includes(
+              `${world}/${family.familyKey}`,
+            )
           ) {
             expect([world, scope, family.familyKey]).toEqual([
               world,
@@ -672,6 +679,9 @@ describe('approved Video Games family catalogs', () => {
               {
                 animals: 'animal-colour-recall',
                 world: 'country-colour-recall',
+                // Logos and app icons, not characters (2026-12-27).
+                kashkool:
+                  scope === 'tech' ? 'app-colour-recall' : 'logo-colour-recall',
               }[world] ?? 'character-colour-recall',
             ]);
             checked += 1;
@@ -1693,6 +1703,7 @@ describe('approved Video Games family catalogs', () => {
       const homeSlots = result.slots.filter(
         (slot) =>
           !CLOSEST_MODES_OPENED.has(`fifa/${slot.familyKey}`) &&
+          !RETRIEVE_OPENED.has(`fifa/${slot.familyKey}`) &&
           !FIFA_TEXT_BANKS.has(slot.familyKey) &&
           !VG_OPEN_FAMILIES.has(slot.familyKey!),
       );
@@ -1714,7 +1725,11 @@ describe('approved Video Games family catalogs', () => {
       seed: 'fc-gate-1-bomb',
     });
     expect(new Set(bomb.slots.map((slot) => slot.familyKey))).toEqual(
-      new Set(['masked-player-card', 'vg-clue-card-open']),
+      new Set([
+        'masked-player-card',
+        'vg-clue-card-open',
+        'card-edition-quick',
+      ]),
     );
     for (const slot of bomb.slots.filter(
       (s) => s.familyKey === 'masked-player-card',

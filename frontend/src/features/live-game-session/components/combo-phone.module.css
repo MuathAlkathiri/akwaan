@@ -1,40 +1,158 @@
-/* «الكومبو» on a phone held sideways: about 330px of height. What to read
-   stands on the right under the clock, what to press on the left. An upright
-   phone is untouched. */
-@media (orientation: landscape) and (max-height: 500px) {
-  .frame {
-    position: relative;
-  }
-  .frame > :first-child {
-    position: absolute;
-    inset-inline-start: 0;
-    top: 0;
-    width: 50%;
-  }
-  .page {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-rows: minmax(0, 1fr);
-    column-gap: 20px;
-    padding-block: 8px 12px;
-  }
-  .page > .read {
-    grid-column: 1;
-    margin: 0;
-  }
-  .frame .read {
-    padding-top: 60px;
-  }
-  .page > .press {
-    grid-column: 2;
-    justify-content: center;
-    min-height: 0;
-  }
-  /* Nothing to press: the whole width reads. */
-  .wide {
-    display: flex;
-  }
-  .wide > .read {
-    padding-top: 0;
-  }
+/* «الكومبو» inside the phone's question frame. */
+.stake {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+.forced {
+  margin: 0;
+  flex: none;
+  padding: 5px 16px;
+  border-radius: 999px;
+  background: var(--look-wrong);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+.field {
+  box-sizing: border-box;
+  width: 100%;
+  height: 58px;
+  flex: none;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 20px;
+  outline: 0;
+  background: #fff;
+  box-shadow: inset 0 0 0 3px var(--look-ink);
+  color: var(--look-ink);
+  font-size: 20px;
+  font-weight: 700;
+}
+.field:focus {
+  box-shadow: inset 0 0 0 3px var(--q-own);
+}
+.field::placeholder {
+  color: #5d5977;
+  opacity: 1;
+}
+.chosen {
+  display: flex;
+  min-width: 0;
+  flex: none;
+  gap: 10px;
+}
+.chosen > strong {
+  display: flex;
+  min-width: 0;
+  min-height: 58px;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 6px 16px;
+  border-radius: 20px;
+  background: var(--q-own);
+  color: #fff;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.chosen > button {
+  flex: none;
+  padding: 3px 18px 0;
+  border: 0;
+  border-radius: 20px;
+  background: var(--look-lavender-soft);
+  color: var(--look-ink);
+  font: 400 20px/1 var(--look-title-font);
+  touch-action: manipulation;
+}
+.names {
+  display: flex;
+  min-height: 0;
+  flex: 0 1 auto;
+  flex-direction: column;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+}
+.names[hidden] {
+  display: none;
+}
+.names li {
+  display: flex;
+  min-height: 46px;
+  flex: none;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 4px 18px;
+  border-radius: 16px;
+  background: var(--look-lavender-soft);
+  cursor: pointer;
+  font-size: 19px;
+  font-weight: 700;
+  text-align: start;
+  touch-action: manipulation;
+}
+.names li[aria-selected="true"] {
+  background: var(--look-lavender);
+}
+.note {
+  margin: 0;
+  color: #5d5977;
+  font-size: 16px;
+  font-weight: 600;
+}
+/* Names are being suggested: the question keeps only what it needs. */
+.typing > [data-testid="question-stage"] {
+  max-height: 46%;
+  flex: 0 1 auto;
+}
+.typing > [data-testid="question-stage"][data-picture="true"] {
+  height: 190px;
+}
+.typing > [data-testid="question-sheet"] {
+  min-height: 0;
+  flex: 1 1 0;
+}
+.typing > [data-testid="question-sheet"] > div:last-child {
+  min-height: 0;
+  flex: 1 1 0;
+}
+.typing h1 {
+  font-size: 20px;
+}
+.numbers {
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+}
+.numbers > div {
+  display: grid;
+  justify-items: center;
+  padding: 12px 10px 10px;
+  border-radius: 20px;
+  background: var(--look-right);
+  color: #fff;
+}
+.numbers > div:last-child {
+  background: var(--look-wrong);
+}
+.numbers strong {
+  font: 900 44px/1.1 var(--look-number-font);
+}
+.numbers span {
+  font-size: 17px;
+  font-weight: 700;
 }

@@ -164,6 +164,8 @@ export interface GameplayPluginContext {
    * timed command ignore it.
    */
   interactionDeadlineAt?: Date;
+  /** When the active interaction's question is first shown, if it says so. */
+  interactionVisibleFrom?: Date;
   /**
    * On القنبلة's `expire-team`: the instant the holder's clock ran out, which
    * can be earlier than `now`. Absent when a skip's penalty spent it.
@@ -231,10 +233,18 @@ export const MODE_COMMAND_TYPES: readonly string[] = [
   'expire-team',
   // Bomb's Start, offered to the host and to the phone that picked it.
   'start-bomb-challenge',
+  // The room's screen about a sound question's clip: ready, blocked, failed.
+  'report-bomb-clip',
   // Top 5.
   'decide-card',
   'skip-card',
   'expire-top5-card',
+  // Top 5, «ازرعوا الفخ»: the traps as they are chosen, planting them, the one
+  // name of a turn, and the server's own wake-up.
+  'set-top5-traps',
+  'plant-top5-traps',
+  'pick-top5-name',
+  'expire-top5-phase',
   // ركّبها.
   'submit-candidate',
   'expire-race',
@@ -311,11 +321,19 @@ export const MODE_COMMAND_TYPES: readonly string[] = [
   'send-travel-call-message',
   'place-travel-call-pin',
   'lock-travel-call-pin',
+  'finish-travel-call-description',
+  'claim-travel-call-reading',
+  'finish-travel-call-reading',
   'expire-travel-call',
   'advance-travel-call',
   // اقرأ خصمك: replay the shared audio clip. Presentation only — it moves no
   // phase, no clock and no score.
   'request-ryo-replay',
+  // رسمسح.
+  'pick-eraser-word',
+  'guess-eraser-word',
+  'expire-eraser',
+  'advance-eraser',
 ];
 
 export interface GameplayCommandDefinition {

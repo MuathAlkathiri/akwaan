@@ -11,6 +11,7 @@ import {
   launchUnifiedChallenge,
 } from "@/features/match-setup";
 import { usePlayableWorlds } from "@/features/worlds/hooks/use-player-catalog";
+import { useFarView } from "../../far/far-view";
 import { useLiveSession } from "../../hooks/live-session-context";
 import { CaptainBadge } from "./captain-crown";
 import { ChallengePreflight } from "./challenge-preflight";
@@ -40,10 +41,10 @@ export function UnifiedPreflightStage({
   /** Present on a phone: whose phone this is, so it can say so. */
   participantId?: string;
 }) {
-  const { snapshot, resync, setMatchDouble } = useLiveSession();
+  const { snapshot, resync, setMatchDouble, watchOnly } = useLiveSession();
   // A phone renders this stage too, and it has no user session: fetching the
   // catalog from a participant surface 401s and bounces the player to /login.
-  const worlds = usePlayableWorlds(actor === "controller");
+  const worlds = usePlayableWorlds(actor === "controller" || watchOnly);
   const showsLobby = useChallengeLobby(actor);
   const [launching, setLaunching] = useState(false);
   const [cancelling, setCancelling] = useState(false);
@@ -122,7 +123,11 @@ export function UnifiedPreflightStage({
         doubleControl={preflight.doubleControl}
         onDoubleChange={setMatchDouble}
         {...(me?.displayName ? { playerName: me.displayName } : {})}
-        isCaptain={Boolean(me && myTeam?.captainParticipantId === me.id)}
+        isCaptain={
+          snapshot.screens !== "phones" &&
+          Boolean(me && myTeam?.captainParticipantId === me.id)
+        }
+        alone={snapshot.screens === "phones"}
         {...(myTeam
           ? {
               teamName: myTeam.name,
@@ -133,7 +138,7 @@ export function UnifiedPreflightStage({
     );
   }
 
-  if (actor !== "controller") {
+  if (actor !== "controller" && !showsLobby) {
     return <PreflightWaiting preflight={preflight} />;
   }
 
@@ -229,6 +234,7 @@ function ParticipantPreflight({
   teamName,
   identity,
   isCaptain,
+  alone,
   readyToLaunch,
   doubleControl,
   onDoubleChange,
@@ -240,6 +246,8 @@ function ParticipantPreflight({
   teamName?: string;
   identity?: TeamIdentity;
   isCaptain: boolean;
+  /** One player a side: the name already said is the side's. */
+  alone: boolean;
   readyToLaunch: boolean;
   doubleControl?: UnifiedPreflight["doubleControl"];
   onDoubleChange?: (
@@ -248,6 +256,8 @@ function ParticipantPreflight({
   ) => Promise<void>;
 }) {
   const [changingDouble, setChangingDouble] = useState(false);
+  // The TV's copy over this page has the characters already.
+  const copyUp = useFarView()?.copyUp === true;
   return (
     <LookStage
       glow={glow}
@@ -258,7 +268,7 @@ function ParticipantPreflight({
         sideways.lobby,
       )}
     >
-      {identity && (
+      {identity && !copyUp && (
         <TeamMascot
           slot={identity.slot}
           pose={readyToLaunch ? "cheer" : "stand"}
@@ -282,7 +292,7 @@ function ParticipantPreflight({
         )}
       </div>
 
-      {teamName && identity && (
+      {teamName && identity && !alone && (
         <p
           data-testid="participant-team-badge"
           className={cn(
@@ -338,7 +348,9 @@ function ParticipantPreflight({
       <p className="m-0 text-body font-bold text-[color:var(--look-on-soft)]">
         {readyToLaunch
           ? "جاهزين — التحدي بيبدأ الحين."
-          : "ننتظر بقية اللاعبين. خلّ جوالك مفتوح."}
+          : alone
+            ? "ننتظر خويك"
+            : "ننتظر بقية اللاعبين. خلّ جوالك مفتوح."}
       </p>
     </LookStage>
   );

@@ -1,6 +1,6 @@
 /**
  * Redraws every picture that carries أكوان outside its own pages: the link
- * preview, the browser and home-screen icons, and the two pictures in the
+ * previews (the home page's, a trial result's and the bomb's), the browser and home-screen icons, and the two pictures in the
  * sign-in email. Run it from the frontend directory and commit what it wrote:
  *
  *     node scripts/make-brand-images.mjs                 # every picture
@@ -239,14 +239,15 @@ if (process.argv.includes("--icons-only")) process.exit(0);
 /* ── Pictures drawn by the browser ─────────────────────────────────────── */
 
 /** The two whole team characters, from the component the pages use. */
-async function teamCharacters() {
+async function teamCharacters(poses = ["cheer", "cheer"]) {
   const { outputFiles } = await build({
     stdin: {
       contents: `
         import { renderToStaticMarkup } from "react-dom/server";
         import { TeamCharacter } from "@/components/look/look-character";
-        export const markup = ["1", "2"].map((slot) =>
-          renderToStaticMarkup(<TeamCharacter slot={slot} pose="cheer" />));`,
+        const poses = ${JSON.stringify(poses)};
+        export const markup = ["1", "2"].map((slot, index) =>
+          renderToStaticMarkup(<TeamCharacter slot={slot} pose={poses[index]} />));`,
       loader: "tsx",
       resolveDir: ROOT,
     },
@@ -319,6 +320,195 @@ save(
   )
     .jpeg({ quality: 86, chromaSubsampling: "4:4:4", mozjpeg: true })
     .toBuffer(),
+);
+
+/**
+ * The preview of a trial's result link, one picture for each way it can end.
+ * Every word is drawn here; `card.png/route.tsx` adds the numbers and
+ * nothing else, so a link can never put its own words on our picture. Drawn
+ * after `trial-card-image.ts`: the same headline, light and characters. No
+ * grain: the server writes a PNG, which it would make too heavy.
+ */
+const RESULTS = {
+  won: { lead: "غلبت", mark: "مقمق!", glow: "35,71,181", poses: ["cheer", "sad"] },
+  lost: { lead: "مقمق", mark: "غلبني!", glow: "163,36,92", poses: ["sad", "cheer"] },
+  draw: { lead: "تعادلت مع", mark: "مقمق!", glow: "74,42,158", poses: ["stand", "stand"] },
+};
+for (const [name, { lead, mark, glow, poses }] of Object.entries(RESULTS))
+  save(
+    `src/features/solo-trial/link-card/${name}.png`,
+    await sharp(
+      await draw({
+        width: 1200,
+        height: 630,
+        html: `<style>
+          @font-face{font-family:Title;src:url(${dataUrl("src/app/fonts/Lalezar/Lalezar-Regular.ttf", "font/ttf")});size-adjust:115%;ascent-override:92%;descent-override:38%;line-gap-override:0%}
+          body{background:radial-gradient(ellipse 620px 400px at 50% 52%,rgba(${glow},.85),rgba(${glow},.4) 55%,transparent),${look("surface-2")};color:${CREAM};font-family:Title}
+          img{position:absolute;top:18px;left:50%;height:92px;transform:translateX(-50%)}
+          h1{position:absolute;inset:116px 0 auto;text-align:center;font-weight:400;font-size:92px;line-height:1.35}
+          h1 b{font-weight:400;color:${GOLD}}
+          i{position:absolute;top:327px;left:580px;width:40px;height:14px;border-radius:7px;background:${CREAM}}
+          p{position:absolute;top:458px;left:370px;width:460px;height:112px;border-radius:56px;background:${GOLD}}
+          p span{position:absolute;right:194px;top:0;color:${INK};font-size:58px;line-height:112px;white-space:nowrap}
+          svg{position:absolute;bottom:48px;width:auto}
+          svg:nth-of-type(1){right:44px}svg:nth-of-type(2){left:44px}
+          ${poses.map((pose, index) => `svg:nth-of-type(${index + 1}){height:${pose === "cheer" ? 400 : pose === "sad" ? 330 : 370}px}`).join("")}
+        </style>
+        <img src="${logo}"><h1>${lead} <b>${mark}</b></h1><i></i><p><span>من</span></p>
+        ${await teamCharacters(poses)}`,
+      }),
+    )
+      .png({ compressionLevel: 9 })
+      .toBuffer(),
+  );
+
+/**
+ * «قنبلة أكوان»: the page's own preview, and the one a friend's link shows. No
+ * name is ever drawn: the link does not carry one.
+ */
+const { outputFiles: bombCode } = await build({
+  stdin: {
+    contents: `
+      import { renderToStaticMarkup } from "react-dom/server";
+      import { BombMark, BoomBurst } from "@/features/live-game-session/match/components/stage/bomb-dial";
+      export const markup = renderToStaticMarkup(<BombMark />);
+      export const boom = renderToStaticMarkup(<BoomBurst />);
+      export { cardText } from "@/features/bomb/copy";
+      export { REGION_KEYS } from "@/features/bomb/regions";
+      export { PAD } from "@/features/bomb/link-card/words";`,
+    loader: "tsx",
+    resolveDir: ROOT,
+  },
+  alias: { "@": join(ROOT, "src") },
+  jsx: "automatic",
+  bundle: true,
+  write: false,
+  outdir: "bomb",
+  format: "cjs",
+  platform: "node",
+});
+const bombModule = { exports: {} };
+new Function(
+  "module",
+  "exports",
+  "require",
+  bombCode.find((file) => file.path.endsWith(".js")).text,
+)(bombModule, bombModule.exports, createRequire(import.meta.url));
+for (const [name, title] of Object.entries({
+  link: "القنبلة وصلتك",
+  "link-thrown": "خويك رمى عليك قنبلة",
+}))
+  save(
+    `public/bomb/${name}.jpg`,
+    await sharp(
+      await draw({
+        width: 1200,
+        height: 630,
+        html: `<style>
+          @font-face{font-family:Title;src:url(${dataUrl("src/app/fonts/Lalezar/Lalezar-Regular.ttf", "font/ttf")});size-adjust:115%;ascent-override:92%;descent-override:38%;line-gap-override:0%}
+          body{--look-cream:${CREAM};--brand-navy:${css.match(/--brand-navy: ([^;]+);/)[1]};--brand-gold:${css.match(/--brand-gold: ([^;]+);/)[1]};background:radial-gradient(ellipse 560px 420px at 27% 52%,rgba(74,42,158,.9),rgba(74,42,158,.4) 55%,transparent),${look("page")};color:#fff;font-family:Title}
+          img{position:absolute;top:44px;right:70px;height:84px}
+          h1{position:absolute;right:70px;top:176px;width:600px;font-weight:400;font-size:104px;line-height:1.25;text-wrap:balance}
+          p{position:absolute;right:70px;bottom:56px;padding:4px 40px 14px;border-radius:34px;background:${GOLD};color:${INK};font-size:54px;line-height:1.5}
+          svg{position:absolute;left:70px;top:84px;width:440px;height:480px;overflow:visible;transform:rotate(-8deg)}
+        </style>
+        <img src="${logo}"><h1>${title}</h1><p>عندك 7 ثواني</p>${bombModule.exports.markup}`,
+      }),
+    )
+      .jpeg({ quality: 86, chromaSubsampling: "4:4:4", mozjpeg: true })
+      .toBuffer(),
+  );
+
+/**
+ * How a bomb ended, for a reply on X: the two pictures, and apart from them
+ * every word they can say, because the numbers between the words change. The
+ * server puts them together (`result-link-card.tsx`). No grain here either.
+ */
+const { boom, cardText, REGION_KEYS, PAD } = bombModule.exports;
+const ring = `<circle cx="62" cy="72" r="37" fill="none" stroke="${GOLD}" stroke-width="5"/>`;
+/** Room for the number: the shine on the bomb makes way for a whole ring. */
+const ringed = bombModule.exports.markup.replace(
+  /<path d="M34 66[^>]*>(?:<\/path>)?/,
+  ring,
+);
+if (!ringed.includes(ring)) throw new Error("BombMark has no shine any more");
+const resultFonts = `
+  @font-face{font-family:Estedad;src:url(${dataUrl("src/app/fonts/Estedad/Estedad-ExtraBold.woff2", "font/woff2")})}
+  @font-face{font-family:Title;src:url(${dataUrl("src/app/fonts/Lalezar/Lalezar-Regular.ttf", "font/ttf")})}`;
+for (const [name, art] of Object.entries({ fire: boom, bomb: ringed }))
+  save(
+    `src/features/bomb/link-card/${name}.png`,
+    await sharp(
+      await draw({
+        width: 1200,
+        height: 630,
+        html: `<style>${resultFonts}
+          body{--look-cream:${CREAM};--brand-navy:${css.match(/--brand-navy: ([^;]+);/)[1]};background:radial-gradient(circle at 300px 320px,#402578 0,#33254f 300px,#1e1e22 640px)}
+          img{position:absolute;top:48px;right:70px;height:74px}
+          .art,.art>div{position:absolute;left:58px;top:58px;width:500px!important;height:500px!important}
+          .art>div{left:0;top:0}
+          svg{width:100%;height:100%;overflow:visible}
+          span{position:absolute;inset:0;display:grid;place-items:center;transform:rotate(-5deg)}
+          rect[class]{transform:translateX(-12px)}
+          strong{font:400 124px Title;color:#fff;-webkit-text-stroke:16px ${INK};paint-order:stroke fill}
+        </style><img src="${logo}"><div class="art">${art.replaceAll("hsl(var(--brand-gold))", GOLD)}</div>`,
+      }),
+    )
+      .png({ compressionLevel: 9 })
+      .toBuffer(),
+  );
+
+const WORD_STYLE = {
+  title: "font-size:104px;line-height:1.3;color:#fff",
+  line: "font-size:42px;color:#cfc5f0",
+  chip: `font-size:40px;color:${INK}`,
+};
+const said = { title: new Set(), line: new Set(), chip: new Set() };
+for (const result of [
+  ...[0, 1, 2, 3, 11].map((count) => ({ outcome: "blew-up", count })),
+  { outcome: "survived", count: 1234567890 },
+  ...REGION_KEYS.map((key, at) => ({
+    outcome: "friend",
+    region: { key, place: at + 1 },
+  })),
+])
+  for (const [kind, text] of Object.entries(
+    cardText({ count: 0, region: null, ...result }),
+  ))
+    for (const word of text?.split(" ") ?? [])
+      for (const part of /^\d+$/.test(word) ? word : [word])
+        said[kind].add(part);
+const words = {};
+const wordPage = await browser.newPage({
+  viewport: { width: 900, height: 300 },
+});
+for (const [kind, set] of Object.entries(said)) {
+  words[kind] = {};
+  for (const word of [" ", ...[...set].sort()]) {
+    await wordPage.setContent(
+      `<!doctype html><html lang="ar" dir="rtl"><style>${resultFonts}*{margin:0}b{position:absolute;left:0;top:0;padding:${PAD}px;white-space:pre;font-family:Estedad;font-weight:800;${WORD_STYLE[kind]}}</style><b>${word}</b>`,
+    );
+    await wordPage.evaluate(() => document.fonts.ready);
+    const box = await wordPage.evaluate(() => {
+      const { width, height } = document
+        .querySelector("b")
+        .getBoundingClientRect();
+      return { width: Math.round(width), height: Math.round(height) };
+    });
+    const shot = await wordPage.screenshot({
+      omitBackground: true,
+      clip: { x: 0, y: 0, ...box },
+    });
+    words[kind][word] = {
+      width: box.width - 2 * PAD,
+      height: box.height - 2 * PAD,
+      src: `data:image/png;base64,${(await sharp(shot).png({ compressionLevel: 9 }).toBuffer()).toString("base64")}`,
+    };
+  }
+}
+save(
+  "src/features/bomb/link-card/words.json",
+  Buffer.from(`${JSON.stringify(words, null, 1)}\n`),
 );
 
 /** The email's logo and characters, at twice the size they are shown. */

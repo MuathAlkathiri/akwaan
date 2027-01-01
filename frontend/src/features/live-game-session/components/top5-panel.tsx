@@ -25,6 +25,8 @@ import { teamIdentityOf } from "@/lib/team-identity";
 import { getMediaUrl } from "@/lib/api/media-url";
 import { useLiveSession } from "../hooks/live-session-context";
 import { useLiveSessionClock } from "../hooks/live-session-clock-context";
+import { usePhonesOnly } from "../hooks/use-phones-only";
+import { useShowsQuestion } from "../far/far-view";
 import { useInteractionDeadline } from "../hooks/use-interaction-deadline";
 import type { GameplayRuntimeSnapshot } from "../model";
 import { Top5TvScreen, type Top5TvTeam } from "./top5-tv-screen";
@@ -34,12 +36,15 @@ import {
   Top5PhonePlacing,
   Top5PhoneWait,
 } from "./top5-phone-screen";
+import { Top5TrapsPanel } from "./top5-traps-panel";
+import { usePhoneSounds } from "../match/components/stage/phone-sound";
 import { useTop5TvSounds } from "./use-top5-tv-sounds";
 import {
   TOP5_COPY,
   TOP5_SLIP_MS,
   TOP5_TURN_SECONDS,
   readTop5Play,
+  top5Alone,
   top5Clock,
   top5SlipMoment,
 } from "./top5-view-model";
@@ -48,7 +53,19 @@ import {
 const CARD_FRESH_MS = 2_500;
 
 /**
- * أفضل 5 while it is being played.
+ * أفضل 5: «ازرعوا الفخ», and, for a match that was in the middle of the earlier
+ * rules when they changed, the screens it began with.
+ */
+export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
+  return runtime.mode.version >= 2 ? (
+    <Top5TrapsPanel runtime={runtime} />
+  ) : (
+    <Top5KeepOrGivePanel runtime={runtime} />
+  );
+}
+
+/**
+ * The earlier rules while they are being played out.
  *
  * The server names the one participant who may decide; this screen only
  * renders what it was told. The buttons appear because the runtime published
@@ -57,10 +74,17 @@ const CARD_FRESH_MS = 2_500;
  * the payload at all, so nothing here can leak the answer; who holds which
  * card (and that it was slipped to them) is public on purpose.
  */
-export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
+function Top5KeepOrGivePanel({
+  runtime,
+}: {
+  runtime: GameplayRuntimeSnapshot;
+}) {
   const { snapshot, gameplayCommand, connection, snapshotReceivedAtMs } =
     useLiveSession();
   const phone = useMobileSurface();
+  const phonesOnly = usePhonesOnly();
+  // A far player's own phone shows the card too, in the words of a team.
+  const farShows = useShowsQuestion();
   const participantId = useMobileParticipantId();
   const rayColor = useStageRayColor();
   const glow = useStageGlow(rayColor);
@@ -119,8 +143,9 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
     serverNowMs === undefined ||
     serverNowMs - dealtAtMs < TOP5_SLIP_MS + CARD_FRESH_MS;
 
+  const phoneSounds = usePhoneSounds();
   const sounds = useTop5TvSounds({
-    enabled: countdownSurface === "stage" && !phone,
+    enabled: (countdownSurface === "stage" && !phone) || phoneSounds,
     cardKey:
       !completed && !slip && !countWindow && !fullNotice && play.card
         ? `${runtime.runtimeId}:${round?.id}:${play.cardNumber}`
@@ -128,7 +153,13 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
     cardFresh,
     decided: play.ownership.length,
     seconds: clock?.seconds,
-    ticking: !completed && !slip && !countWindow && Boolean(clock),
+    ticking:
+      !completed &&
+      !slip &&
+      !countWindow &&
+      Boolean(clock) &&
+      // Only the phone that decides shows this clock.
+      (!phoneSounds || canDecide),
   });
 
   // A new card — or the server taking the decision away — releases the guard.
@@ -137,6 +168,13 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
   useEffect(() => {
     setDeciding(undefined);
   }, [runtime.runtimeId, round?.id, play.cardNumber, canDecide]);
+
+  // A send that never came back must not leave the page dead.
+  useEffect(() => {
+    if (!deciding) return;
+    const timer = setTimeout(() => setDeciding(undefined), 5_000);
+    return () => clearTimeout(timer);
+  }, [deciding]);
 
   const decide = (action: "keep" | "give") => {
     if (deciding) return;
@@ -184,6 +222,7 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
         title={TOP5_COPY.name}
         startAt={startAt}
         testId="top5-phone-count"
+        onStep={sounds.onCountStep}
       />
     ) : (
       <ChallengeTvCount
@@ -200,10 +239,13 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
   // ── The phone ────────────────────────────────────────────────────────────
   if (phone) {
     const own = personOf(participantId);
-    const ownSlot = own?.teamId
-      ? teamIdentityOf(own.teamId, allTeams).slot
+    // No TV: one player a side, spoken to alone and shown what the room saw.
+    const alone = phonesOnly?.opponent
+      ? top5Alone(phonesOnly.opponent.displayName)
       : undefined;
-    const done = <Top5PhoneDone {...(ownSlot ? { slot: ownSlot } : {})} />;
+    const done = (
+      <Top5PhoneDone {...(alone ? { line: alone.done } : {})} />
+    );
     if (completed) return done;
     const decidingTeam = allTeams.find((team) => team.id === play.activeTeamId);
     const ownTeamId = own?.teamId;
@@ -214,6 +256,7 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
           ownFull={Boolean(ownTeamId) && ownTeamId !== play.placingTeamId}
           takingSlot={teamIdentityOf(play.placingTeamId, allTeams).slot}
           cards={ownTeamId ? cardsOf(ownTeamId) : []}
+          {...(alone ? { alone } : {})}
           {...(places ? { places } : {})}
         />
       );
@@ -226,6 +269,11 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
             slot: teamIdentityOf(play.activeTeamId, allTeams).slot,
           }}
           cards={cardsOf(ownTeamId)}
+          {...(alone ? { alone } : {})}
+          {...((alone || farShows) && play.card
+            ? { deciding: { title: play.title, label: play.card.label } }
+            : {})}
+          {...(clock ? { clock } : {})}
           {...(places ? { places } : {})}
         />
       );
@@ -243,11 +291,28 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
         deciding={deciding}
         disabled={connection !== "connected"}
         onDecide={decide}
+        {...(alone ? { alone, copy: alone } : {})}
         {...(places
           ? {
               placesLeft: {
+                total: places,
                 own: places - held,
                 other: places - (play.ownership.length - held),
+              },
+              sides: {
+                own: {
+                  name: alone?.own ?? decidingTeam?.name ?? "",
+                  slot: teamIdentityOf(play.activeTeamId, allTeams).slot,
+                },
+                other: (() => {
+                  const team = allTeams.find(
+                    (one) => one.active && one.id !== play.activeTeamId,
+                  );
+                  return {
+                    name: team?.name ?? "",
+                    slot: teamIdentityOf(team?.id ?? "", allTeams).slot,
+                  };
+                })(),
               },
             }
           : {})}
@@ -325,7 +390,7 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
                         src={getMediaUrl(media)}
-                        alt={play.card.media?.altText ?? play.card.label}
+                        alt={play.card.media?.altText || play.card.label}
                         className="h-28 max-w-full rounded-[18px] object-contain"
                       />
                     ),

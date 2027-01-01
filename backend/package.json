@@ -43,7 +43,9 @@
     "provision:production-mechanics": "ts-node -r tsconfig-paths/register src/scripts/provision-production-mechanics.ts",
     "provision:production-mechanics:dist": "node dist/scripts/provision-production-mechanics.js",
     "import:questions": "ts-node -r dotenv/config src/scripts/import-reviewed-questions.ts",
+    "import:drawing-words": "ts-node -r dotenv/config src/scripts/import-drawing-words.ts",
     "fetch:fc-card-layers": "ts-node -r dotenv/config src/scripts/fetch-fc-card-layers.ts",
+    "build:fifa-old-cards": "ts-node --transpile-only src/scripts/build-fifa-old-cards.ts",
 
     "seed:staging": "ts-node -r tsconfig-paths/register src/scripts/seed-staging-content.ts"
   },

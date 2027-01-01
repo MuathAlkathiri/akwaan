@@ -35,11 +35,19 @@ export interface SessionSnapshotEnricher {
   ): Promise<void>;
 }
 
+/** Hears that a command sent in a room was refused, and with which code. */
+export interface CommandRefusalObserver {
+  readonly name: string;
+  /** Must return at once: the refusal is already on its way to the player. */
+  onCommandRefused(input: { sessionId: string; code: string }): void;
+}
+
 @Injectable()
 export class GameplayObserverRegistry {
   private readonly logger = new Logger(GameplayObserverRegistry.name);
   private readonly terminalObservers: GameplayTerminalObserver[] = [];
   private readonly snapshotEnrichers: SessionSnapshotEnricher[] = [];
+  private readonly refusalObservers: CommandRefusalObserver[] = [];
 
   registerTerminalObserver(observer: GameplayTerminalObserver): void {
     if (this.terminalObservers.some((entry) => entry.name === observer.name)) {
@@ -55,6 +63,28 @@ export class GameplayObserverRegistry {
     }
     this.snapshotEnrichers.push(enricher);
     this.logger.log(`Registered session snapshot enricher "${enricher.name}"`);
+  }
+
+  registerRefusalObserver(observer: CommandRefusalObserver): void {
+    if (this.refusalObservers.some((entry) => entry.name === observer.name)) {
+      return;
+    }
+    this.refusalObservers.push(observer);
+  }
+
+  /** Never throws and never waits: telling must not change the refusal. */
+  notifyCommandRefused(input: { sessionId: string; code: string }): void {
+    for (const observer of this.refusalObservers) {
+      try {
+        observer.onCommandRefused(input);
+      } catch (error) {
+        this.logger.warn({
+          event: 'command_refusal_observer_failed',
+          observer: observer.name,
+          message: error instanceof Error ? error.message : String(error),
+        });
+      }
+    }
   }
 
   /**

@@ -1189,6 +1189,41 @@ describe('MediaVisualCheckService', () => {
     });
   });
 
+  describe('a listed anime subject that is not a character', () => {
+    const promptFor = async (listedKind?: 'club-or-brand-mark' | 'person') => {
+      const { service, provider } = build({
+        reply: {
+          readableText: '',
+          leaks: false,
+          depictsSubject: true,
+          inGame: true,
+          reason: 'ok',
+        },
+      });
+      await service.check({
+        ...request,
+        inGameSubject: {
+          realm: 'in-anime',
+          name: 'Akatsuki',
+          title: 'Naruto',
+          ...(listedKind ? { listedKind } : {}),
+        },
+      });
+      const [sent] = provider.generateText.mock.calls[0] as unknown as [
+        { prompt: string },
+      ];
+      return sent.prompt;
+    };
+
+    it('takes an emblem alone, which a character’s picture never is', async () => {
+      const mark = await promptFor('club-or-brand-mark');
+      expect(mark).toContain('exact emblem of Akatsuki');
+      expect(mark).not.toContain('a kanji/symbol alone');
+      for (const kind of ['person', undefined] as const)
+        expect(await promptFor(kind)).toContain('a kanji/symbol alone');
+    });
+  });
+
   describe('colour-hue extraction (colourTargetPart)', () => {
     it('converts vivid hex colours to 0..359 hue and rejects achromatic values', () => {
       expect(hexToChromaticHue('#FF0000')).toEqual({ hue: 0, hex: '#ff0000' });
@@ -1866,4 +1901,300 @@ it('never asks another kind of picture how large the place is', async () => {
   ];
   expect(sent.responseSchema.required).not.toContain('placeInFrame');
   expect(sent.prompt).not.toContain('placeInFrame');
+});
+
+/**
+ * «كشكول», owner 2026-12-27: a logo, an icon, a product or a device is always
+ * the real picture, never a generated or redrawn one.
+ */
+describe('a real thing with one true look (realPicture)', () => {
+  const good = {
+    readableText: '',
+    leaks: false,
+    depictsSubject: true,
+    overlaidText: false,
+    claimedFraming: 'unstated',
+    shownFraming: 'whole',
+    medium: 'official-picture',
+    identity: 'confirmed',
+    rivalName: '',
+    subjectView: 'clear',
+    recognisableWithoutName: true,
+    severalSubjects: false,
+    placeNameShown: '',
+    recallsDisaster: false,
+    followsPictureRule: true,
+    reason: 'the bird logo',
+  };
+  const logo = {
+    ...request,
+    question: 'شعار مين؟',
+    acceptedAnswers: ['تويتر', 'Twitter'],
+    mustNotShow: [],
+    subject: { name: 'Twitter bird logo', realPicture: true },
+  };
+  const colour = { ...logo, colourTargetPart: 'the bird' };
+  const seen = async (input: typeof logo, reply: object) =>
+    (await build({ reply }).service.check(input)).status;
+
+  it.each([
+    ['official-picture', 'clear'],
+    ['photograph', 'clear'],
+    ['ai-generated', 'off-subject'],
+    ['redrawn', 'off-subject'],
+    [undefined, 'unchecked'],
+    ['illustration', 'unchecked'],
+  ])('%s is %s, for a colour question too', async (medium, status) => {
+    expect(await seen(logo, { ...good, medium })).toBe(status);
+    expect(
+      await seen(colour, { ...good, medium, targetColourHex: '#1da1f2' }),
+    ).toBe(status);
+  });
+
+  it('refuses the colour of another brand’s logo', async () => {
+    expect(
+      await seen(colour, {
+        ...good,
+        depictsSubject: false,
+        targetColourHex: '#1da1f2',
+      }),
+    ).toBe('off-subject');
+  });
+
+  it('refuses a picture whose writing names Israel', async () => {
+    expect(await seen(logo, { ...good, readableText: 'Israel' })).toBe('leaks');
+  });
+
+  // The real pictures the check called clear in the kashkool trial of
+  // 2026-12-29. The model's answer is what a look at each one says; what is
+  // proven here is what each answer now leads to.
+  describe('the pictures the 2026-12-29 trial let through', () => {
+    const bag = {
+      ...logo,
+      question: 'كيس أي ماركة؟',
+      acceptedAnswers: ['شانيل', 'Chanel'],
+      subject: {
+        name: 'Chanel shopping bag',
+        realPicture: true,
+        pictureRule: 'One shopping bag of one brand.',
+      },
+    };
+    const seenAs = (over: object, input: typeof bag = bag) =>
+      seen(input, { ...good, ...over });
+
+    it('refuses a HERMES bag for the answer Chanel', async () => {
+      const { service } = build({
+        reply: { ...good, readableText: 'HERMES PARIS', rivalName: 'HERMES' },
+      });
+      expect(await service.check(bag)).toMatchObject({
+        status: 'off-subject',
+        evidence: expect.stringContaining('HERMES'),
+      });
+      // Its orange alone says so, with no name readable.
+      expect(await seenAs({ identity: 'different' })).toBe('off-subject');
+      expect(await seenAs({ identity: 'cannot-tell' })).toBe('off-subject');
+      expect(await seenAs({})).toBe('clear');
+    });
+
+    // kk1230-brands-bomb (2026-12-30): seven paid edits, none usable.
+    describe('says whether a paid edit of its name could save it', () => {
+      const tiffany = {
+        ...bag,
+        acceptedAnswers: ['تيفاني', 'Tiffany'],
+        subject: { ...bag.subject, name: 'Tiffany shopping bag' },
+      };
+      const leak = (over: object) =>
+        build({
+          reply: {
+            ...good,
+            leaks: true,
+            readableText: 'TIFFANY & CO.',
+            ...over,
+          },
+        }).service.check(tiffany);
+
+      it('yes for the right bag with only its own name on it', async () => {
+        expect(await leak({})).toMatchObject({
+          status: 'leaks',
+          hasReadableText: true,
+          cleanable: true,
+        });
+      });
+
+      it.each([
+        [
+          'a HERMÈS bag',
+          { readableText: 'HERMÈS', rivalName: 'HERMÈS' },
+          'HERMÈS',
+        ],
+        [
+          'another brand by its colour',
+          { identity: 'different' },
+          'other than',
+        ],
+        ['nothing confirmed', { identity: 'cannot-tell' }, 'confirms'],
+        ['a covered bag', { subjectView: 'blocked' }, 'covered'],
+        ['a row of brands', { severalSubjects: true }, 'several'],
+        ['not the family’s kind', { followsPictureRule: false }, 'family'],
+        ['a watermark', { overlaidText: true }, 'watermark'],
+        [
+          'a plain beige box (Louboutin)',
+          { recognisableWithoutName: false },
+          'name is gone',
+        ],
+        ['no answer', { recognisableWithoutName: undefined }, 'name is gone'],
+      ])('no for %s', async (_case, over, why) => {
+        const verdict = await leak(over);
+        expect(verdict).toMatchObject({ status: 'leaks', cleanable: false });
+        expect(verdict.otherProblem?.toLowerCase()).toContain(
+          why.toLowerCase(),
+        );
+      });
+    });
+
+    it.each([
+      [
+        'an advert render or a painted toy for an X-ray',
+        { followsPictureRule: false },
+      ],
+      ['the phone for its charger', { followsPictureRule: false }],
+      ['a sheet of three symbols', { severalSubjects: true }],
+      ['a half covered blue screen', { subjectView: 'blocked' }],
+      ['a view lost in haze', { subjectView: 'unclear' }],
+    ])('refuses %s', async (_case, over) => {
+      expect(await seenAs(over)).toBe('off-subject');
+    });
+
+    it.each([
+      ['identity', undefined],
+      ['rivalName', undefined],
+      ['subjectView', 'fine'],
+      ['severalSubjects', undefined],
+      ['followsPictureRule', undefined],
+    ])('takes an answer without a usable %s as no look', async (key, value) => {
+      expect(await seenAs({ [key]: value })).toBe('unchecked');
+    });
+
+    it('sends the family’s own rule and the page’s title, and asks to compare with the answer', async () => {
+      const { service, provider } = build({ reply: good });
+      await service.check({ ...bag, sourceTitle: 'Hermes orange paper bag' });
+      const [sent] = provider.generateText.mock.calls[0] as unknown as [
+        Record<string, any>,
+      ];
+      expect(sent.responseSchema.required).toEqual(
+        expect.arrayContaining([
+          'identity',
+          'rivalName',
+          'subjectView',
+          'severalSubjects',
+          'followsPictureRule',
+        ]),
+      );
+      expect(sent.prompt).toContain('One shopping bag of one brand.');
+      expect(sent.prompt).toContain('Hermes orange paper bag');
+      expect(sent.prompt).not.toContain('You are not asked to prove identity');
+    });
+
+    it('asks for no rule where the family has none', async () => {
+      const { service, provider } = build({ reply: good });
+      await service.check(logo);
+      const [sent] = provider.generateText.mock.calls[0] as unknown as [
+        Record<string, any>,
+      ];
+      expect(sent.responseSchema.required).not.toContain('followsPictureRule');
+    });
+  });
+
+  // The third paid trial, kk1230c (2026-12-30).
+  describe('places', () => {
+    const place = (name: string, answer: string) => ({
+      ...logo,
+      question: 'وش هالمطار؟',
+      acceptedAnswers: [answer],
+      subject: { name, realPicture: true, pictureRule: 'A real photo.' },
+    });
+    const klia = place('Kuala Lumpur International Airport', 'كوالالمبور');
+    const newYork = place('New York City from the air', 'نيويورك');
+
+    it('refuses the old World Trade Center towers, and never as a picture to clean', async () => {
+      for (const over of [{}, { leaks: true, readableText: 'NEW YORK' }]) {
+        const { service } = build({
+          reply: {
+            ...good,
+            ...over,
+            recallsDisaster: true,
+            reason: 'the twin towers',
+          },
+        });
+        const verdict = await service.check(newYork);
+        expect(verdict).toMatchObject({
+          status: 'off-subject',
+          evidence: expect.stringContaining('twin towers'),
+        });
+        expect(verdict.cleanable).toBeUndefined();
+      }
+      expect(await seen(newYork, good)).toBe('clear');
+    });
+
+    it('asks it of a colour question too, and takes silence as no look', async () => {
+      const reply = { ...good, targetColourHex: '#1da1f2' };
+      expect(await seen(colour, { ...reply, recallsDisaster: true })).toBe(
+        'off-subject',
+      );
+      for (const input of [colour, newYork])
+        expect(
+          await seen(input, { ...reply, recallsDisaster: undefined }),
+        ).toBe('unchecked');
+    });
+
+    it('refuses «DELICACIES OF MALAYSIA» for the answer كوالالمبور, with no paid edit', async () => {
+      for (const leaks of [false, true]) {
+        const { service } = build({
+          reply: {
+            ...good,
+            leaks,
+            readableText: 'DELICACIES OF MALAYSIA',
+            placeNameShown: 'MALAYSIA',
+          },
+        });
+        expect(await service.check(klia)).toMatchObject({
+          status: 'leaks',
+          evidence: expect.stringContaining('MALAYSIA'),
+          cleanable: false,
+        });
+      }
+      expect(await seen(klia, { ...good, placeNameShown: undefined })).toBe(
+        'unchecked',
+      );
+      expect(await seen(klia, good)).toBe('clear');
+    });
+
+    it('puts both questions in the one look', async () => {
+      const { service, provider } = build({ reply: good });
+      await service.check(klia);
+      expect(provider.generateText).toHaveBeenCalledTimes(1);
+      const [sent] = provider.generateText.mock.calls[0] as unknown as [
+        Record<string, any>,
+      ];
+      expect(sent.responseSchema.required).toEqual(
+        expect.arrayContaining(['placeNameShown', 'recallsDisaster']),
+      );
+      expect(sent.prompt).toContain('its national airline');
+      expect(sent.prompt).toContain(
+        'New York or any other city as it is today',
+      );
+    });
+  });
+
+  it('asks nobody else', async () => {
+    const { service, provider } = build({ reply: good });
+    await service.check({ ...logo, subject: { name: 'Twitter bird logo' } });
+    const [sent] = provider.generateText.mock.calls[0] as unknown as [
+      Record<string, any>,
+    ];
+    expect(sent.responseSchema.required).not.toContain('medium');
+    expect(sent.prompt).not.toContain('official-picture');
+    expect(sent.responseSchema.required).not.toContain('identity');
+    expect(sent.prompt).toContain('You are not asked to prove identity');
+  });
 });

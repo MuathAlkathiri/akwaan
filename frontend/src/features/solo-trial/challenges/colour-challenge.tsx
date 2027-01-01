@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { hueColour } from "@/features/live-game-session/closest-colour";
 import { ClosestPhonePointer } from "@/features/live-game-session/components/closest-phone-screen";
+import { QuestionMedia } from "@/features/live-game-session/match/components/stage/question-frame";
 import { KeyWordTitle } from "@/features/live-game-session/match/components/key-word-title";
 import { cn } from "@/lib/utils";
 import { TrialDrawing } from "../drawings";
@@ -199,37 +200,39 @@ export function ColourRound({
   const move = (value: number) => setHue(((value % 360) + 360) % 360);
   const value = hue ?? 180;
   return (
-    <>
-      <ColourSubject
-        item={item}
-        address={address}
-        grey
-        chosen={hue}
-        className={item.drawing ? DRAWN_SIZE : "h-[clamp(112px,24dvh,230px)]"}
-      />
-      <ClosestPhonePointer
-        form="hue"
-        timer={choose}
-        urgentFrom={5}
-        prompt={item.prompt}
-        chosen={hue !== null}
-        display={String(value)}
-        {...(hue === null ? { hint: "حرّك المؤشر ولوّنها" } : {})}
-        slider={{
-          min: 0,
-          max: 359,
-          step: 1,
-          value: String(value),
-          valueText: hue === null ? "ما اخترت لون" : `${value} درجة`,
-          onChange: (next) => move(Number(next)),
-          onNudge: (direction) => move(value + direction * NUDGE),
-        }}
-        lockDisabled={hue === null}
-        lockLabel="ثبّتها"
-        sending={false}
-        onLock={() => onLock(hue)}
-      />
-    </>
+    <ClosestPhonePointer
+      form="hue"
+      picture={
+        <QuestionMedia>
+          <ColourSubject
+            item={item}
+            address={address}
+            grey
+            chosen={hue}
+            className={item.drawing ? DRAWN_SIZE : "h-[clamp(112px,24dvh,230px)]"}
+          />
+        </QuestionMedia>
+      }
+      timer={choose}
+      urgentFrom={5}
+      prompt={item.prompt}
+      chosen={hue !== null}
+      display={String(value)}
+      {...(hue === null ? { hint: "حرّك المؤشر ولوّنها" } : {})}
+      slider={{
+        min: 0,
+        max: 359,
+        step: 1,
+        value: String(value),
+        valueText: hue === null ? "ما اخترت لون" : `${value} درجة`,
+        onChange: (next) => move(Number(next)),
+        onNudge: (direction) => move(value + direction * NUDGE),
+      }}
+      lockDisabled={hue === null}
+      lockLabel="ثبّتها"
+      sending={false}
+      onLock={() => onLock(hue)}
+    />
   );
 }
 

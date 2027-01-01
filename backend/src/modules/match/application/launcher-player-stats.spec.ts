@@ -126,50 +126,63 @@ describe('launcher player stats (batch 7)', () => {
     expect(details.titleStat).toEqual({ a1: 2 });
   });
 
-  it('top-5: right keeps and gives for the MVP, traps given away for «بياع الوهم»', () => {
-    const { details } = make(Top5ChallengeLauncher).buildCompletionSummary(
+  it('top-5: a real name opened for the MVP, a catch for «بياع الوهم»', () => {
+    const opening = (
+      kind: string,
+      participantId: string | null,
+      at: string,
+    ) => ({ entryId: 'x', teamId: 'A', kind, participantId, at });
+    const { details, winnerTeamId } = make(
+      Top5ChallengeLauncher,
+    ).buildCompletionSummary(
       runtime({
         resultJson: json({
+          rules: 'traps',
           winnerTeamId: 'A',
-          entries: [
-            { id: 'real', label: 'x', rank: 1 },
-            { id: 'trap1', label: 'y', rank: null },
-            { id: 'trap2', label: 'z', rank: null },
+          topics: [
+            {
+              opened: [
+                opening('real', 'a1', T1),
+                opening('trap', 'b1', T1),
+                opening('wrong', 'a1', T2),
+              ],
+            },
+            { opened: [opening('real', 'a1', T2)] },
           ],
-          ownership: [
-            {
-              entryId: 'real',
-              action: 'keep',
-              decidedByParticipantId: 'a1',
-              decidedAt: T1,
-            },
-            {
-              entryId: 'trap1',
-              action: 'give',
-              decidedByParticipantId: 'b1',
-              decidedAt: T1,
-            },
-            {
-              entryId: 'trap2',
-              action: 'keep',
-              decidedByParticipantId: 'a1',
-              decidedAt: T2,
-            },
-            {
-              entryId: 'real',
-              action: 'keep',
-              decidedByParticipantId: null,
-              decidedAt: T2,
-            },
-          ],
+          catches: [{ participantId: 'a2', count: 1 }],
         }),
       }),
     );
+    expect(winnerTeamId).toBe('A');
     expect(details.playerStats).toEqual({
-      a1: { correct: 1, lastCorrectAt: T1 },
-      b1: { correct: 1, lastCorrectAt: T1 },
+      a1: { correct: 2, lastCorrectAt: T2 },
+      b1: { correct: 0 },
     });
-    expect(details.titleStat).toEqual({ b1: 1 });
+    expect(details.titleStat).toEqual({ a2: 1 });
+  });
+
+  it('top-5: a match that ended under the old rules keeps its winner and cards', () => {
+    const summary = make(Top5ChallengeLauncher).buildCompletionSummary(
+      runtime({
+        resultJson: json({
+          winnerTeamId: 'B',
+          entries: [{ id: 'e1' }],
+          ownership: [{ entryId: 'e1' }],
+          top5Counts: { A: 2, B: 3 },
+          revealOrder: ['e1'],
+        }),
+      }),
+    );
+    expect(summary.winnerTeamId).toBe('B');
+    expect(summary.details).toMatchObject({
+      winnerTeamId: 'B',
+      entries: [{ id: 'e1' }],
+      ownership: [{ entryId: 'e1' }],
+      top5Counts: { A: 2, B: 3 },
+      revealOrder: ['e1'],
+      playerStats: {},
+      titleStat: {},
+    });
   });
 
   it("la-tahriqha: a scoring dish is the captain's right answer, its points «شيف العزايم»", () => {

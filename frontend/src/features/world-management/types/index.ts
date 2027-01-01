@@ -45,6 +45,8 @@ export type ContentPattern =
 export interface ContentAsset {
   url: string;
   altText?: string;
+  /** A video clip's length, as the server read it from the file. */
+  durationMs?: number;
 }
 
 export interface LocalizedText {
@@ -248,7 +250,16 @@ export interface ContentItem {
   /** ISO time the item was stored. */
   createdAt?: string;
   status: ContentItemStatus;
-  metadata?: { source?: string; notes?: string; tags?: string[] };
+  metadata?: {
+    source?: string;
+    notes?: string;
+    tags?: string[];
+    familyKey?: string;
+    subject?: string;
+    entityId?: string;
+    /** Where a clip was taken from. Admin only. */
+    mediaSourceUrl?: string;
+  };
   readiness: ReadinessReport;
   compatibleFamilies: ChallengeFamily[];
   isSessionReuseExempt: boolean;

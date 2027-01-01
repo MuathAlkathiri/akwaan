@@ -6,6 +6,7 @@ import {
   ContentItemStatus,
   ContentMediaType,
   EkshifniRegionRole,
+  EraserDifficulty,
   TravelCallAnswer,
   VoteConsensusRule,
   WorldChallengeSlotKey,
@@ -35,6 +36,8 @@ export interface ContentAssetRef {
   mimetype?: string;
   size?: number;
   altText?: string;
+  /** A video clip's length, as the upload read it from the file. */
+  durationMs?: number;
 }
 
 /**
@@ -164,6 +167,12 @@ export type ClosestSliderConfig =
       /** Optional named examples at the numeric endpoints. Both are required together. */
       leftAnchor?: string;
       rightAnchor?: string;
+      /**
+       * «كم واحد في الصورة؟»: the seconds the question's picture is shown
+       * before it is taken away. It is back at the reveal. Absent, the picture
+       * stays up for the whole question.
+       */
+      pictureSeconds?: number;
     }
   | {
       mode: 'between-anchors';
@@ -218,6 +227,12 @@ export type ClosestSliderConfig =
 export const CLOSEST_COLOUR_HUE_MAX = 360;
 export const CLOSEST_COLOUR_REVEAL_DEFAULT_SECONDS = 4;
 export const CLOSEST_COLOUR_REVEAL_MAX_SECONDS = 10;
+/** The shortest and longest look at a picture that is then taken away. */
+export const CLOSEST_PICTURE_SECONDS = { min: 2, max: 15 } as const;
+/** The longest sound a مين أقرب reveal plays. */
+export const CLOSEST_REVEAL_SOUND_MAX_SECONDS = 60;
+/** The longest sound a question that asks for its length plays, uncut. */
+export const CLOSEST_SOUND_LENGTH_MAX_SECONDS = 60;
 
 export const CLOSEST_VOICE_MIMIC_MAX_SCORE = 100;
 /**
@@ -329,6 +344,10 @@ export type ContentAnswerPayload =
   | {
       /** «رسالة من المسافر»: the answer is the place's position. */
       mode: ChallengeAnswerMode.TRAVEL_CALL;
+    }
+  | {
+      /** «رسمسح»: the word in the mechanic payload is the answer. */
+      mode: ChallengeAnswerMode.ERASER;
     };
 
 /**
@@ -618,6 +637,15 @@ export interface TravelCallPayload {
   clueSources: string[];
 }
 
+/** «رسمسح» («كشكول» Signature) authoring: one word to draw and to guess. */
+export interface EraserPayload {
+  variant: 'eraser';
+  word: string;
+  /** Other names that count. The word itself always does. */
+  accepted: string[];
+  difficulty: EraserDifficulty;
+}
+
 export interface ContentItemView {
   id: string;
   scopeId: string;
@@ -637,7 +665,8 @@ export interface ContentItemView {
     | LaqathaPayload
     | EkshifniPayload
     | LaTahriqhaPayload
-    | TravelCallPayload;
+    | TravelCallPayload
+    | EraserPayload;
   isReusableAcrossSessions: boolean;
   /** «احتياطي»: drawn only after the non-reserve unseen pool runs short. */
   isFallback?: boolean;
@@ -648,6 +677,8 @@ export interface ContentItemView {
     source?: string;
     notes?: string;
     tags?: string[];
+    /** Where a clip was taken from. Admin only: metadata never enters a game. */
+    mediaSourceUrl?: string;
   };
 }
 
@@ -809,22 +840,10 @@ export interface StoredTop5TutorialScenario {
   rankingBasis: string;
   sourceLabel: string;
   entries: Array<{ id: string; label: string; rank: number | null }>;
-  decisions: Array<{ action: 'keep' | 'give' }>;
   startingTeam: 'team-a' | 'team-b';
-  instruction?: string;
   caption?: string;
   outcome: {
     entries: Array<{ id: string; label: string; rank: number | null }>;
-    ownership: Array<{
-      turn: number;
-      entryId: string;
-      actingTeam: 'team-a' | 'team-b';
-      ownerTeam: 'team-a' | 'team-b';
-      action: 'keep' | 'give';
-    }>;
-    top5Counts: Record<'team-a' | 'team-b', number>;
-    trapCounts: Record<'team-a' | 'team-b', number>;
-    revealOrder: string[];
     winnerTeam: 'team-a' | 'team-b';
     matchPointDelta: 1;
     reason: 'top-5.win';

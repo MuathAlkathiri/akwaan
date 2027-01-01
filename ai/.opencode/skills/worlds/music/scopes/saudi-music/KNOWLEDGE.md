@@ -134,7 +134,8 @@ must match established usage.
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "قرار المالك 2026-12-31: أسئلة الأغاني لازم يكون فيها صوت، وهذي نص بس. الصوت في «وين الأغنية؟» و«الدخيل».",
       "variants": [
         {
           "key": "song-to-artist",
@@ -1288,7 +1289,8 @@ must match established usage.
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "قرار المالك 2026-12-31: أسئلة الأغاني لازم يكون فيها صوت، وتكملة العنوان نص بس.",
       "variants": [
         {
           "key": "complete-last-word",
@@ -2166,18 +2168,32 @@ must match established usage.
       "variants": [
         {
           "key": "song-year",
+          "status": "paused",
+          "pausedReason": "قرار المالك 2026-12-31: سؤال السنة بدون صوت انرفض. الباقي «متى نزلت؟» والأغنية شغالة.",
           "name": "سنة الأغنية",
           "brief": "سنة نزول أغنية مشهورة",
           "closestSliderMode": "numeric-references"
         },
         {
+          "key": "song-year-by-ear",
+          "name": "سنة الأغنية بصوتها",
+          "brief": "تشتغل الأغنية نفسها، والفريق يخمّن سنة نزولها. السنة الأصلية مؤكدة من مصدر غير المتجر، والمحرك يكتب السؤال والجواب",
+          "evidenceType": "audio",
+          "closestSliderMode": "numeric-range",
+          "prompt": "بأي سنة نزلت؟"
+        },
+        {
           "key": "album-year",
+          "status": "paused",
+          "pausedReason": "قرار المالك 2026-12-31: سؤال السنة بدون صوت انرفض. الباقي «متى نزلت؟» والأغنية شغالة.",
           "name": "سنة الألبوم",
           "brief": "سنة نزول ألبوم مشهور",
           "closestSliderMode": "numeric-references"
         },
         {
           "key": "debut-year",
+          "status": "paused",
+          "pausedReason": "قرار المالك 2026-12-31: سؤال السنة بدون صوت انرفض. الباقي «متى نزلت؟» والأغنية شغالة.",
           "name": "بداية الفنان",
           "brief": "سنة أول أغنية أو أول ألبوم لفنان مشهور",
           "closestSliderMode": "numeric-references"
@@ -2204,7 +2220,8 @@ must match established usage.
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "قرار المالك 2026-12-31: «وين صدرت الأغنية بين الأغنيتين» غامض وما ينفهم. عوائل الصوت بداله.",
       "variants": [
         {
           "key": "between-songs",
@@ -3288,10 +3305,10 @@ must match established usage.
     {
       "familyKey": "who-made-it",
       "name": "لحن مين؟",
-      "description": "مين لحّن الأغنية أو كتبها. الاسم مؤكد من مصدر، وما يُسأل عن مغنيها. السؤال وجوابه من bank بالحرف (content-sources/music/saudi-music/who-made-it.json).",
+      "description": "مين لحّن الأغنية أو كتبها. الاسم مؤكد من مصدر، وما يُسأل عن مغنيها. الأغنية تشتغل مع السؤال. السؤال وجوابه من bank بالحرف (content-sources/music/saudi-music/who-made-it.json).",
       "playerSolve": "كل ملحن له طعم، وكل شاعر له كلام.",
-      "modality": "text",
-      "evidenceType": "none",
+      "modality": "audio",
+      "evidenceType": "audio",
       "scalability": "MEDIUM",
       "mechanicFit": {
         "first-note": "DO_NOT_FORCE",
@@ -3308,18 +3325,18 @@ must match established usage.
           "key": "composer",
           "name": "لحن مين؟",
           "brief": "Who composed a song everybody knows.",
-          "evidenceType": "none",
+          "evidenceType": "audio",
           "capacity": 4
         },
         {
           "key": "lyricist",
           "name": "كلمات مين؟",
           "brief": "Who wrote the words of a song everybody knows.",
-          "evidenceType": "none",
-          "capacity": 4
+          "evidenceType": "audio",
+          "capacity": 3
         }
       ],
-      "capacity": 8,
+      "capacity": 7,
       "bank": [
         {
           "key": "saudi-music-lyricist-al-amaken",
@@ -3358,7 +3375,12 @@ must match established usage.
               "url": "https://elbalad.news/5140153",
               "quote": "يجتمع فيها مع الشاعر منصور الشادي، والملحن ناصر الصالح، بعد مرور ١٧ عاما من نجاح الثلاثي في أغنية الأماكن"
             }
-          ]
+          ],
+          "song": {
+            "trackId": 1792579076,
+            "title": "الأماكن",
+            "singer": "محمد عبده"
+          }
         },
         {
           "key": "saudi-music-composer-al-amaken",
@@ -3392,7 +3414,12 @@ must match established usage.
               "url": "https://elbalad.news/5140153",
               "quote": "يجتمع فيها مع الشاعر منصور الشادي، والملحن ناصر الصالح، بعد مرور ١٧ عاما من نجاح الثلاثي في أغنية الأماكن"
             }
-          ]
+          ],
+          "song": {
+            "trackId": 1792579076,
+            "title": "الأماكن",
+            "singer": "محمد عبده"
+          }
         },
         {
           "key": "saudi-music-composer-maqadeer",
@@ -3426,7 +3453,12 @@ must match established usage.
               "url": "https://ar.wikipedia.org/wiki/سراج_عمر",
               "quote": "مقادير لمحمد بن عبد الله الفيصل آل سعود"
             }
-          ]
+          ],
+          "song": {
+            "trackId": 841088461,
+            "title": "مقادير",
+            "singer": "طلال مداح"
+          }
         },
         {
           "key": "saudi-music-lyricist-abaad",
@@ -3461,7 +3493,12 @@ must match established usage.
               "url": "https://ar.wikipedia.org/wiki/يوسف_المهنا",
               "quote": "«أبعاد» للشاعر فائق عبد الجليل"
             }
-          ]
+          ],
+          "song": {
+            "trackId": 1792578504,
+            "title": "أبعاد",
+            "singer": "محمد عبده"
+          }
         },
         {
           "key": "saudi-music-composer-abaad",
@@ -3495,7 +3532,12 @@ must match established usage.
               "url": "https://ar.wikipedia.org/wiki/فائق_عبد_الجليل",
               "quote": "(أبعاد) ألحان: يوسف المهنا عام 1975"
             }
-          ]
+          ],
+          "song": {
+            "trackId": 1792578504,
+            "title": "أبعاد",
+            "singer": "محمد عبده"
+          }
         },
         {
           "key": "saudi-music-composer-al-musafer",
@@ -3525,7 +3567,12 @@ must match established usage.
               "url": "https://ar.wikipedia.org/wiki/عبد_الرب_إدريس",
               "quote": "المسافر لبدر بن عبد المحسن بن عبد العزيز آل سعود"
             }
-          ]
+          ],
+          "song": {
+            "trackId": 1792571841,
+            "title": "المسافر",
+            "singer": "راشد الماجد"
+          }
         },
         {
           "key": "saudi-music-lyricist-sotak-yenadini",
@@ -3555,41 +3602,12 @@ must match established usage.
               "url": "https://ar.wikipedia.org/wiki/بدر_بن_عبد_المحسن_آل_سعود",
               "quote": "صوتك يناديني - محمد عبده"
             }
-          ]
-        },
-        {
-          "key": "saudi-music-lyricist-national-anthem",
-          "variant": "lyricist",
-          "difficulty": "hard",
-          "brief": "إبراهيم خفاجي هو اللي كتب كلمات النشيد الوطني السعودي.",
-          "subject": [
-            "إبراهيم خفاجي",
-            "النشيد الوطني السعودي"
           ],
-          "prompt": "مين كتب النشيد الوطني السعودي؟",
-          "options": [
-            "إبراهيم خفاجي",
-            "غازي القصيبي",
-            "بدر بن عبدالمحسن",
-            "خالد الفيصل"
-          ],
-          "reasons": [
-            "شاعر سعودي مشهور",
-            "كتب «فوق هام السحب»",
-            "أمير شاعر معروف بالأغاني الوطنية"
-          ],
-          "readings": [
-            {
-              "source": "ويكيبيديا",
-              "url": "https://ar.wikipedia.org/wiki/النشيد_الوطني_السعودي",
-              "quote": "كتبه الشاعر السعودي إبراهيم خفاجي"
-            },
-            {
-              "source": "ويكيبيديا",
-              "url": "https://ar.wikipedia.org/wiki/إبراهيم_خفاجي",
-              "quote": "كتب النشيد الوطني في غضون ستة أشهر"
-            }
-          ]
+          "song": {
+            "trackId": 1792579882,
+            "title": "صوتك يناديني",
+            "singer": "محمد عبده"
+          }
         }
       ]
     },
@@ -3672,6 +3690,231 @@ must match established usage.
           "search": "Abu Bakr Salem أبو بكر سالم and Rashed Al Majid راشد الماجد together"
         }
       ]
+    },
+    {
+      "familyKey": "song-clip",
+      "name": "وش الأغنية من 3 ثواني؟",
+      "description": "مقطع 3 ثواني بالكثير يشتغل من نفسه على شاشة المجلس، والساعة تنتظره (قرار المالك 2026-12-27، عالم الموسيقى بس). المقطع مقصوص من مقطع «من أول نغمة» معتمد ومنشور في نفس السكوب، والمحرك يسمعه مرتين: يختار أوضح 3 ثواني، ثم يسمع القصة نفسها. الجواب اسم الأغنية، والمقطع ما يكون فيه اسمها مغنّى ولا منطوق. بس الأغاني اللي تنعرف من 3 ثواني. اللي فيه شك ينرفض. المحرك يكتب السؤال والجواب بدون نموذج، والمراجعة بالأذن دايم، وصانع الأسئلة التلقائي ما يسحب من هالعائلة. حصة الصوت سؤال من كل ثلاثة، وما يكون الأول.",
+      "playerSolve": "اسمع أول ما يشتغل المقطع، وقل اسم الأغنية قبل ما يخلص.",
+      "modality": "audio",
+      "evidenceType": "audio",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "name-the-song",
+          "name": "وش اسم الأغنية",
+          "brief": "3 ثواني من أغنية مشهورة، والجواب اسمها",
+          "prompt": "وش اسم الأغنية؟"
+        }
+      ],
+      "capacity": 42
+    },
+    {
+      "familyKey": "where-is-the-song",
+      "name": "وين الأغنية؟",
+      "description": "السؤال يعطي اسم الأغنية، وتشتغل أربعة مقاطع ورا بعض: أي واحد منها؟ ما تدخل أغنية بدايتها تغني اسمها. الأغاني من الأغاني المعتمدة في السكوب بس (مكتبة الأغاني، ثم أغاني «من أول نغمة» المثبّتة والمنشورة)، والمحرك يكتب السؤال ويركّب الصوت، والمراجعة بالأذن دايم، وصانع الأسئلة التلقائي ما يسحب من هالعائلة.",
+      "playerSolve": "تذكّر بداية الأغنية، وطابقها مع المقاطع الأربعة.",
+      "modality": "audio",
+      "evidenceType": "audio",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "name-to-clip",
+          "name": "من الاسم للمقطع",
+          "brief": "اسم أغنية وأربعة مقاطع، والجواب رقم المقطع"
+        }
+      ],
+      "capacity": 60
+    },
+    {
+      "familyKey": "mixed-songs",
+      "name": "الأغاني المخلوطة",
+      "description": "ثلاث أغاني تشتغل مع بعض في نفس الوقت، والخيارات أربعة أسماء: أي وحدة ما كانت معها؟ الأغاني من الأغاني المعتمدة في السكوب بس (مكتبة الأغاني، ثم أغاني «من أول نغمة» المثبّتة والمنشورة)، والمحرك يكتب السؤال ويركّب الصوت، والمراجعة بالأذن دايم، وصانع الأسئلة التلقائي ما يسحب من هالعائلة.",
+      "playerSolve": "افصل الأصوات عن بعض، وشطّب اللي سمعته.",
+      "modality": "audio",
+      "evidenceType": "audio",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "not-playing",
+          "name": "اللي ما اشتغلت",
+          "brief": "ثلاث أغاني مع بعض وأربعة أسماء، والجواب الاسم اللي ما اشتغل",
+          "prompt": "ثلاث أغاني مخلوطة، أي وحدة ما اشتغلت؟"
+        }
+      ],
+      "capacity": 60
+    },
+    {
+      "familyKey": "song-in-reverse",
+      "name": "بالمقلوب",
+      "description": "مقطع من أغنية مشهورة يشتغل بالمقلوب، والخيارات أربعة أسماء. الأغاني من الأغاني المعتمدة في السكوب بس (مكتبة الأغاني، ثم أغاني «من أول نغمة» المثبّتة والمنشورة)، والمحرك يكتب السؤال ويركّب الصوت، والمراجعة بالأذن دايم، وصانع الأسئلة التلقائي ما يسحب من هالعائلة.",
+      "playerSolve": "امسك اللحن والإيقاع، لأن الكلام ما ينفهم.",
+      "modality": "audio",
+      "evidenceType": "audio",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "name-the-reversed",
+          "name": "وش المقلوبة",
+          "brief": "مقطع مقلوب وأربعة أسماء",
+          "prompt": "وش هالأغنية بالمقلوب؟"
+        }
+      ],
+      "capacity": 60
+    },
+    {
+      "familyKey": "oldest-by-ear",
+      "name": "أي وحدة الأقدم؟",
+      "description": "أربعة مقاطع من أربع أغاني، والجواب أقدمها نزولًا. لازم تكون السنة الأصلية للأربع مؤكدة من مصدر غير المتجر، وما يتعادل اثنان على الأقدم. الأغاني من الأغاني المعتمدة في السكوب بس (مكتبة الأغاني، ثم أغاني «من أول نغمة» المثبّتة والمنشورة)، والمحرك يكتب السؤال ويركّب الصوت، والمراجعة بالأذن دايم، وصانع الأسئلة التلقائي ما يسحب من هالعائلة.",
+      "playerSolve": "قارن جودة التسجيل والتوزيع وصوت الفنان بين المقاطع.",
+      "modality": "audio",
+      "evidenceType": "audio",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "oldest-of-four",
+          "name": "أقدم مقطع",
+          "brief": "أربعة مقاطع، والجواب رقم الأقدم",
+          "prompt": "أي وحدة الأقدم؟"
+        }
+      ],
+      "capacity": 60
+    },
+    {
+      "familyKey": "odd-singer-out",
+      "name": "الدخيل",
+      "description": "أربع أغاني بصوت مغنّي كوفر واحد: ثلاث أصلها لنفس الفنان، والرابعة أصلها لفنان ثاني. الصوت ما يكشف شي، واللاعب لازم يعرف الأغنية لمن. الأغاني من قائمة تأكد منها شخص وحدة وحدة ومعها مصدر يسمّي صاحب الأغنية (song-covers.data.ts)، وبعد الجواب يطلع اسم كل أغنية وصاحبها. المحرك يكتب السؤال ويركّب الصوت بدون نموذج، والمراجعة بالأذن دايم. الأغنية ممكن ترجع في مجموعة ثانية، والأقل لعباً أول.",
+      "playerSolve": "انسَ الصوت، وتذكّر كل أغنية أصلها لمين.",
+      "modality": "audio",
+      "evidenceType": "audio",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "whose-song-it-is",
+          "name": "المقطع الدخيل",
+          "brief": "أربع أغاني بصوت واحد، والجواب رقم اللي أصلها لفنان ثاني",
+          "prompt": "أي أغنية أصلها لفنان ثاني؟"
+        }
+      ],
+      "capacity": 60
+    },
+    {
+      "familyKey": "view-count",
+      "name": "كم مشاهدة؟",
+      "description": "تشتغل الأغنية، والفريق يخمّن مشاهدات مقطعها الرسمي على يوتيوب بالملايين. البرنامج يقرأ الرقم من يوتيوب وقت التوليد، وتاريخ القراءة مكتوب في السؤال ومحفوظ معه. النموذج ما يكتب أي رقم. الأغاني من الأغاني المعتمدة في السكوب بس (مكتبة الأغاني، ثم أغاني «من أول نغمة» المثبّتة والمنشورة)، والمحرك يكتب السؤال ويركّب الصوت، والمراجعة بالأذن دايم، وصانع الأسئلة التلقائي ما يسحب من هالعائلة.",
+      "playerSolve": "قدّر شهرة الأغنية وعمرها، وبعدها حطها على المسطرة.",
+      "modality": "audio",
+      "evidenceType": "audio",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "youtube-millions",
+          "name": "مشاهدات يوتيوب",
+          "brief": "مشاهدات المقطع الرسمي بالملايين في تاريخ محدد",
+          "closestSliderMode": "numeric-range"
+        }
+      ],
+      "capacity": 40,
+      "closestSliderMode": "numeric-range"
+    },
+    {
+      "familyKey": "phrase-count",
+      "name": "كم مرة قالها؟",
+      "description": "تشتغل الأغنية، والفريق يخمّن كم مرة تتكرر عبارة قصيرة فيها كاملة. العدد من بنك عدّه شخص وكتب مصدره (song-phrase-counts.data.ts)، والبنك فاضي إلى أن يُضاف له. ما نحفظ الكلمات كاملة ولا نعرضها. الأغاني من الأغاني المعتمدة في السكوب بس (مكتبة الأغاني، ثم أغاني «من أول نغمة» المثبّتة والمنشورة)، والمحرك يكتب السؤال ويركّب الصوت، والمراجعة بالأذن دايم، وصانع الأسئلة التلقائي ما يسحب من هالعائلة.",
+      "playerSolve": "غنّها في راسك، وعدّ كم مرة يرجع المذهب.",
+      "modality": "audio",
+      "evidenceType": "audio",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "phrase-repeats",
+          "name": "تكرار العبارة",
+          "brief": "كم مرة تتكرر عبارة قصيرة في الأغنية كاملة",
+          "closestSliderMode": "numeric-range"
+        }
+      ],
+      "capacity": 40,
+      "closestSliderMode": "numeric-range"
     }
   ]
 }

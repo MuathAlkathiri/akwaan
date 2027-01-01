@@ -36,6 +36,7 @@ export function PhoneFrameHeader({
   slot,
   score,
   end,
+  alone = false,
 }: {
   teamName: string;
   slot: TeamSlot;
@@ -43,6 +44,8 @@ export function PhoneFrameHeader({
   score?: { own: number; other: number; otherSlot: TeamSlot };
   /** A small control at the end of the row (the turn-alert switch). */
   end?: ReactNode;
+  /** One player a side: the name is the player's own, not a team they are on. */
+  alone?: boolean;
 }) {
   return (
     <div data-testid="phone-frame-header" className="shrink-0">
@@ -55,7 +58,8 @@ export function PhoneFrameHeader({
         <strong className="flex min-w-0 items-center gap-[9px] text-[17px] font-normal leading-6 [font-family:var(--look-title-font)] min-[380px]:text-[19px]">
           <Dot slot={slot} size={16} />
           <span className="min-w-0 break-words">
-            أنت مع <bdi>{teamName}</bdi>
+            {!alone && "أنت مع "}
+            <bdi>{teamName}</bdi>
           </span>
         </strong>
         <span className="flex flex-none items-center gap-2">

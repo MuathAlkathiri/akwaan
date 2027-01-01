@@ -2,7 +2,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const api = vi.hoisted(() => ({ get: vi.fn() }));
+const api = vi.hoisted(() => ({ get: vi.fn(), put: vi.fn() }));
 vi.mock("@/lib/api/client", () => ({ default: api }));
 
 import type { TrialStats, TrialTotals } from "@/features/trial-stats/api";
@@ -24,6 +24,7 @@ const totals = (patch: Partial<TrialTotals> = {}): TrialTotals => ({
   "finish-3": 0,
   complete: 0,
   share: 0,
+  "reply-x": 0,
   "with-friends": 0,
   "player-won": 0,
   "opponent-won": 0,
@@ -49,6 +50,7 @@ const played = totals({
   "finish-3": 50,
   complete: 50,
   share: 12,
+  "reply-x": 7,
   "with-friends": 9,
   "player-won": 10,
   "opponent-won": 25,
@@ -131,6 +133,17 @@ describe("trial stats numbers", () => {
 });
 
 describe("TrialStatsScreen", () => {
+  let posts: Array<{ packId: string; postId: string }> = [];
+  const answer = (numbers: TrialStats) =>
+    api.get.mockImplementation(async (url: string) => ({
+      data: {
+        data: url.endsWith("reply-posts")
+          ? posts
+          : url.endsWith("/bomb")
+            ? { enabled: false, days: [], names: [] }
+            : numbers,
+      },
+    }));
   const show = () =>
     render(
       <QueryClientProvider
@@ -144,7 +157,10 @@ describe("TrialStatsScreen", () => {
 
   beforeEach(() => {
     api.get.mockReset();
-    api.get.mockResolvedValue({ data: { data: stats() } });
+    posts = [];
+    answer(stats());
+    api.put.mockReset();
+    api.put.mockResolvedValue({});
   });
 
   it("shows the main numbers and says they are plays, not people", async () => {
@@ -165,7 +181,10 @@ describe("TrialStatsScreen", () => {
   it("asks the server again for another period and pack", async () => {
     show();
     await screen.findByTestId("trial-main");
-    expect(Object.keys(api.get.mock.calls[0][1].params)).toEqual([
+    const asked = api.get.mock.calls.find(([url]) =>
+      url.endsWith("counters"),
+    )!;
+    expect(Object.keys(asked[1].params)).toEqual([
       "from",
       "to",
     ]);
@@ -181,16 +200,14 @@ describe("TrialStatsScreen", () => {
   });
 
   it("says so when nothing was counted, and still offers the links", async () => {
-    api.get.mockResolvedValue({
-      data: {
-        data: stats({
-          packs: [],
-          totals: totals(),
-          bySource: SOURCES.map((source) => ({ source, totals: totals() })),
-          byDay: [],
-        }),
-      },
-    });
+    answer(
+      stats({
+        packs: [],
+        totals: totals(),
+        bySource: SOURCES.map((source) => ({ source, totals: totals() })),
+        byDay: [],
+      }),
+    );
     show();
     expect(
       await screen.findByText("ما فيه لعب بهالفترة لين الحين."),
@@ -201,10 +218,54 @@ describe("TrialStatsScreen", () => {
   });
 
   it("offers a retry when the numbers do not arrive", async () => {
-    api.get.mockRejectedValue(new Error("down"));
+    api.get.mockImplementation(async (url: string) => {
+      if (url.endsWith("reply-posts")) return { data: { data: posts } };
+      throw new Error("down");
+    });
     show();
     expect(await screen.findByRole("alert")).toBeTruthy();
     expect(screen.queryByTestId("trial-main")).toBeNull();
+  });
+
+  it("saves, refuses and clears a pack's post on X", async () => {
+    show();
+    const field = await screen.findByLabelText("الألعاب");
+    const save = screen.getByRole("button", { name: "احفظ منشور الألعاب" });
+    expect(field).toHaveValue("");
+    expect(save).toBeDisabled();
+    expect(
+      screen.queryByRole("button", { name: "شيل منشور الألعاب" }),
+    ).toBeNull();
+
+    api.put.mockRejectedValueOnce({ response: { status: 400 } });
+    fireEvent.change(field, { target: { value: "https://example.com" } });
+    fireEvent.click(save);
+    expect(await screen.findByText(/هذا مو رابط منشور على X/)).toBeTruthy();
+
+    const link = "https://x.com/playakwaan/status/123";
+    fireEvent.change(field, { target: { value: ` ${link} ` } });
+    posts = [{ packId: "games-1", postId: "123" }];
+    fireEvent.click(save);
+    const clear = await screen.findByRole("button", {
+      name: "شيل منشور الألعاب",
+    });
+    expect(api.put).toHaveBeenLastCalledWith(
+      "/admin/trial-reply-posts/games-1",
+      { link },
+    );
+    expect(screen.getByLabelText("الألعاب")).toHaveValue(
+      "https://x.com/i/status/123",
+    );
+
+    posts = [];
+    fireEvent.click(clear);
+    await vi.waitFor(() =>
+      expect(screen.getByLabelText("الألعاب")).toHaveValue(""),
+    );
+    expect(api.put).toHaveBeenLastCalledWith(
+      "/admin/trial-reply-posts/games-1",
+      { link: "" },
+    );
   });
 
   it("copies each platform's own link", async () => {

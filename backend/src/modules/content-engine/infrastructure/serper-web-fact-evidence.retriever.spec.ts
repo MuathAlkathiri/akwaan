@@ -77,6 +77,48 @@ describe('SerperWebFactEvidenceRetriever', () => {
     });
   });
 
+  it('reads the page’s day, and searches a changing value without its number', async () => {
+    const bodies: Array<{ q: string }> = [];
+    const row = (link: string, date?: string) => ({
+      title: 't',
+      link,
+      snippet: 'Status videos can be up to 30 seconds.',
+      ...(date ? { date } : {}),
+    });
+    const retriever = new SerperWebFactEvidenceRetriever('serper-key', {
+      fetchImpl: jest.fn(async (_url: string, init?: RequestInit) => {
+        bodies.push(JSON.parse(String(init?.body)));
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            organic: [
+              row('https://a.test', 'Mar 3, 2023'),
+              row('https://b.test', '2 days ago'),
+              row('https://c.test'),
+              row('https://d.test', 'soon'),
+            ],
+          }),
+        };
+      }) as unknown as typeof fetch,
+      gate: new SerperRateGate({ retryBackoffMs: 0 }),
+    });
+    const rows = await retriever.retrieve({
+      claim: 'WhatsApp Status videos can be up to 30 seconds long.',
+      attempt: 2,
+      maxResults: 5,
+      current: true,
+    });
+    expect(bodies[0].q).toBe(
+      'WhatsApp Status videos can be up to seconds long official current',
+    );
+    expect(rows[0].publishedAt).toMatch(/^2023-03-0[23]$/);
+    const twoDaysAgo = Date.now() - Date.parse(rows[1].publishedAt!);
+    expect(twoDaysAgo).toBeLessThan(4 * 86_400_000);
+    expect(rows[2]).not.toHaveProperty('publishedAt');
+    expect(rows[3]).not.toHaveProperty('publishedAt');
+  });
+
   it('wires Serper in factEvidenceRetrieverFor when named with its key', () => {
     const config = (values: Record<string, string>) =>
       ({ get: (key: string) => values[key] }) as unknown as ConfigService;

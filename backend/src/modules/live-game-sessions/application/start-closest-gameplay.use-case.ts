@@ -6,6 +6,7 @@ import { WorldChallengeConfigurationRepository } from '../../world-content/persi
 import {
   ChallengeAnswerMode,
   ContentItemStatus,
+  ContentMediaType,
   WorldChallengeSlotKey,
 } from '../../world-content/domain/world-content.constants';
 import {
@@ -13,6 +14,7 @@ import {
   CLOSEST_VOICE_MIMIC_MAX_SCORE,
   CLOSEST_VOICE_MIMIC_PLAY_MAX_SECONDS,
   ClosestSliderConfig,
+  ContentItemMedia,
 } from '../../world-content/domain/world-content.types';
 import {
   GAMEPLAY_RUNTIME_REPOSITORY,
@@ -47,6 +49,25 @@ import {
   StartGameplayRound,
   StartGameplayRuntime,
 } from './gameplay-runtime.lifecycle';
+
+/** How the engine files «كم طوّلت الصرخة؟» (`sound-length.ts`). */
+const ASKS_SOUND_LENGTH = /^family-bank:scream-length:/;
+
+/**
+ * A question that asks how long its sound lasts plays the whole of it. Those
+ * published on 2026-12-31 hold only its opening, and the whole as their reveal.
+ */
+export function closestSoundLengthMedia(item: {
+  media?: ContentItemMedia | null;
+  revealMedia?: ContentItemMedia | null;
+  metadata?: { entityId?: string } | null;
+}): ContentItemMedia | undefined {
+  if (!ASKS_SOUND_LENGTH.test(item.metadata?.entityId ?? '')) return undefined;
+  return [item.revealMedia, item.media].find(
+    (media): media is ContentItemMedia =>
+      media?.type === ContentMediaType.AUDIO && Boolean(media.assets?.[0]?.url),
+  );
+}
 
 export function normalizeRuntimeSlider(
   slider: ClosestSliderConfig | undefined,
@@ -221,10 +242,11 @@ export class StartClosestGameplay {
         )?.closestSlider,
       );
       const colourPart = colourPartVersion(item!);
+      const soundLength = closestSoundLengthMedia(item!);
       return {
         id: String(item!._id),
         prompt: item!.prompt,
-        media: item!.media ?? null,
+        media: soundLength ?? item!.media ?? null,
         correctValue: (
           item!.answerPayload as {
             mode: ChallengeAnswerMode.CLOSEST;
@@ -233,6 +255,7 @@ export class StartClosestGameplay {
         ).correctValue,
         ...(slider ? { slider } : {}),
         ...(colourPart ? { colourPart } : {}),
+        ...(soundLength ? { asksSoundLength: true } : {}),
       };
     });
     const firstItemTimerSeconds = closestItemTimerSeconds(runtimeItems[0]);

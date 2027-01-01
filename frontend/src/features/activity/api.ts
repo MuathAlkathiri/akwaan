@@ -29,6 +29,26 @@ export interface AdminPurchase {
 
 export type MatchFilter = "all" | "active" | "stuck" | "completed" | "cancelled";
 
+/** A challenge by its slug, with the name it was stored under. */
+export interface StopChallenge {
+  slug: string | null;
+  name: string | null;
+}
+
+/** Where an unfinished Match stopped, as the server read it. */
+export interface MatchStop {
+  place: "room" | "nothing_finished" | "preparing" | "paused" | "challenge" | "between";
+  /** The one it stopped at, or the last finished one when `between`. */
+  challenge: StopChallenge | null;
+  challengesPlayed: number;
+  phonesJoined: number | null;
+  pausedAfterSeconds: number | null;
+  earlierPauses: number;
+  minutesPlayed: number | null;
+  /** The last refusal a player hit, only when it was near the stop. */
+  refusal: { code: string; at: string } | null;
+}
+
 export interface AdminMatch {
   matchId: string;
   liveSessionId: string;
@@ -43,6 +63,8 @@ export interface AdminMatch {
   challengesPlayed: number;
   stuck: boolean;
   idleMinutes: number | null;
+  /** Null when it was completed or is being played; absent from an older server. */
+  stopped?: MatchStop | null;
   account: ActivityAccount | null;
 }
 

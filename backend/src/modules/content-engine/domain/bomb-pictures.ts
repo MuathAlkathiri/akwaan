@@ -75,6 +75,13 @@ export interface BombPictureRecord {
   chainEn?: string;
   /** The English name of a chain's signature item (`item`). */
   itemEn?: string;
+  /**
+   * Whom the picture shows, when the answer is something about them and not
+   * their name («وش لون شعره؟» on a picture of Naruto).
+   */
+  pictured?: { nameAr: string; nameEn: string };
+  /** What the picture shows, in English: searched for and looked for. */
+  shows?: string;
 }
 
 /**
@@ -120,6 +127,15 @@ export const bombPictureEntityId = (
 
 const text = (value: unknown): string =>
   typeof value === 'string' ? value.trim() : '';
+
+const picturedOf = (
+  row: Record<string, unknown> | null,
+): { nameAr: string; nameEn: string } | undefined => {
+  const who = row?.pictured as Record<string, unknown> | null | undefined;
+  const nameAr = text(who?.nameAr);
+  const nameEn = text(who?.nameEn);
+  return nameAr && nameEn ? { nameAr, nameEn } : undefined;
+};
 
 /**
  * The families a file serves: its `families` list when it has one, otherwise
@@ -168,12 +184,16 @@ export function readBombPictureFile(raw: unknown): BombPictureRecord[] {
     const variant = text(row?.variant);
     const chainEn = text((row?.chain as { nameEn?: unknown } | null)?.nameEn);
     const itemEn = text((row?.item as { nameEn?: unknown } | null)?.nameEn);
+    const pictured = picturedOf(row);
+    const shows = text(row?.shows);
     records.push({
       key,
       familyKey,
       ...(variant ? { variant } : {}),
       ...(chainEn ? { chainEn } : {}),
       ...(itemEn ? { itemEn } : {}),
+      ...(pictured ? { pictured } : {}),
+      ...(shows ? { shows } : {}),
       answerFirst:
         answerFirst === 'en' || answerFirst === 'ar'
           ? answerFirst
@@ -316,16 +336,19 @@ export function planBombPicture(input: {
 
 /** What the model is told about a slot whose subject is already drawn. */
 export const bombPictureBrief = (plan: BombPicturePlan): string =>
-  `The subject of this item is fixed by the engine: ${plan.record.nameEn} (${plan.record.nameAr}). ` +
+  (plan.record.pictured
+    ? `The picture of this item is fixed by the engine: ${plan.record.pictured.nameEn}. Its answer is ${plan.record.nameEn} (${plan.record.nameAr}). `
+    : `The subject of this item is fixed by the engine: ${plan.record.nameEn} (${plan.record.nameAr}). `) +
   (plan.record.image
     ? `Its picture is already chosen. `
     : `The engine searches for its picture: describe one that shows ${bombPictureLook(plan.record)}, with no name, logo text, menu or sign in view. `) +
-  `Set imageSubject to exactly "${plan.record.nameEn}", ` +
+  `Set imageSubject to exactly "${(plan.record.pictured ?? plan.record).nameEn}", ` +
   `the prompt to exactly «${plan.record.prompt}», and accept "${plan.record.nameAr}". Name no other subject.`;
 
 /** What a searched picture of the record's template shows. */
 const bombPictureLook = (record: BombPictureRecord): string =>
-  record.variant === 'which-place'
+  record.shows ??
+  (record.variant === 'which-place'
     ? `its signature food as it serves it, or its interior`
     : record.variant === 'cafe'
       ? `its interior, its signature drink or its cup design`
@@ -333,7 +356,7 @@ const bombPictureLook = (record: BombPictureRecord): string =>
         ? `its signature product as it sells it, or its shop interior`
         : record.variant === 'signature-dish'
           ? `the dish itself, plated or in its own wrapping`
-          : `the subject itself, close and clear`;
+          : `the subject itself, close and clear`);
 
 export interface BombPictureBuilt {
   draft: Record<string, unknown>;
@@ -356,26 +379,34 @@ export function buildBombPictureCandidate(input: {
   const written = (input.authoring?.mediaIntent ??
     {}) as Partial<CandidateMediaIntent>;
   const answers = bombPictureAnswers(record);
-  const mustNotShow = [
-    ...new Set([
-      ...(Array.isArray(written.mustNotShow) ? written.mustNotShow : []),
-      record.nameEn,
-      record.nameAr,
-      // A Big Mac in a box that says McDonald's names its own answer's chain.
-      ...(record.image ? [] : record.chainEn ? [record.chainEn] : []),
-    ]),
-  ];
+  const { pictured, shows } = record;
+  // A listed picture says what it shows, so only the written answer is barred:
+  // «Rasengan» on the list would refuse the Rasengan itself.
+  const mustNotShow = shows
+    ? [record.nameEn, record.nameAr].map((name) => `the written word "${name}"`)
+    : [
+        ...new Set([
+          ...(Array.isArray(written.mustNotShow) ? written.mustNotShow : []),
+          record.nameEn,
+          record.nameAr,
+          // A Big Mac in a box that says McDonald's names its own answer's chain.
+          ...(record.image ? [] : record.chainEn ? [record.chainEn] : []),
+        ]),
+      ];
   const searchPhrases = record.image ? [] : bombPictureSearchPhrases(record);
   const distinctiveOf = record.image
     ? undefined
     : bombPictureDistinctiveOf(record);
   const mediaIntent: CandidateMediaIntent = {
     slotKey: written.slotKey || 'item-image',
-    subject: record.nameEn,
-    subjectAr: record.nameAr,
+    subject: (pictured ?? record).nameEn,
+    subjectAr: (pictured ?? record).nameAr,
     kind: record.kind,
     mustNotShow,
-    ...(written.altText ? { altText: written.altText } : {}),
+    ...(shows ? { mustShow: shows, webPhrase: shows } : {}),
+    ...(pictured ? { answerNotSubject: true } : {}),
+    // The model's own words may name the answer; a listed picture needs none.
+    ...(written.altText && !shows ? { altText: written.altText } : {}),
     ...(record.image ? { pinned: record.image } : {}),
     ...(searchPhrases.length ? { searchPhrases } : {}),
     ...(distinctiveOf ? { distinctiveOf } : {}),
@@ -388,12 +419,16 @@ export function buildBombPictureCandidate(input: {
       answerPayload: { mode: 'match', acceptedAnswers: answers },
       metadata: { ...metadata, entityId: plan.entityId },
     },
-    factualClaims: [`The picture shows ${record.nameEn} (${record.nameAr}).`],
+    factualClaims: [
+      pictured
+        ? `${pictured.nameEn} (${pictured.nameAr}): ${record.nameEn} (${record.nameAr}).`
+        : `The picture shows ${record.nameEn} (${record.nameAr}).`,
+    ],
     authoring: {
       ...(input.authoring ?? {}),
       concept: record.image
         ? `${record.nameEn} — picture chosen by the owner`
-        : `${record.nameEn} — listed subject, picture searched by the engine`,
+        : `${pictured ? `${pictured.nameEn}: ` : ''}${record.nameEn} — listed subject, picture searched by the engine`,
       mediaIntent,
       bombPicture: {
         dataset: plan.datasetPath,
@@ -427,6 +462,9 @@ export interface BombPictureSubject {
   itemEn?: string;
   /** Its family is one the owner picks no pictures for (`searchFamilies`). */
   searched?: boolean;
+  /** Its answer is about someone else in the picture (`pictured`). */
+  answerNotSubject?: boolean;
+  shows?: string;
 }
 
 const namesOf = (value: unknown): string[] => {
@@ -466,6 +504,8 @@ export function readBombPictureSubjects(raw: unknown): BombPictureSubject[] {
       ...(chainEn ? { chainEn } : {}),
       ...(itemEn ? { itemEn } : {}),
       ...(searchFamilies.has(familyKey) ? { searched: true } : {}),
+      ...(picturedOf(row) ? { answerNotSubject: true } : {}),
+      ...(text(row?.shows) ? { shows: text(row?.shows) } : {}),
       nameAr,
       nameEn,
       aliases: (Array.isArray(row?.aliases) ? row.aliases : [])
@@ -555,7 +595,11 @@ export function reviewOpenBombPicture(input: {
   const isAnswer = (name: string) => folded.has(normalizeAnswer(name));
   const own = (subject: BombPictureSubject) =>
     [subject.nameAr, subject.nameEn, ...subject.aliases].some(isAnswer);
-  const answerSubject = family.find(own);
+  // «أصفر» names ten characters: nothing written says whose hair was meant,
+  // so an open item of such a family is refused.
+  const answerSubject = family.find(
+    (subject) => !subject.answerNotSubject && own(subject),
+  );
   if (!answerSubject)
     return { stamp: { status: 'unlisted' }, acceptedAnswers: given };
   const accepted: string[] = [];

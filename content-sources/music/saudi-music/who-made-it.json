@@ -36,7 +36,12 @@
         "url": "https://elbalad.news/5140153",
         "quote": "يجتمع فيها مع الشاعر منصور الشادي، والملحن ناصر الصالح، بعد مرور ١٧ عاما من نجاح الثلاثي في أغنية الأماكن"
       }
-    ]
+    ],
+    "song": {
+      "trackId": 1792579076,
+      "title": "الأماكن",
+      "singer": "محمد عبده"
+    }
   },
   {
     "key": "saudi-music-composer-al-amaken",
@@ -70,7 +75,12 @@
         "url": "https://elbalad.news/5140153",
         "quote": "يجتمع فيها مع الشاعر منصور الشادي، والملحن ناصر الصالح، بعد مرور ١٧ عاما من نجاح الثلاثي في أغنية الأماكن"
       }
-    ]
+    ],
+    "song": {
+      "trackId": 1792579076,
+      "title": "الأماكن",
+      "singer": "محمد عبده"
+    }
   },
   {
     "key": "saudi-music-composer-maqadeer",
@@ -104,7 +114,12 @@
         "url": "https://ar.wikipedia.org/wiki/سراج_عمر",
         "quote": "مقادير لمحمد بن عبد الله الفيصل آل سعود"
       }
-    ]
+    ],
+    "song": {
+      "trackId": 841088461,
+      "title": "مقادير",
+      "singer": "طلال مداح"
+    }
   },
   {
     "key": "saudi-music-lyricist-abaad",
@@ -139,7 +154,12 @@
         "url": "https://ar.wikipedia.org/wiki/يوسف_المهنا",
         "quote": "«أبعاد» للشاعر فائق عبد الجليل"
       }
-    ]
+    ],
+    "song": {
+      "trackId": 1792578504,
+      "title": "أبعاد",
+      "singer": "محمد عبده"
+    }
   },
   {
     "key": "saudi-music-composer-abaad",
@@ -173,7 +193,12 @@
         "url": "https://ar.wikipedia.org/wiki/فائق_عبد_الجليل",
         "quote": "(أبعاد) ألحان: يوسف المهنا عام 1975"
       }
-    ]
+    ],
+    "song": {
+      "trackId": 1792578504,
+      "title": "أبعاد",
+      "singer": "محمد عبده"
+    }
   },
   {
     "key": "saudi-music-composer-al-musafer",
@@ -203,7 +228,12 @@
         "url": "https://ar.wikipedia.org/wiki/عبد_الرب_إدريس",
         "quote": "المسافر لبدر بن عبد المحسن بن عبد العزيز آل سعود"
       }
-    ]
+    ],
+    "song": {
+      "trackId": 1792571841,
+      "title": "المسافر",
+      "singer": "راشد الماجد"
+    }
   },
   {
     "key": "saudi-music-lyricist-sotak-yenadini",
@@ -233,7 +263,12 @@
         "url": "https://ar.wikipedia.org/wiki/بدر_بن_عبد_المحسن_آل_سعود",
         "quote": "صوتك يناديني - محمد عبده"
       }
-    ]
+    ],
+    "song": {
+      "trackId": 1792579882,
+      "title": "صوتك يناديني",
+      "singer": "محمد عبده"
+    }
   },
   {
     "key": "saudi-music-lyricist-national-anthem",

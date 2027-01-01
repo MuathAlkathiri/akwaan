@@ -3,6 +3,7 @@
 import type { LiveSessionSnapshot } from "../../model";
 import type { MatchChallengeResult } from "../types";
 import { cn } from "@/lib/utils";
+import { useOnePlayer } from "../../components/button-lines";
 import { teamName } from "../presentation";
 import { PodiumResult, podiumTeams } from "./podium-result";
 import { TeamDot } from "./stage/play-field";
@@ -46,12 +47,41 @@ function lost(run: ComboRunDetail): boolean {
   return run.endedBy === "combo-break" || run.endedBy === "timeout";
 }
 
+/** The same for a lone player, in words that do not guess who they are. */
+function storyOfOne(run: ComboRunDetail): { title: string; line: string } {
+  const at = run.questionsAnswered;
+  switch (run.endedBy) {
+    case "final-question":
+      return {
+        title: `ثبتت ${pointsWord(run.bankedPoints)}`,
+        line: "الأسئلة كلها صح",
+      };
+    case "cash-out":
+      return {
+        title: `ثبتت ${pointsWord(run.bankedPoints)}`,
+        line: `لين السؤال ${at}`,
+      };
+    case "timeout":
+      return {
+        title: "خلص الوقت وطاح الرصيد",
+        line: `خلص الوقت في السؤال ${at}`,
+      };
+    default:
+      return {
+        title: run.brokenByTeamId ? "توريطة طيّحت الرصيد" : "طاح الرصيد",
+        line: `غلط في السؤال ${at}`,
+      };
+  }
+}
+
 /** How the run went, in two lines: what happened, and where. */
 function storyOf(
   run: ComboRunDetail,
   snapshot: LiveSessionSnapshot,
+  one: boolean,
 ): { title: string; line: string } {
   const at = run.questionsAnswered;
+  if (one) return storyOfOne(run);
   if (run.endedBy === "final-question") {
     return {
       title: `ثبّتوا ${pointsWord(run.bankedPoints)}`,
@@ -125,6 +155,7 @@ export function ComboResultRecap({
   /** Cheer for a winner; off for a preview. */
   sound?: boolean;
 }) {
+  const one = useOnePlayer();
   const details = (result.details ?? {}) as ComboDetails;
   const points = details.points ?? {};
   const runs = details.runs ?? [];
@@ -147,7 +178,7 @@ export function ComboResultRecap({
       <ol className="m-0 flex list-none flex-col gap-3.5 p-0">
         {podiumTeams(snapshot).map((team, index) => {
           const run = runOf(team.id);
-          const story = run ? storyOf(run, snapshot) : undefined;
+          const story = run ? storyOf(run, snapshot, one) : undefined;
           return (
             <li
               key={team.id}

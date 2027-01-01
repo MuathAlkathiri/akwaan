@@ -47,7 +47,7 @@ export const MATCH_TITLE_DEFINITIONS: readonly MatchTitleDefinition[] = [
     modeKey: "top-5",
     challengeAr: "أفضل 5",
     titleAr: "بياع الوهم",
-    descriptionAr: "أكثر بطاقات خربانة مدسوسة",
+    descriptionAr: "أكثر أفخاخ صادت الخصم",
     art: "<g stroke=\"#1B173B\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M24 46h72l-7 60H31z\" fill=\"#FFFFFF\"></path><path d=\"M42 46c0-26 36-26 36 0\" fill=\"none\"></path><path d=\"M60 58c12 0 18 8 18 17 0 13-18 21-18 21S42 88 42 75c0-9 6-17 18-17z\" fill=\"#FF7B6B\"></path><path d=\"M54 72c1-8 12-7 12 0 0 5-6 5-6 10M60 88v.5\" stroke=\"#FFFFFF\" fill=\"none\"></path></g>",
   },
   {
@@ -113,6 +113,14 @@ export const MATCH_TITLE_DEFINITIONS: readonly MatchTitleDefinition[] = [
     titleAr: "المرشد السياحي",
     descriptionAr: "أكثر نقاط من الرحلات",
     art: "<g stroke=\"#1B173B\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 40l32-12 36 12 32-12v62l-32 12-36-12-32 12z\" fill=\"#8DD3F5\"></path><path d=\"M42 28v62M78 40v62\" fill=\"none\"></path><path d=\"M60 78C44 56 36 46 36 32a24 24 0 0 1 48 0c0 14-8 24-24 46z\" fill=\"#F5A04C\"></path><circle cx=\"60\" cy=\"32\" r=\"9\" fill=\"#FFFFFF\"></circle></g>",
+  },
+  {
+    key: "eraser-artist",
+    modeKey: "eraser",
+    challengeAr: "رسمسح",
+    titleAr: "فنان الجلسة",
+    descriptionAr: "أكثر نقاط من الرسم والمسح",
+    art: "<g stroke=\"#1B173B\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M58 20c26 0 46 16 46 38 0 14-10 20-22 18-9-2-14 5-10 13 4 9-3 15-14 15-26 0-44-18-44-42s18-42 44-42z\" fill=\"#FFFFFF\"></path><circle cx=\"36\" cy=\"52\" r=\"7\" fill=\"#E5322D\"></circle><circle cx=\"58\" cy=\"40\" r=\"7\" fill=\"#F5C518\"></circle><circle cx=\"80\" cy=\"52\" r=\"7\" fill=\"#2D7FF0\"></circle><circle cx=\"38\" cy=\"76\" r=\"7\" fill=\"#2F9E4F\"></circle></g>",
   },
   {
     key: "oddpiece-sixsix",

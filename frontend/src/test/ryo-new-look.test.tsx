@@ -45,6 +45,12 @@ const tv = (variant: string) => open(`screen=challenge&variant=${variant}`);
 /** What a phone would give away: the pick, its secret, or how it went. */
 const SECRETS = /إنييستا|هدفان|أعرفها|بهبد|هبدة|جاوبوا|الصح |\+1/;
 
+/** The colour the frame lights this phone's own choice in. */
+const ownColour = (element: Element) =>
+  element
+    .closest<HTMLElement>("[data-question-frame]")!
+    .style.getPropertyValue("--q-own");
+
 describe("the opponent never sees the answer before the reveal", () => {
   it.each(["read", "read-teammate", "read-picked", "urgent", "confront", "confront-yes", "confront-teammate"])(
     "the reading team's phone, %s",
@@ -61,18 +67,16 @@ describe("the opponent never sees the answer before the reveal", () => {
     const picked = within(
       screen.getByTestId("ryo-phone-answer-controls"),
     ).getByRole("button", { pressed: true });
-    expect(picked.className).toContain("bg-team-1-fill");
-    expect(picked.className).toContain("text-team-1-fill-foreground");
+    expect(picked).toHaveTextContent("Blades of Chaos");
+    expect(ownColour(picked)).toBe("hsl(var(--team-1-base))");
   });
 
   it("the reader's own phone keeps the read lit in its team's colour", () => {
     phone("read-picked");
-    expect(
-      within(screen.getByTestId("ryo-phone-decision-controls")).getByRole(
-        "button",
-        { pressed: true },
-      ).className,
-    ).toContain("bg-team-2-fill");
+    const picked = within(
+      screen.getByTestId("ryo-phone-decision-controls"),
+    ).getByRole("button", { pressed: true });
+    expect(ownColour(picked)).toBe("hsl(var(--team-2-base))");
   });
 
   it("a phone says nothing while the screen is telling the story", () => {
@@ -134,6 +138,28 @@ describe("a reload in the middle lands on the current step", () => {
     expect(
       within(screen.getByTestId(testId)).getByRole("heading", { level: 1 }),
     ).toHaveTextContent(heading);
+  });
+});
+
+describe("the clips are named with the answer", () => {
+  it("a line for each, the right one marked", () => {
+    tv("reveal-covers");
+    const lines = within(screen.getByTestId("ryo-tv-notes")).getAllByRole(
+      "listitem",
+    );
+    expect(lines).toHaveLength(4);
+    expect(
+      lines.filter((line) => line.dataset.answer === "true"),
+    ).toEqual([lines[2]]);
+    expect(lines[2]).toHaveTextContent("عبدالمجيد عبدالله");
+  });
+
+  it("not before the answer, and never where there are none", () => {
+    tv("reveal-covers-call");
+    expect(screen.getByTestId("ryo-tv-notes")).toHaveClass("invisible");
+    cleanup();
+    tv("reveal");
+    expect(screen.queryByTestId("ryo-tv-notes")).toBeNull();
   });
 });
 

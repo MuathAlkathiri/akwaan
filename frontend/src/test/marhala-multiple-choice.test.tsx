@@ -225,8 +225,11 @@ describe("the holder's phone on a multiple-choice question", () => {
     const island = option.querySelector('bdi, [dir="ltr"]');
     expect(island).not.toBeNull();
     expect(island?.textContent).toBe(LONG_LATIN);
-    // Two lines at most, then it clamps rather than pushing the button wider.
-    expect(island?.closest(".line-clamp-2")).not.toBeNull();
+    // Too long for half the width: the four become a list.
+    expect(screen.getByTestId("marhala-options")).toHaveAttribute(
+      "data-columns",
+      "1",
+    );
     expect(screen.getByTestId("marhala-options")).toHaveTextContent("د");
   });
 

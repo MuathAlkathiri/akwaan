@@ -177,6 +177,41 @@ describe('Content Engine generator capability preflight & Generation Contract Fo
     expect(submit).not.toHaveBeenCalled();
   });
 
+  it('says in Arabic how many different ideas there are, and prices no fallback', async () => {
+    jest.restoreAllMocks();
+    const { service } = build('closest');
+    (service as any).historicalScreen = {
+      createSession: () => ({}),
+      loadHistoricalScope: jest.fn().mockResolvedValue({ status: 'COMPLETE' }),
+    };
+    const fallback = jest.fn();
+    (service as any).planner = {
+      planWithResolvedContext: jest.fn(async () => {
+        throw new CreativePlannerError(
+          'BATCH_REPEATS_ONE_IDEA',
+          'Only 3 question(s)',
+          {
+            maxTargetCount: 3,
+            families: [{ familyKey: 'battery-level', name: 'كم الشحن؟' }],
+          },
+        );
+      }),
+      plan: fallback,
+    };
+    const blocked = await service.preflight(request('closest'));
+    expect(blocked).toMatchObject({
+      submissionReady: false,
+      blockedCode: 'BATCH_REPEATS_ONE_IDEA',
+      maxTargetCount: 3,
+    });
+    expect(blocked.blockedReason).toContain('اطلب 3');
+    expect(blocked.blockedReason).toContain('كم الشحن؟');
+    await expect(service.submit(request('closest'))).rejects.toMatchObject({
+      response: { code: 'BATCH_REPEATS_ONE_IDEA', maxTargetCount: 3 },
+    });
+    expect(fallback).not.toHaveBeenCalled();
+  });
+
   it.each([
     ['paused', { pausedFamilyKeys: ['place-and-map', 'zombies-lab'] }],
     ['full', { fullFamilyKeys: ['weapon-from-image'] }],
@@ -2369,6 +2404,37 @@ describe('automatic batches', () => {
       blockedCode: 'BATCH_EXCEEDS_FAMILY_ROOM',
       maxTargetCount: 3,
     });
+  });
+
+  it('holds a batch a person starts to a store-fed family’s unasked facts', async () => {
+    const byHand = (over: object = {}) => ({ ...request(MECHANIC), ...over });
+    const fed = setUp({ families: [family({ storeFed: true })] });
+    expect(
+      await fed.service.preflight(byHand({ targetCount: 4 })),
+    ).toMatchObject({
+      submissionReady: false,
+      blockedCode: 'BATCH_EXCEEDS_FAMILY_ROOM',
+      maxTargetCount: 3,
+    });
+    expect(fed.planned.mock.calls[0][0].scopeDiversityConstraints).toEqual({
+      roomLeft: { f: { total: 3 } },
+    });
+
+    const used = setUp({
+      families: [family({ storeFed: true })],
+      history: ['a', 'b', 'c', 'd', 'e'].map((key) => made(key)),
+    });
+    expect(await used.service.preflight(byHand())).toMatchObject({
+      submissionReady: false,
+      blockedCode: 'ALL_FAMILIES_USED_UP',
+    });
+
+    // Any other family is planned by hand exactly as before.
+    const plain = setUp();
+    await plain.service.preflight(byHand());
+    expect(
+      plain.planned.mock.calls[0][0].scopeDiversityConstraints,
+    ).toBeUndefined();
   });
 
   it('gives back what a service outage dropped', async () => {

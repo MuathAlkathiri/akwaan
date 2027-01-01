@@ -1216,6 +1216,97 @@ describe('DeterministicScreenService — closest', () => {
       expect(codes('phone:20')).toContain('DUPLICATE_PROMPT_IN_BATCH');
     });
 
+    it('tells FC card questions apart by the card, not the kind of question', () => {
+      const codes = (entityId: string) =>
+        service
+          .screen(
+            closest({
+              rest: {
+                media: { type: 'image', assets: [{ url: '/card.png' }] },
+                metadata: { entityId },
+              },
+            }),
+            {
+              composedVisual: {
+                familyKey: 'card-ratings',
+                variant: 'hidden-stat',
+                cardId: entityId.split(':')[3],
+              },
+            },
+          )
+          .findings.map((finding) => finding.code);
+      const repeat = 'DUPLICATE_PROMPT_IN_BATCH';
+      expect(codes('composed:fc:hidden-stat:1:pac')).not.toContain(repeat);
+      expect(codes('composed:fc:hidden-stat:2:pac')).not.toContain(repeat);
+      expect(codes('composed:fc:hidden-stat:1:sho')).not.toContain(repeat);
+      expect(codes('composed:fc:hidden-stat:1:pac')).toContain(repeat);
+    });
+
+    describe('one sentence asked of several photos', () => {
+      const asked = (
+        subject: string | null,
+        ar = 'هذا القميص لُبس في أي موسم؟',
+      ) =>
+        [
+          closest({ rest: { prompt: { ar } } }),
+          subject
+            ? {
+                mediaIntent: {
+                  slotKey: 'item-image',
+                  subject,
+                  kind: 'object',
+                },
+              }
+            : null,
+        ] as const;
+      const repeats = (...args: Parameters<typeof asked>) =>
+        service
+          .screen(...asked(...args))
+          .findings.some(({ code }) => code === 'DUPLICATE_PROMPT_IN_BATCH');
+
+      it('two shirts are two questions, one shirt twice is not', () => {
+        expect(repeats('Al Hilal 2019 home shirt')).toBe(false);
+        expect(repeats('Al Nassr 2014 home shirt')).toBe(false);
+        expect(repeats('Al Hilal 2019 home shirt')).toBe(true);
+      });
+
+      it('reads the shirts that already stand in a later round', () => {
+        const [draft, authoring] = asked('Al Hilal 2019 home shirt');
+        service.seedBatch([{ draft, authoring }], {});
+        expect(repeats('Al Nassr 2014 home shirt')).toBe(false);
+        expect(repeats('Al Hilal 2019 home shirt')).toBe(true);
+      });
+
+      it('words that do not point at the photo still decide', () => {
+        const ar = 'كم عدد سكان الرياض بالملايين؟';
+        expect(repeats('Riyadh skyline', ar)).toBe(false);
+        expect(repeats('Kingdom Tower', ar)).toBe(true);
+      });
+
+      it('with no photo named, the words decide', () => {
+        expect(repeats(null)).toBe(false);
+        expect(repeats(null)).toBe(true);
+      });
+    });
+
+    it('reads a drawing that already stands when a later round begins', () => {
+      const drawn = (variant: string) =>
+        [
+          closest({
+            rest: {
+              media: { type: 'image', assets: [{ url: '/drawn.png' }] },
+            },
+          }),
+          { composedVisual: { familyKey: 'battery-level', variant } },
+        ] as const;
+      const [draft, authoring] = drawn('phone:20');
+      service.seedBatch([{ draft, authoring }], {});
+      const codes = (variant: string) =>
+        service.screen(...drawn(variant)).findings.map(({ code }) => code);
+      expect(codes('phone:70')).not.toContain('DUPLICATE_PROMPT_IN_BATCH');
+      expect(codes('phone:20')).toContain('DUPLICATE_PROMPT_IN_BATCH');
+    });
+
     it('forgets everything when a new batch begins', () => {
       warnings(closest());
       service.beginBatch();
@@ -2641,6 +2732,71 @@ describe('DeterministicScreenService — Content Engine V2 Slice 2C Deduplicatio
       expect(finding).toBeDefined();
       expect(finding?.severity).toBe('blocking');
       expect(finding?.message).toContain('hist-item-spain');
+    });
+
+    it('tells a picture question from a live one of the same words by what each was to show', async () => {
+      const options = ['الأرض', 'المريخ', 'القمر', 'الزهرة'].map((ar) => ({
+        id: ar,
+        label: { ar },
+      }));
+      const draft = (correctOptionId: string) => ({
+        prompt: { ar: 'الكثبان الرملية هذي وين؟' },
+        answerPayload: { mode: 'multiple_choice', options, correctOptionId },
+      });
+      const showing = (subject: string) => ({
+        mediaIntent: { slotKey: 'item-image', subject, kind: 'place' },
+      });
+      const find = (rows: unknown[]) => ({
+        find: jest.fn(() => mockQueryChain(rows)),
+      });
+      const live = new DeterministicScreenService(
+        config,
+        find([
+          {
+            _id: 'live-dune',
+            status: 'ready',
+            ...draft('الأرض'),
+            media: { type: 'image', assets: [{ url: '/uploads/a.jpg' }] },
+          },
+        ]) as any,
+        {
+          find: jest.fn((query: { candidateId?: unknown }) =>
+            mockQueryChain(
+              query.candidateId
+                ? [
+                    {
+                      candidateId: 'cand-dune',
+                      authoring: showing('Namib Desert dunes'),
+                    },
+                  ]
+                : [],
+            ),
+          ),
+        } as any,
+        find([{ contentItemId: 'live-dune', candidateId: 'cand-dune' }]) as any,
+        find([]) as any,
+        find([{ _id: 'w-1', slug: 'w1' }]) as any,
+        find([{ _id: 's-1', slug: 's1' }]) as any,
+      );
+      await live.loadHistoricalScope({ worldKey: 'w1', scopeKey: 's1' });
+      const codes = (answer: string, subject: string) =>
+        live
+          .screen(draft(answer), showing(subject), {
+            scopeKey: 's1',
+            worldKey: 'w1',
+            mechanicKey: 'read-your-opponent',
+          })
+          .findings.filter(({ severity }) => severity === 'blocking')
+          .map(({ code }) => code);
+      expect(codes('المريخ', 'Bagnold Dunes Mars')).toEqual([]);
+      // Beside the live one and the one just screened.
+      expect(codes('الأرض', 'Sahara dunes')).toEqual([]);
+      expect(codes('المريخ', 'Namib Desert dunes')).toContain(
+        'DUPLICATE_HISTORICAL_CONTENT',
+      );
+      expect(codes('القمر', 'Bagnold Dunes Mars')).toContain(
+        'CONFLICTING_ANSWER_KEY_IN_BATCH',
+      );
     });
 
     // 8. Duplicate matching a historical record outside the retrieved subset is not blocked, but the candidate carries HISTORICAL_INVENTORY_PARTIAL

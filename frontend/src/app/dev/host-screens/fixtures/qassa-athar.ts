@@ -300,6 +300,27 @@ export const qassaAthar: MechanicBenchFixture = {
       participantId: "p-a1",
       runtime: state({ ...table(), actorTeamId: "team-a", isAssignedActor: false }),
     },
+    // Khaled's giraffe just landed: on his phone, and on the next to guess.
+    "guess-own": {
+      participantId: "p-b1",
+      runtime: state({ ...guess(), actorTeamId: "team-b", isAssignedActor: false }),
+    },
+    "guess-other": {
+      participantId: "p-a1",
+      runtime: state(
+        { ...guess(), actorTeamId: "team-a", isAssignedActor: true, ownAssignmentSequence: 5 },
+        { availableActions: ["mode:submit-qassa-athar-guess"] },
+      ),
+    },
+    // Seven guesses on the table, one of them out of time.
+    "wait-last": {
+      participantId: "p-a1",
+      runtime: state({
+        ...base(NONE_ROWS.slice(0, 7), { deadlineAt: at(38_000) }),
+        actorTeamId: "team-a",
+        isAssignedActor: false,
+      }),
+    },
     "won-navigator": {
       participantId: "p-a2",
       runtime: state({ ...won(), actorTeamId: "team-a" }, navigated),

@@ -2,6 +2,7 @@
  * The two lists behind the dashboard's numbers: every purchase and every
  * Match, newest first, one page at a time. Read-only.
  */
+import type { MatchStop, MatchStopFacts } from './match-stop';
 import { STUCK_MATCH_MINUTES, UNFINISHED_PURCHASE_MINUTES } from './overview';
 
 export const ACTIVITY_PAGE_LIMIT = 50;
@@ -68,9 +69,16 @@ export interface MatchRow {
   worldIds: string[];
   teams: Array<{ id: string; name: string; score: number }>;
   challengesPlayed: number;
+  /** What is stored about where it stopped; null once it was completed. */
+  stopFacts: MatchStopFacts | null;
 }
 
-export interface AdminMatch extends Omit<MatchRow, 'ownerAccountId'> {
+export interface AdminMatch extends Omit<
+  MatchRow,
+  'ownerAccountId' | 'stopFacts'
+> {
+  /** Where it stopped; null when it was completed or is being played. */
+  stopped: MatchStop | null;
   stuck: boolean;
   /** Minutes since the stage last moved, for an active Match; else null. */
   idleMinutes: number | null;
@@ -90,7 +98,7 @@ export function purchaseState(row: PurchaseRow, now: Date): PurchaseState {
 }
 
 export function matchIdle(
-  row: MatchRow,
+  row: Pick<MatchRow, 'status' | 'stageEnteredAt'>,
   now: Date,
 ): { stuck: boolean; idleMinutes: number | null } {
   if (row.status !== 'active' || !row.stageEnteredAt)

@@ -11,6 +11,7 @@ import { oddPiece } from "./odd-piece";
 import { laqatha } from "./laqatha";
 import { ekshifni } from "./ekshifni";
 import { laTahriqha } from "./la-tahriqha";
+import { eraser } from "./eraser";
 import { travelCall } from "./travel-call";
 import { firstNote } from "./first-note";
 import { movingXo } from "./moving-xo";
@@ -36,6 +37,7 @@ export const BENCH_MECHANICS: Record<string, MechanicBenchFixture> =
       ekshifni,
       laTahriqha,
       travelCall,
+      eraser,
       firstNote,
       movingXo,
       qassaAthar,

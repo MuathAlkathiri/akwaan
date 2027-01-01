@@ -1,0 +1,157 @@
+/* اكشفني on the question frame: the picture has every row the rest leaves. */
+/* A doubled name wins over the frame's own rule on the same element, whichever
+   style file the page happens to load last. */
+.board {
+  display: grid;
+  width: 100%;
+  min-height: 0;
+  flex: 1 1 0;
+  place-items: center;
+  /* The picture is sized against this box, so it needs both its sides. */
+  container-type: size;
+}
+.middle > :last-child {
+  align-items: stretch;
+  padding: 8px 16px 36px;
+}
+/* Whose choice it is, beside what the picture is worth: one row, not three. */
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: start;
+}
+.foot > :first-child {
+  min-width: 0;
+}
+.foot h1 {
+  font-size: 22px;
+}
+.foot p {
+  font-size: 15px;
+}
+.facts {
+  display: grid;
+  flex: none;
+  justify-items: end;
+  gap: 3px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.value {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.value b {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--look-gold);
+  color: var(--look-ink);
+  font: 900 18px/1 var(--look-number-font);
+}
+.field {
+  width: 100%;
+  min-height: 54px;
+  box-sizing: border-box;
+  padding: 0 16px;
+  border: 3px solid var(--q-own);
+  border-radius: 18px;
+  background: #fff;
+  color: var(--look-ink);
+  /* Below 16px an iPhone zooms into the field. */
+  font: 700 19px/1.4 var(--font-play, inherit);
+}
+.field::placeholder {
+  color: #5d5977;
+}
+.field:focus-visible {
+  outline: 3px solid var(--look-gold-deep);
+  outline-offset: 2px;
+}
+
+/* A short phone, and an open keyboard: the button stands beside the field and
+   the row it had is the picture's. */
+@media (max-height: 680px) and (max-width: 499px) {
+  .answer.answer {
+    flex-direction: row;
+  }
+  .answer > :first-child {
+    flex: 1 1 0;
+    min-width: 0;
+    justify-content: center;
+    padding: 12px;
+  }
+  .answer > :last-child {
+    width: 136px;
+    box-sizing: border-box;
+    justify-content: center;
+    padding: 12px;
+    border-radius: 0;
+    border-start-end-radius: 26px;
+  }
+  /* Over the frame's own sizes, with the keyboard open too. */
+  .answer.answer.answer button {
+    min-height: 54px;
+    padding-inline: 4px;
+    font-size: 19px;
+  }
+}
+
+/* The keyboard is open: the words stand beside the picture, one over the other. */
+.frame[data-keyboard] .foot {
+  flex-direction: column;
+  align-items: flex-start;
+}
+.frame[data-keyboard] .facts {
+  justify-items: start;
+}
+/* Under the names where there are any, with all of the height either way. */
+.frame[data-keyboard] .middle > :nth-last-child(-n + 2) {
+  grid-row: 2;
+}
+
+/* On its side: the same, and the picture has the whole height. */
+@media (orientation: landscape) and (max-height: 500px) and (min-width: 500px) {
+  .frame .middle {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .frame .middle > * {
+    grid-column: 1 / -1;
+  }
+  .frame .middle.middle > :nth-last-child(-n + 2) {
+    grid-row: 2;
+    grid-column: auto;
+    max-height: none;
+    padding: 6px 12px;
+  }
+  .frame .middle.middle > :last-child {
+    padding-inline: 0 36px;
+  }
+  .frame .answer {
+    width: 46%;
+  }
+  .foot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .foot h1 {
+    font-size: 18px;
+  }
+  .foot p {
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  .facts {
+    justify-items: start;
+    gap: 0;
+  }
+}

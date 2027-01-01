@@ -7,6 +7,7 @@
  */
 
 import type { FamilyAnswerEntry } from './catalog-answers';
+import type { FactRecipe } from './fact-recipe';
 import type { FamilyBankEntry } from './family-bank';
 
 export const MECHANIC_FIT_RATINGS = [
@@ -63,11 +64,28 @@ export interface CanonicalFamily {
    */
   answers?: FamilyAnswerEntry[];
   /**
+   * The challenges `answers` holds in. Absent, all of them. The anime
+   * `character-frame` asks only for its stars in القنبلة, where a forgotten
+   * name loses the turn, and for anyone in الكومبو, which completes the name.
+   */
+  answersFor?: string[];
+  /**
    * The family's fixed items (`family-bank.ts`). Given, the engine draws one
    * entry per slot and writes the question, options or number it fixes.
    * Absent everywhere else.
    */
   bank?: FamilyBankEntry[];
+  /**
+   * How the engine finds the family's facts itself (`fact-recipe.ts`). Read
+   * only while the fact store is on. Absent, nothing changes.
+   */
+  factRecipe?: FactRecipe;
+  /**
+   * Set by `withFactBanks`, never by the catalog: the bank is the store's
+   * unasked and asked facts, so its size is the family's room and no fixed
+   * number of questions closes it.
+   */
+  storeFed?: true;
   /**
    * The family's pictures must be real photographs: the vision check asks
    * whether a found picture is one, and refuses an AI-generated picture, an
@@ -75,6 +93,16 @@ export interface CanonicalFamily {
    * passed). Absent, nobody is asked, as before.
    */
   photographOnly?: boolean;
+  /**
+   * The family's pictures are of something real that has one true look: a
+   * logo, an app icon, a product, a device, an airline's tail («كشكول», owner
+   * rule 2026-12-27). The vision check refuses a generated picture and a
+   * redrawn or look-alike one, nothing is attached unless it was looked at,
+   * and the text eraser may take out a written name and nothing else.
+   * Never together with `photographOnly`, whose questions are about a live
+   * animal.
+   */
+  realPicture?: boolean;
   /** Default Closest interaction; a template can override it. */
   closestSliderMode?: ClosestSliderMode;
   /** Generation scalability tier (e.g. 'HIGH', 'MEDIUM', 'SPECIALIZED'). */

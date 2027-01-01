@@ -25,6 +25,8 @@ export interface MatchSelectableContentItem {
   prompt?: unknown;
   answerPayload?: unknown;
   media?: unknown;
+  /** «القطها» only: one of the film's clues is a sound or a clip. */
+  soundClue?: boolean;
   /** `mechanicPayload.variant`, when the mechanic authored one. */
   mechanicVariant?: string;
   /**
@@ -65,6 +67,13 @@ export interface MatchSelectableContentItem {
   textCard?: boolean;
   /** «رسالة من المسافر» only: `mechanicPayload.countryIso3`. */
   travelCallCountry?: string;
+  /** «رسمسح» only: the word, to know whether the character can draw it. */
+  eraserWord?: string;
+  /**
+   * `metadata.familyKey`: the question family it was written in. A challenge
+   * asks different families while it can. Absent: a family of its own.
+   */
+  familyKey?: string;
   /**
    * «احتياطي»: drawn only when this account's unseen non-reserve items cannot
    * fill the challenge. Absent means non-reserve.
@@ -158,6 +167,12 @@ export interface MatchChallengeLaunchRequirements {
      * is available without failing.
      */
     preferAtLeast?: number;
+    /**
+     * Optional: matching items stand one in this many through the draw, the
+     * first item never one of them, and more than that share are left out
+     * while enough others remain for the challenge (`mixMatchingItems`).
+     */
+    oneIn?: number;
   };
 
   /**
@@ -182,6 +197,8 @@ export interface MatchChallengeLaunchRequirements {
    * compatible with this mechanic" — the mechanic's own payload contract.
    */
   isPlayableItem?(item: MatchSelectableContentItem): boolean;
+  /** Its sound is played by the player's own phone when there is no TV. */
+  playsSoundOnPhones?: boolean;
 }
 
 /** Two items that share a draw tag never meet (draw-tags.ts). */

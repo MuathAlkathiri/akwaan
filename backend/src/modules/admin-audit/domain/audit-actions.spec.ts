@@ -30,6 +30,8 @@ import { WorldChallengeConfigurationsController } from '../../world-content/pres
 import { WorldsController } from '../../world-content/presentation/worlds.controller';
 import { ContentSignalController } from '../../content-signal/presentation/content-signal.controller';
 import { SavedVoiceClipsAdminController } from '../../live-game-sessions/presentation/saved-voice-clips-admin.controller';
+import { TrialReplyPostAdminController } from '../../trial-counter/trial-reply-post.controller';
+import { BombAdminController } from '../../akwaan-bomb/presentation/bomb-admin.controller';
 import { AUDIT_ACTIONS } from './audit-actions';
 
 /** Every controller that has an admin-only route today. */
@@ -57,6 +59,8 @@ const CONTROLLERS = [
   WorldsController,
   ContentSignalController,
   SavedVoiceClipsAdminController,
+  TrialReplyPostAdminController,
+  BombAdminController,
 ];
 
 const WRITES = [

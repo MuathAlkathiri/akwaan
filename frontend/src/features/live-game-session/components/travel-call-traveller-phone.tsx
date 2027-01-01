@@ -1,13 +1,23 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { BidiText } from "@/components/akwaan/bidi-text";
-import type { TeamSlot } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
-import { PhoneFrameBody } from "../match/components/stage/phone-frame";
-import { RingTimer } from "../match/components/stage/ring-timer";
 import {
-  TRAVEL_CALL_MAX_MESSAGES,
+  QuestionButton,
+  QuestionLine,
+  QuestionPair,
+  QuestionPicture,
+  QuestionPrompt,
+  QuestionSheet,
+  QuestionStage,
+  QuestionTray,
+  QuestionWaiting,
+  SeamRing,
+  useRivalSlot,
+} from "../match/components/stage/question-frame";
+import {
+  TRAVEL_CALL_FINISH_COMMAND,
   TRAVEL_CALL_MESSAGE_COMMAND,
   TRAVEL_CALL_PHOTO_COMMAND,
   travelCallBlockedLines,
@@ -15,16 +25,16 @@ import {
   travelCallMessagesLeftLine,
   type TravelCallTraveller,
 } from "../match/travel-call.presentation";
+import { personPhrase } from "../match/person-phrases";
 import type { GameplayCommandDelivery } from "../hooks/live-session-context";
 import { STALE_REVISION_CODES } from "../realtime/live-session-socket";
-import { useVisibleViewport } from "./la-tahriqha-phone-screen";
+import { useButtonLines } from "./button-lines";
+import { TRAVEL_CALL_BLOCKED } from "./travel-call-parts";
 import {
-  TRAVEL_CALL_BLOCKED,
-  TravelCallBubble,
-  TravelCallCross,
-  TravelCallEnvelope,
-} from "./travel-call-parts";
-import { TravelCallStill } from "./travel-call-phone-screen";
+  TravelCallFrame,
+  TravelCallMessages,
+  type TravelCallTimer,
+} from "./travel-call-phone-screen";
 import styles from "./travel-call.module.css";
 
 /** How long a command that did not arrive waits before it is sent again. */
@@ -32,9 +42,6 @@ const AGAIN_MS = 800;
 
 /** How long a photo may be on its way before another try is offered. */
 const PHOTO_SLOW_MS = 6_000;
-
-/** The visible height under which the short layout is drawn. */
-const SHORT_VIEWPORT = 520;
 
 type Outcome = Parameters<GameplayCommandDelivery["onOutcome"]>[0];
 
@@ -70,12 +77,12 @@ export function TravelCallTravellerPhone({
   traveller,
   photo,
   messages,
-  slot,
   timer,
   phase,
   locked,
   connected,
   revision,
+  solo,
   onCommand,
 }: {
   /** What their team is asked: a country, or the exact spot in the photo. */
@@ -83,12 +90,13 @@ export function TravelCallTravellerPhone({
   traveller: TravelCallTraveller;
   photo?: string;
   messages: readonly string[];
-  slot: TeamSlot;
-  timer?: { seconds: number; fraction: number };
+  timer?: TravelCallTimer;
   phase: "briefing" | "playing";
   locked: boolean;
   connected: boolean;
   revision: number;
+  /** They write to رائد, one against one: who the other player is. */
+  solo?: { waitingFor: string };
   /** Throws when there is no connection to send on. */
   onCommand: (
     commandType: string,
@@ -102,8 +110,9 @@ export function TravelCallTravellerPhone({
   // this screen had when it was first pressed.
   const command = useRef(onCommand);
   command.current = onCommand;
-  const viewport = useVisibleViewport();
-  const [focused, setFocused] = useState(false);
+  const formId = useId();
+  const rival = useRivalSlot();
+  const buttonLines = useButtonLines();
 
   // ── The photo ────────────────────────────────────────────────────────────
   const [attempt, setAttempt] = useState(0);
@@ -238,282 +247,203 @@ export function TravelCallTravellerPhone({
     deliver(message);
   };
 
+  // ── «خلصت» ───────────────────────────────────────────────────────────────
+  const [finishing, setFinishing] = useState(false);
+  const finish = useRef<() => void>();
+  finish.current = () => {
+    setFinishing(true);
+    try {
+      command.current(TRAVEL_CALL_FINISH_COMMAND, {}, (outcome) => {
+        if (outcome.status === "accepted") return;
+        if (arrivedLate(outcome)) later(() => finish.current?.());
+        else setFinishing(false);
+      });
+    } catch {
+      setFinishing(false);
+    }
+  };
+
   // ── The screen ───────────────────────────────────────────────────────────
   const writes = !locked && messagesLeft > 0;
-  const lines = writes && blocked ? travelCallBlockedLines(blocked) : undefined;
-  // The keyboard is up when what can be seen is well short of the page.
-  const keyboardUp =
-    writes && focused && viewport.height < viewport.layoutHeight - 80;
-  const short = viewport.height < SHORT_VIEWPORT;
-  const list = useRef<HTMLUListElement>(null);
+  const lines =
+    writes && blocked
+      ? travelCallBlockedLines(blocked, Boolean(solo))
+      : undefined;
   const count = messages.length;
-  const alerted = lines?.[0];
-  useEffect(() => {
-    const element = list.current;
-    if (element) element.scrollTop = element.scrollHeight;
-  }, [count, alerted, short]);
+  const stuck = photoState === "failed" || (slow && photoState === "loading");
+  const sheet = {
+    ...(timer ? { timer: <SeamRing {...timer} /> } : {}),
+  };
+  const sent = (count > 0 || !writes) && (
+    <TravelCallMessages label="رسائلك" messages={messages} watch={lines?.[0]} />
+  );
 
   return (
     // The same elements with the keyboard up or down, so opening it never takes
-    // the box away from under the finger. Up, the screen is held to exactly the
-    // part of the page the keyboard leaves.
-    <div
-      data-testid="travel-call-traveller-phone"
-      data-keyboard={keyboardUp}
-      className={cn(
-        "flex flex-col bg-[var(--look-cream)]",
-        keyboardUp ? "fixed inset-x-0 z-50" : "min-h-0 flex-1",
-      )}
-      style={
-        keyboardUp
-          ? { top: viewport.offsetTop, height: viewport.height }
-          : undefined
-      }
-    >
-      <PhoneFrameBody>
-        <main
-          className={cn(
-            "box-border flex min-h-0 flex-1 flex-col px-[18px]",
-            short ? "gap-1.5 pb-1.5 pt-1.5" : "gap-2.5 pb-3",
-            styles.traveller,
-          )}
-        >
-          <div
-            data-testid="travel-call-photo"
-            className={cn(
-              "relative box-border min-h-[72px] overflow-hidden rounded-[20px] bg-[var(--look-lavender-soft)]",
-              styles.photo,
-              keyboardUp || short
-                ? "h-[96px] flex-[0_1_96px]"
-                : "max-h-[calc((100vw-36px)*0.75)] min-h-[150px] flex-[1_1_180px]",
-            )}
-          >
-            {photo && photoState !== "failed" && (
-              // eslint-disable-next-line @next/next/no-img-element -- live media, any host
-              <img
-                key={attempt}
-                src={photo}
-                alt="صورة المكان"
-                draggable={false}
-                onLoad={() => setPhotoState("shown")}
-                onError={() => setPhotoState("failed")}
-                className="absolute inset-0 block size-full object-cover"
-              />
-            )}
-            {(!photo ||
-              photoState === "failed" ||
-              (slow && photoState === "loading")) && (
-              <button
-                type="button"
-                disabled={!photo}
-                onClick={() => {
-                  setAttempt((tries) => tries + 1);
-                  setPhotoState("loading");
-                  setSlow(false);
-                }}
-                className="absolute inset-0 flex size-full items-center justify-center bg-[var(--look-lavender-soft)] px-6 text-center font-play text-[19px] font-bold leading-7 text-[color:var(--look-ink)] underline decoration-2 underline-offset-4"
-              >
-                {photo ? "الصورة ما فتحت، حاول مرة ثانية" : "ما فيه صورة"}
-              </button>
-            )}
-            {/* On the photo, so it costs the messages and the box no height. */}
-            <h1
-              className={cn(
-                "pointer-events-none absolute right-2 top-2 m-0 rounded-xl bg-[var(--look-cream)] px-3 font-normal text-[color:var(--look-ink)] [font-family:var(--look-title-font)]",
-                short ? "text-[17px] leading-7" : "text-[21px] leading-[36px]",
-              )}
-            >
-              {question}
-            </h1>
-            {timer && (
-              <span
-                className={cn(
-                  "pointer-events-none absolute left-2.5",
-                  short ? "bottom-2 [zoom:0.7]" : "bottom-3",
-                )}
-              >
-                <RingTimer
-                  seconds={timer.seconds}
-                  fraction={timer.fraction}
-                  size="phone-sm"
+    // the box away from under the finger: the frame holds itself to the part of
+    // the page the keyboard leaves.
+    <TravelCallFrame testId="travel-call-traveller-phone">
+      <QuestionStage
+        {...(styles.written ? { className: styles.written } : {})}
+        {...(photo && photoState !== "failed"
+          ? {
+              picture: (
+                <QuestionPicture
+                  key={attempt}
+                  url={photo}
+                  alt="صورة المكان"
+                  onLoad={() => setPhotoState("shown")}
+                  onError={() => setPhotoState("failed")}
                 />
-              </span>
-            )}
-          </div>
-          <div className={styles.rest}>
-            <div
-              className={cn(
-                "flex flex-none flex-wrap items-center gap-x-[7px] font-bold",
-                short
-                  ? "gap-y-1 text-[15px] leading-[22px]"
-                  : "gap-y-[7px] text-[16px] leading-6",
-              )}
+              ),
+            }
+          : {})}
+      >
+        {!photo ? (
+          <QuestionLine>ما فيه صورة</QuestionLine>
+        ) : (
+          stuck && (
+            <QuestionButton
+              tone="ghost"
+              onClick={() => {
+                setAttempt((tries) => tries + 1);
+                setPhotoState("loading");
+                setSlow(false);
+              }}
             >
-              <span id="travel-call-forbidden">لا تكتب</span>
-              <ul aria-label="كلمات ممنوعة" className="contents">
-                {forbidden.map((word) => {
-                  const hit = lines !== undefined && word === blocked?.word;
-                  return (
-                    <li
-                      key={word}
-                      data-hit={hit}
-                      className={cn(
-                        "flex list-none items-center gap-1 rounded-full px-2.5 py-0.5",
-                        hit
-                          ? TRAVEL_CALL_BLOCKED
-                          : "bg-[color-mix(in_srgb,var(--look-wrong)_14%,white)] text-[color:var(--look-wrong)]",
-                      )}
-                    >
-                      {hit && <TravelCallCross size={16} />}
-                      <BidiText>{word}</BidiText>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-            <ul
-              ref={list}
-              aria-label="رسائلك"
-              className="m-0 flex min-h-0 flex-[1_1_auto] list-none flex-col gap-[7px] overflow-y-auto p-0"
-            >
-              {messages.map((message, index) => (
-                <TravelCallBubble
-                  key={index}
+              الصورة ما فتحت، حاول مرة ثانية
+            </QuestionButton>
+          )
+        )}
+        <QuestionPrompt>{question}</QuestionPrompt>
+        <div className={styles.words}>
+          <span id="travel-call-forbidden">لا تكتب</span>
+          <ul aria-label="كلمات ممنوعة" className="contents">
+            {forbidden.map((word) => {
+              const hit = lines !== undefined && word === blocked?.word;
+              return (
+                <li
+                  key={word}
+                  data-hit={hit}
                   className={cn(
-                    "px-[13px] text-[17px] leading-[25px]",
-                    short ? "py-0.5" : "py-[5px]",
-                    index === 0 && "mt-auto",
+                    "list-none rounded-full px-2.5 py-0.5",
+                    // Struck through too, so colour never says it alone.
+                    hit
+                      ? cn(TRAVEL_CALL_BLOCKED, "line-through decoration-2")
+                      : "bg-[color-mix(in_srgb,var(--look-wrong)_14%,white)] text-[color:var(--look-wrong)]",
                   )}
                 >
-                  {message}
-                </TravelCallBubble>
-              ))}
-            </ul>
-            {lines && (
-              <div
-                role="alert"
-                className={cn(
-                  "flex flex-none items-center gap-[11px] rounded-2xl px-3 font-bold",
-                  TRAVEL_CALL_BLOCKED,
-                  short ? "py-1" : "py-[7px]",
+                  <BidiText>{word}</BidiText>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </QuestionStage>
+      {writes ? (
+        <QuestionSheet
+          {...sheet}
+          tray={
+            <QuestionTray>
+              <TrayButtons pair={Boolean(solo) && count > 0}>
+                <QuestionButton
+                  type="submit"
+                  form={formId}
+                  disabled={!canSend}
+                  note={buttonLines.travelSend}
+                  // The box keeps its focus, so the keyboard stays up for the
+                  // next message.
+                  onPointerDown={(event) => event.preventDefault()}
+                  onMouseDown={(event) => event.preventDefault()}
+                >
+                  أرسل
+                </QuestionButton>
+                {solo && count > 0 && (
+                  <QuestionButton
+                    tone="ghost"
+                    data-testid="travel-call-finish"
+                    disabled={!connected || finishing || onItsWay}
+                    onClick={() => finish.current?.()}
+                    note={<span data-free="">{buttonLines.travelFinish}</span>}
+                  >
+                    خلصت
+                  </QuestionButton>
                 )}
-              >
-                <TravelCallCross size={short ? 26 : 32} />
-                <span className="min-w-0">
-                  <span
-                    className={cn(
-                      "block",
-                      short ? "text-[16px] leading-6" : "text-[18px] leading-7",
-                    )}
-                  >
-                    {lines[0]}
-                  </span>
-                  <span
-                    className={cn(
-                      "block",
-                      short
-                        ? "text-[15px] leading-[22px]"
-                        : "text-[16px] leading-6",
-                    )}
-                  >
-                    {lines[1]}
-                  </span>
-                </span>
-              </div>
-            )}
-            {writes ? (
-              <>
-                <form
-                  className="m-0 flex flex-none gap-[9px]"
-                  onSubmit={(event) => {
-                    event.preventDefault();
-                    submit();
-                  }}
-                >
-                  <input
-                    type="text"
-                    inputMode="text"
-                    enterKeyHint="send"
-                    autoComplete="off"
-                    autoCorrect="off"
-                    spellCheck={false}
-                    aria-label="رسالتك لفريقك"
-                    aria-describedby="travel-call-forbidden"
-                    placeholder="اكتب لفريقك"
-                    value={text}
-                    onChange={(event) =>
-                      setText(travelCallMessageDraft(event.target.value))
-                    }
-                    onFocus={() => setFocused(true)}
-                    onBlur={() => setFocused(false)}
-                    className={cn(
-                      "box-border min-w-0 flex-1 rounded-[18px] border-2 border-[color:var(--look-line)] bg-white px-[15px] font-play text-[19px] font-bold text-[color:var(--look-ink)] outline-none placeholder:font-medium placeholder:text-[color:var(--look-on-soft)] focus:border-[color:var(--look-gold-deep)]",
-                      short ? "h-[50px]" : "h-[54px]",
-                    )}
-                  />
-                  <button
-                    type="submit"
-                    aria-label="أرسل"
-                    disabled={!canSend}
-                    // The box keeps its focus, so the keyboard stays up for the
-                    // next message.
-                    onPointerDown={(event) => event.preventDefault()}
-                    onMouseDown={(event) => event.preventDefault()}
-                    className={cn(
-                      "flex w-[58px] flex-none items-center justify-center rounded-[18px] bg-[var(--look-gold)] p-0 disabled:opacity-50",
-                      short ? "h-[50px]" : "h-[54px]",
-                    )}
-                  >
-                    <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden>
-                      <path
-                        d="M21 4L3 11.5l6.5 2.5L12 21z"
-                        fill="none"
-                        stroke="var(--look-ink)"
-                        strokeWidth="2.4"
-                        strokeLinejoin="round"
-                        transform="rotate(-8 12 12)"
-                      />
-                    </svg>
-                  </button>
-                </form>
-                <div
-                  className={cn(
-                    "flex flex-none items-center justify-between font-medium text-[color:var(--look-on-soft)]",
-                    short
-                      ? "text-[15px] leading-[22px]"
-                      : "text-[16px] leading-6",
-                  )}
-                >
-                  <span role="status">
-                    {sending?.status === "unknown"
-                      ? "ما وصلت، أرسلها مرة ثانية"
-                      : phase === "briefing"
-                        ? "ثواني ويبدأ الوقت"
-                        : travelCallMessagesLeftLine(messagesLeft)}
-                  </span>
-                  <span className="flex gap-1" aria-hidden>
-                    {Array.from(
-                      { length: TRAVEL_CALL_MAX_MESSAGES },
-                      (_unused, index) => (
-                        <TravelCallEnvelope
-                          key={index}
-                          slot={slot}
-                          sent={index < count}
-                          width={28}
-                        />
-                      ),
-                    )}
-                  </span>
-                </div>
-              </>
-            ) : (
-              <TravelCallStill>
-                {locked ? "ثبّتوا المكان" : travelCallMessagesLeftLine(0)}
-              </TravelCallStill>
-            )}
-          </div>
-        </main>
-      </PhoneFrameBody>
-    </div>
+              </TrayButtons>
+            </QuestionTray>
+          }
+        >
+          {sent}
+          {lines && (
+            <div
+              role="alert"
+              className={cn(styles.stopped, TRAVEL_CALL_BLOCKED)}
+            >
+              <strong>{lines[0]}</strong>
+              <span>{lines[1]}</span>
+            </div>
+          )}
+          <form
+            id={formId}
+            className="m-0 flex-none"
+            onSubmit={(event) => {
+              event.preventDefault();
+              submit();
+            }}
+          >
+            <input
+              type="text"
+              inputMode="text"
+              enterKeyHint="send"
+              autoComplete="off"
+              autoCorrect="off"
+              spellCheck={false}
+              aria-label={solo ? "رسالتك لرائد" : "رسالتك لفريقك"}
+              aria-describedby="travel-call-forbidden"
+              placeholder={solo ? "اكتب لرائد" : "اكتب لفريقك"}
+              value={text}
+              onChange={(event) =>
+                setText(travelCallMessageDraft(event.target.value))
+              }
+              className={styles.box}
+            />
+          </form>
+          <p
+            role="status"
+            className="m-0 text-[15px] font-medium leading-[22px] text-[color:var(--look-on-soft)]"
+          >
+            {sending?.status === "unknown"
+              ? "ما وصلت، أرسلها مرة ثانية"
+              : phase === "briefing"
+                ? "ثواني ويبدأ الوقت"
+                : travelCallMessagesLeftLine(messagesLeft)}
+          </p>
+        </QuestionSheet>
+      ) : solo ? (
+        <QuestionSheet {...sheet} tone="theirs">
+          <QuestionWaiting
+            slot={rival}
+            title={personPhrase("writing", solo.waitingFor)}
+          />
+        </QuestionSheet>
+      ) : (
+        <QuestionSheet {...sheet}>
+          {sent}
+          <QuestionLine>
+            {locked ? "ثبّتوا المكان" : travelCallMessagesLeftLine(0)}
+          </QuestionLine>
+        </QuestionSheet>
+      )}
+    </TravelCallFrame>
   );
+}
+
+function TrayButtons({
+  pair,
+  children,
+}: {
+  pair: boolean;
+  children: ReactNode;
+}) {
+  return pair ? <QuestionPair>{children}</QuestionPair> : <>{children}</>;
 }

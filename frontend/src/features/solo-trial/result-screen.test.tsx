@@ -30,7 +30,11 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-const start = (result: TrialResult, shared = result) => {
+const start = (
+  result: TrialResult,
+  shared = result,
+  replyTo?: string,
+) => {
   const onReplay = vi.fn();
   const onEvent = vi.fn();
   render(
@@ -38,6 +42,7 @@ const start = (result: TrialResult, shared = result) => {
       pack={games1}
       result={result}
       shared={shared}
+      replyTo={replyTo}
       rounds={[
         { name: "تذكّر اللون", winner: "player" },
         { name: "اقرأ خصمك", winner: "opponent" },
@@ -92,6 +97,30 @@ describe("the trial's result", () => {
         url: "https://playakwaan.com/try/games-1?from=friends",
       }),
     );
+  });
+
+  it("offers a reply on X above «انشر نتيجتك», with the first result", () => {
+    const { onEvent } = start(win, loss, "2004857312345678901");
+    const reply = screen.getByRole("link", { name: "ردّ بنتيجتك على X" });
+    const { searchParams } = new URL(reply.getAttribute("href")!);
+    expect(searchParams.get("in_reply_to")).toBe("2004857312345678901");
+    expect(searchParams.get("url")).toBe(
+      "https://playakwaan.com/try/games-1/r/1-2-54?from=friends",
+    );
+    expect(
+      reply.compareDocumentPosition(button("انشر نتيجتك")) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    reply.addEventListener("click", (event) => event.preventDefault());
+    fireEvent.click(reply);
+    expect(onEvent).toHaveBeenCalledWith("reply-x");
+    expect(onEvent).not.toHaveBeenCalledWith("share");
+  });
+
+  it("has no reply button without a post", () => {
+    start(win);
+    expect(screen.queryByRole("link", { name: /على X/ })).toBeNull();
+    expect(button("انشر نتيجتك")).toBeInTheDocument();
   });
 
   it("shares the words where the picture could not be drawn", async () => {

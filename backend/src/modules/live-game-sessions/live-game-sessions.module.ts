@@ -45,6 +45,7 @@ import {
 } from './application/live-session-join-access.use-cases';
 import {
   AssignParticipantTeam,
+  MoveParticipantDuringMatch,
   SetTeamCaptain,
   RenameTeam,
   JoinLiveSession,
@@ -73,6 +74,18 @@ import {
 } from './infrastructure/live-session-join-access.schema';
 import { MongooseLiveSessionJoinAccessRepository } from './infrastructure/mongoose-live-session-join-access.repository';
 import { LIVE_SESSION_JOIN_ACCESS_REPOSITORY } from './domain/live-session-join-access.repository';
+import {
+  LiveSessionViewerLinkDocument,
+  LiveSessionViewerLinkSchema,
+} from './infrastructure/live-session-viewer-link.schema';
+import { MongooseLiveSessionViewerLinkRepository } from './infrastructure/mongoose-live-session-viewer-link.repository';
+import { LIVE_SESSION_VIEWER_LINK_REPOSITORY } from './domain/live-session-viewer-link';
+import { LiveSessionViewerLinks } from './application/live-session-viewer-link.service';
+import { ViewerConnectionRegistry } from './application/viewer-connection.registry';
+import {
+  LiveSessionViewerController,
+  LiveSessionViewerLinkController,
+} from './presentation/live-session-viewer.controller';
 import { PublicJoinRateLimiter } from './infrastructure/public-join-rate-limiter';
 import { LiveGameSessionsController } from './presentation/live-game-sessions.controller';
 import { LiveGameSessionsGateway } from './presentation/live-game-sessions.gateway';
@@ -161,6 +174,19 @@ import { StartLaqathaGameplay } from './application/start-laqatha-gameplay.use-c
 import { StartFirstNoteGameplay } from './application/start-first-note-gameplay.use-case';
 import { StartEkshifniGameplay } from './application/start-ekshifni-gameplay.use-case';
 import { StartLaTahriqhaGameplay } from './application/start-la-tahriqha-gameplay.use-case';
+import { StartEraserGameplay } from './application/start-eraser-gameplay.use-case';
+import {
+  ERASER_DRAWING_STORE,
+  EraserDrawingService,
+} from './application/eraser-drawing.service';
+import { MongooseEraserDrawingStore } from './infrastructure/mongoose-eraser-drawing.store';
+import {
+  EraserDrawingDocument,
+  EraserDrawingSchema,
+} from './infrastructure/eraser-drawing.schema';
+import { EraserDrawingGateway } from './presentation/eraser-drawing.gateway';
+import { PlaceGuessService } from './application/place-guess.service';
+import { TravelCallReadingService } from './application/travel-call-reading.service';
 import { StartTravelCallGameplay } from './application/start-travel-call-gameplay.use-case';
 import { SavedVoiceClipService } from './application/saved-voice-clip.service';
 import { SavedVoiceClipRepository } from './infrastructure/saved-voice-clip.repository';
@@ -203,6 +229,8 @@ const applicationProviders = [
   RegenerateSessionJoinAccess,
   RevokeSessionJoinAccess,
   ResolveJoinCode,
+  LiveSessionViewerLinks,
+  ViewerConnectionRegistry,
   JoinLiveSession,
   ReconnectLiveParticipant,
   TakeOverPreviousPlayers,
@@ -210,6 +238,7 @@ const applicationProviders = [
   ChooseOwnTeam,
   SetParticipantReadiness,
   AssignParticipantTeam,
+  MoveParticipantDuringMatch,
   SetTeamCaptain,
   RenameTeam,
   RemoveLiveParticipant,
@@ -254,9 +283,12 @@ const applicationProviders = [
   StartEkshifniGameplay,
   StartLaTahriqhaGameplay,
   StartTravelCallGameplay,
+  StartEraserGameplay,
   VoiceMimicClipStore,
   VoiceMimicJudgeService,
   VoiceMimicJudgingService,
+  PlaceGuessService,
+  TravelCallReadingService,
   SavedVoiceClipRepository,
   SavedVoiceClipService,
   LocalImageStorageService,
@@ -279,6 +311,10 @@ const applicationProviders = [
         schema: LiveSessionJoinAccessSchema,
       },
       {
+        name: LiveSessionViewerLinkDocument.name,
+        schema: LiveSessionViewerLinkSchema,
+      },
+      {
         name: GameplayRuntimeDocument.name,
         schema: GameplayRuntimeSchema,
       },
@@ -291,12 +327,15 @@ const applicationProviders = [
         schema: BackendInstanceLeaseSchema,
       },
       { name: SavedVoiceClip.name, schema: SavedVoiceClipSchema },
+      { name: EraserDrawingDocument.name, schema: EraserDrawingSchema },
     ]),
   ],
   controllers: [
     LiveGameSessionsController,
     LiveGameSessionJoinController,
     LiveGameParticipantsController,
+    LiveSessionViewerLinkController,
+    LiveSessionViewerController,
     GameplayRuntimeController,
     GameplayInteractionController,
     GameplayParticipantInteractionController,
@@ -352,6 +391,10 @@ const applicationProviders = [
       useExisting: MongooseLiveSessionJoinAccessRepository,
     },
     {
+      provide: LIVE_SESSION_VIEWER_LINK_REPOSITORY,
+      useClass: MongooseLiveSessionViewerLinkRepository,
+    },
+    {
       provide: GAMEPLAY_RUNTIME_REPOSITORY,
       useExisting: MongooseGameplayRuntimeRepository,
     },
@@ -372,6 +415,9 @@ const applicationProviders = [
     },
     ...applicationProviders,
     LiveGameSessionsGateway,
+    { provide: ERASER_DRAWING_STORE, useClass: MongooseEraserDrawingStore },
+    EraserDrawingService,
+    EraserDrawingGateway,
   ],
   // Exported so the Match layer can register itself without this module
   // ever needing to know that a Match exists.
@@ -386,6 +432,7 @@ const applicationProviders = [
     CancelGameplayRuntime,
     SuspendGameplayRuntime,
     ResumeSuspendedGameplayRuntime,
+    ReassignTeamActions,
     GameplayObserverRegistry,
     GetLiveGameSession,
     GameplayModeRegistry,
@@ -402,6 +449,7 @@ const applicationProviders = [
     StartEkshifniGameplay,
     StartLaTahriqhaGameplay,
     StartTravelCallGameplay,
+    StartEraserGameplay,
     GAMEPLAY_RUNTIME_REPOSITORY,
     LIVE_GAME_SESSION_REPOSITORY,
     // The Match layer announces its transitions on the session's own channel.
@@ -410,6 +458,13 @@ const applicationProviders = [
     // than growing a second join system.
     GetSessionJoinAccess,
     CreateSessionJoinAccess,
+    // A mini game has no host, so the Match layer opens, begins and closes it.
+    CreateLiveGameSession,
+    JoinLiveSession,
+    MoveParticipantDuringMatch,
+    BeginLiveGameSession,
+    CancelLiveGameSession,
+    PublicJoinRateLimiter,
     ParticipantCredentialService,
     ParticipantCredentialGuard,
     LIVE_SESSION_JOIN_ACCESS_REPOSITORY,

@@ -64,6 +64,26 @@ const AUDIO_ITEM = {
   ],
 };
 
+/** A question that opens with an 8-second clip. */
+const VIDEO_ITEM = {
+  id: "ryo-item-video",
+  prompt: "وش اسم هذا الترند؟",
+  answerMode: "multiple_choice",
+  media: {
+    type: "video",
+    url: "https://bench-media.test/clip.mp4",
+    durationMs: 8_000,
+  },
+  options: [
+    { id: "o1", label: "تحدي الثلج" },
+    { id: "o2", label: "تحدي المانيكان" },
+    { id: "o3", label: "رقصة الكرسي" },
+    { id: "o4", label: "قلب القارورة" },
+  ],
+};
+/** 3 s into the clip: 8 s of it and the server's 0.8 s after it, less 3. */
+const MID_CLIP = { visibleFrom: at(5_800), secondsLeft: 65.8 };
+
 /** Long mixed Arabic/English options, the kind that once got cut short. */
 const LONG_OPTIONS_AUDIO = {
   ...AUDIO_ITEM,
@@ -176,6 +196,27 @@ const OUTCOME_WRONG = {
   answeringTeamPoints: 0,
   opposingTeamPoints: 1,
   pointsByTeamJson: JSON.stringify({ "team-a": 0, "team-b": 1 }),
+};
+
+/** «الدخيل»: what each clip was, sent with the result. */
+const COVERS_ITEM = {
+  ...AUDIO_ITEM,
+  prompt: "أي أغنية أصلها لفنان ثاني؟",
+  options: ["الأول", "الثاني", "الثالث", "الرابع"].map((place, index) => ({
+    id: `o${index + 1}`,
+    label: `المقطع ${place}`,
+  })),
+};
+const OUTCOME_COVERS = {
+  ...OUTCOME_WRONG,
+  selectedAnswer: "المقطع الأول",
+  correctAnswer: "المقطع الثالث",
+  revealNotesJson: JSON.stringify([
+    "المقطع الأول: أبرك الساعات — رابح صقر",
+    "المقطع الثاني: خلاص — رابح صقر",
+    "المقطع الثالث: انتحل شخصيتك — عبدالمجيد عبدالله",
+    "المقطع الرابع: فاقد شعور — رابح صقر",
+  ]),
 };
 
 /** Right and known, while the reader said «لا»: +1 to A, nothing to B. */
@@ -330,6 +371,17 @@ const phone: Record<string, PhoneBenchState> = {
         itemIndex: 0,
         visibleFrom: at(1_300),
         secondsLeft: 61.3,
+        actor: { role: "answering", assigned: true },
+      },
+      { availableActions: ["submission:create"] },
+    ),
+  },
+  clip: {
+    participantId: "p-a2",
+    runtime: live(
+      {
+        item: { ...VIDEO_ITEM, media: { type: "video", durationMs: 8_000 } },
+        ...MID_CLIP,
         actor: { role: "answering", assigned: true },
       },
       { availableActions: ["submission:create"] },
@@ -526,6 +578,11 @@ export const readYourOpponent: MechanicBenchFixture = {
     count: live({ itemIndex: 0, visibleFrom: at(1_300), secondsLeft: 61.3 }),
     "question-image": live({ item: IMAGE_ITEM, submissions: ["decision"] }),
     "question-audio": live({ item: AUDIO_ITEM }),
+    clip: live({ item: VIDEO_ITEM, ...MID_CLIP }),
+    "question-video": live(
+      { item: VIDEO_ITEM, secondsLeft: 55 },
+      { availableActions: ["mode:request-ryo-replay"] },
+    ),
     "question-audio-long": live({ item: LONG_OPTIONS_AUDIO }),
     urgent: live({ secondsLeft: 6, submissions: ["answer"] }),
     confront: confront("trust"),
@@ -536,6 +593,11 @@ export const readYourOpponent: MechanicBenchFixture = {
     "after-old": held(OUTCOME_OLD, TEXT_ITEM),
     // The held reveal after question 2: the host may move the room on.
     reveal: held(OUTCOME_WRONG, LONG_ITEM),
+    "reveal-covers": held(OUTCOME_COVERS, COVERS_ITEM),
+    "reveal-covers-call": held(
+      { ...OUTCOME_COVERS, resolvedAt: at(-1_500) },
+      COVERS_ITEM,
+    ),
     "after-right": held(OUTCOME_RIGHT, TEXT_ITEM, { ryoNavigator: { teamId: "team-a", participantId: "p-a2", isCaptain: false } }),
     "after-fooled": held(OUTCOME_FOOLED, LONG_ITEM),
     "after-right-read": held(OUTCOME_RIGHT_READ, TEXT_ITEM),

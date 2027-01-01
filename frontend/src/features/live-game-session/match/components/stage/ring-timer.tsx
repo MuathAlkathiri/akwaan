@@ -22,6 +22,8 @@ const SIZES = {
   "tv-xs": { box: 74, hole: 29, digits: "text-[31px]" },
   // A phone's, beside a line («أفضل 5»).
   "phone-sm": { box: 72, hole: 28, digits: "text-[30px]" },
+  // On the seam of a phone's question frame, over its own navy disc.
+  seam: { box: 66, hole: 26, digits: "text-[25px]" },
 } as const;
 
 export type RingTimerSize = keyof typeof SIZES;
@@ -76,8 +78,10 @@ export function RingTimer({
         style={style}
         className={cn(
           "flex items-center justify-center rounded-full",
+          size === "seam" &&
+            "m-[3px] outline outline-[3px] outline-[var(--look-ink)]",
           urgent &&
-            (size === "phone" || size === "phone-sm"
+            (size === "phone" || size === "phone-sm" || size === "seam"
               ? styles.tick
               : styles.timerBeat),
         )}

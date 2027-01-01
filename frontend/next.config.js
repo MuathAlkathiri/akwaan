@@ -36,14 +36,42 @@ const securityHeaders = [
   },
 ];
 
+/**
+ * The live copy of a room's TV stands inside a far player's own phone page, so
+ * that one address may be framed, and by this site alone. It watches: nothing in
+ * it can act on a Match.
+ */
+const copyHeaders = [
+  { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+];
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   outputFileTracingRoot: path.join(__dirname, ".."),
   reactStrictMode: true,
   // Fullscreen tutorial previews must not include Next's development indicator.
   devIndicators: false,
+  async rewrites() {
+    return {
+      // A friend's bomb has its own link picture, and both pages stay static.
+      beforeFiles: [
+        {
+          source: "/bomb",
+          has: [{ type: "query", key: "from" }],
+          destination: "/bomb/thrown",
+        },
+      ],
+      afterFiles: [],
+      fallback: [],
+    };
+  },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // After the rule above: the last value of a header is the one sent.
+      { source: "/far/:token/screen", headers: copyHeaders },
+    ];
   },
 };
 

@@ -536,9 +536,7 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
           'assembly-rotation': {
             'read-your-opponent': ['last-pipe-piece'],
             bomb: ['bomb-put-together'],
-            closest: [
-              'cube-pile-count',
-            ],
+            closest: ['cube-pile-count'],
           },
           'paths-motion': {
             'read-your-opponent': ['metro-map', 'odd-mover'],
@@ -553,7 +551,6 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
               'colour-mix',
               'dots-estimate',
               'length-illusion-ratio',
-              'lines-meet',
             ],
           },
         };
@@ -561,9 +558,7 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
           'moving-xo': ['broken-grid-pattern', 'which-is-right'],
           'read-your-opponent': ['odd-one-among', 'wrong-word-proverb'],
           bomb: ['bomb-odd-one-out', 'what-is-missing'],
-          closest: [
-            'how-tilted',
-          ],
+          closest: ['how-tilted'],
         };
         for (const [scopeKey, byMechanic] of Object.entries(others)) {
           for (const [mechanicKey, families] of Object.entries(byMechanic)) {
@@ -1257,6 +1252,24 @@ describe('answers, bank, photographOnly and pictureFraming on a family', () => {
       'INVALID_FAMILY_PHOTOGRAPH_ONLY',
     ],
     [
+      'realPicture false',
+      PICTURE,
+      { realPicture: false },
+      'INVALID_FAMILY_REAL_PICTURE',
+    ],
+    [
+      'realPicture on a text family',
+      MYTH,
+      { realPicture: true },
+      'INVALID_FAMILY_REAL_PICTURE',
+    ],
+    [
+      'realPicture beside photographOnly',
+      PICTURE,
+      { realPicture: true, photographOnly: true },
+      'INVALID_FAMILY_REAL_PICTURE',
+    ],
+    [
       'pictureFraming on a text family',
       MYTH,
       {
@@ -1278,6 +1291,12 @@ describe('answers, bank, photographOnly and pictureFraming on a family', () => {
     ],
   ])('refuses %s', (_label, family, over, code) => {
     expect(() => parse({ ...family, ...over })).toThrow(new RegExp(code));
+  });
+
+  it('reads realPicture, and digests it only when declared', () => {
+    expect(parse({ ...PICTURE, realPicture: true })[0].realPicture).toBe(true);
+    expect(parse(PICTURE)[0]).not.toHaveProperty('realPicture');
+    expect(digest({ ...PICTURE, realPicture: true })).not.toBe(digest(PICTURE));
   });
 
   it('changes the catalog digest only where they are declared', () => {

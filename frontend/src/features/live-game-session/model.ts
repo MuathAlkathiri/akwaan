@@ -23,6 +23,10 @@ export interface LiveSessionSnapshot {
   parentGameId?: string;
   parentGameQuestionId?: string;
   mode: { key: string; version: number };
+  /** `phones`: a Match with no shared screen. Absent on every other one. */
+  screens?: "tv" | "phones";
+  /** On `phones` only: the player who opened the room, and starts the game. */
+  hostParticipantId?: string;
   status: LiveSessionStatus;
   revision: number;
   serverTimestamp: string;
@@ -169,6 +173,8 @@ export interface GameplayRuntimeSnapshot {
      * afterwards. Nothing else about the item travels with it.
      */
     preloadAudioUrl?: string;
+    /** The same, for a question that opens with a video clip. */
+    preloadVideoUrl?: string;
     preloadImageUrl?: string;
     /**
      * Which question is being held, counted from one. Held state is otherwise

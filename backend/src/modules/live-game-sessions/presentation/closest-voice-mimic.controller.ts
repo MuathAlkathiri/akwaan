@@ -11,6 +11,7 @@ import {
   Res,
   UseFilters,
   UseGuards,
+  UseInterceptors,
 } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
@@ -29,13 +30,16 @@ import {
   LiveSessionClock,
 } from '../application/live-session-clock';
 import { LiveSessionActor } from '../application/live-session-actor';
+import { LiveSessionViewerLinks } from '../application/live-session-viewer-link.service';
 import { ParticipantCredentialService } from '../application/participant-credential.service';
+import { isViewerToken } from '../domain/live-session-viewer-link';
 import { eligibleParticipantsOf } from '../application/start-top5.use-case';
 import { SubmitGameplayCommand } from '../application/submit-gameplay-command.use-case';
 import {
   VOICE_MIMIC_CLIP_MAX_BYTES,
   VoiceMimicClipStore,
 } from '../application/voice-mimic-clip.store';
+import { measureVoiceActivity } from '../application/voice-mimic-judge.service';
 import { VoiceMimicJudgingService } from '../application/voice-mimic-judging.service';
 import {
   CLOSEST_MODE_KEY,
@@ -62,6 +66,7 @@ import {
   parseTeamActionAssignments,
 } from '../domain/team-action-assignment';
 import { LiveSessionHttpExceptionFilter } from './live-session-http-exception.filter';
+import { RefusedCommandInterceptor } from './refused-command.interceptor';
 import {
   CurrentLiveParticipant,
   ParticipantCredentialGuard,
@@ -164,9 +169,19 @@ function parseBase64Audio(
   return { buffer, mimeType };
 }
 
+/**
+ * How long a take plays, for the reveal's stages: read from the audio when it
+ * is WAV (what phones send), else what the phone measured, else unknown.
+ */
+function takeSeconds(buffer: Buffer, declaredMs?: number): number | undefined {
+  const ms = measureVoiceActivity(buffer)?.durationMs || declaredMs;
+  return ms ? ms / 1000 : undefined;
+}
+
 @ApiTags('live-closest-voice-mimic')
 @ApiBearerAuth()
 @UseFilters(LiveSessionHttpExceptionFilter)
+@UseInterceptors(RefusedCommandInterceptor)
 @Controller('live-game-sessions/:sessionId/closest')
 export class ClosestVoiceMimicController {
   constructor(
@@ -181,6 +196,7 @@ export class ClosestVoiceMimicController {
     private readonly submitCommand: SubmitGameplayCommand,
     private readonly participantCredentials: ParticipantCredentialService,
     private readonly jwt: JwtService,
+    private readonly viewerLinks: LiveSessionViewerLinks,
   ) {}
 
   /**
@@ -309,6 +325,7 @@ export class ClosestVoiceMimicController {
     }
 
     const clipId = this.clips.save({ sessionId, teamId, ...take });
+    const voiceSeconds = takeSeconds(take.buffer, body.durationMs);
     let snapshot;
     try {
       snapshot = await this.executeWithRetry({
@@ -316,7 +333,11 @@ export class ClosestVoiceMimicController {
         roundId,
         actor: participant.actor,
         commandType: 'receive-voice-take',
-        payload: { voiceClipId: clipId, ...sequence },
+        payload: {
+          voiceClipId: clipId,
+          ...sequence,
+          ...(voiceSeconds !== undefined ? { voiceSeconds } : {}),
+        },
       });
     } catch (error) {
       this.clips.delete(sessionId, clipId);
@@ -370,6 +391,13 @@ export class ClosestVoiceMimicController {
     }
     const token = authorizationHeader.slice(7).trim();
     if (!token) {
+      throw new LiveSessionForbiddenError();
+    }
+
+    // A copy of the TV plays the takes at the reveal, as the TV does.
+    if (isViewerToken(token)) {
+      const viewer = await this.viewerLinks.authenticate(token);
+      if (viewer.sessionId === sessionId) return;
       throw new LiveSessionForbiddenError();
     }
 

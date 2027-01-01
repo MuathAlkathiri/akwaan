@@ -1,3 +1,4 @@
+import { validateEraserPayload } from './eraser-content.policy';
 import { Injectable } from '@nestjs/common';
 import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
 import {
@@ -29,11 +30,17 @@ import {
   ODD_PIECE_SLUG,
   EKSHIFNI_SLUG,
   LA_TAHRIQHA_SLUG,
+  ERASER_SLUG,
   TRAVEL_CALL_SLUG,
   QASSA_ATHAR_SLUG,
   ONE_CLUE_VALUES,
   LAQATHA_SLUG,
   MOVING_XO_SLUG,
+  CONTENT_VIDEO_DIRECTORY,
+  isRyoClipDuration,
+  READ_YOUR_OPPONENT_SLUG,
+  RETIRED_MECHANIC_SLUGS,
+  RYO_CLIP_MAX_DURATION_MS,
   MOVING_XO_AUTHORING_ANSWER_MODES,
   FORWARD_PUZZLE_SCOPE_SLUGS,
   VISUAL_PUZZLE_SCOPE_SLUGS,
@@ -68,11 +75,13 @@ import {
   FirstNotePayload,
   EkshifniPayload,
   LaTahriqhaPayload,
+  EraserPayload,
   TravelCallPayload,
   CLOSEST_COLOUR_HUE_MAX,
   CLOSEST_ANSWER_LABEL_MAX_LENGTH,
   CLOSEST_UNIT_PLURAL_MAX_LENGTH,
   CLOSEST_COLOUR_REVEAL_MAX_SECONDS,
+  CLOSEST_PICTURE_SECONDS,
   CLOSEST_VOICE_MIMIC_MAX_SCORE,
   CLOSEST_VOICE_MIMIC_MIN_RECORD_SECONDS,
   CLOSEST_VOICE_MIMIC_MAX_RECORD_SECONDS,
@@ -109,6 +118,17 @@ export const REJECTED_LEGACY_CONTENT_FIELDS = [
   'gameMode',
   'questionType',
 ] as const;
+
+/** Challenges that put a video on the shared screen. */
+const VIDEO_CHALLENGE_SLUGS: readonly string[] = [
+  READ_YOUR_OPPONENT_SLUG,
+  MOVING_XO_SLUG,
+  ...RETIRED_MECHANIC_SLUGS,
+];
+
+const UPLOADED_CLIP_URL = new RegExp(
+  `^/uploads/${CONTENT_VIDEO_DIRECTORY.join('/')}/[A-Za-z0-9-]+\\.mp4$`,
+);
 
 export interface ContentItemCompatibilityInput {
   item: ContentItemView;
@@ -150,6 +170,7 @@ export class ContentItemCompatibilityPolicy {
     blockers.push(...this.requireClosestInteractionMode(input, referenced));
     blockers.push(...this.validateChallengeCompatibility(input, referenced));
     blockers.push(...this.validateMedia(input.item));
+    blockers.push(...this.validateVideoClip(input.item, referenced));
     blockers.push(...this.validateTop5Payload(input.item));
     blockers.push(...this.validateRakkibhaPayload(input.item, referenced));
     blockers.push(...this.validateOneCluePayload(input.item, referenced));
@@ -163,6 +184,7 @@ export class ContentItemCompatibilityPolicy {
     blockers.push(...this.validateEkshifniPayload(input.item, referenced));
     blockers.push(...this.validateLaTahriqhaPayload(input.item, referenced));
     blockers.push(...this.validateTravelCallPayload(input.item, referenced));
+    blockers.push(...this.validateEraserPayload(input.item, referenced));
     blockers.push(...this.validateQassaAtharPayload(input.item, referenced));
     blockers.push(...this.validateMovingXoContent(input, referenced));
     warnings.push(...this.reuseWarnings(input.item, referenced));
@@ -359,6 +381,18 @@ export class ContentItemCompatibilityPolicy {
     return validateTravelCallPayload(
       item.mechanicPayload as Partial<TravelCallPayload>,
       item.media,
+    );
+  }
+
+  /** «رسمسح»: one word, checked with the launcher's own rule. */
+  private validateEraserPayload(
+    item: ContentItemView,
+    challengeTypes: ChallengeTypeView[],
+  ): WorldContentIssue[] {
+    if (!challengeTypes.some((type) => type.slug === ERASER_SLUG)) return [];
+    return validateEraserPayload(
+      item.mechanicPayload as Partial<EraserPayload>,
+      item.prompt,
     );
   }
 
@@ -931,6 +965,55 @@ export class ContentItemCompatibilityPolicy {
   }
 
   /**
+   * A video is only as playable as the challenges that know how to show one.
+   * Every other mechanic narrows it to no media and would ask about a clip
+   * nobody saw, so the item is refused there rather than on game night.
+   *
+   * «اقرأ خصمك» also waits for the clip to end before the question opens, so
+   * its clip must have passed the upload (playable everywhere) and must carry
+   * the length that upload read.
+   */
+  private validateVideoClip(
+    item: ContentItemView,
+    challengeTypes: ChallengeTypeView[],
+  ): WorldContentIssue[] {
+    if (item.media?.type !== ContentMediaType.VIDEO) return [];
+    const issues = challengeTypes
+      .filter((type) => !VIDEO_CHALLENGE_SLUGS.includes(type.slug))
+      .map((type) =>
+        issue(
+          'CONTENT_VIDEO_CHALLENGE_UNSUPPORTED',
+          `"${type.slug}" cannot show a video clip`,
+          { contentItemId: item.id, challengeTypeSlug: type.slug },
+        ),
+      );
+    if (!challengeTypes.some((type) => type.slug === READ_YOUR_OPPONENT_SLUG)) {
+      return issues;
+    }
+    const assets = item.media.assets ?? [];
+    const [clip] = assets;
+    if (assets.length !== 1 || !UPLOADED_CLIP_URL.test(clip?.url ?? '')) {
+      issues.push(
+        issue(
+          'RYO_CLIP_UPLOAD_REQUIRED',
+          'اقرأ خصمك needs exactly one clip, uploaded from the content form',
+          { contentItemId: item.id },
+        ),
+      );
+    }
+    if (!isRyoClipDuration(clip?.durationMs)) {
+      issues.push(
+        issue(
+          'RYO_CLIP_DURATION_INVALID',
+          `The clip needs its length, up to ${RYO_CLIP_MAX_DURATION_MS / 1000} seconds; upload it again`,
+          { contentItemId: item.id },
+        ),
+      );
+    }
+    return issues;
+  }
+
+  /**
    * The one canonical media check, reused for the item's own media and for any
    * per-view media a mechanic attaches (e.g. a ركّبها private segment). `where`
    * only labels the issue detail; the rules are identical everywhere.
@@ -1061,6 +1144,8 @@ export class ContentItemCompatibilityPolicy {
       case ChallengeAnswerMode.LA_TAHRIQHA:
       // «رسالة من المسافر»: the position in the mechanic payload is the answer.
       case ChallengeAnswerMode.TRAVEL_CALL:
+      // «رسمسح»: so is its word.
+      case ChallengeAnswerMode.ERASER:
         return [];
       default:
         return [
@@ -1250,6 +1335,31 @@ export class ContentItemCompatibilityPolicy {
           issue(
             'CLOSEST_SLIDER_UNIT_PLURAL_INVALID',
             `The plural of a Closest unit goes beside its unit, in 1 to ${CLOSEST_UNIT_PLURAL_MAX_LENGTH} characters`,
+          ),
+        );
+      const shown = slider.pictureSeconds;
+      if (
+        shown !== undefined &&
+        (typeof shown !== 'number' ||
+          !Number.isInteger(shown) ||
+          shown < CLOSEST_PICTURE_SECONDS.min ||
+          shown > CLOSEST_PICTURE_SECONDS.max)
+      )
+        issues.push(
+          issue(
+            'CLOSEST_PICTURE_SECONDS_INVALID',
+            `The picture is shown for a whole number of seconds from ${CLOSEST_PICTURE_SECONDS.min} to ${CLOSEST_PICTURE_SECONDS.max}`,
+          ),
+        );
+      if (
+        shown !== undefined &&
+        (item.media?.type !== ContentMediaType.IMAGE ||
+          !item.media.assets?.[0]?.url?.trim())
+      )
+        issues.push(
+          issue(
+            'CLOSEST_PICTURE_REQUIRED',
+            'A question whose picture is taken away needs a picture',
           ),
         );
     } else if (slider.mode === 'between-anchors') {

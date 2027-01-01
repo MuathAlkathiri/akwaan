@@ -18,6 +18,7 @@ import {
   LocalizedTextDefinition,
 } from './world-content-shared.schema';
 import { World } from './world.schema';
+import { announceChanges } from '../persistence/content-changes';
 
 const AnswerOptionSchema = new MongooseSchema(
   {
@@ -83,6 +84,7 @@ const ContentMetadataSchema = new MongooseSchema(
     familyKey: { type: String, trim: true },
     subject: { type: String, trim: true },
     entityId: { type: String, trim: true },
+    mediaSourceUrl: { type: String, trim: true },
   },
   { _id: false },
 );
@@ -163,6 +165,7 @@ export class ContentItem extends Document {
 }
 
 export const ContentItemSchema = SchemaFactory.createForClass(ContentItem);
+announceChanges(ContentItemSchema);
 ContentItemSchema.index({ worldId: 1, scopeId: 1, status: 1 });
 ContentItemSchema.index({ scopeId: 1, status: 1, createdAt: 1, _id: 1 });
 

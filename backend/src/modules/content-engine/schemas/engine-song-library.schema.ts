@@ -8,6 +8,7 @@ import {
   type SongLibraryRecord,
   type SongLibraryStatus,
 } from '../domain/song-library';
+import type { SongViralPart } from '../domain/song-sources';
 
 /**
  * A song the owner decides on once, for every Music challenge.
@@ -38,6 +39,11 @@ export class EngineSongLibraryDocument implements SongLibraryRecord {
   @Prop({ type: SchemaTypes.Mixed, default: null })
   lyric!: SongLibraryLyric | null;
   @Prop({ type: String, default: null }) previewUrl!: string | null;
+  @Prop({ type: Boolean, default: false }) trendOnly!: boolean;
+  @Prop({ type: SchemaTypes.Mixed, default: null })
+  viralPart!: SongViralPart | null;
+  /** The recipe that found it, for a song the engine found. */
+  @Prop({ type: String, default: null }) foundBy!: string | null;
   /** The Admin's id, or the script that carried the owner's choices. */
   @Prop({ type: String, default: null }) decidedBy!: string | null;
   @Prop({ type: Date, default: null }) decidedAt!: Date | null;

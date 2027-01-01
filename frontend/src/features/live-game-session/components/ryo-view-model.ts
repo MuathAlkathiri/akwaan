@@ -25,13 +25,23 @@ import { personNameOf } from "../match/person-phrases";
 export const RYO_COUNTDOWN_MS = CHALLENGE_COUNT_MS;
 export const RYO_COUNT_LEAD_MS = CHALLENGE_COUNT_LEAD_MS;
 
+/**
+ * How long a video clip has the screen past its own length, in ms. The server
+ * opens the question `durationMs + tail` after the clip starts, under the same
+ * name in `ryo-gameplay.plugin.ts`.
+ */
+export const RYO_CLIP_TAIL_MS = 800;
+
 export interface RyoItem {
   id: string;
   prompt: AuthoredText;
   media?: {
-    type: "image" | "audio";
+    type: "image" | "audio" | "video";
+    /** The shared screen's alone for a clip: a phone is told the kind only. */
     url: string;
     altText?: AuthoredText;
+    /** A video's length, from the uploaded file itself. */
+    durationMs?: number;
   } | null;
   answerMode: "multiple_choice" | "closest";
   options?: Array<{ id: string; label: AuthoredText }> | null;
@@ -44,6 +54,19 @@ export function parseRyoItem(value: unknown): RyoItem | undefined {
   } catch {
     return undefined;
   }
+}
+
+/**
+ * When a question's video clip starts, in server time, or `undefined` when the
+ * question has none. The question itself opens at `visibleFrom`, once it ran.
+ */
+export function ryoClipStartMs(
+  item: RyoItem | undefined,
+  visibleFromMs: number | undefined,
+): number | undefined {
+  const durationMs = item?.media?.type === "video" ? item.media.durationMs : 0;
+  if (!durationMs || !Number.isFinite(visibleFromMs)) return undefined;
+  return visibleFromMs! - RYO_CLIP_TAIL_MS - durationMs;
 }
 
 /**

@@ -132,7 +132,8 @@ must match established usage.
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "قرار المالك 2026-12-31: أسئلة الأغاني لازم يكون فيها صوت، وهذي نص بس. الصوت في «وين الأغنية؟» و«الدخيل».",
       "variants": [
         {
           "key": "song-to-artist",
@@ -772,7 +773,8 @@ must match established usage.
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "قرار المالك 2026-12-31: أسئلة الأغاني لازم يكون فيها صوت، وتكملة العنوان نص بس.",
       "variants": [
         {
           "key": "complete-last-word",
@@ -1146,18 +1148,32 @@ must match established usage.
       "variants": [
         {
           "key": "song-year",
+          "status": "paused",
+          "pausedReason": "قرار المالك 2026-12-31: سؤال السنة بدون صوت انرفض. الباقي «متى نزلت؟» والأغنية شغالة.",
           "name": "سنة الأغنية",
           "brief": "سنة نزول أغنية مشهورة",
           "closestSliderMode": "numeric-references"
         },
         {
+          "key": "song-year-by-ear",
+          "name": "سنة الأغنية بصوتها",
+          "brief": "تشتغل الأغنية نفسها، والفريق يخمّن سنة نزولها. السنة الأصلية مؤكدة من مصدر غير المتجر، والمحرك يكتب السؤال والجواب",
+          "evidenceType": "audio",
+          "closestSliderMode": "numeric-range",
+          "prompt": "بأي سنة نزلت؟"
+        },
+        {
           "key": "album-year",
+          "status": "paused",
+          "pausedReason": "قرار المالك 2026-12-31: سؤال السنة بدون صوت انرفض. الباقي «متى نزلت؟» والأغنية شغالة.",
           "name": "سنة الألبوم",
           "brief": "سنة نزول ألبوم مشهور",
           "closestSliderMode": "numeric-references"
         },
         {
           "key": "debut-year",
+          "status": "paused",
+          "pausedReason": "قرار المالك 2026-12-31: سؤال السنة بدون صوت انرفض. الباقي «متى نزلت؟» والأغنية شغالة.",
           "name": "بداية الفنان",
           "brief": "سنة أول أغنية أو أول ألبوم لفنان مشهور",
           "closestSliderMode": "numeric-references"
@@ -1184,7 +1200,8 @@ must match established usage.
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "قرار المالك 2026-12-31: «وين صدرت الأغنية بين الأغنيتين» غامض وما ينفهم. عوائل الصوت بداله.",
       "variants": [
         {
           "key": "between-songs",
@@ -2164,10 +2181,10 @@ must match established usage.
     {
       "familyKey": "who-made-it",
       "name": "لحن مين؟",
-      "description": "مين لحّن الأغنية أو كتبها. الاسم مؤكد من مصدر، وما يُسأل عن مغنيها. السؤال وجوابه من bank بالحرف (content-sources/music/gulf-music/who-made-it.json).",
+      "description": "مين لحّن الأغنية أو كتبها. الاسم مؤكد من مصدر، وما يُسأل عن مغنيها. الأغنية تشتغل مع السؤال. السؤال وجوابه من bank بالحرف (content-sources/music/gulf-music/who-made-it.json).",
       "playerSolve": "كل ملحن له طعم، وكل شاعر له كلام.",
-      "modality": "text",
-      "evidenceType": "none",
+      "modality": "audio",
+      "evidenceType": "audio",
       "scalability": "MEDIUM",
       "mechanicFit": {
         "first-note": "DO_NOT_FORCE",
@@ -2184,18 +2201,18 @@ must match established usage.
           "key": "composer",
           "name": "لحن مين؟",
           "brief": "Who composed a song everybody knows.",
-          "evidenceType": "none",
-          "capacity": 2
+          "evidenceType": "audio",
+          "capacity": 1
         },
         {
           "key": "lyricist",
           "name": "كلمات مين؟",
           "brief": "Who wrote the words of a song everybody knows.",
-          "evidenceType": "none",
+          "evidenceType": "audio",
           "capacity": 2
         }
       ],
-      "capacity": 4,
+      "capacity": 3,
       "bank": [
         {
           "key": "gulf-music-lyricist-ghareeb",
@@ -2229,7 +2246,12 @@ must match established usage.
               "url": "https://ar.wikipedia.org/wiki/عبد_الرب_إدريس",
               "quote": "غريب لبدر بورسلي"
             }
-          ]
+          ],
+          "song": {
+            "trackId": 1136390704,
+            "title": "غريب",
+            "singer": "عبدالكريم عبدالقادر"
+          }
         },
         {
           "key": "gulf-music-composer-ghareeb",
@@ -2264,7 +2286,12 @@ must match established usage.
               "url": "https://ar.wikipedia.org/wiki/عبد_الرب_إدريس",
               "quote": "غريب لبدر بورسلي"
             }
-          ]
+          ],
+          "song": {
+            "trackId": 1136390704,
+            "title": "غريب",
+            "singer": "عبدالكريم عبدالقادر"
+          }
         },
         {
           "key": "gulf-music-lyricist-abi-shorak",
@@ -2293,36 +2320,12 @@ must match established usage.
               "url": "https://www.sayidaty.net/node/808971",
               "quote": "بعنوان «أبي شورك» من كلمات منصور الشادي وألحان أحمد الهرمي"
             }
-          ]
-        },
-        {
-          "key": "gulf-music-composer-ahawel",
-          "variant": "composer",
-          "difficulty": "hard",
-          "brief": "أحمد الهرمي هو اللي لحّن «أحاول» لنوال وفضل شاكر.",
-          "subject": [
-            "أحمد الهرمي",
-            "أحاول"
           ],
-          "prompt": "مين لحّن «أحاول» لنوال وفضل شاكر؟",
-          "options": [
-            "أحمد الهرمي",
-            "ناصر الصالح",
-            "سليمان الملا",
-            "عبدالرب إدريس"
-          ],
-          "reasons": [
-            "ملحن خليجي من نفس الفترة",
-            "ملحن كويتي مشهور",
-            "ملحن لأغاني خليجية كثيرة"
-          ],
-          "readings": [
-            {
-              "source": "sayidaty.net",
-              "url": "https://www.sayidaty.net/node/808971",
-              "quote": "وحقق العمل الغنائي، الذي كتبه العاني ولحَّنه أحمد الهرمي نجاحاً منقطع النظير"
-            }
-          ]
+          "song": {
+            "trackId": 1691570170,
+            "title": "أبي شورك",
+            "singer": "عبدالكريم عبدالقادر"
+          }
         }
       ]
     },
@@ -2390,6 +2393,232 @@ must match established usage.
           "search": "Hussain Al Jassmi حسين الجسمي and Marwan Khoury مروان خوري together"
         }
       ]
+    },
+    {
+      "familyKey": "song-clip",
+      "name": "وش الأغنية من 3 ثواني؟",
+      "description": "مقطع 3 ثواني بالكثير يشتغل من نفسه على شاشة المجلس، والساعة تنتظره (قرار المالك 2026-12-27، عالم الموسيقى بس). المقطع مقصوص من مقطع «من أول نغمة» معتمد ومنشور في نفس السكوب، والمحرك يسمعه مرتين: يختار أوضح 3 ثواني، ثم يسمع القصة نفسها. الجواب اسم الأغنية، والمقطع ما يكون فيه اسمها مغنّى ولا منطوق. بس الأغاني اللي تنعرف من 3 ثواني. اللي فيه شك ينرفض. المحرك يكتب السؤال والجواب بدون نموذج، والمراجعة بالأذن دايم، وصانع الأسئلة التلقائي ما يسحب من هالعائلة. حصة الصوت سؤال من كل ثلاثة، وما يكون الأول.",
+      "playerSolve": "اسمع أول ما يشتغل المقطع، وقل اسم الأغنية قبل ما يخلص.",
+      "modality": "audio",
+      "evidenceType": "audio",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "name-the-song",
+          "name": "وش اسم الأغنية",
+          "brief": "3 ثواني من أغنية مشهورة، والجواب اسمها",
+          "prompt": "وش اسم الأغنية؟"
+        }
+      ],
+      "capacity": 43
+    },
+    {
+      "familyKey": "where-is-the-song",
+      "name": "وين الأغنية؟",
+      "description": "السؤال يعطي اسم الأغنية، وتشتغل أربعة مقاطع ورا بعض: أي واحد منها؟ ما تدخل أغنية بدايتها تغني اسمها. الأغاني من الأغاني المعتمدة في السكوب بس (مكتبة الأغاني، ثم أغاني «من أول نغمة» المثبّتة والمنشورة)، والمحرك يكتب السؤال ويركّب الصوت، والمراجعة بالأذن دايم، وصانع الأسئلة التلقائي ما يسحب من هالعائلة.",
+      "playerSolve": "تذكّر بداية الأغنية، وطابقها مع المقاطع الأربعة.",
+      "modality": "audio",
+      "evidenceType": "audio",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "name-to-clip",
+          "name": "من الاسم للمقطع",
+          "brief": "اسم أغنية وأربعة مقاطع، والجواب رقم المقطع"
+        }
+      ],
+      "capacity": 60
+    },
+    {
+      "familyKey": "mixed-songs",
+      "name": "الأغاني المخلوطة",
+      "description": "ثلاث أغاني تشتغل مع بعض في نفس الوقت، والخيارات أربعة أسماء: أي وحدة ما كانت معها؟ الأغاني من الأغاني المعتمدة في السكوب بس (مكتبة الأغاني، ثم أغاني «من أول نغمة» المثبّتة والمنشورة)، والمحرك يكتب السؤال ويركّب الصوت، والمراجعة بالأذن دايم، وصانع الأسئلة التلقائي ما يسحب من هالعائلة.",
+      "playerSolve": "افصل الأصوات عن بعض، وشطّب اللي سمعته.",
+      "modality": "audio",
+      "evidenceType": "audio",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "not-playing",
+          "name": "اللي ما اشتغلت",
+          "brief": "ثلاث أغاني مع بعض وأربعة أسماء، والجواب الاسم اللي ما اشتغل",
+          "prompt": "ثلاث أغاني مخلوطة، أي وحدة ما اشتغلت؟"
+        }
+      ],
+      "capacity": 60
+    },
+    {
+      "familyKey": "song-in-reverse",
+      "name": "بالمقلوب",
+      "description": "مقطع من أغنية مشهورة يشتغل بالمقلوب، والخيارات أربعة أسماء. الأغاني من الأغاني المعتمدة في السكوب بس (مكتبة الأغاني، ثم أغاني «من أول نغمة» المثبّتة والمنشورة)، والمحرك يكتب السؤال ويركّب الصوت، والمراجعة بالأذن دايم، وصانع الأسئلة التلقائي ما يسحب من هالعائلة.",
+      "playerSolve": "امسك اللحن والإيقاع، لأن الكلام ما ينفهم.",
+      "modality": "audio",
+      "evidenceType": "audio",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "name-the-reversed",
+          "name": "وش المقلوبة",
+          "brief": "مقطع مقلوب وأربعة أسماء",
+          "prompt": "وش هالأغنية بالمقلوب؟"
+        }
+      ],
+      "capacity": 60
+    },
+    {
+      "familyKey": "oldest-by-ear",
+      "name": "أي وحدة الأقدم؟",
+      "description": "أربعة مقاطع من أربع أغاني، والجواب أقدمها نزولًا. لازم تكون السنة الأصلية للأربع مؤكدة من مصدر غير المتجر، وما يتعادل اثنان على الأقدم. الأغاني من الأغاني المعتمدة في السكوب بس (مكتبة الأغاني، ثم أغاني «من أول نغمة» المثبّتة والمنشورة)، والمحرك يكتب السؤال ويركّب الصوت، والمراجعة بالأذن دايم، وصانع الأسئلة التلقائي ما يسحب من هالعائلة.",
+      "playerSolve": "قارن جودة التسجيل والتوزيع وصوت الفنان بين المقاطع.",
+      "modality": "audio",
+      "evidenceType": "audio",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "oldest-of-four",
+          "name": "أقدم مقطع",
+          "brief": "أربعة مقاطع، والجواب رقم الأقدم",
+          "prompt": "أي وحدة الأقدم؟"
+        }
+      ],
+      "capacity": 60
+    },
+    {
+      "familyKey": "odd-singer-out",
+      "name": "الدخيل",
+      "description": "ثلاثة مقاطع لنفس الفنان ومقطع لفنان ثاني. بدون دويتو ولا أغنية معادة بصوت غير صاحبها. الأغاني من الأغاني المعتمدة في السكوب بس (مكتبة الأغاني، ثم أغاني «من أول نغمة» المثبّتة والمنشورة)، والمحرك يكتب السؤال ويركّب الصوت، والمراجعة بالأذن دايم، وصانع الأسئلة التلقائي ما يسحب من هالعائلة.",
+      "playerSolve": "ثبّت الصوت المتكرر، ودوّر اللي ما يشبهه.",
+      "modality": "audio",
+      "evidenceType": "audio",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "paused",
+      "pausedReason": "قرار المالك 2026-12-31: «الدخيل» صار بأغاني كوفر بصوت واحد، وما فيه مغنّي كوفر متأكد من أغانيه لهالسكوب. النسخة القديمة بالأصوات الأصلية ما تتولّد.",
+      "variants": [
+        {
+          "key": "not-the-same-singer",
+          "name": "المقطع الدخيل",
+          "brief": "أربعة مقاطع، والجواب رقم اللي مو لنفس الفنان",
+          "prompt": "أي مقطع مو لنفس الفنان؟"
+        }
+      ],
+      "capacity": 60
+    },
+    {
+      "familyKey": "view-count",
+      "name": "كم مشاهدة؟",
+      "description": "تشتغل الأغنية، والفريق يخمّن مشاهدات مقطعها الرسمي على يوتيوب بالملايين. البرنامج يقرأ الرقم من يوتيوب وقت التوليد، وتاريخ القراءة مكتوب في السؤال ومحفوظ معه. النموذج ما يكتب أي رقم. الأغاني من الأغاني المعتمدة في السكوب بس (مكتبة الأغاني، ثم أغاني «من أول نغمة» المثبّتة والمنشورة)، والمحرك يكتب السؤال ويركّب الصوت، والمراجعة بالأذن دايم، وصانع الأسئلة التلقائي ما يسحب من هالعائلة.",
+      "playerSolve": "قدّر شهرة الأغنية وعمرها، وبعدها حطها على المسطرة.",
+      "modality": "audio",
+      "evidenceType": "audio",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "youtube-millions",
+          "name": "مشاهدات يوتيوب",
+          "brief": "مشاهدات المقطع الرسمي بالملايين في تاريخ محدد",
+          "closestSliderMode": "numeric-range"
+        }
+      ],
+      "capacity": 40,
+      "closestSliderMode": "numeric-range"
+    },
+    {
+      "familyKey": "phrase-count",
+      "name": "كم مرة قالها؟",
+      "description": "تشتغل الأغنية، والفريق يخمّن كم مرة تتكرر عبارة قصيرة فيها كاملة. العدد من بنك عدّه شخص وكتب مصدره (song-phrase-counts.data.ts)، والبنك فاضي إلى أن يُضاف له. ما نحفظ الكلمات كاملة ولا نعرضها. الأغاني من الأغاني المعتمدة في السكوب بس (مكتبة الأغاني، ثم أغاني «من أول نغمة» المثبّتة والمنشورة)، والمحرك يكتب السؤال ويركّب الصوت، والمراجعة بالأذن دايم، وصانع الأسئلة التلقائي ما يسحب من هالعائلة.",
+      "playerSolve": "غنّها في راسك، وعدّ كم مرة يرجع المذهب.",
+      "modality": "audio",
+      "evidenceType": "audio",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "phrase-repeats",
+          "name": "تكرار العبارة",
+          "brief": "كم مرة تتكرر عبارة قصيرة في الأغنية كاملة",
+          "closestSliderMode": "numeric-range"
+        }
+      ],
+      "capacity": 40,
+      "closestSliderMode": "numeric-range"
     }
   ]
 }

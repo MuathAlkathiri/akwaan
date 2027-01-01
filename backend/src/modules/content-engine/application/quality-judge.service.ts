@@ -56,6 +56,16 @@ export const QUALITY_JUDGE_PLANNED_PICTURE = [
   'Do not treat the item as text-only, and do not score recognizabilityAndFairness, answerLeakageSafety, overallPlayability or any other dimension down for the missing image.',
 ].join('\n');
 
+/**
+ * Kashkool trial 2026-12-29: «بيك باعت مرة وش؟» offered perfume as a wrong
+ * option while the writer's own claims said Bic sold perfume, and nothing
+ * read the one against the other.
+ */
+export const QUALITY_JUDGE_OPTIONS = [
+  'For a multiple-choice question, read every option marked wrong against the prompt and the WRITER CLAIMS after the draft. In "alsoCorrectOptionIds" list the id of each one that is right too: the claims say it, or it is a well-known fact you are sure of (the brand also sold it; the product was also used for it). In a question of which one never happened, a wrong option that also never happened is right too.',
+  'A tempting option is not a right one: when you only suspect it, leave it out. Use an empty array when there is none, and for every other kind of question.',
+].join(' ');
+
 export interface QualityJudgeMediaContext {
   /** The contract requires a gameplay picture that is not attached yet. */
   picturePlanned: boolean;
@@ -69,6 +79,7 @@ export function composeQualityJudgePrompt(
   mechanicText: string,
   serializedDraft: string,
   media?: QualityJudgeMediaContext,
+  claims: readonly string[] = [],
 ): string {
   return [
     '# CANONICAL MECHANIC SKILL',
@@ -78,8 +89,12 @@ export function composeQualityJudgePrompt(
     'Score every dimension 1-5, explain every score, and return actionable rejection feedback.',
     'Do not claim factual verification. Do not override deterministic validation.',
     QUALITY_JUDGE_MEDIA_SCOPE,
+    QUALITY_JUDGE_OPTIONS,
     ...(media?.picturePlanned ? [QUALITY_JUDGE_PLANNED_PICTURE] : []),
     serializedDraft,
+    ...(claims.length
+      ? [`WRITER CLAIMS:\n${claims.map((claim) => `- ${claim}`).join('\n')}`]
+      : []),
   ].join('\n\n');
 }
 
@@ -133,6 +148,8 @@ export interface QualityEvaluation {
   difficulty: 'easy' | 'medium' | 'hard';
   recommendation: 'PASS' | 'REVIEW' | 'REJECT';
   rejectionFeedback: string[];
+  /** Options marked wrong that are right too; absent on older judgements. */
+  alsoCorrectOptionIds?: string[];
 }
 
 export const QUALITY_JUDGE_SCHEMA: Record<string, unknown> = {
@@ -144,6 +161,7 @@ export const QUALITY_JUDGE_SCHEMA: Record<string, unknown> = {
     'difficulty',
     'recommendation',
     'rejectionFeedback',
+    'alsoCorrectOptionIds',
   ],
   properties: {
     scores: {
@@ -171,6 +189,7 @@ export const QUALITY_JUDGE_SCHEMA: Record<string, unknown> = {
       enum: ['PASS', 'REVIEW', 'REJECT'],
     },
     rejectionFeedback: { type: 'array', items: { type: 'string' } },
+    alsoCorrectOptionIds: { type: 'array', items: { type: 'string' } },
   },
 };
 
@@ -208,6 +227,8 @@ export class QualityJudgeService {
     candidateId: string;
     attempt: number;
     draft: Record<string, unknown>;
+    /** The writer's own claims, read against its wrong options. */
+    claims?: readonly string[];
     context: ResolvedAuthoringContext;
     generationSpec?: GenerationSpecification;
     media?: QualityJudgeMediaContext;
@@ -218,6 +239,7 @@ export class QualityJudgeService {
       input.context.mechanic,
       serializedDraft,
       input.media,
+      input.claims,
     );
     const prefixLength = judgePrefixLength(input.context.mechanic);
     const reservationId = `${input.jobId}:quality:${input.candidateId}:${input.attempt}`;

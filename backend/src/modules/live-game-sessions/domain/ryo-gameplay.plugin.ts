@@ -22,7 +22,11 @@ import {
   serializeTeamActionAssignments,
   TeamActionAssignmentState,
 } from './team-action-assignment';
-import { toSafeQuestionMedia } from './safe-question-media';
+import {
+  type SafeQuestionClip,
+  toSafeQuestionClip,
+  toSafeQuestionMedia,
+} from './safe-question-media';
 import { clockStartAfterReveal } from './resolution-pacing';
 import { ContentItemMedia } from '../../world-content/domain/world-content.types';
 
@@ -67,6 +71,16 @@ export const RYO_REVEAL_HOLD_SECONDS = Number(
  */
 export const RYO_COUNTDOWN_MS = CHALLENGE_COUNT_MS;
 export const RYO_COUNT_LEAD_MS = CHALLENGE_COUNT_LEAD_MS;
+
+/**
+ * How long a question's video clip has the screen past its own length.
+ *
+ * The screen hears about the clip's start from a snapshot and a clock tick, so
+ * it starts a moment late; without this its last second would be cut off by the
+ * question. Twinned with `RYO_CLIP_TAIL_MS` in the frontend's
+ * `ryo-view-model.ts`, which works back from `visibleFrom` to the clip's start.
+ */
+export const RYO_CLIP_TAIL_MS = 800;
 
 /**
  * Refuses an answer or a read sent before the item is on screen.
@@ -138,6 +152,8 @@ const isRyoSecret = (value: unknown): value is RyoSecret =>
 
 /** The `SafeQuestionMedia.type` value that denotes playable audio. */
 const AUDIO_MEDIA_KIND = 'audio';
+/** The `SafeQuestionClip.type` value: a clip shown before the question. */
+const VIDEO_MEDIA_KIND = 'video';
 
 /** Replay is a presentation signal; these are the only fields it writes. */
 interface RyoReplayState {
@@ -149,30 +165,33 @@ interface RyoReplayState {
   audioReplayItemIndex: number;
 }
 
+/** One item's media exactly as the launcher stored it: the ContentItem's own. */
+function storedItemMedia(
+  runtimeState: GameplayModeState,
+  itemIndex: number,
+): ContentItemMedia | null {
+  try {
+    const items = parse<{ media?: ContentItemMedia | null }[]>(
+      runtimeState.itemsJson,
+      'items',
+    );
+    return items[itemIndex]?.media ?? null;
+  } catch {
+    return null;
+  }
+}
+
 /**
  * Whether this item's question carries playable audio.
  *
- * Read from the same `items` projection the surfaces render, which already
- * passed through `toSafeQuestionMedia` — so a text-only item is refused here
- * without the command ever learning anything about the answer.
+ * Through the same narrowing the prompt uses, so a clip the screen would be
+ * given to play is always a clip the barrier waits for and replay repeats.
  */
 export function ryoItemHasAudio(
   runtimeState: GameplayModeState,
   itemIndex: number,
 ): boolean {
-  try {
-    const items = parse<{ media?: { type?: string; url?: string } }[]>(
-      runtimeState.itemsJson,
-      'items',
-    );
-    const media = items[itemIndex]?.media;
-    // Compared against a named constant rather than a quoted literal: the mode
-    // registry guard scans plugin sources for `type === '...'` to find command
-    // declarations, and a media-kind check written that way reads as one.
-    return media?.type === AUDIO_MEDIA_KIND && Boolean(media.url);
-  } catch {
-    return false;
-  }
+  return ryoItemAudioUrl(runtimeState, itemIndex) !== undefined;
 }
 
 /**
@@ -190,17 +209,38 @@ export function ryoItemAudioUrl(
   runtimeState: GameplayModeState,
   itemIndex: number,
 ): string | undefined {
-  if (!ryoItemHasAudio(runtimeState, itemIndex)) return undefined;
-  try {
-    const items = parse<{ media?: { url?: string } }[]>(
-      runtimeState.itemsJson,
-      'items',
-    );
-    const url = items[itemIndex]?.media?.url;
-    return typeof url === 'string' && url ? url : undefined;
-  } catch {
-    return undefined;
-  }
+  const media = toSafeQuestionMedia(storedItemMedia(runtimeState, itemIndex));
+  // Compared against a named constant rather than a quoted literal: the mode
+  // registry guard scans plugin sources for `type === '...'` to find command
+  // declarations, and a media-kind check written that way reads as one.
+  return media?.type === AUDIO_MEDIA_KIND ? media.url : undefined;
+}
+
+/**
+ * One item's video clip, or `undefined` when it has none it could play.
+ *
+ * Reads the stored ContentItem shape the launcher writes into `itemsJson`,
+ * through the same narrowing the prompt uses, so the clip the barrier waits
+ * for, the clip the clock waits for and the clip on screen are one clip.
+ */
+export function ryoItemVideo(
+  runtimeState: GameplayModeState,
+  itemIndex: number,
+): SafeQuestionClip | undefined {
+  return (
+    toSafeQuestionClip(storedItemMedia(runtimeState, itemIndex)) ?? undefined
+  );
+}
+
+/** Whether the item *is* a clip: what the barrier guards and replay repeats. */
+function ryoItemHasClip(
+  runtimeState: GameplayModeState,
+  itemIndex: number,
+): boolean {
+  return (
+    ryoItemHasAudio(runtimeState, itemIndex) ||
+    ryoItemVideo(runtimeState, itemIndex) !== undefined
+  );
 }
 
 /**
@@ -763,10 +803,10 @@ function advanceRyoPastReveal(
     { ...released, phase: 'collecting' },
     opened.state,
   );
-  // Fair-start for an audio item: the clip starts buffering only once the
+  // Fair-start for a clip item: the clip starts buffering only once the
   // screen has it, so the item is held until its surfaces acknowledge. A text
   // item has everything in the snapshot that opens it and opens at once.
-  const awaitingAudio = ryoItemHasAudio(advanced, nextIndex);
+  const awaitingClip = ryoItemHasClip(advanced, nextIndex);
   return {
     runtimeState: advanced,
     roundState: {
@@ -780,11 +820,11 @@ function advanceRyoPastReveal(
     eventType: 'ryo-item-advanced',
     eventPayload: { itemIndex: nextIndex },
     effects: [],
-    prepareNextPresentation: awaitingAudio,
+    prepareNextPresentation: awaitingClip,
     nextInteraction: {
       activeTeamId: answeringTeamId,
       activeParticipantId: opened.answererParticipantId,
-      awaitingPresentationActivation: awaitingAudio,
+      awaitingPresentationActivation: awaitingClip,
       input: {
         itemJson: JSON.stringify({ ...items[nextIndex], itemIndex: nextIndex }),
         opposingTeamId,
@@ -986,10 +1026,22 @@ export const RYO_GAMEPLAY_PLUGIN: GameplayModePlugin = {
       );
     }
     const runtimeState = validateRuntime(command.runtimeState ?? {});
-    if (!ryoItemHasAudio(runtimeState, itemIndex)) {
+    // A video has its first run before the question opens; a replay then would
+    // restart it under a clock that is already counting on its end.
+    if (
+      ryoItemVideo(runtimeState, itemIndex) &&
+      context.interactionVisibleFrom &&
+      now.getTime() < context.interactionVisibleFrom.getTime()
+    ) {
+      throw new LiveSessionDomainError(
+        'RYO_REPLAY_UNAVAILABLE',
+        'The clip is still having its first run',
+      );
+    }
+    if (!ryoItemHasClip(runtimeState, itemIndex)) {
       throw new LiveSessionDomainError(
         'RYO_REPLAY_NO_AUDIO',
-        'This question has no audio to replay',
+        'This question has no clip to replay',
       );
     }
     if (
@@ -1170,7 +1222,7 @@ export const RYO_GAMEPLAY_PLUGIN: GameplayModePlugin = {
    *
    * A text item has everything it needs in the snapshot that opens it, so a
    * late surface costs the room nothing but its own loading and activating is
-   * right. An audio item does not: the question *is* the clip. Starting a
+   * right. An audio or video item does not: the question *is* the clip. Starting a
    * ten-second blind window on audio nobody can hear is not a harder question,
    * it is an unanswerable one — and both teams are scored on it, so it is also
    * unfair in a way that cannot be undone afterwards. So the clock stays
@@ -1179,7 +1231,7 @@ export const RYO_GAMEPLAY_PLUGIN: GameplayModePlugin = {
   presentationTimeoutPolicy({ runtimeState }) {
     try {
       const index = Number(validateRuntime(runtimeState).currentItemIndex ?? 0);
-      return ryoItemHasAudio(runtimeState, index) ? 'fail' : 'activate';
+      return ryoItemHasClip(runtimeState, index) ? 'fail' : 'activate';
     } catch {
       // An unreadable runtime is not a reason to refuse to start; the mechanic's
       // own validation will refuse it on its own path and say so properly.
@@ -1199,18 +1251,25 @@ export const RYO_GAMEPLAY_PLUGIN: GameplayModePlugin = {
    * An audio item after the first is held the same way, and its surfaces can
    * acknowledge while the previous item's reveal card is still up. Its window
    * then starts when that card comes down, so the beat is never charged to it.
+   *
+   * A video clip has the screen to itself first: the question becomes visible,
+   * and its window starts, when the clip has run. The server states that instant
+   * up front instead of waiting to be told the clip ended, so a clip that stalls
+   * or a screen that reloads can never hold the match.
    */
   activatePresentation(_state, now, context) {
     // The first question of the challenge opens behind the one-time count, and
     // its window starts when the count ends. The initial activation is always
     // item 0; a recurring one (a later audio item) never counts.
+    const clip = ryoItemVideo(_state, Number(_state.currentItemIndex ?? 0));
+    const clipMs = clip ? clip.durationMs + RYO_CLIP_TAIL_MS : 0;
     const counted =
       context?.presentationKind !== 'recurring' &&
       Number(_state.currentItemIndex ?? 0) === 0 &&
       ryoLastResolvedAt(_state) === undefined;
     if (counted) {
       const visibleFrom = new Date(
-        now.getTime() + RYO_COUNT_LEAD_MS + RYO_COUNTDOWN_MS,
+        now.getTime() + RYO_COUNT_LEAD_MS + RYO_COUNTDOWN_MS + clipMs,
       );
       return {
         runtimeState: _state,
@@ -1228,8 +1287,10 @@ export const RYO_GAMEPLAY_PLUGIN: GameplayModePlugin = {
       runtimeState: _state,
       interaction: {
         status: 'open',
-        visibleFrom: now,
-        deadlineAt: new Date(start.getTime() + RYO_TIMER_SECONDS * 1000),
+        visibleFrom: clip ? new Date(start.getTime() + clipMs) : now,
+        deadlineAt: new Date(
+          start.getTime() + clipMs + RYO_TIMER_SECONDS * 1000,
+        ),
       },
     };
   },
@@ -1257,9 +1318,13 @@ export const RYO_GAMEPLAY_PLUGIN: GameplayModePlugin = {
             prompt: item.prompt,
             // Player-facing shape only: never the raw ContentItem media object
             // (which can carry storage path/filename/mimetype/size).
-            media: toSafeQuestionMedia(
-              item.media as ContentItemMedia | null | undefined,
-            ),
+            media:
+              toSafeQuestionClip(
+                item.media as ContentItemMedia | null | undefined,
+              ) ??
+              toSafeQuestionMedia(
+                item.media as ContentItemMedia | null | undefined,
+              ),
             answerMode: item.answerMode,
             options: item.options ?? null,
           }),
@@ -1319,16 +1384,25 @@ export const RYO_GAMEPLAY_PLUGIN: GameplayModePlugin = {
     },
     projectPrompt(prompt, actor, runtimeState) {
       const result = { ...prompt.publicPayload };
-      // Only the shared screen plays the clip, so only the shared screen needs
-      // its URL. Every phone was receiving it inside `itemJson` and rendering
+      // Only a screen plays the clip, so only the TV and its copies need its
+      // URL. Every phone was receiving it inside `itemJson` and rendering
       // nothing with it — a filename like `umm-kulthum-enta-omri.mp3` sitting in
       // the devtools of the very players being asked to name it. The *presence*
       // of audio still travels, because a phone needs it to offer «إعادة
       // المقطع»; the address does not.
-      if (!actor.controller && typeof result.itemJson === 'string') {
+      if (
+        !actor.controller &&
+        !actor.screen &&
+        typeof result.itemJson === 'string'
+      ) {
         try {
           const item = JSON.parse(result.itemJson) as {
-            media?: { type?: string; url?: string; altText?: unknown } | null;
+            media?: {
+              type?: string;
+              url?: string;
+              altText?: unknown;
+              durationMs?: number;
+            } | null;
           };
           if (item.media?.type === AUDIO_MEDIA_KIND) {
             // `altText` goes with it. No surface renders a caption for audio —
@@ -1338,6 +1412,16 @@ export const RYO_GAMEPLAY_PLUGIN: GameplayModePlugin = {
             result.itemJson = JSON.stringify({
               ...item,
               media: { type: AUDIO_MEDIA_KIND },
+            });
+          } else if (item.media?.type === VIDEO_MEDIA_KIND) {
+            // The length stays: it is how a phone knows the count comes before
+            // the clip rather than right before the question.
+            result.itemJson = JSON.stringify({
+              ...item,
+              media: {
+                type: VIDEO_MEDIA_KIND,
+                durationMs: item.media.durationMs,
+              },
             });
           }
         } catch {
@@ -1461,6 +1545,10 @@ export const RYO_GAMEPLAY_PLUGIN: GameplayModePlugin = {
             selectedAnswer: selectedAnswerText || null,
             correctAnswer: correctAnswerText,
             correct,
+            // Out with the answer and never before it.
+            ...(Array.isArray(item.revealNotes) && item.revealNotes.length
+              ? { revealNotesJson: JSON.stringify(item.revealNotes) }
+              : {}),
             // `null` when nobody read: it is shown as missing, never as a side.
             decision: read,
             // `null` when the answer was picked but never sent with its secret.

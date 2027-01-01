@@ -1,3 +1,14 @@
+import { MiniMatchSweeper } from './application/mini-match.sweeper';
+import { MiniMatchUseCases } from './application/mini-match.use-cases';
+import { MiniMatchDayRepository } from './persistence/mini-match-day.repository';
+import {
+  MiniMatchDayDocument,
+  MiniMatchDaySchema,
+} from './persistence/mini-match-day.schema';
+import {
+  MiniMatchController,
+  MiniMatchPlayerController,
+} from './presentation/mini-match.controller';
 import { MatchDeletionParticipant } from './application/match-deletion.participant';
 import { MatchCreationFence } from './application/match-creation.fence';
 import { Module } from '@nestjs/common';
@@ -85,9 +96,17 @@ import { OddPieceChallengeLauncher } from './application/odd-piece-challenge.lau
 import { LaqathaChallengeLauncher } from './application/laqatha-challenge.launcher';
 import { EkshifniChallengeLauncher } from './application/ekshifni-challenge.launcher';
 import { LaTahriqhaChallengeLauncher } from './application/la-tahriqha-challenge.launcher';
+import { EraserChallengeLauncher } from './application/eraser-challenge.launcher';
 import { TravelCallChallengeLauncher } from './application/travel-call-challenge.launcher';
 import { FirstNoteChallengeLauncher } from './application/first-note-challenge.launcher';
 import { EntitlementsModule } from '../entitlements/entitlements.module';
+import { MoveMatchPlayer } from './application/move-match-player.use-case';
+import { MatchStopTraceRecorder } from './application/match-stop-trace.recorder';
+import { MatchStopTraceRepository } from './persistence/match-stop-trace.repository';
+import {
+  MatchStopTraceDocument,
+  MatchStopTraceSchema,
+} from './persistence/match-stop-trace.schema';
 import { MatchStatsReader } from './persistence/match-stats.reader';
 
 /**
@@ -124,6 +143,8 @@ import { MatchStatsReader } from './persistence/match-stats.reader';
         name: WorldRemainingDocument.name,
         schema: WorldRemainingSchema,
       },
+      { name: MiniMatchDayDocument.name, schema: MiniMatchDaySchema },
+      { name: MatchStopTraceDocument.name, schema: MatchStopTraceSchema },
     ]),
   ],
   controllers: [
@@ -133,9 +154,13 @@ import { MatchStatsReader } from './persistence/match-stats.reader';
     MatchParticipantController,
     MyMatchesController,
     MatchSetupController,
+    MiniMatchController,
+    MiniMatchPlayerController,
   ],
   providers: [
     MatchStatsReader,
+    MatchStopTraceRepository,
+    MatchStopTraceRecorder,
     MatchDeletionParticipant,
     MatchCreationFence,
     FirstNoteChallengeLauncher,
@@ -164,6 +189,10 @@ import { MatchStatsReader } from './persistence/match-stats.reader';
     UnifiedMatchSetupValidator,
     MatchUseCases,
     MatchChallengePauseUseCases,
+    MoveMatchPlayer,
+    MiniMatchUseCases,
+    MiniMatchSweeper,
+    MiniMatchDayRepository,
     MatchPresentedContentLookup,
     RyoChallengeLauncher,
     Top5ChallengeLauncher,
@@ -184,6 +213,7 @@ import { MatchStatsReader } from './persistence/match-stats.reader';
     EkshifniChallengeLauncher,
     LaTahriqhaChallengeLauncher,
     TravelCallChallengeLauncher,
+    EraserChallengeLauncher,
     MatchReconciliationService,
     MatchConvergenceSweeper,
     MatchSnapshotComposer,

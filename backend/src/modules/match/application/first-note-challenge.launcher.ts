@@ -41,6 +41,7 @@ export class FirstNoteChallengeLauncher
     },
     isPlayableItem: (item: MatchSelectableContentItem) =>
       item.answerMode === ChallengeAnswerMode.MATCH,
+    playsSoundOnPhones: true,
   };
   constructor(
     private readonly registry: ChallengeLauncherRegistry,

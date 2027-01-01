@@ -116,9 +116,9 @@ describe("the difficulty controller", () => {
     // From station 5: easy 1–2 reaches 6 (a ladder) and 7; medium 2–4 reaches
     // 7, 8, 9; hard 4–6 reaches 9, 10 (a ladder) and 11.
     for (const [band, dice, stations] of [
-      ["easy", "النرد 1 أو 2", ["6", "7"]],
-      ["medium", "النرد 2 إلى 4", ["7", "8", "9"]],
-      ["hard", "النرد 4 إلى 6", ["9", "10", "11"]],
+      ["easy", "لو صح، تتقدمون 1 أو 2", ["6", "7"]],
+      ["medium", "لو صح، تتقدمون 2 إلى 4", ["7", "8", "9"]],
+      ["hard", "لو صح، تتقدمون 4 إلى 6", ["9", "10", "11"]],
     ] as const) {
       const button = screen.getByTestId(`marhala-difficulty-${band}`);
       expect(button).toHaveTextContent(dice);
@@ -172,10 +172,11 @@ describe("the difficulty controller", () => {
   });
 
   it("names only this team's own station, and how far it has left", () => {
-    renderPhone();
+    const { unmount } = renderPhone();
     expect(document.body).toHaveTextContent("أنتم على 5");
     expect(document.body).toHaveTextContent("باقي 16 للنهاية");
     expect(document.body).not.toHaveTextContent("أنتم على 1");
+    unmount();
 
     // The other team's phone names its own station, not the active team's.
     renderPhone(shared({ actorTeamId: "team-beta", isActiveTeam: false }), []);
@@ -268,7 +269,7 @@ describe("the prepared question stays inert until the server activates it", () =
       }),
     );
     expect(screen.getByTestId("marhala-phone-pending")).toHaveTextContent(
-      "نجهّز السؤال…",
+      "نجهّز السؤال",
     );
     expect(screen.queryByTestId("marhala-answer-form")).toBeNull();
     expect(document.body.textContent).not.toContain(PROMPT);

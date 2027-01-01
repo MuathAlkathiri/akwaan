@@ -1,0 +1,149 @@
+{
+  "scope": "anime/dragon-ball",
+  "dataset": "bomb-pictures",
+  "generated": "2026-12-31",
+  "families": ["technique-name"],
+  "searchFamilies": ["technique-name"],
+  "answerFirst": "ar",
+  "note": "Subjects «القنبلة» asks by picture (owner, 2026-12-31). The engine deals the subject and searches for its real picture; it never draws or redraws one. `source` is the page the name or the colour was read on. `shows` is what is searched for and what the picture is held to. hair-colour: `pictured` is the character and the answer is the colour; characters whose hair changes, or whose colour differs between manga and anime, are left out, and so is black hair, which a black and white picture gives away.",
+  "subjects": [
+    {
+      "key": "technique-kamehameha",
+      "family": "technique-name",
+      "variant": "technique",
+      "nameAr": "كاميهاميها",
+      "nameEn": "Kamehameha",
+      "aliases": ["كامي هامي ها", "كميهاميها", "كاميهامها"],
+      "prompt": "وش اسم الحركة؟",
+      "kind": "work-or-scene",
+      "shows": "Goku firing the blue Kamehameha wave with both hands",
+      "source": "https://dragonball.fandom.com/wiki/Kamehameha"
+    },
+    {
+      "key": "technique-spirit-bomb",
+      "family": "technique-name",
+      "variant": "technique",
+      "nameAr": "غينكي داما",
+      "nameEn": "Spirit Bomb",
+      "aliases": [
+        "جينكي داما",
+        "قينكي داما",
+        "كرة الطاقة",
+        "القنبلة الروحية",
+        "Genki Dama",
+        "Genkidama"
+      ],
+      "prompt": "وش اسم الحركة؟",
+      "kind": "work-or-scene",
+      "shows": "Goku holding the huge blue Spirit Bomb above his head",
+      "source": "https://dragonball.fandom.com/wiki/Spirit_Bomb"
+    },
+    {
+      "key": "technique-final-flash",
+      "family": "technique-name",
+      "variant": "technique",
+      "nameAr": "فاينل فلاش",
+      "nameEn": "Final Flash",
+      "aliases": ["فاينال فلاش", "الوميض الأخير"],
+      "prompt": "وش اسم الحركة؟",
+      "kind": "work-or-scene",
+      "shows": "Vegeta firing the yellow Final Flash",
+      "source": "https://dragonball.fandom.com/wiki/Final_Flash"
+    },
+    {
+      "key": "technique-galick-gun",
+      "family": "technique-name",
+      "variant": "technique",
+      "nameAr": "غاليك غان",
+      "nameEn": "Galick Gun",
+      "aliases": ["جاليك جان", "قاليك قن", "غاليك هو", "Galick Ho"],
+      "prompt": "وش اسم الحركة؟",
+      "kind": "work-or-scene",
+      "shows": "Vegeta firing the purple Galick Gun",
+      "source": "https://dragonball.fandom.com/wiki/Galick_Gun"
+    },
+    {
+      "key": "technique-kaioken",
+      "family": "technique-name",
+      "variant": "technique",
+      "nameAr": "كايوكين",
+      "nameEn": "Kaio-ken",
+      "aliases": ["كايو كين", "كايوكن", "Kaioken"],
+      "prompt": "وش اسم الحركة؟",
+      "kind": "work-or-scene",
+      "shows": "Goku surrounded by the red Kaio-ken aura",
+      "source": "https://dragonball.fandom.com/wiki/Kaio-ken"
+    },
+    {
+      "key": "technique-special-beam-cannon",
+      "family": "technique-name",
+      "variant": "technique",
+      "nameAr": "ماكانكوسابو",
+      "nameEn": "Special Beam Cannon",
+      "aliases": ["ماكانكوسابوه", "الشعاع الحلزوني", "Makankosappo"],
+      "prompt": "وش اسم الحركة؟",
+      "kind": "work-or-scene",
+      "shows": "Piccolo firing the spiral Special Beam Cannon from two fingers",
+      "source": "https://dragonball.fandom.com/wiki/Special_Beam_Cannon"
+    },
+    {
+      "key": "technique-destructo-disc",
+      "family": "technique-name",
+      "variant": "technique",
+      "nameAr": "كينزان",
+      "nameEn": "Destructo Disc",
+      "aliases": [
+        "كيينزان",
+        "القرص القاطع",
+        "القرص",
+        "Kienzan",
+        "Destructo Disk"
+      ],
+      "prompt": "وش اسم الحركة؟",
+      "kind": "work-or-scene",
+      "shows": "Krillin holding the flat yellow energy disc above his hand",
+      "source": "https://dragonball.fandom.com/wiki/Destructo_Disc"
+    },
+    {
+      "key": "technique-solar-flare",
+      "family": "technique-name",
+      "variant": "technique",
+      "nameAr": "تايوكين",
+      "nameEn": "Solar Flare",
+      "aliases": ["تايوكن", "وميض الشمس", "ضوء الشمس", "Taiyoken"],
+      "prompt": "وش اسم الحركة؟",
+      "kind": "work-or-scene",
+      "shows": "the blinding Solar Flare with both hands beside the face",
+      "source": "https://dragonball.fandom.com/wiki/Solar_Flare"
+    },
+    {
+      "key": "technique-instant-transmission",
+      "family": "technique-name",
+      "variant": "technique",
+      "nameAr": "الانتقال الآني",
+      "nameEn": "Instant Transmission",
+      "aliases": [
+        "الانتقال اللحظي",
+        "الانتقال الفوري",
+        "انتقال اني",
+        "Shunkan Ido"
+      ],
+      "prompt": "وش اسم الحركة؟",
+      "kind": "work-or-scene",
+      "shows": "Goku with two fingers on his forehead using Instant Transmission",
+      "source": "https://dragonball.fandom.com/wiki/Instant_Transmission"
+    },
+    {
+      "key": "technique-fusion-dance",
+      "family": "technique-name",
+      "variant": "technique",
+      "nameAr": "رقصة الاندماج",
+      "nameEn": "Fusion Dance",
+      "aliases": ["الاندماج", "رقصة الدمج", "الدمج", "Fusion", "فيوجن"],
+      "prompt": "وش اسم الحركة؟",
+      "kind": "work-or-scene",
+      "shows": "Goten and Trunks doing the Fusion Dance fingers touching",
+      "source": "https://dragonball.fandom.com/wiki/Fusion_Dance"
+    }
+  ]
+}

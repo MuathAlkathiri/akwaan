@@ -1,0 +1,650 @@
+{
+  "scope": "anime/naruto",
+  "dataset": "bomb-pictures",
+  "generated": "2026-12-31",
+  "families": ["hair-colour", "technique-name", "whose-symbol", "what-is-this"],
+  "searchFamilies": [
+    "hair-colour",
+    "technique-name",
+    "whose-symbol",
+    "what-is-this"
+  ],
+  "answerFirst": "ar",
+  "note": "Subjects «القنبلة» asks by picture (owner, 2026-12-31). The engine deals the subject and searches for its real picture; it never draws or redraws one. `source` is the page the name or the colour was read on. `shows` is what is searched for and what the picture is held to. hair-colour: `pictured` is the character and the answer is the colour; characters whose hair changes, or whose colour differs between manga and anime, are left out, and so is black hair, which a black and white picture gives away.",
+  "subjects": [
+    {
+      "key": "hair-naruto-uzumaki",
+      "family": "hair-colour",
+      "variant": "his",
+      "nameAr": "أصفر",
+      "nameEn": "Yellow",
+      "aliases": ["أشقر", "ذهبي", "Blonde", "Blond"],
+      "prompt": "وش لون شعره؟",
+      "kind": "person",
+      "pictured": {
+        "nameAr": "ناروتو",
+        "nameEn": "Naruto Uzumaki"
+      },
+      "shows": "Naruto Uzumaki from the front in full colour, the whole hair in view",
+      "source": "https://naruto.fandom.com/wiki/Naruto_Uzumaki"
+    },
+    {
+      "key": "hair-sakura-haruno",
+      "family": "hair-colour",
+      "variant": "hers",
+      "nameAr": "وردي",
+      "nameEn": "Pink",
+      "aliases": ["زهري", "بينك"],
+      "prompt": "وش لون شعرها؟",
+      "kind": "person",
+      "pictured": {
+        "nameAr": "ساكورا",
+        "nameEn": "Sakura Haruno"
+      },
+      "shows": "Sakura Haruno from the front in full colour, the whole hair in view",
+      "source": "https://naruto.fandom.com/wiki/Sakura_Haruno"
+    },
+    {
+      "key": "hair-kakashi-hatake",
+      "family": "hair-colour",
+      "variant": "his",
+      "nameAr": "فضي",
+      "nameEn": "Silver",
+      "aliases": ["رمادي", "أبيض", "رصاصي", "Grey", "White"],
+      "prompt": "وش لون شعره؟",
+      "kind": "person",
+      "pictured": {
+        "nameAr": "كاكاشي",
+        "nameEn": "Kakashi Hatake"
+      },
+      "shows": "Kakashi Hatake from the front in full colour, the whole hair in view",
+      "source": "https://naruto.fandom.com/wiki/Kakashi_Hatake"
+    },
+    {
+      "key": "hair-gaara",
+      "family": "hair-colour",
+      "variant": "his",
+      "nameAr": "أحمر",
+      "nameEn": "Red",
+      "aliases": ["عنابي", "بني محمر", "Dark Red"],
+      "prompt": "وش لون شعره؟",
+      "kind": "person",
+      "pictured": {
+        "nameAr": "غارا",
+        "nameEn": "Gaara"
+      },
+      "shows": "Gaara from the front in full colour, the whole hair in view",
+      "source": "https://naruto.fandom.com/wiki/Gaara"
+    },
+    {
+      "key": "hair-minato-namikaze",
+      "family": "hair-colour",
+      "variant": "his",
+      "nameAr": "أصفر",
+      "nameEn": "Yellow",
+      "aliases": ["أشقر", "ذهبي", "Blonde", "Blond"],
+      "prompt": "وش لون شعره؟",
+      "kind": "person",
+      "pictured": {
+        "nameAr": "ميناتو",
+        "nameEn": "Minato Namikaze"
+      },
+      "shows": "Minato Namikaze from the front in full colour, the whole hair in view",
+      "source": "https://naruto.fandom.com/wiki/Minato_Namikaze"
+    },
+    {
+      "key": "hair-tsunade",
+      "family": "hair-colour",
+      "variant": "hers",
+      "nameAr": "أصفر",
+      "nameEn": "Yellow",
+      "aliases": ["أشقر", "ذهبي", "Blonde", "Blond"],
+      "prompt": "وش لون شعرها؟",
+      "kind": "person",
+      "pictured": {
+        "nameAr": "تسونادي",
+        "nameEn": "Tsunade"
+      },
+      "shows": "Tsunade from the front in full colour, the whole hair in view",
+      "source": "https://naruto.fandom.com/wiki/Tsunade"
+    },
+    {
+      "key": "hair-jiraiya",
+      "family": "hair-colour",
+      "variant": "his",
+      "nameAr": "أبيض",
+      "nameEn": "White",
+      "aliases": ["فضي", "Silver", "رمادي"],
+      "prompt": "وش لون شعره؟",
+      "kind": "person",
+      "pictured": {
+        "nameAr": "جيرايا",
+        "nameEn": "Jiraiya"
+      },
+      "shows": "Jiraiya from the front in full colour, the whole hair in view",
+      "source": "https://naruto.fandom.com/wiki/Jiraiya"
+    },
+    {
+      "key": "hair-kushina-uzumaki",
+      "family": "hair-colour",
+      "variant": "hers",
+      "nameAr": "أحمر",
+      "nameEn": "Red",
+      "aliases": ["عنابي", "بني محمر", "Dark Red"],
+      "prompt": "وش لون شعرها؟",
+      "kind": "person",
+      "pictured": {
+        "nameAr": "كوشينا",
+        "nameEn": "Kushina Uzumaki"
+      },
+      "shows": "Kushina Uzumaki from the front in full colour, the whole hair in view",
+      "source": "https://naruto.fandom.com/wiki/Kushina_Uzumaki"
+    },
+    {
+      "key": "hair-ino-yamanaka",
+      "family": "hair-colour",
+      "variant": "hers",
+      "nameAr": "أصفر",
+      "nameEn": "Yellow",
+      "aliases": ["أشقر", "ذهبي", "Blonde", "Blond"],
+      "prompt": "وش لون شعرها؟",
+      "kind": "person",
+      "pictured": {
+        "nameAr": "إينو",
+        "nameEn": "Ino Yamanaka"
+      },
+      "shows": "Ino Yamanaka from the front in full colour, the whole hair in view",
+      "source": "https://naruto.fandom.com/wiki/Ino_Yamanaka"
+    },
+    {
+      "key": "hair-yahiko",
+      "family": "hair-colour",
+      "variant": "his",
+      "nameAr": "برتقالي",
+      "nameEn": "Orange",
+      "aliases": ["أورنج", "برتقاني"],
+      "prompt": "وش لون شعره؟",
+      "kind": "person",
+      "pictured": {
+        "nameAr": "ياهيكو",
+        "nameEn": "Yahiko"
+      },
+      "shows": "Yahiko from the front in full colour, the whole hair in view",
+      "source": "https://naruto.fandom.com/wiki/Yahiko"
+    },
+    {
+      "key": "hair-konan",
+      "family": "hair-colour",
+      "variant": "hers",
+      "nameAr": "أزرق",
+      "nameEn": "Blue",
+      "aliases": ["سماوي", "أزرق فاتح", "Light Blue"],
+      "prompt": "وش لون شعرها؟",
+      "kind": "person",
+      "pictured": {
+        "nameAr": "كونان",
+        "nameEn": "Konan"
+      },
+      "shows": "Konan from the front in full colour, the whole hair in view",
+      "source": "https://naruto.fandom.com/wiki/Konan"
+    },
+    {
+      "key": "hair-deidara",
+      "family": "hair-colour",
+      "variant": "his",
+      "nameAr": "أصفر",
+      "nameEn": "Yellow",
+      "aliases": ["أشقر", "ذهبي", "Blonde", "Blond"],
+      "prompt": "وش لون شعره؟",
+      "kind": "person",
+      "pictured": {
+        "nameAr": "ديدارا",
+        "nameEn": "Deidara"
+      },
+      "shows": "Deidara from the front in full colour, the whole hair in view",
+      "source": "https://naruto.fandom.com/wiki/Deidara"
+    },
+    {
+      "key": "hair-sasori",
+      "family": "hair-colour",
+      "variant": "his",
+      "nameAr": "أحمر",
+      "nameEn": "Red",
+      "aliases": ["عنابي", "بني محمر", "Dark Red"],
+      "prompt": "وش لون شعره؟",
+      "kind": "person",
+      "pictured": {
+        "nameAr": "ساسوري",
+        "nameEn": "Sasori"
+      },
+      "shows": "Sasori from the front in full colour, the whole hair in view",
+      "source": "https://naruto.fandom.com/wiki/Sasori"
+    },
+    {
+      "key": "hair-temari",
+      "family": "hair-colour",
+      "variant": "hers",
+      "nameAr": "أصفر",
+      "nameEn": "Yellow",
+      "aliases": ["أشقر", "ذهبي", "Blonde", "Blond"],
+      "prompt": "وش لون شعرها؟",
+      "kind": "person",
+      "pictured": {
+        "nameAr": "تيماري",
+        "nameEn": "Temari"
+      },
+      "shows": "Temari from the front in full colour, the whole hair in view",
+      "source": "https://naruto.fandom.com/wiki/Temari"
+    },
+    {
+      "key": "technique-rasengan",
+      "family": "technique-name",
+      "variant": "technique",
+      "nameAr": "راسينغان",
+      "nameEn": "Rasengan",
+      "aliases": ["راسنغان", "رسنغان", "راسينجان", "الراسينغان"],
+      "prompt": "وش اسم الحركة؟",
+      "kind": "work-or-scene",
+      "shows": "Naruto holding the blue Rasengan sphere in his palm",
+      "source": "https://naruto.fandom.com/wiki/Rasengan"
+    },
+    {
+      "key": "technique-chidori",
+      "family": "technique-name",
+      "variant": "technique",
+      "nameAr": "تشيدوري",
+      "nameEn": "Chidori",
+      "aliases": ["شيدوري", "التشيدوري", "رايكيري", "Raikiri"],
+      "prompt": "وش اسم الحركة؟",
+      "kind": "work-or-scene",
+      "shows": "Sasuke charging the Chidori lightning in his hand",
+      "source": "https://naruto.fandom.com/wiki/Chidori"
+    },
+    {
+      "key": "technique-shadow-clones",
+      "family": "technique-name",
+      "variant": "technique",
+      "nameAr": "استنساخ الظل",
+      "nameEn": "Shadow Clone",
+      "aliases": [
+        "نسخ الظل",
+        "كاغي بونشين",
+        "كاجي بونشين",
+        "Kage Bunshin",
+        "Shadow Clone Jutsu",
+        "الاستنساخ"
+      ],
+      "prompt": "وش اسم الحركة؟",
+      "kind": "work-or-scene",
+      "shows": "many Naruto shadow clones standing together",
+      "source": "https://naruto.fandom.com/wiki/Shadow_Clone_Technique"
+    },
+    {
+      "key": "technique-rasenshuriken",
+      "family": "technique-name",
+      "variant": "technique",
+      "nameAr": "راسين شوريكن",
+      "nameEn": "Rasenshuriken",
+      "aliases": [
+        "راسنشوريكن",
+        "راسنغان شوريكن",
+        "راسين شوريكين",
+        "Rasen Shuriken"
+      ],
+      "prompt": "وش اسم الحركة؟",
+      "kind": "work-or-scene",
+      "shows": "Naruto holding the shuriken shaped Rasenshuriken above his head",
+      "source": "https://naruto.fandom.com/wiki/Wind_Release:_Rasenshuriken"
+    },
+    {
+      "key": "technique-susanoo",
+      "family": "technique-name",
+      "variant": "technique",
+      "nameAr": "سوسانو",
+      "nameEn": "Susanoo",
+      "aliases": ["سوسانوو", "السوسانو", "Susano"],
+      "prompt": "وش اسم الحركة؟",
+      "kind": "work-or-scene",
+      "shows": "a full giant Susanoo chakra warrior around an Uchiha",
+      "source": "https://naruto.fandom.com/wiki/Susanoo"
+    },
+    {
+      "key": "technique-amaterasu",
+      "family": "technique-name",
+      "variant": "technique",
+      "nameAr": "أماتيراسو",
+      "nameEn": "Amaterasu",
+      "aliases": ["اماتيراسو", "أماتراسو", "النار السوداء"],
+      "prompt": "وش اسم الحركة؟",
+      "kind": "work-or-scene",
+      "shows": "black flames of Amaterasu burning",
+      "source": "https://naruto.fandom.com/wiki/Amaterasu"
+    },
+    {
+      "key": "technique-shinra-tensei",
+      "family": "technique-name",
+      "variant": "technique",
+      "nameAr": "شينرا تينسي",
+      "nameEn": "Shinra Tensei",
+      "aliases": ["شينرا تنسي", "شنرا تنسي", "Almighty Push", "الدفع العظيم"],
+      "prompt": "وش اسم الحركة؟",
+      "kind": "work-or-scene",
+      "shows": "Pain using Shinra Tensei over the destroyed village",
+      "source": "https://naruto.fandom.com/wiki/Shinra_Tensei"
+    },
+    {
+      "key": "technique-kamui",
+      "family": "technique-name",
+      "variant": "technique",
+      "nameAr": "كاموي",
+      "nameEn": "Kamui",
+      "aliases": ["كموي"],
+      "prompt": "وش اسم الحركة؟",
+      "kind": "work-or-scene",
+      "shows": "the Kamui swirl pulling a target into a spiral",
+      "source": "https://naruto.fandom.com/wiki/Kamui"
+    },
+    {
+      "key": "technique-fireball",
+      "family": "technique-name",
+      "variant": "technique",
+      "nameAr": "كرة النار",
+      "nameEn": "Fireball Jutsu",
+      "aliases": [
+        "كرة نار",
+        "كرة اللهب",
+        "Fireball",
+        "Great Fireball",
+        "Katon",
+        "كاتون"
+      ],
+      "prompt": "وش اسم الحركة؟",
+      "kind": "work-or-scene",
+      "shows": "an Uchiha blowing a huge fireball from the mouth",
+      "source": "https://naruto.fandom.com/wiki/Fire_Release:_Great_Fireball_Technique"
+    },
+    {
+      "key": "technique-chibaku-tensei",
+      "family": "technique-name",
+      "variant": "technique",
+      "nameAr": "تشيباكو تينسي",
+      "nameEn": "Chibaku Tensei",
+      "aliases": ["شيباكو تنسي", "تشيباكو تنسي", "Planetary Devastation"],
+      "prompt": "وش اسم الحركة؟",
+      "kind": "work-or-scene",
+      "shows": "the giant floating ball of earth made by Chibaku Tensei",
+      "source": "https://naruto.fandom.com/wiki/Chibaku_Tensei"
+    },
+    {
+      "key": "technique-sand-coffin",
+      "family": "technique-name",
+      "variant": "technique",
+      "nameAr": "تابوت الرمل",
+      "nameEn": "Sand Coffin",
+      "aliases": ["نعش الرمل", "قبر الرمل", "Sand Burial"],
+      "prompt": "وش اسم الحركة؟",
+      "kind": "work-or-scene",
+      "shows": "Gaara trapping an enemy in sand",
+      "source": "https://naruto.fandom.com/wiki/Sand_Binding_Coffin"
+    },
+    {
+      "key": "whose-akatsuki",
+      "family": "whose-symbol",
+      "variant": "symbol",
+      "nameAr": "الأكاتسوكي",
+      "nameEn": "Akatsuki",
+      "aliases": ["أكاتسوكي", "اكاتسكي", "الاكاتسكي"],
+      "prompt": "شعار مين؟",
+      "kind": "club-or-brand-mark",
+      "shows": "the red cloud symbol of the Akatsuki on black",
+      "source": "https://naruto.fandom.com/wiki/Akatsuki"
+    },
+    {
+      "key": "whose-leaf",
+      "family": "whose-symbol",
+      "variant": "symbol",
+      "nameAr": "كونوها",
+      "nameEn": "Konoha",
+      "aliases": [
+        "قرية الورق",
+        "الورق",
+        "ورقة الشجر",
+        "قرية كونوها",
+        "Leaf Village",
+        "Konohagakure",
+        "Hidden Leaf"
+      ],
+      "prompt": "شعار مين؟",
+      "kind": "club-or-brand-mark",
+      "shows": "the leaf symbol of Konoha on a forehead protector",
+      "source": "https://naruto.fandom.com/wiki/Konohagakure"
+    },
+    {
+      "key": "whose-sand",
+      "family": "whose-symbol",
+      "variant": "symbol",
+      "nameAr": "قرية الرمل",
+      "nameEn": "Sand Village",
+      "aliases": [
+        "الرمل",
+        "سونا",
+        "سوناغاكوري",
+        "Suna",
+        "Sunagakure",
+        "Hidden Sand"
+      ],
+      "prompt": "شعار مين؟",
+      "kind": "club-or-brand-mark",
+      "shows": "the hourglass symbol of the Sand Village on a forehead protector",
+      "source": "https://naruto.fandom.com/wiki/Sunagakure"
+    },
+    {
+      "key": "whose-mist",
+      "family": "whose-symbol",
+      "variant": "symbol",
+      "nameAr": "قرية الضباب",
+      "nameEn": "Mist Village",
+      "aliases": ["الضباب", "كيري", "كيريغاكوري", "Kirigakure", "Hidden Mist"],
+      "prompt": "شعار مين؟",
+      "kind": "club-or-brand-mark",
+      "shows": "the four wavy lines symbol of the Mist Village on a forehead protector",
+      "source": "https://naruto.fandom.com/wiki/Kirigakure"
+    },
+    {
+      "key": "whose-cloud",
+      "family": "whose-symbol",
+      "variant": "symbol",
+      "nameAr": "قرية السحاب",
+      "nameEn": "Cloud Village",
+      "aliases": [
+        "السحاب",
+        "الغيوم",
+        "كومو",
+        "قرية الغيوم",
+        "Kumogakure",
+        "Hidden Cloud"
+      ],
+      "prompt": "شعار مين؟",
+      "kind": "club-or-brand-mark",
+      "shows": "the cloud symbol of the Cloud Village on a forehead protector",
+      "source": "https://naruto.fandom.com/wiki/Kumogakure"
+    },
+    {
+      "key": "whose-sound",
+      "family": "whose-symbol",
+      "variant": "symbol",
+      "nameAr": "قرية الصوت",
+      "nameEn": "Sound Village",
+      "aliases": ["الصوت", "أوتو", "اوتوغاكوري", "Otogakure", "Hidden Sound"],
+      "prompt": "شعار مين؟",
+      "kind": "club-or-brand-mark",
+      "shows": "the music note symbol of the Sound Village on a forehead protector",
+      "source": "https://naruto.fandom.com/wiki/Otogakure"
+    },
+    {
+      "key": "whose-uchiha",
+      "family": "whose-symbol",
+      "variant": "symbol",
+      "nameAr": "عشيرة الأوتشيها",
+      "nameEn": "Uchiha",
+      "aliases": ["الأوتشيها", "اوتشيها", "اوتشيا", "الاوتشيا", "Uchiha Clan"],
+      "prompt": "شعار مين؟",
+      "kind": "club-or-brand-mark",
+      "shows": "the red and white fan crest of the Uchiha clan",
+      "source": "https://naruto.fandom.com/wiki/Uchiha_Clan"
+    },
+    {
+      "key": "whose-uzumaki",
+      "family": "whose-symbol",
+      "variant": "symbol",
+      "nameAr": "عشيرة الأوزوماكي",
+      "nameEn": "Uzumaki",
+      "aliases": ["الأوزوماكي", "اوزوماكي", "ازوماكي", "Uzumaki Clan"],
+      "prompt": "شعار مين؟",
+      "kind": "club-or-brand-mark",
+      "shows": "the red spiral crest of the Uzumaki clan",
+      "source": "https://naruto.fandom.com/wiki/Uzumaki_Clan"
+    },
+    {
+      "key": "thing-headband",
+      "family": "what-is-this",
+      "variant": "thing",
+      "nameAr": "عصابة الرأس",
+      "nameEn": "Forehead Protector",
+      "aliases": [
+        "العصابة",
+        "ربطة الرأس",
+        "عصابة",
+        "عصبة الرأس",
+        "Headband",
+        "Hitai-ate"
+      ],
+      "prompt": "وش اسم هذا؟",
+      "kind": "object",
+      "shows": "a Konoha ninja forehead protector headband",
+      "source": "https://naruto.fandom.com/wiki/Forehead_Protector"
+    },
+    {
+      "key": "thing-kunai",
+      "family": "what-is-this",
+      "variant": "thing",
+      "nameAr": "كوناي",
+      "nameEn": "Kunai",
+      "aliases": ["الكوناي", "كناي"],
+      "prompt": "وش اسم هذا؟",
+      "kind": "object",
+      "shows": "a single kunai knife",
+      "source": "https://naruto.fandom.com/wiki/Kunai"
+    },
+    {
+      "key": "thing-shuriken",
+      "family": "what-is-this",
+      "variant": "thing",
+      "nameAr": "شوريكن",
+      "nameEn": "Shuriken",
+      "aliases": ["الشوريكن", "نجمة النينجا", "شوريكين", "نجمة"],
+      "prompt": "وش اسم هذا؟",
+      "kind": "object",
+      "shows": "a four pointed shuriken",
+      "source": "https://naruto.fandom.com/wiki/Shuriken"
+    },
+    {
+      "key": "thing-sharingan",
+      "family": "what-is-this",
+      "variant": "thing",
+      "nameAr": "شارينغان",
+      "nameEn": "Sharingan",
+      "aliases": ["شارنغان", "الشارينغان", "شارينقان", "شارنقان", "شارينجان"],
+      "prompt": "وش اسم هذا؟",
+      "kind": "object",
+      "shows": "a red Sharingan eye with three tomoe",
+      "source": "https://naruto.fandom.com/wiki/Sharingan"
+    },
+    {
+      "key": "thing-rinnegan",
+      "family": "what-is-this",
+      "variant": "thing",
+      "nameAr": "رينيغان",
+      "nameEn": "Rinnegan",
+      "aliases": ["رينغان", "الرينيغان", "رينيقان", "رينقان", "رينيجان"],
+      "prompt": "وش اسم هذا؟",
+      "kind": "object",
+      "shows": "a purple ringed Rinnegan eye",
+      "source": "https://naruto.fandom.com/wiki/Rinnegan"
+    },
+    {
+      "key": "thing-byakugan",
+      "family": "what-is-this",
+      "variant": "thing",
+      "nameAr": "بياكوغان",
+      "nameEn": "Byakugan",
+      "aliases": ["بياكوقان", "البياكوغان", "بياكوجان"],
+      "prompt": "وش اسم هذا؟",
+      "kind": "object",
+      "shows": "a white Byakugan eye with veins",
+      "source": "https://naruto.fandom.com/wiki/Byakugan"
+    },
+    {
+      "key": "thing-samehada",
+      "family": "what-is-this",
+      "variant": "thing",
+      "nameAr": "ساميهادا",
+      "nameEn": "Samehada",
+      "aliases": ["سميهادا", "سيف كيسامي", "جلد القرش"],
+      "prompt": "وش اسم هذا؟",
+      "kind": "object",
+      "shows": "the scaly sword Samehada wrapped in bandages",
+      "source": "https://naruto.fandom.com/wiki/Samehada"
+    },
+    {
+      "key": "thing-gourd",
+      "family": "what-is-this",
+      "variant": "thing",
+      "nameAr": "جرة الرمل",
+      "nameEn": "Sand Gourd",
+      "aliases": ["جرة غارا", "قرعة غارا", "الجرة", "القرعة", "جرة"],
+      "prompt": "وش اسم هذا؟",
+      "kind": "object",
+      "shows": "the sand gourd Gaara carries on his back",
+      "source": "https://naruto.fandom.com/wiki/Sand_Gourd"
+    },
+    {
+      "key": "thing-ichiraku",
+      "family": "what-is-this",
+      "variant": "place",
+      "nameAr": "رامن إيتشيراكو",
+      "nameEn": "Ichiraku Ramen",
+      "aliases": [
+        "إيتشيراكو",
+        "ايتشيراكو",
+        "محل الرامن",
+        "مطعم الرامن",
+        "ايشيراكو",
+        "Ichiraku",
+        "Ramen Ichiraku"
+      ],
+      "prompt": "وش اسم هذا المكان؟",
+      "kind": "place",
+      "shows": "the Ichiraku ramen shop front",
+      "source": "https://naruto.fandom.com/wiki/Ramen_Ichiraku"
+    },
+    {
+      "key": "thing-hokage-rock",
+      "family": "what-is-this",
+      "variant": "place",
+      "nameAr": "جبل الهوكاجي",
+      "nameEn": "Hokage Rock",
+      "aliases": [
+        "وجوه الهوكاجي",
+        "صخرة الهوكاجي",
+        "الهوكاجي",
+        "تماثيل الهوكاجي",
+        "Hokage Monument"
+      ],
+      "prompt": "وش اسم هذا المكان؟",
+      "kind": "place",
+      "shows": "the stone faces of the Hokage on the mountain",
+      "source": "https://naruto.fandom.com/wiki/Hokage_Rock"
+    }
+  ]
+}
