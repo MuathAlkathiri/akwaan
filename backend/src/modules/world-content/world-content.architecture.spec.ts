@@ -186,6 +186,9 @@ describe('World Content architecture', () => {
       'modules/live-game-sessions/domain/odd-piece-hotspot-gameplay.plugin.spec.ts',
       'modules/live-game-sessions/domain/odd-piece-hotspot-gameplay.plugin.ts',
       'modules/live-game-sessions/domain/one-clue-gameplay.plugin.ts',
+      // The room's chat holds what a player types to the same banned-mentions
+      // rule, and reads nothing else.
+      'modules/live-game-sessions/domain/room-chat.ts',
       'modules/live-game-sessions/domain/ryo-gameplay.plugin.spec.ts',
       'modules/live-game-sessions/domain/ryo-gameplay.plugin.ts',
       'modules/live-game-sessions/domain/safe-question-media.spec.ts',

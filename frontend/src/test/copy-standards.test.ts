@@ -133,10 +133,24 @@ describe("no emoji in the interface", () => {
     // "test مرحبًا بك 👋" was a placeholder and an emoji in one line. Typographic
     // marks (✓ / ✗) stay: they pair with colour so state is never colour alone.
     const PICTOGRAPH = /[\u{1F300}-\u{1FAFF}\u{1F000}-\u{1F0FF}\u{1F900}-\u{1F9FF}]/u;
+    // One of the chat's quick replies is a laugh: something a player says, not
+    // state the interface carries. That file, that one emoji, once.
+    const QUICK_LAUGH = {
+      file: "src/features/live-game-session/chat/chat-strip.tsx",
+      text: '"😂"',
+    };
+    let laughs = 0;
     const offenders: string[] = [];
     for (const path of FILES) {
       for (const { text, number } of copyLines(readFileSync(path, "utf8"))) {
-        if (PICTOGRAPH.test(text)) offenders.push(`${relative(path)}:${number}`);
+        const rest =
+          relative(path) === QUICK_LAUGH.file && laughs === 0
+            ? text.replace(QUICK_LAUGH.text, () => {
+                laughs += 1;
+                return "";
+              })
+            : text;
+        if (PICTOGRAPH.test(rest)) offenders.push(`${relative(path)}:${number}`);
       }
     }
     expect(offenders).toEqual([]);
