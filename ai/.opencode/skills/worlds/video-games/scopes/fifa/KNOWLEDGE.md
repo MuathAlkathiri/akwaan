@@ -15805,7 +15805,6 @@ reliable gameplay evidence when needed.
             "بنعطية",
             "Benatia",
             "المهدي بنعطية",
-            "مهدي بنعطية",
             "بن عطية"
           ]
         },

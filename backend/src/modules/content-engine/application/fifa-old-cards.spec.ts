@@ -228,7 +228,7 @@ it('brings the whole gold card back in «قنبلة أكوان» after the answe
   expect(partial.length).toBeGreaterThan(0);
   for (const { source, picture, reveal } of partial) {
     const row =
-      rowOf.get(source) ?? events.rows.find(({ key }) => key === source)!;
+      rowOf.get(source!) ?? events.rows.find(({ key }) => key === source)!;
     expect(reveal).toBe(row.pictures!.full);
     expect(reveal).not.toBe(picture);
   }
@@ -651,8 +651,15 @@ describe('a batch of them', () => {
         // A caption reaches the players' phones.
         expect(intent.altText).toBeUndefined();
         expect(row.draft.prompt.ar).toBe(entry.prompt);
-        // The question and its reveal carry no address and no source page.
-        expect(JSON.stringify(row.draft)).not.toMatch(/https?:|fut\.gg/i);
+        // The whole card waits beside the question, for after the answer.
+        const { revealMedia, ...asked } = row.draft as Record<string, unknown>;
+        expect(revealMedia).toEqual(
+          entry.wholePicture
+            ? { type: 'image', assets: [{ url: entry.wholePicture.url }] }
+            : undefined,
+        );
+        // Nothing else carries an address or a source page.
+        expect(JSON.stringify(asked)).not.toMatch(/https?:|fut\.gg/i);
         expect(row.authoring.bankDirect).toBe(true);
         const blocking = screen
           .screen(
