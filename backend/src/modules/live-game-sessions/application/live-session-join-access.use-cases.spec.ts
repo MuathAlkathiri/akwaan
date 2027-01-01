@@ -79,3 +79,39 @@ describe('a refused code read', () => {
     expect(warn).not.toHaveBeenCalled();
   });
 });
+
+describe('who a code read names', () => {
+  const session = (onPhonesOnly: boolean) => ({
+    onPhonesOnly,
+    acceptsNewParticipants: () => true,
+    activeTeamPlayers: () => [{}, {}],
+    teamIndexOf: (id: string) => ['t1', 't2'].indexOf(id),
+    serialize: () => ({
+      id: 'session-1',
+      status: 'lobby',
+      teams: [
+        { id: 't1', name: 'الأزرق', active: true },
+        { id: 't2', name: 'الوردي', active: true },
+      ],
+      participants: [
+        {
+          id: 'p1',
+          role: 'team-player',
+          teamId: 't1',
+          displayName: 'نورة',
+        },
+      ],
+    }),
+  });
+
+  it('is nobody in a room with a TV, and each team in a room of phones', async () => {
+    const tv = await resolver(access(), { session: session(false) }).execute(
+      CODE,
+    );
+    expect(JSON.stringify(tv)).not.toContain('نورة');
+    const phones = await resolver(access(), { session: session(true) }).execute(
+      CODE,
+    );
+    expect(JSON.stringify(phones)).toContain('"playerNames":["نورة"]');
+  });
+});
