@@ -258,6 +258,23 @@ reliable gameplay evidence when needed.
 - التقييم ما ينرسم أصلًا، فما تحته شي ينكشف (D-113).
 - التعديل في ملف البيانات والسكربت، مو في `bank`.
 
+### بطاقات الأحداث (owner, 2027-01-01)
+
+أربع عوائل على بطاقات الأحداث (TOTY وTOTS وFUT Birthday وغيرها) لنفس النجوم، من FIFA 15 إلى FIFA 23. الريت واسم الحدث من FUT.GG لحاله. الأسئلة من `bank` بالحرف، ويكتبها نفس السكربت من `content-sources/video-games/fifa/event-cards.json`.
+
+| العائلة | التحدي | السؤال | العدد |
+|---|---|---|---|
+| `event-card-player` «مين صاحب بطاقة الحدث؟» | القنبلة | «مين اللاعب؟»، بدون صورة اللاعب واسمه ومكانهم فاضي | 24 |
+| `event-card-name-quick` «أي حدث هالبطاقة؟» | القنبلة | «وش اسم الحدث؟»، والبطاقة كاملة | 23 |
+| `event-card-name` «وش اسم الحدث؟» | اقرأ خصمك | «وش اسم الحدث؟»، والخيارات أربعة أحداث من نفس الجزء | 25 |
+| `event-card-rating` «كم ريت بطاقة الحدث؟» | مين الأقرب | «كم ريت هالبطاقة؟»، والمؤشر من 75 إلى 99 | 10 |
+
+- كل بطاقة لسؤال واحد، هنا وفي «قنبلة أكوان» (30 بطاقة ثانية هناك). «كم الريت؟» في «قنبلة أكوان» بس، لأن فيها خيارات.
+- مكان اللاعب يبقى فاضي: لا علامة استفهام ولا ظل.
+- «مين اللاعب؟» للبطاقة اللي علمها وناديها ومركزها يدلون على لاعب واحد معروف بس.
+- في القنبلة نسأل عن أربعة أحداث بس: TOTY وTOTS وTeam of the Week وFUT Birthday. أسماء الأحداث تبقى إنجليزي.
+- ما نسأل عن حدث مكتوب على البطاقة: كأس العالم، وTOTY في FIFA 20 و21 و22 و23 (شعار صغير فوق).
+
 ## Machine-Readable Family Catalog
 
 العوائل والزوايا اعتمدها معاذ في البوابة 1 (2026-12-04)؛ التفصيل في `docs/content/scopes/video-games/fifa/ANGLES.md`. كل عائلة لتحدٍّ واحد (D-114): `masked-player-card` للمرحلة، `card-secrets` لاقرأ خصمك، `card-ratings` لمين أقرب. والمشاركة الوحيدة زاوية القنبلة «طلع لك في البكج» في `masked-player-card` بسطر `angle`، مفتوحة بعد إضافة ذهبيات FC27 (D-119).
@@ -5661,6 +5678,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754777042-7d9c9794b224.webp",
             "pageUrl": "https://www.fut.gg/players/20801-c-ronaldo-dos-santos-aveiro/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835528305-97ac4a6f6e9c.webp",
+            "pageUrl": "https://www.fut.gg/players/20801-c-ronaldo-dos-santos-aveiro/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -5696,6 +5718,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754777978-2a67258f9895.webp",
+            "pageUrl": "https://www.fut.gg/players/20801-c-ronaldo-dos-santos-aveiro/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835570135-aa9cba0fdcd2.webp",
             "pageUrl": "https://www.fut.gg/players/20801-c-ronaldo-dos-santos-aveiro/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -5735,6 +5762,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754778884-9cd239d55bdd.webp",
             "pageUrl": "https://www.fut.gg/players/20801-c-ronaldo-dos-santos-aveiro/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835611926-8f38887fbc19.webp",
+            "pageUrl": "https://www.fut.gg/players/20801-c-ronaldo-dos-santos-aveiro/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -5770,6 +5802,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754779754-5301ba5a88a5.webp",
+            "pageUrl": "https://www.fut.gg/players/158023-lionel-messi/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835369160-3cf2cec7615c.webp",
             "pageUrl": "https://www.fut.gg/players/158023-lionel-messi/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -5809,6 +5846,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754780856-538605aa5a3a.webp",
             "pageUrl": "https://www.fut.gg/players/158023-lionel-messi/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835415847-56f937d45ce3.webp",
+            "pageUrl": "https://www.fut.gg/players/158023-lionel-messi/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -5844,6 +5886,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754783588-9fd6e7e139d1.webp",
+            "pageUrl": "https://www.fut.gg/players/158023-lionel-messi/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835483731-20e7c918bebd.webp",
             "pageUrl": "https://www.fut.gg/players/158023-lionel-messi/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -5883,6 +5930,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754787090-63339836c13c.webp",
             "pageUrl": "https://www.fut.gg/players/190871-neymar-da-silva-santos-jr/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835528895-0cc114e7a9b9.webp",
+            "pageUrl": "https://www.fut.gg/players/190871-neymar-da-silva-santos-jr/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -5918,6 +5970,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754788871-918f6a9279db.webp",
+            "pageUrl": "https://www.fut.gg/players/190871-neymar-da-silva-santos-jr/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835570737-3f12bfc3d147.webp",
             "pageUrl": "https://www.fut.gg/players/190871-neymar-da-silva-santos-jr/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -5957,6 +6014,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754789758-98c0b077da47.webp",
             "pageUrl": "https://www.fut.gg/players/190871-neymar-da-silva-santos-jr/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835612500-ca6bb864833c.webp",
+            "pageUrl": "https://www.fut.gg/players/190871-neymar-da-silva-santos-jr/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -5992,6 +6054,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754790599-00de11b17eb6.webp",
+            "pageUrl": "https://www.fut.gg/players/231747-kylian-mbappe/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835369721-3515b2c1d5df.webp",
             "pageUrl": "https://www.fut.gg/players/231747-kylian-mbappe/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -6031,6 +6098,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754791474-43c76fe268bd.webp",
             "pageUrl": "https://www.fut.gg/players/231747-kylian-mbappe/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835416652-3a6b09ecf611.webp",
+            "pageUrl": "https://www.fut.gg/players/231747-kylian-mbappe/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -6066,6 +6138,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754792304-797ae7a1d0ed.webp",
+            "pageUrl": "https://www.fut.gg/players/231747-kylian-mbappe/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835484746-53859f69b2a2.webp",
             "pageUrl": "https://www.fut.gg/players/231747-kylian-mbappe/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -6105,6 +6182,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754796550-88d29f8e83ca.webp",
             "pageUrl": "https://www.fut.gg/players/209331-mohamed-salah/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835529665-c33de205ef6c.webp",
+            "pageUrl": "https://www.fut.gg/players/209331-mohamed-salah/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -6140,6 +6222,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754797395-160d24260fe9.webp",
+            "pageUrl": "https://www.fut.gg/players/209331-mohamed-salah/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835571441-e140a05d3c02.webp",
             "pageUrl": "https://www.fut.gg/players/209331-mohamed-salah/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -6179,6 +6266,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754798233-93cdce52efed.webp",
             "pageUrl": "https://www.fut.gg/players/209331-mohamed-salah/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835613081-905aa00d3186.webp",
+            "pageUrl": "https://www.fut.gg/players/209331-mohamed-salah/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -6214,6 +6306,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754799868-d6c66623438d.webp",
+            "pageUrl": "https://www.fut.gg/players/239085-erling-haaland/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835370328-5181f93ed76c.webp",
             "pageUrl": "https://www.fut.gg/players/239085-erling-haaland/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -6253,6 +6350,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754802490-d9486dbd27fe.webp",
             "pageUrl": "https://www.fut.gg/players/165153-karim-benzema/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835417768-43b6e7f9ff44.webp",
+            "pageUrl": "https://www.fut.gg/players/165153-karim-benzema/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -6288,6 +6390,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754804204-c6af5268e825.webp",
+            "pageUrl": "https://www.fut.gg/players/165153-karim-benzema/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835485733-414f55f5ca59.webp",
             "pageUrl": "https://www.fut.gg/players/165153-karim-benzema/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -6327,6 +6434,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754805870-a01700b96612.webp",
             "pageUrl": "https://www.fut.gg/players/165153-karim-benzema/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835530282-4129529ac940.webp",
+            "pageUrl": "https://www.fut.gg/players/165153-karim-benzema/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -6362,6 +6474,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754806718-84e803bd0a00.webp",
+            "pageUrl": "https://www.fut.gg/players/177003-luka-modric/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835572022-29f60cd6c6fe.webp",
             "pageUrl": "https://www.fut.gg/players/177003-luka-modric/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -6401,6 +6518,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754808457-fa4e45349f22.webp",
             "pageUrl": "https://www.fut.gg/players/177003-luka-modric/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835613672-991973a96428.webp",
+            "pageUrl": "https://www.fut.gg/players/177003-luka-modric/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -6436,6 +6558,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754810167-e50e9c1149b3.webp",
+            "pageUrl": "https://www.fut.gg/players/177003-luka-modric/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835370947-ccd54a47b29d.webp",
             "pageUrl": "https://www.fut.gg/players/177003-luka-modric/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -6475,6 +6602,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754811886-c8ee992ede3a.webp",
             "pageUrl": "https://www.fut.gg/players/155862-sergio-ramos-garcia/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835418729-d785490f6ae6.webp",
+            "pageUrl": "https://www.fut.gg/players/155862-sergio-ramos-garcia/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -6510,6 +6642,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754813590-228ce974f8a6.webp",
+            "pageUrl": "https://www.fut.gg/players/155862-sergio-ramos-garcia/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835486759-e3b7b55511c8.webp",
             "pageUrl": "https://www.fut.gg/players/155862-sergio-ramos-garcia/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -6549,6 +6686,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754814437-3591102f36fb.webp",
             "pageUrl": "https://www.fut.gg/players/155862-sergio-ramos-garcia/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835530924-80d17926949c.webp",
+            "pageUrl": "https://www.fut.gg/players/155862-sergio-ramos-garcia/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -6584,6 +6726,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754818679-1f4e9def7992.webp",
+            "pageUrl": "https://www.fut.gg/players/192985-kevin-de-bruyne/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835572615-c87edca72530.webp",
             "pageUrl": "https://www.fut.gg/players/192985-kevin-de-bruyne/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -6623,6 +6770,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754819555-7c826dacef48.webp",
             "pageUrl": "https://www.fut.gg/players/192985-kevin-de-bruyne/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835614850-7dc52d13ed14.webp",
+            "pageUrl": "https://www.fut.gg/players/192985-kevin-de-bruyne/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -6658,6 +6810,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754820446-45679e897053.webp",
+            "pageUrl": "https://www.fut.gg/players/192985-kevin-de-bruyne/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835371690-81f3afdf9e56.webp",
             "pageUrl": "https://www.fut.gg/players/192985-kevin-de-bruyne/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -6697,6 +6854,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754823789-3a7bd825251a.webp",
             "pageUrl": "https://www.fut.gg/players/188545-robert-lewandowski/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835419733-032e3c7d707a.webp",
+            "pageUrl": "https://www.fut.gg/players/188545-robert-lewandowski/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -6732,6 +6894,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754824595-a4a809f4d43f.webp",
+            "pageUrl": "https://www.fut.gg/players/188545-robert-lewandowski/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835487826-7eddf00df2c4.webp",
             "pageUrl": "https://www.fut.gg/players/188545-robert-lewandowski/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -6771,6 +6938,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754826361-c5ac7d08315a.webp",
             "pageUrl": "https://www.fut.gg/players/188545-robert-lewandowski/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835531743-e16dd7d1fd7f.webp",
+            "pageUrl": "https://www.fut.gg/players/188545-robert-lewandowski/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -6806,6 +6978,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754827209-a1d825e40311.webp",
+            "pageUrl": "https://www.fut.gg/players/176580-luis-suarez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835573222-d0c2ff5fcf59.webp",
             "pageUrl": "https://www.fut.gg/players/176580-luis-suarez/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -6845,6 +7022,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754828064-e3b3c57132a3.webp",
             "pageUrl": "https://www.fut.gg/players/176580-luis-suarez/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835615636-228780daf19b.webp",
+            "pageUrl": "https://www.fut.gg/players/176580-luis-suarez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -6880,6 +7062,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754829771-da8380aee09c.webp",
+            "pageUrl": "https://www.fut.gg/players/176580-luis-suarez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835372274-708355d7d075.webp",
             "pageUrl": "https://www.fut.gg/players/176580-luis-suarez/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -6919,6 +7106,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754832477-a33806eb367c.webp",
             "pageUrl": "https://www.fut.gg/players/182521-toni-kroos/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835420714-f89644c54d10.webp",
+            "pageUrl": "https://www.fut.gg/players/182521-toni-kroos/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -6954,6 +7146,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754833371-d7170f1f23da.webp",
+            "pageUrl": "https://www.fut.gg/players/182521-toni-kroos/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835488730-c3f4c66b97b8.webp",
             "pageUrl": "https://www.fut.gg/players/182521-toni-kroos/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -6993,6 +7190,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754835081-36185a13b0fe.webp",
             "pageUrl": "https://www.fut.gg/players/182521-toni-kroos/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835532409-e26b1b18bd02.webp",
+            "pageUrl": "https://www.fut.gg/players/182521-toni-kroos/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -7028,6 +7230,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754840447-caeef6a60ecc.webp",
+            "pageUrl": "https://www.fut.gg/players/183277-eden-hazard/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835573892-16929907db16.webp",
             "pageUrl": "https://www.fut.gg/players/183277-eden-hazard/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -7067,6 +7274,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754841280-51fa582b6c6c.webp",
             "pageUrl": "https://www.fut.gg/players/183277-eden-hazard/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835616291-f28bc4c12b00.webp",
+            "pageUrl": "https://www.fut.gg/players/183277-eden-hazard/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -7102,6 +7314,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754842299-416c6f3690ea.webp",
+            "pageUrl": "https://www.fut.gg/players/183277-eden-hazard/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835372860-7e2ede6b88b7.webp",
             "pageUrl": "https://www.fut.gg/players/183277-eden-hazard/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -7141,6 +7358,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754844028-7e8d54eb1add.webp",
             "pageUrl": "https://www.fut.gg/players/195864-paul-pogba/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835421852-7c53c5e6ea0d.webp",
+            "pageUrl": "https://www.fut.gg/players/195864-paul-pogba/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -7176,6 +7398,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754845676-132b02f5135f.webp",
+            "pageUrl": "https://www.fut.gg/players/195864-paul-pogba/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835489741-7a939639a1dd.webp",
             "pageUrl": "https://www.fut.gg/players/195864-paul-pogba/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -7215,6 +7442,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754846612-b3af8918ef21.webp",
             "pageUrl": "https://www.fut.gg/players/195864-paul-pogba/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835533049-7bd1d1c2c814.webp",
+            "pageUrl": "https://www.fut.gg/players/195864-paul-pogba/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -7250,6 +7482,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754848319-da8b353d7982.webp",
+            "pageUrl": "https://www.fut.gg/players/41236-zlatan-ibrahimovic/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835574470-61cb2ee1018a.webp",
             "pageUrl": "https://www.fut.gg/players/41236-zlatan-ibrahimovic/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -7289,6 +7526,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754850012-92c72c535455.webp",
             "pageUrl": "https://www.fut.gg/players/41236-zlatan-ibrahimovic/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835616854-92cd67567e03.webp",
+            "pageUrl": "https://www.fut.gg/players/41236-zlatan-ibrahimovic/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -7324,6 +7566,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754850882-0966e0de60e3.webp",
+            "pageUrl": "https://www.fut.gg/players/41236-zlatan-ibrahimovic/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835373548-1dcde0ba4ef2.webp",
             "pageUrl": "https://www.fut.gg/players/41236-zlatan-ibrahimovic/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -7363,6 +7610,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754856200-fdaa58ae1b30.webp",
             "pageUrl": "https://www.fut.gg/players/173731-gareth-bale/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835422698-653f03edbadb.webp",
+            "pageUrl": "https://www.fut.gg/players/173731-gareth-bale/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -7398,6 +7650,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754857080-ca40349299fb.webp",
+            "pageUrl": "https://www.fut.gg/players/173731-gareth-bale/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835490692-95239427da9a.webp",
             "pageUrl": "https://www.fut.gg/players/173731-gareth-bale/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -7437,6 +7694,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754857890-849cee7596a0.webp",
             "pageUrl": "https://www.fut.gg/players/173731-gareth-bale/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835533628-2fa5d3f9d430.webp",
+            "pageUrl": "https://www.fut.gg/players/173731-gareth-bale/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -7472,6 +7734,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754858689-26418bffdd14.webp",
+            "pageUrl": "https://www.fut.gg/players/194765-antoine-griezmann/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835575132-9b0fd76196d8.webp",
             "pageUrl": "https://www.fut.gg/players/194765-antoine-griezmann/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -7511,6 +7778,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754859595-9afb24a25978.webp",
             "pageUrl": "https://www.fut.gg/players/194765-antoine-griezmann/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835617477-d88af57becb6.webp",
+            "pageUrl": "https://www.fut.gg/players/194765-antoine-griezmann/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -7546,6 +7818,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754860448-1b96c857dc4e.webp",
+            "pageUrl": "https://www.fut.gg/players/194765-antoine-griezmann/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835374106-4d48d4c25844.webp",
             "pageUrl": "https://www.fut.gg/players/194765-antoine-griezmann/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -7585,6 +7862,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754865162-bcd0e99d4285.webp",
             "pageUrl": "https://www.fut.gg/players/215914-ngolo-kante/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835423721-e29389aab80a.webp",
+            "pageUrl": "https://www.fut.gg/players/215914-ngolo-kante/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -7620,6 +7902,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754866001-6960c889547f.webp",
+            "pageUrl": "https://www.fut.gg/players/215914-ngolo-kante/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835491746-1b253f11e5a5.webp",
             "pageUrl": "https://www.fut.gg/players/215914-ngolo-kante/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -7659,6 +7946,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754866888-20d338be7f5b.webp",
             "pageUrl": "https://www.fut.gg/players/215914-ngolo-kante/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835534217-ab77cfae60b2.webp",
+            "pageUrl": "https://www.fut.gg/players/215914-ngolo-kante/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -7694,6 +7986,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754869359-5024cc6c68ec.webp",
+            "pageUrl": "https://www.fut.gg/players/203376-virgil-van-dijk/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835575697-6bbef4058770.webp",
             "pageUrl": "https://www.fut.gg/players/203376-virgil-van-dijk/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -7733,6 +8030,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754871181-2b26e8edc64d.webp",
             "pageUrl": "https://www.fut.gg/players/203376-virgil-van-dijk/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835618076-e45b6489482a.webp",
+            "pageUrl": "https://www.fut.gg/players/203376-virgil-van-dijk/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -7768,6 +8070,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754872001-52e86d28dcc3.webp",
+            "pageUrl": "https://www.fut.gg/players/203376-virgil-van-dijk/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835374741-0dedc15c38ec.webp",
             "pageUrl": "https://www.fut.gg/players/203376-virgil-van-dijk/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -7807,6 +8114,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754872879-8b3b90f091a0.webp",
             "pageUrl": "https://www.fut.gg/players/208722-sadio-mane/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835424743-d65cb45a1fb9.webp",
+            "pageUrl": "https://www.fut.gg/players/208722-sadio-mane/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -7842,6 +8154,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754874794-f061e95bbd62.webp",
+            "pageUrl": "https://www.fut.gg/players/208722-sadio-mane/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835492746-d057b8f5ce0b.webp",
             "pageUrl": "https://www.fut.gg/players/208722-sadio-mane/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -7881,6 +8198,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754875784-f607a5b0eea0.webp",
             "pageUrl": "https://www.fut.gg/players/208722-sadio-mane/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835534900-d1aa96628235.webp",
+            "pageUrl": "https://www.fut.gg/players/208722-sadio-mane/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -7916,6 +8238,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754880268-c5d945d714c5.webp",
+            "pageUrl": "https://www.fut.gg/players/202126-harry-kane/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835576342-881a8d352c45.webp",
             "pageUrl": "https://www.fut.gg/players/202126-harry-kane/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -7955,6 +8282,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754881214-f29c4fa57688.webp",
             "pageUrl": "https://www.fut.gg/players/202126-harry-kane/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835618647-3e4e56ebde13.webp",
+            "pageUrl": "https://www.fut.gg/players/202126-harry-kane/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -7990,6 +8322,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754882078-4ee9538ab18f.webp",
+            "pageUrl": "https://www.fut.gg/players/202126-harry-kane/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835375306-205909e5ea41.webp",
             "pageUrl": "https://www.fut.gg/players/202126-harry-kane/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -8029,6 +8366,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754884657-b4e28a6cd486.webp",
             "pageUrl": "https://www.fut.gg/players/202652-raheem-sterling/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835425715-6bd58b32d411.webp",
+            "pageUrl": "https://www.fut.gg/players/202652-raheem-sterling/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -8064,6 +8406,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754885585-8487e1f69f71.webp",
+            "pageUrl": "https://www.fut.gg/players/202652-raheem-sterling/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835493426-45c2933cba05.webp",
             "pageUrl": "https://www.fut.gg/players/202652-raheem-sterling/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -8103,6 +8450,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754886482-1f275325cd50.webp",
             "pageUrl": "https://www.fut.gg/players/202652-raheem-sterling/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835535437-09b740230f5e.webp",
+            "pageUrl": "https://www.fut.gg/players/202652-raheem-sterling/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -8138,6 +8490,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754890086-ba1b06a853a2.webp",
+            "pageUrl": "https://www.fut.gg/players/176676-marcelo-vieira-da-silva/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835577802-1618f4152409.webp",
             "pageUrl": "https://www.fut.gg/players/176676-marcelo-vieira-da-silva/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -8177,6 +8534,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754890919-ac3f3980a1ec.webp",
             "pageUrl": "https://www.fut.gg/players/176676-marcelo-vieira-da-silva/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835619231-51ca9595955b.webp",
+            "pageUrl": "https://www.fut.gg/players/176676-marcelo-vieira-da-silva/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -8212,6 +8574,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754891780-fe6999bc6949.webp",
+            "pageUrl": "https://www.fut.gg/players/176676-marcelo-vieira-da-silva/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835375885-cfa6f4a101e8.webp",
             "pageUrl": "https://www.fut.gg/players/176676-marcelo-vieira-da-silva/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -8251,6 +8618,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754894461-11d8c6f7544a.webp",
             "pageUrl": "https://www.fut.gg/players/152729-gerard-pique-bernabeu/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835426740-db77a22ff7f8.webp",
+            "pageUrl": "https://www.fut.gg/players/152729-gerard-pique-bernabeu/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -8286,6 +8658,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754895378-8ea1f0dcda33.webp",
+            "pageUrl": "https://www.fut.gg/players/152729-gerard-pique-bernabeu/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835494015-b98367f781e0.webp",
             "pageUrl": "https://www.fut.gg/players/152729-gerard-pique-bernabeu/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -8325,6 +8702,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754897085-eef43fb9a1a9.webp",
             "pageUrl": "https://www.fut.gg/players/152729-gerard-pique-bernabeu/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835536018-4875ff57d514.webp",
+            "pageUrl": "https://www.fut.gg/players/152729-gerard-pique-bernabeu/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -8360,6 +8742,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754901494-21eca67c9627.webp",
+            "pageUrl": "https://www.fut.gg/players/41-andres-iniesta-lujan/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835578368-1183445c998d.webp",
             "pageUrl": "https://www.fut.gg/players/41-andres-iniesta-lujan/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -8399,6 +8786,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754902400-7d300dc0c412.webp",
             "pageUrl": "https://www.fut.gg/players/41-andres-iniesta-lujan/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835619871-10d97c541397.webp",
+            "pageUrl": "https://www.fut.gg/players/41-andres-iniesta-lujan/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -8434,6 +8826,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754903213-f1d16424f9ab.webp",
+            "pageUrl": "https://www.fut.gg/players/41-andres-iniesta-lujan/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835376435-61438e94bd95.webp",
             "pageUrl": "https://www.fut.gg/players/41-andres-iniesta-lujan/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -8473,6 +8870,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754904443-611e692d5fd8.webp",
             "pageUrl": "https://www.fut.gg/players/153079-sergio-aguero/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835427996-301329fa4102.webp",
+            "pageUrl": "https://www.fut.gg/players/153079-sergio-aguero/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -8508,6 +8910,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754908485-9c1d62c67e2d.webp",
+            "pageUrl": "https://www.fut.gg/players/153079-sergio-aguero/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835494819-be5b9db4b867.webp",
             "pageUrl": "https://www.fut.gg/players/153079-sergio-aguero/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -8547,6 +8954,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754909306-9566be43edd7.webp",
             "pageUrl": "https://www.fut.gg/players/153079-sergio-aguero/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835536614-1be9a4c0184a.webp",
+            "pageUrl": "https://www.fut.gg/players/153079-sergio-aguero/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -8582,6 +8994,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754910979-136e41a5d3b3.webp",
+            "pageUrl": "https://www.fut.gg/players/176635-mesut-ozil/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835579000-81d5f56af0ca.webp",
             "pageUrl": "https://www.fut.gg/players/176635-mesut-ozil/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -8621,6 +9038,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754912688-a68cae6c9e57.webp",
             "pageUrl": "https://www.fut.gg/players/176635-mesut-ozil/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835620470-2f56c01142cc.webp",
+            "pageUrl": "https://www.fut.gg/players/176635-mesut-ozil/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -8656,6 +9078,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754913633-6eee7d48fbc3.webp",
+            "pageUrl": "https://www.fut.gg/players/176635-mesut-ozil/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835377094-060cc3fd4f8b.webp",
             "pageUrl": "https://www.fut.gg/players/176635-mesut-ozil/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -8695,6 +9122,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754915312-a0297c737447.webp",
             "pageUrl": "https://www.fut.gg/players/54050-wayne-rooney/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835428748-192347395241.webp",
+            "pageUrl": "https://www.fut.gg/players/54050-wayne-rooney/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -8730,6 +9162,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754917026-4c336390acb5.webp",
+            "pageUrl": "https://www.fut.gg/players/54050-wayne-rooney/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835495402-68817991baa2.webp",
             "pageUrl": "https://www.fut.gg/players/54050-wayne-rooney/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -8769,6 +9206,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754918804-d9cf23c0ad3c.webp",
             "pageUrl": "https://www.fut.gg/players/9014-arjen-robben/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835537178-24639e5af7a5.webp",
+            "pageUrl": "https://www.fut.gg/players/9014-arjen-robben/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -8804,6 +9246,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754921423-9ccb088b41dc.webp",
+            "pageUrl": "https://www.fut.gg/players/9014-arjen-robben/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835579568-9af54054330b.webp",
             "pageUrl": "https://www.fut.gg/players/9014-arjen-robben/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -8843,6 +9290,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754922248-f1cd9796631d.webp",
             "pageUrl": "https://www.fut.gg/players/9014-arjen-robben/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835621050-e8e4d7a9f3a3.webp",
+            "pageUrl": "https://www.fut.gg/players/9014-arjen-robben/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -8878,6 +9330,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754923900-8b1e3f08e93f.webp",
+            "pageUrl": "https://www.fut.gg/players/189242-philippe-coutinho-correia/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835377661-74b8e35b20d6.webp",
             "pageUrl": "https://www.fut.gg/players/189242-philippe-coutinho-correia/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -8917,6 +9374,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754924872-df5db26a244a.webp",
             "pageUrl": "https://www.fut.gg/players/189242-philippe-coutinho-correia/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835429771-bc373c597d8c.webp",
+            "pageUrl": "https://www.fut.gg/players/189242-philippe-coutinho-correia/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -8952,6 +9414,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754927486-6ffc0b974235.webp",
+            "pageUrl": "https://www.fut.gg/players/189242-philippe-coutinho-correia/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835495963-17d3bc095678.webp",
             "pageUrl": "https://www.fut.gg/players/189242-philippe-coutinho-correia/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -8991,6 +9458,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754930280-a07925fd449e.webp",
             "pageUrl": "https://www.fut.gg/players/211110-paulo-dybala/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835537881-a7b7a8845840.webp",
+            "pageUrl": "https://www.fut.gg/players/211110-paulo-dybala/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -9026,6 +9498,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754931132-3a33ea605c48.webp",
+            "pageUrl": "https://www.fut.gg/players/211110-paulo-dybala/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835580213-06b31899fe8b.webp",
             "pageUrl": "https://www.fut.gg/players/211110-paulo-dybala/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -9065,6 +9542,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754932919-aa305522a877.webp",
             "pageUrl": "https://www.fut.gg/players/211110-paulo-dybala/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835621889-bba2c05f0e68.webp",
+            "pageUrl": "https://www.fut.gg/players/211110-paulo-dybala/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -9100,6 +9582,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754935578-cf3c66c5ab49.webp",
+            "pageUrl": "https://www.fut.gg/players/204485-riyad-mahrez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835378292-d9017deab7da.webp",
             "pageUrl": "https://www.fut.gg/players/204485-riyad-mahrez/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -9139,6 +9626,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754936478-40031bd22206.webp",
             "pageUrl": "https://www.fut.gg/players/204485-riyad-mahrez/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835430756-13fa139692ab.webp",
+            "pageUrl": "https://www.fut.gg/players/204485-riyad-mahrez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -9174,6 +9666,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754937308-73f56b5a373f.webp",
+            "pageUrl": "https://www.fut.gg/players/204485-riyad-mahrez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835496531-fe8cf74751a7.webp",
             "pageUrl": "https://www.fut.gg/players/204485-riyad-mahrez/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -9213,6 +9710,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754941726-de6462353be7.webp",
             "pageUrl": "https://www.fut.gg/players/201942-roberto-firmino-barbosa-de-oliveira/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835538594-c4901a6f70e5.webp",
+            "pageUrl": "https://www.fut.gg/players/201942-roberto-firmino-barbosa-de-oliveira/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -9248,6 +9750,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754942647-284f262bea7b.webp",
+            "pageUrl": "https://www.fut.gg/players/201942-roberto-firmino-barbosa-de-oliveira/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835580810-0c2dc763e216.webp",
             "pageUrl": "https://www.fut.gg/players/201942-roberto-firmino-barbosa-de-oliveira/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -9287,6 +9794,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754943487-e30246b3014d.webp",
             "pageUrl": "https://www.fut.gg/players/201942-roberto-firmino-barbosa-de-oliveira/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835622497-bd9079f147aa.webp",
+            "pageUrl": "https://www.fut.gg/players/201942-roberto-firmino-barbosa-de-oliveira/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -9322,6 +9834,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754944333-ffb89c5e6db4.webp",
+            "pageUrl": "https://www.fut.gg/players/200104-heung-min-son/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835378871-d44214923032.webp",
             "pageUrl": "https://www.fut.gg/players/200104-heung-min-son/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -9361,6 +9878,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754945182-2db64cec76f6.webp",
             "pageUrl": "https://www.fut.gg/players/200104-heung-min-son/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835431776-470ab6e81bb8.webp",
+            "pageUrl": "https://www.fut.gg/players/200104-heung-min-son/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -9396,6 +9918,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754947820-c26408b1cb13.webp",
+            "pageUrl": "https://www.fut.gg/players/200104-heung-min-son/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835497094-5e8f6e8a4cc5.webp",
             "pageUrl": "https://www.fut.gg/players/200104-heung-min-son/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -9435,6 +9962,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754949575-5bf6f653c3f0.webp",
             "pageUrl": "https://www.fut.gg/players/189596-thomas-muller/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835539203-c7754e6a9b94.webp",
+            "pageUrl": "https://www.fut.gg/players/189596-thomas-muller/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -9470,6 +10002,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754950686-410b3ebbb238.webp",
+            "pageUrl": "https://www.fut.gg/players/189596-thomas-muller/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835581377-6e8dd1acf798.webp",
             "pageUrl": "https://www.fut.gg/players/189596-thomas-muller/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -9509,6 +10046,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754952469-4fe968495ff3.webp",
             "pageUrl": "https://www.fut.gg/players/189596-thomas-muller/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835623156-4afe14ec13e5.webp",
+            "pageUrl": "https://www.fut.gg/players/189596-thomas-muller/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -9544,6 +10086,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754954219-4ecebe91a5a5.webp",
+            "pageUrl": "https://www.fut.gg/players/198710-james-rodriguez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835379439-3caad2fb939f.webp",
             "pageUrl": "https://www.fut.gg/players/198710-james-rodriguez/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -9583,6 +10130,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754955977-8b19c16034f9.webp",
             "pageUrl": "https://www.fut.gg/players/198710-james-rodriguez/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835432740-1d9dac37ce8f.webp",
+            "pageUrl": "https://www.fut.gg/players/198710-james-rodriguez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -9618,6 +10170,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754956871-546042e69f9d.webp",
+            "pageUrl": "https://www.fut.gg/players/198710-james-rodriguez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835497688-f32383c3a632.webp",
             "pageUrl": "https://www.fut.gg/players/198710-james-rodriguez/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -9657,6 +10214,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754961455-1cc1bfd81647.webp",
             "pageUrl": "https://www.fut.gg/players/183898-angel-di-maria/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835539784-8c15d7fbe717.webp",
+            "pageUrl": "https://www.fut.gg/players/183898-angel-di-maria/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -9692,6 +10254,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754963281-604120ebca8a.webp",
+            "pageUrl": "https://www.fut.gg/players/183898-angel-di-maria/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835581941-62c2faba3abd.webp",
             "pageUrl": "https://www.fut.gg/players/183898-angel-di-maria/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -9731,6 +10298,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754964184-4ce681f611a7.webp",
             "pageUrl": "https://www.fut.gg/players/183898-angel-di-maria/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835623733-67babb71274a.webp",
+            "pageUrl": "https://www.fut.gg/players/183898-angel-di-maria/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -9766,6 +10338,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754965964-c49ef0c2204f.webp",
+            "pageUrl": "https://www.fut.gg/players/156616-franck-ribery/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835380030-c34a8b2a618e.webp",
             "pageUrl": "https://www.fut.gg/players/156616-franck-ribery/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -9805,6 +10382,11 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754967742-8a548deafc34.webp",
             "pageUrl": "https://www.fut.gg/players/156616-franck-ribery/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835433880-81f9d168b316.webp",
+            "pageUrl": "https://www.fut.gg/players/156616-franck-ribery/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -9840,6 +10422,11 @@ reliable gameplay evidence when needed.
           },
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754968613-adc2707224fe.webp",
+            "pageUrl": "https://www.fut.gg/players/156616-franck-ribery/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835498249-e59272e79214.webp",
             "pageUrl": "https://www.fut.gg/players/156616-franck-ribery/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
@@ -14272,6 +14859,5868 @@ reliable gameplay evidence when needed.
           "picture": {
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754960521-83fc8b3e94f1.webp",
             "pageUrl": "https://www.fut.gg/players/183898-angel-di-maria/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        }
+      ]
+    },
+    {
+      "familyKey": "event-card-player",
+      "name": "مين صاحب بطاقة الحدث؟",
+      "description": "بطاقة حدث بدون صورة اللاعب واسمه ومكانهم فاضي، والسؤال «مين اللاعب؟». بس البطاقات اللي علمها وناديها ومركزها يدلون على لاعب واحد معروف. السؤال وجوابه وصورته من bank بالحرف (content-sources/video-games/fifa/event-cards.json).",
+      "playerSolve": "العلم والنادي والمركز والحدث مع بعض يدلون على لاعب واحد",
+      "modality": "image",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "capacity": 55,
+      "bank": [
+        {
+          "key": "gareth-bale-fifa-22-end-of-an-era",
+          "difficulty": "medium",
+          "brief": "Gareth Bale's End Of An Era card in FIFA 22, rated 98 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "بيل",
+            "Gareth Bale",
+            "End Of An Era"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/173731-gareth-bale/",
+              "quote": "Gareth Bale in FIFA 22 … 98 | RM | Bale … END OF AN ERA"
+            }
+          ],
+          "tags": [
+            "old-card-gareth-bale"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Bale",
+            "Gareth Bale",
+            "بيل",
+            "غاريث بيل",
+            "جاريث بيل",
+            "قاريث بيل"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835317403-f00ddc5bcb91.webp",
+            "pageUrl": "https://www.fut.gg/players/173731-gareth-bale/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835380641-888fd53f1461.webp",
+            "pageUrl": "https://www.fut.gg/players/173731-gareth-bale/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "toni-kroos-fifa-20-ultimate-scream",
+          "difficulty": "medium",
+          "brief": "Toni Kroos's Ultimate Scream card in FIFA 20, rated 90 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "كروس",
+            "Toni Kroos",
+            "Ultimate Scream"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/182521-toni-kroos/",
+              "quote": "Toni Kroos in FIFA 20 … 90 | CM | KROOS … Ultimate Scream"
+            }
+          ],
+          "tags": [
+            "old-card-toni-kroos"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Kroos",
+            "Toni Kroos",
+            "كروس",
+            "توني كروس"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835434752-47c0d7c6ec9d.webp",
+            "pageUrl": "https://www.fut.gg/players/182521-toni-kroos/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835498917-7cfd7bca1342.webp",
+            "pageUrl": "https://www.fut.gg/players/182521-toni-kroos/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "mohamed-salah-fifa-18-record-breaker",
+          "difficulty": "easy",
+          "brief": "Mohamed Salah's Record Breaker card in FIFA 18, rated 93 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "محمد صلاح",
+            "Mohamed Salah",
+            "Record Breaker"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/209331-mohamed-salah/",
+              "quote": "Mohamed Salah in FIFA 18 … 93 | RM | SALAH … Record Breaker"
+            }
+          ],
+          "tags": [
+            "old-card-mohamed-salah"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Salah",
+            "Mohamed Salah",
+            "صلاح",
+            "محمد صلاح",
+            "مو صلاح"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835540919-8df037536dc5.webp",
+            "pageUrl": "https://www.fut.gg/players/209331-mohamed-salah/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835583221-42be381bbe55.webp",
+            "pageUrl": "https://www.fut.gg/players/209331-mohamed-salah/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "neymar-fifa-18-ones-to-watch",
+          "difficulty": "easy",
+          "brief": "Neymar's Ones to Watch card in FIFA 18, rated 95 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "نيمار",
+            "Neymar",
+            "Ones to Watch"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/190871-neymar-da-silva-santos-jr/",
+              "quote": "Neymar in FIFA 18 … 95 | LW | NEYMAR … Ones To Watch"
+            }
+          ],
+          "tags": [
+            "old-card-neymar"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Neymar",
+            "Neymar Jr",
+            "نيمار",
+            "نيمار جونيور"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835318516-30e2e4537c0f.webp",
+            "pageUrl": "https://www.fut.gg/players/190871-neymar-da-silva-santos-jr/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835381198-336864243e58.webp",
+            "pageUrl": "https://www.fut.gg/players/190871-neymar-da-silva-santos-jr/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "cristiano-ronaldo-fifa-19-ones-to-watch",
+          "difficulty": "easy",
+          "brief": "Cristiano Ronaldo's Ones to Watch card in FIFA 19, rated 98 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "رونالدو",
+            "Cristiano Ronaldo",
+            "Ones to Watch"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/20801-c-ronaldo-dos-santos-aveiro/",
+              "quote": "Cristiano Ronaldo in FIFA 19 … 98 | ST | RONALDO … Ones to Watch"
+            }
+          ],
+          "tags": [
+            "old-card-cristiano-ronaldo"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Ronaldo",
+            "Cristiano Ronaldo",
+            "CR7",
+            "رونالدو",
+            "كريستيانو رونالدو",
+            "كريستيانو",
+            "الدون"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835435725-1def5a281569.webp",
+            "pageUrl": "https://www.fut.gg/players/20801-c-ronaldo-dos-santos-aveiro/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835499599-169846a121e4.webp",
+            "pageUrl": "https://www.fut.gg/players/20801-c-ronaldo-dos-santos-aveiro/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "harry-kane-fifa-23-world-cup",
+          "difficulty": "medium",
+          "brief": "Harry Kane's World Cup card in FIFA 23, rated 89 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "هاري كين",
+            "Harry Kane",
+            "World Cup"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/202126-harry-kane/",
+              "quote": "Harry Kane in FIFA 23 … 89 | ST | Kane … World Cup Player"
+            }
+          ],
+          "tags": [
+            "old-card-harry-kane"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Kane",
+            "Harry Kane",
+            "كين",
+            "هاري كين"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835541513-5c07cb323e3c.webp",
+            "pageUrl": "https://www.fut.gg/players/202126-harry-kane/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835583761-cb51a1e624fa.webp",
+            "pageUrl": "https://www.fut.gg/players/202126-harry-kane/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "kevin-de-bruyne-fifa-20-toty",
+          "difficulty": "easy",
+          "brief": "Kevin De Bruyne's TOTY card in FIFA 20, rated 98 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "دي بروين",
+            "Kevin De Bruyne",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/192985-kevin-de-bruyne/",
+              "quote": "Kevin De Bruyne in FIFA 20 … 98 | CAM | DE BRUYNE … Team of the Year"
+            }
+          ],
+          "tags": [
+            "old-card-kevin-de-bruyne"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Kevin De Bruyne",
+            "De Bruyne",
+            "KDB",
+            "كيفن دي بروين",
+            "دي بروين",
+            "ديبروين",
+            "دي بروينه"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835319303-8b8a0f6773fa.webp",
+            "pageUrl": "https://www.fut.gg/players/192985-kevin-de-bruyne/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835381848-0ffea2c4f676.webp",
+            "pageUrl": "https://www.fut.gg/players/192985-kevin-de-bruyne/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "arjen-robben-fifa-15-toty",
+          "difficulty": "medium",
+          "brief": "Arjen Robben's TOTY card in FIFA 15, rated 96 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "روبن",
+            "Arjen Robben",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/9014-arjen-robben/",
+              "quote": "Arjen Robben in FIFA 15 … 96 | RW | ROBBEN … TOTY"
+            }
+          ],
+          "tags": [
+            "old-card-arjen-robben"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Robben",
+            "Arjen Robben",
+            "روبن",
+            "آريين روبن",
+            "روبين",
+            "اريان روبن"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835436742-51dd3a8ce7e8.webp",
+            "pageUrl": "https://www.fut.gg/players/9014-arjen-robben/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835500164-c3c0a131accd.webp",
+            "pageUrl": "https://www.fut.gg/players/9014-arjen-robben/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "lionel-messi-fifa-21-toty",
+          "difficulty": "easy",
+          "brief": "Lionel Messi's TOTY card in FIFA 21, rated 98 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "ميسي",
+            "Lionel Messi",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/158023-lionel-messi/",
+              "quote": "Lionel Messi in FIFA 21 … 98 | RW | MESSI … Team of the Year"
+            }
+          ],
+          "tags": [
+            "old-card-lionel-messi"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Messi",
+            "Lionel Messi",
+            "ميسي",
+            "ليونيل ميسي",
+            "ليو ميسي"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835542166-d12693e05712.webp",
+            "pageUrl": "https://www.fut.gg/players/158023-lionel-messi/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835584371-e32ef3ab892f.webp",
+            "pageUrl": "https://www.fut.gg/players/158023-lionel-messi/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "robert-lewandowski-fifa-22-toty",
+          "difficulty": "easy",
+          "brief": "Robert Lewandowski's TOTY card in FIFA 22, rated 98 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "ليفاندوفسكي",
+            "Robert Lewandowski",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/188545-robert-lewandowski/",
+              "quote": "Robert Lewandowski in FIFA 22 … 98 | ST | Lewandowski … Team of the Year"
+            }
+          ],
+          "tags": [
+            "old-card-robert-lewandowski"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Lewandowski",
+            "Robert Lewandowski",
+            "ليفاندوفسكي",
+            "روبرت ليفاندوفسكي",
+            "ليفا",
+            "لفندوفسكي",
+            "ليواندوفسكي"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835339197-92cac95ba125.webp",
+            "pageUrl": "https://www.fut.gg/players/188545-robert-lewandowski/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835382564-ec186398d0d0.webp",
+            "pageUrl": "https://www.fut.gg/players/188545-robert-lewandowski/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "karim-benzema-fifa-23-toty",
+          "difficulty": "easy",
+          "brief": "Karim Benzema's TOTY card in FIFA 23, rated 97 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "بنزيما",
+            "Karim Benzema",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/165153-karim-benzema/",
+              "quote": "Karim Benzema in FIFA 23 … 97 | CF | Benzema … Team of the Year"
+            }
+          ],
+          "tags": [
+            "old-card-karim-benzema"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Benzema",
+            "Karim Benzema",
+            "بنزيما",
+            "كريم بنزيما",
+            "بنزيمه"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835437784-b5dfbbecc270.webp",
+            "pageUrl": "https://www.fut.gg/players/165153-karim-benzema/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835500743-8325f25397d1.webp",
+            "pageUrl": "https://www.fut.gg/players/165153-karim-benzema/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "angel-di-maria-fifa-15-toty",
+          "difficulty": "hard",
+          "brief": "Ángel Di María's TOTY card in FIFA 15, rated 94 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "دي ماريا",
+            "Ángel Di María",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/183898-angel-di-maria/",
+              "quote": "Ángel Di María in FIFA 15 … 94 | CAM | DI MARÍA … TOTY"
+            }
+          ],
+          "tags": [
+            "old-card-angel-di-maria"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Di María",
+            "Ángel Di María",
+            "دي ماريا",
+            "أنخيل دي ماريا",
+            "ديماريا"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835542757-8b9aa81a574d.webp",
+            "pageUrl": "https://www.fut.gg/players/183898-angel-di-maria/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835584938-0887fd8b8b32.webp",
+            "pageUrl": "https://www.fut.gg/players/183898-angel-di-maria/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "kylian-mbappe-fifa-20-toty",
+          "difficulty": "easy",
+          "brief": "Kylian Mbappé's TOTY card in FIFA 20, rated 98 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "مبابي",
+            "Kylian Mbappé",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/231747-kylian-mbappe/",
+              "quote": "Kylian Mbappé in FIFA 20 … 98 | ST | MBAPPÉ … Team of the Year"
+            }
+          ],
+          "tags": [
+            "old-card-kylian-mbappe"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Mbappé",
+            "Kylian Mbappé",
+            "مبابي",
+            "كيليان مبابي",
+            "امبابي",
+            "مبابيه"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835340090-2d43eebb65ca.webp",
+            "pageUrl": "https://www.fut.gg/players/231747-kylian-mbappe/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835383155-04024770fc74.webp",
+            "pageUrl": "https://www.fut.gg/players/231747-kylian-mbappe/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "erling-haaland-fifa-23-toty",
+          "difficulty": "easy",
+          "brief": "Erling Haaland's TOTY card in FIFA 23, rated 96 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "هالاند",
+            "Erling Haaland",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/239085-erling-haaland/",
+              "quote": "Erling Haaland in FIFA 23 … 96 | ST | Haaland … Team of the Year"
+            }
+          ],
+          "tags": [
+            "old-card-erling-haaland"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Haaland",
+            "Erling Haaland",
+            "هالاند",
+            "ايرلينغ هالاند",
+            "هالند",
+            "ارلينق هالاند"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835438727-d4f7c0ec6334.webp",
+            "pageUrl": "https://www.fut.gg/players/239085-erling-haaland/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835501328-b9d1532d4ed7.webp",
+            "pageUrl": "https://www.fut.gg/players/239085-erling-haaland/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "ngolo-kante-fifa-22-toty",
+          "difficulty": "medium",
+          "brief": "N'Golo Kanté's TOTY card in FIFA 22, rated 96 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "كانتي",
+            "N'Golo Kanté",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/215914-ngolo-kante/",
+              "quote": "N'Golo Kanté in FIFA 22 … 96 | CDM | Kanté … Team of the Year"
+            }
+          ],
+          "tags": [
+            "old-card-ngolo-kante"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Kanté",
+            "N'Golo Kanté",
+            "كانتي",
+            "نغولو كانتي",
+            "نقولو كانتي",
+            "انغولو كانتي"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835543480-5c998999c4a2.webp",
+            "pageUrl": "https://www.fut.gg/players/215914-ngolo-kante/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835585522-63603c7e7ba3.webp",
+            "pageUrl": "https://www.fut.gg/players/215914-ngolo-kante/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "virgil-van-dijk-fifa-21-toty",
+          "difficulty": "medium",
+          "brief": "Virgil van Dijk's TOTY card in FIFA 21, rated 96 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "فان دايك",
+            "Virgil van Dijk",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/203376-virgil-van-dijk/",
+              "quote": "Virgil van Dijk in FIFA 21 … 96 | CB | VAN DIJK … Team of the Year"
+            }
+          ],
+          "tags": [
+            "old-card-virgil-van-dijk"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Van Dijk",
+            "Virgil van Dijk",
+            "Virgil",
+            "فان دايك",
+            "فيرجيل فان دايك",
+            "فاندايك",
+            "فيرجيل",
+            "فان ديك"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835340814-29b3c8e7db27.webp",
+            "pageUrl": "https://www.fut.gg/players/203376-virgil-van-dijk/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835383763-f86650591a60.webp",
+            "pageUrl": "https://www.fut.gg/players/203376-virgil-van-dijk/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "sadio-mane-fifa-20-toty",
+          "difficulty": "medium",
+          "brief": "Sadio Mané's TOTY card in FIFA 20, rated 97 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "ساديو ماني",
+            "Sadio Mané",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/208722-sadio-mane/",
+              "quote": "Sadio Mané in FIFA 20 … 97 | LW | MANÉ … Team of the Year"
+            }
+          ],
+          "tags": [
+            "old-card-sadio-mane"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Mané",
+            "Sadio Mané",
+            "ماني",
+            "ساديو ماني",
+            "مانيه"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835439870-8b0871296ab5.webp",
+            "pageUrl": "https://www.fut.gg/players/208722-sadio-mane/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835501957-75c6acc96165.webp",
+            "pageUrl": "https://www.fut.gg/players/208722-sadio-mane/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "paulo-dybala-fifa-18-tots",
+          "difficulty": "hard",
+          "brief": "Paulo Dybala's TOTS card in FIFA 18, rated 97 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "ديبالا",
+            "Paulo Dybala",
+            "TOTS"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/211110-paulo-dybala/",
+              "quote": "Paulo Dybala in FIFA 18 … 97 | CAM | DYBALA … TOTS"
+            }
+          ],
+          "tags": [
+            "old-card-paulo-dybala"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Dybala",
+            "Paulo Dybala",
+            "ديبالا",
+            "باولو ديبالا",
+            "دبالا"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835544069-1f160e4b0f9b.webp",
+            "pageUrl": "https://www.fut.gg/players/211110-paulo-dybala/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835586143-4f631e4e5bac.webp",
+            "pageUrl": "https://www.fut.gg/players/211110-paulo-dybala/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "james-rodriguez-fifa-15-tots",
+          "difficulty": "hard",
+          "brief": "James Rodríguez's TOTS card in FIFA 15, rated 92 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "خاميس رودريغيز",
+            "James Rodríguez",
+            "TOTS"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/198710-james-rodriguez/",
+              "quote": "James Rodríguez in FIFA 15 … 92 | CM | RODRÍGUEZ … TOTS"
+            }
+          ],
+          "tags": [
+            "old-card-james-rodriguez"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "James Rodríguez",
+            "James",
+            "Rodríguez",
+            "خاميس رودريغيز",
+            "خاميس",
+            "رودريغيز",
+            "جيمس رودريغيز",
+            "جيمس"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835341485-5b7ff1b594f7.webp",
+            "pageUrl": "https://www.fut.gg/players/198710-james-rodriguez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835384325-2ca6755f4bda.webp",
+            "pageUrl": "https://www.fut.gg/players/198710-james-rodriguez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "roberto-firmino-fifa-18-tots",
+          "difficulty": "hard",
+          "brief": "Roberto Firmino's TOTS card in FIFA 18, rated 93 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "فيرمينو",
+            "Roberto Firmino",
+            "TOTS"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/201942-roberto-firmino-barbosa-de-oliveira/",
+              "quote": "Roberto Firmino in FIFA 18 … 93 | ST | FIRMINO … TOTS"
+            }
+          ],
+          "tags": [
+            "old-card-roberto-firmino"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Firmino",
+            "Roberto Firmino",
+            "فيرمينو",
+            "روبرتو فيرمينو",
+            "فرمينو"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835440772-4288033a0778.webp",
+            "pageUrl": "https://www.fut.gg/players/201942-roberto-firmino-barbosa-de-oliveira/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835502565-2dd998df9ecb.webp",
+            "pageUrl": "https://www.fut.gg/players/201942-roberto-firmino-barbosa-de-oliveira/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "zlatan-ibrahimovic-fifa-16-tots",
+          "difficulty": "medium",
+          "brief": "Zlatan Ibrahimović's TOTS card in FIFA 16, rated 98 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "إبراهيموفيتش",
+            "Zlatan Ibrahimović",
+            "TOTS"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/41236-zlatan-ibrahimovic/",
+              "quote": "Zlatan Ibrahimović in FIFA 16 … 98 | ST | Ibrahimović … TOTS"
+            }
+          ],
+          "tags": [
+            "old-card-zlatan-ibrahimovic"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Ibrahimović",
+            "Zlatan Ibrahimović",
+            "Zlatan",
+            "إبراهيموفيتش",
+            "زلاتان إبراهيموفيتش",
+            "زلاتان",
+            "إبرا",
+            "ابراهيموفتش"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835544645-0982bfaccda0.webp",
+            "pageUrl": "https://www.fut.gg/players/41236-zlatan-ibrahimovic/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835586723-a5f61758b88e.webp",
+            "pageUrl": "https://www.fut.gg/players/41236-zlatan-ibrahimovic/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "sergio-aguero-fifa-15-tots",
+          "difficulty": "medium",
+          "brief": "Sergio Agüero's TOTS card in FIFA 15, rated 94 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "أغويرو",
+            "Sergio Agüero",
+            "TOTS"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/153079-sergio-aguero/",
+              "quote": "Sergio Agüero in FIFA 15 … 94 | ST | AGÜERO … TOTS"
+            }
+          ],
+          "tags": [
+            "old-card-sergio-aguero"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Agüero",
+            "Sergio Agüero",
+            "Kun Agüero",
+            "أغويرو",
+            "سيرخيو أغويرو",
+            "كون أغويرو",
+            "اقويرو",
+            "اجويرو"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835342064-1bcd0c966421.webp",
+            "pageUrl": "https://www.fut.gg/players/153079-sergio-aguero/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835384872-82c4f1727072.webp",
+            "pageUrl": "https://www.fut.gg/players/153079-sergio-aguero/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "franck-ribery-fifa-15-team-of-the-week",
+          "difficulty": "hard",
+          "brief": "Franck Ribéry's Team of the Week card in FIFA 15, rated 89 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "ريبيري",
+            "Franck Ribéry",
+            "Team of the Week"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/156616-franck-ribery/",
+              "quote": "Franck Ribéry in FIFA 15 … 89 | LM | RIBÉRY … Team of the Week"
+            }
+          ],
+          "tags": [
+            "old-card-franck-ribery"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Ribéry",
+            "Franck Ribéry",
+            "ريبيري",
+            "فرانك ريبيري",
+            "ريبري"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835441676-c45952c0461c.webp",
+            "pageUrl": "https://www.fut.gg/players/156616-franck-ribery/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835503121-c16e398ca672.webp",
+            "pageUrl": "https://www.fut.gg/players/156616-franck-ribery/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "edinson-cavani-fifa-21-flashback",
+          "difficulty": "easy",
+          "brief": "Edinson Cavani's Flashback card in FIFA 21, rated 90 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "كافاني",
+            "Edinson Cavani",
+            "Flashback"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/179813-edinson-cavani/",
+              "quote": "Edinson Cavani in FIFA 21 … 90 | ST | CAVANI … Flashback SBC"
+            }
+          ],
+          "tags": [
+            "old-card-edinson-cavani"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Edinson Cavani",
+            "كافاني",
+            "Cavani",
+            "إدينسون كافاني",
+            "كفاني"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835545293-c49b9afdeb12.webp",
+            "pageUrl": "https://www.fut.gg/players/179813-edinson-cavani/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835587389-1b272f252c7c.webp",
+            "pageUrl": "https://www.fut.gg/players/179813-edinson-cavani/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "romelu-lukaku-fifa-20-tots",
+          "difficulty": "easy",
+          "brief": "Romelu Lukaku's TOTS card in FIFA 20, rated 95 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "لوكاكو",
+            "Romelu Lukaku",
+            "TOTS"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/192505-romelu-lukaku/",
+              "quote": "Romelu Lukaku in FIFA 20 … 95 | ST | LUKAKU … Team of the Season Moments"
+            }
+          ],
+          "tags": [
+            "old-card-romelu-lukaku"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Romelu Lukaku",
+            "لوكاكو",
+            "Lukaku",
+            "روميلو لوكاكو"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835343208-fe017e03287f.webp",
+            "pageUrl": "https://www.fut.gg/players/192505-romelu-lukaku/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835385460-72b9d3414c48.webp",
+            "pageUrl": "https://www.fut.gg/players/192505-romelu-lukaku/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "alexis-sanchez-fifa-17-tots",
+          "difficulty": "medium",
+          "brief": "Alexis Sánchez's TOTS card in FIFA 17, rated 95 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "أليكسيس سانشيز",
+            "Alexis Sánchez",
+            "TOTS"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/184941-alexis-sanchez/",
+              "quote": "Alexis Sánchez in FIFA 17 … 95 | ST | SÁNCHEZ … TOTS"
+            }
+          ],
+          "tags": [
+            "old-card-alexis-sanchez"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Alexis Sánchez",
+            "أليكسيس سانشيز",
+            "Alexis",
+            "Sánchez",
+            "سانشيز",
+            "اليكسيس",
+            "سانشيس"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835442948-c7d53a017cf6.webp",
+            "pageUrl": "https://www.fut.gg/players/184941-alexis-sanchez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835503801-00158895eaf2.webp",
+            "pageUrl": "https://www.fut.gg/players/184941-alexis-sanchez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "christian-eriksen-fifa-19-tots",
+          "difficulty": "medium",
+          "brief": "Christian Eriksen's TOTS card in FIFA 19, rated 96 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "إريكسن",
+            "Christian Eriksen",
+            "TOTS"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/190460-christian-eriksen/",
+              "quote": "Christian Eriksen in FIFA 19 … 96 | CAM | ERIKSEN … TEAM OF THE SEASON"
+            }
+          ],
+          "tags": [
+            "old-card-christian-eriksen"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Christian Eriksen",
+            "إريكسن",
+            "Eriksen",
+            "كريستيان إريكسن",
+            "اريكسين"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835545937-5e8459c035a9.webp",
+            "pageUrl": "https://www.fut.gg/players/190460-christian-eriksen/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835588040-d7af8216ca3e.webp",
+            "pageUrl": "https://www.fut.gg/players/190460-christian-eriksen/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "achraf-hakimi-fifa-23-toty",
+          "difficulty": "easy",
+          "brief": "Achraf Hakimi's TOTY card in FIFA 23, rated 94 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "أشرف حكيمي",
+            "Achraf Hakimi",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/235212-achraf-hakimi/",
+              "quote": "Achraf Hakimi in FIFA 23 … 94 | RB | Hakimi … Team of the Year"
+            }
+          ],
+          "tags": [
+            "old-card-achraf-hakimi"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Achraf Hakimi",
+            "أشرف حكيمي",
+            "Hakimi",
+            "حكيمي"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835343840-6f61b127f68b.webp",
+            "pageUrl": "https://www.fut.gg/players/235212-achraf-hakimi/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835386079-0d3c9a3a92c2.webp",
+            "pageUrl": "https://www.fut.gg/players/235212-achraf-hakimi/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "kalidou-koulibaly-fifa-19-tots",
+          "difficulty": "medium",
+          "brief": "Kalidou Koulibaly's TOTS card in FIFA 19, rated 96 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "كوليبالي",
+            "Kalidou Koulibaly",
+            "TOTS"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/201024-kalidou-koulibaly/",
+              "quote": "Kalidou Koulibaly in FIFA 19 … 96 | CB | KOULIBALY … TEAM OF THE SEASON"
+            }
+          ],
+          "tags": [
+            "old-card-kalidou-koulibaly"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Kalidou Koulibaly",
+            "كوليبالي",
+            "Koulibaly",
+            "كاليدو كوليبالي",
+            "كولبالي"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835444770-4347ab2fbc03.webp",
+            "pageUrl": "https://www.fut.gg/players/201024-kalidou-koulibaly/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835504584-853bd493dd9d.webp",
+            "pageUrl": "https://www.fut.gg/players/201024-kalidou-koulibaly/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "pierre-emerick-aubameyang-fifa-19-tots",
+          "difficulty": "easy",
+          "brief": "Pierre-Emerick Aubameyang's TOTS card in FIFA 19, rated 96 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "أوباميانغ",
+            "Pierre-Emerick Aubameyang",
+            "TOTS"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/188567-pierre-emerick-aubameyang/",
+              "quote": "Pierre-Emerick Aubameyang in FIFA 19 … 96 | ST | AUBAMEYANG … TEAM OF THE SEASON"
+            }
+          ],
+          "tags": [
+            "old-card-pierre-emerick-aubameyang"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Pierre-Emerick Aubameyang",
+            "أوباميانغ",
+            "Aubameyang",
+            "Auba",
+            "بيير إيميريك أوباميانغ",
+            "اوباميانق",
+            "اوباميانج",
+            "أوبا"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835546496-000ec0a99be9.webp",
+            "pageUrl": "https://www.fut.gg/players/188567-pierre-emerick-aubameyang/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835588705-b76af844b48e.webp",
+            "pageUrl": "https://www.fut.gg/players/188567-pierre-emerick-aubameyang/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "hakim-ziyech-fifa-20-tots",
+          "difficulty": "medium",
+          "brief": "Hakim Ziyech's TOTS card in FIFA 20, rated 96 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "حكيم زياش",
+            "Hakim Ziyech",
+            "TOTS"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/208670-hakim-ziyech/",
+              "quote": "Hakim Ziyech in FIFA 20 … 96 | CAM | ZIYECH … Team of the Season Moments"
+            }
+          ],
+          "tags": [
+            "old-card-hakim-ziyech"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Hakim Ziyech",
+            "حكيم زياش",
+            "Ziyech",
+            "زياش"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835344689-53b6db87482e.webp",
+            "pageUrl": "https://www.fut.gg/players/208670-hakim-ziyech/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835386691-aee56a2389c2.webp",
+            "pageUrl": "https://www.fut.gg/players/208670-hakim-ziyech/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "alphonso-davies-fifa-21-toty",
+          "difficulty": "medium",
+          "brief": "Alphonso Davies's TOTY card in FIFA 21, rated 93 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "ألفونسو ديفيز",
+            "Alphonso Davies",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/234396-alphonso-davies/",
+              "quote": "Alphonso Davies in FIFA 21 … 93 | LB | DAVIES … Team of the Year"
+            }
+          ],
+          "tags": [
+            "old-card-alphonso-davies"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Alphonso Davies",
+            "ألفونسو ديفيز",
+            "Davies",
+            "ديفيز",
+            "ديفيس"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835445877-ee7241059eec.webp",
+            "pageUrl": "https://www.fut.gg/players/234396-alphonso-davies/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835505326-8e9865c291ee.webp",
+            "pageUrl": "https://www.fut.gg/players/234396-alphonso-davies/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "andrew-robertson-fifa-20-toty",
+          "difficulty": "medium",
+          "brief": "Andrew Robertson's TOTY card in FIFA 20, rated 94 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "روبرتسون",
+            "Andrew Robertson",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/216267-andrew-robertson/",
+              "quote": "Andrew Robertson in FIFA 20 … 94 | LB | ROBERTSON … Team of the Year"
+            }
+          ],
+          "tags": [
+            "old-card-andrew-robertson"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Andrew Robertson",
+            "روبرتسون",
+            "Robertson",
+            "Andy Robertson",
+            "أندرو روبرتسون",
+            "اندي روبرتسون"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835547118-75811f6b2810.webp",
+            "pageUrl": "https://www.fut.gg/players/216267-andrew-robertson/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835589314-00f91f2b5ea6.webp",
+            "pageUrl": "https://www.fut.gg/players/216267-andrew-robertson/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "trent-alexander-arnold-fifa-20-toty",
+          "difficulty": "easy",
+          "brief": "Trent Alexander-Arnold's TOTY card in FIFA 20, rated 95 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "ألكسندر أرنولد",
+            "Trent Alexander-Arnold",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/231281-trent-alexander-arnold/",
+              "quote": "Trent Alexander-Arnold in FIFA 20 … 95 | RB | ALEXANDER-ARNOLD … Team of the Year"
+            }
+          ],
+          "tags": [
+            "old-card-trent-alexander-arnold"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Trent Alexander-Arnold",
+            "ألكسندر أرنولد",
+            "Trent",
+            "Alexander-Arnold",
+            "ترينت",
+            "ترينت ألكسندر أرنولد",
+            "أرنولد",
+            "ترنت"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835345324-35562618d27f.webp",
+            "pageUrl": "https://www.fut.gg/players/231281-trent-alexander-arnold/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835387281-9ef0bd040f80.webp",
+            "pageUrl": "https://www.fut.gg/players/231281-trent-alexander-arnold/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "bruno-fernandes-fifa-21-toty",
+          "difficulty": "easy",
+          "brief": "Bruno Fernandes's TOTY card in FIFA 21, rated 97 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "برونو فيرنانديز",
+            "Bruno Fernandes",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/212198-bruno-miguel-borges-fernandes/",
+              "quote": "Bruno Fernandes in FIFA 21 … 97 | CAM | FERNANDES … Team of the Year"
+            }
+          ],
+          "tags": [
+            "old-card-bruno-fernandes"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Bruno Fernandes",
+            "برونو فيرنانديز",
+            "Bruno",
+            "Fernandes",
+            "برونو",
+            "فيرنانديز",
+            "فرنانديز"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835446774-4d0e8e192098.webp",
+            "pageUrl": "https://www.fut.gg/players/212198-bruno-miguel-borges-fernandes/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835506036-1be9f778547e.webp",
+            "pageUrl": "https://www.fut.gg/players/212198-bruno-miguel-borges-fernandes/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "gonzalo-higuain-fifa-16-tots",
+          "difficulty": "medium",
+          "brief": "Gonzalo Higuaín's TOTS card in FIFA 16, rated 95 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "هيغواين",
+            "Gonzalo Higuaín",
+            "TOTS"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/167664-gonzalo-higuain/",
+              "quote": "Gonzalo Higuaín in FIFA 16 … 95 | ST | Higuaín … TOTS"
+            }
+          ],
+          "tags": [
+            "old-card-gonzalo-higuain"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Gonzalo Higuaín",
+            "هيغواين",
+            "Higuaín",
+            "غونزالو هيغواين",
+            "هيقواين",
+            "هيجواين"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835547715-b8d7e5804cb0.webp",
+            "pageUrl": "https://www.fut.gg/players/167664-gonzalo-higuain/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835589899-f6a05ee38f7a.webp",
+            "pageUrl": "https://www.fut.gg/players/167664-gonzalo-higuain/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "victor-osimhen-fifa-23-tots",
+          "difficulty": "easy",
+          "brief": "Victor Osimhen's TOTS card in FIFA 23, rated 97 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "أوسيمين",
+            "Victor Osimhen",
+            "TOTS"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/232293-victor-osimhen/",
+              "quote": "Victor Osimhen in FIFA 23 … 97 | ST | Osimhen … Team of the Season"
+            }
+          ],
+          "tags": [
+            "old-card-victor-osimhen"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Victor Osimhen",
+            "أوسيمين",
+            "Osimhen",
+            "فيكتور أوسيمين",
+            "اوسيمهين",
+            "اوسمين"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835345949-5b3662fcfdc0.webp",
+            "pageUrl": "https://www.fut.gg/players/232293-victor-osimhen/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835387986-7987c443865e.webp",
+            "pageUrl": "https://www.fut.gg/players/232293-victor-osimhen/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "ciro-immobile-fifa-20-tots",
+          "difficulty": "medium",
+          "brief": "Ciro Immobile's TOTS card in FIFA 20, rated 96 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "إيموبيلي",
+            "Ciro Immobile",
+            "TOTS"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/192387-ciro-immobile/",
+              "quote": "Ciro Immobile in FIFA 20 … 96 | ST | IMMOBILE … Team of the Season Moments"
+            }
+          ],
+          "tags": [
+            "old-card-ciro-immobile"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Ciro Immobile",
+            "إيموبيلي",
+            "Immobile",
+            "تشيرو إيموبيلي",
+            "اموبيلي"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835447765-fe62d837bd0a.webp",
+            "pageUrl": "https://www.fut.gg/players/192387-ciro-immobile/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835506647-4e3020287df2.webp",
+            "pageUrl": "https://www.fut.gg/players/192387-ciro-immobile/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "jamie-vardy-fifa-20-tots",
+          "difficulty": "easy",
+          "brief": "Jamie Vardy's TOTS card in FIFA 20, rated 95 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "فاردي",
+            "Jamie Vardy",
+            "TOTS"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/208830-jamie-vardy/",
+              "quote": "Jamie Vardy in FIFA 20 … 95 | ST | VARDY … Team of the Season Moments"
+            }
+          ],
+          "tags": [
+            "old-card-jamie-vardy"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Jamie Vardy",
+            "فاردي",
+            "Vardy",
+            "جيمي فاردي"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835548342-fc1afbec220a.webp",
+            "pageUrl": "https://www.fut.gg/players/208830-jamie-vardy/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835590477-5d0e0220b024.webp",
+            "pageUrl": "https://www.fut.gg/players/208830-jamie-vardy/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "lorenzo-insigne-fifa-18-tots",
+          "difficulty": "medium",
+          "brief": "Lorenzo Insigne's TOTS card in FIFA 18, rated 95 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "إنسيني",
+            "Lorenzo Insigne",
+            "TOTS"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/198219-lorenzo-insigne/",
+              "quote": "Lorenzo Insigne in FIFA 18 … 95 | LW | INSIGNE … TOTS"
+            }
+          ],
+          "tags": [
+            "old-card-lorenzo-insigne"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Lorenzo Insigne",
+            "إنسيني",
+            "Insigne",
+            "لورينزو إنسيني",
+            "انسينيي",
+            "انسيجني"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835346646-29a45c93cc80.webp",
+            "pageUrl": "https://www.fut.gg/players/198219-lorenzo-insigne/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835388642-74b43657c5c5.webp",
+            "pageUrl": "https://www.fut.gg/players/198219-lorenzo-insigne/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "dries-mertens-fifa-18-tots",
+          "difficulty": "medium",
+          "brief": "Dries Mertens's TOTS card in FIFA 18, rated 96 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "ميرتنز",
+            "Dries Mertens",
+            "TOTS"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/175943-dries-mertens/",
+              "quote": "Dries Mertens in FIFA 18 … 96 | ST | MERTENS … TOTS"
+            }
+          ],
+          "tags": [
+            "old-card-dries-mertens"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Dries Mertens",
+            "ميرتنز",
+            "Mertens",
+            "دريس ميرتنز",
+            "مرتنز",
+            "ميرتينز"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835448788-8a0c4c1d1681.webp",
+            "pageUrl": "https://www.fut.gg/players/175943-dries-mertens/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835507215-5ba31a193888.webp",
+            "pageUrl": "https://www.fut.gg/players/175943-dries-mertens/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "joshua-kimmich-fifa-19-tots",
+          "difficulty": "easy",
+          "brief": "Joshua Kimmich's TOTS card in FIFA 19, rated 95 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "كيميتش",
+            "Joshua Kimmich",
+            "TOTS"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/212622-joshua-kimmich/",
+              "quote": "Joshua Kimmich in FIFA 19 … 95 | RB | KIMMICH … TEAM OF THE SEASON"
+            }
+          ],
+          "tags": [
+            "old-card-joshua-kimmich"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Joshua Kimmich",
+            "كيميتش",
+            "Kimmich",
+            "جوشوا كيميتش",
+            "كيميش",
+            "كيمتش"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835549037-9f6f48779463.webp",
+            "pageUrl": "https://www.fut.gg/players/212622-joshua-kimmich/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835591079-96c8ac0bd950.webp",
+            "pageUrl": "https://www.fut.gg/players/212622-joshua-kimmich/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "jude-bellingham-fifa-23-toty",
+          "difficulty": "easy",
+          "brief": "Jude Bellingham's TOTY card in FIFA 23, rated 95 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "بيلينغهام",
+            "Jude Bellingham",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/252371-jude-bellingham/",
+              "quote": "Jude Bellingham in FIFA 23 … 95 | CM | Bellingham … Team of the Year"
+            }
+          ],
+          "tags": [
+            "old-card-jude-bellingham"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Jude Bellingham",
+            "بيلينغهام",
+            "Bellingham",
+            "Jude",
+            "جود بيلينغهام",
+            "بيلينقهام",
+            "بيلينجهام",
+            "جود"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835347507-b6e36ce75152.webp",
+            "pageUrl": "https://www.fut.gg/players/252371-jude-bellingham/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835389231-c033f898937c.webp",
+            "pageUrl": "https://www.fut.gg/players/252371-jude-bellingham/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "theo-hernandez-fifa-23-toty",
+          "difficulty": "medium",
+          "brief": "Theo Hernández's TOTY card in FIFA 23, rated 94 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "ثيو هيرنانديز",
+            "Theo Hernández",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/232656-theo-hernandez/",
+              "quote": "Theo Hernández in FIFA 23 … 94 | LB | Hernández … Team of the Year"
+            }
+          ],
+          "tags": [
+            "old-card-theo-hernandez"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Theo Hernández",
+            "ثيو هيرنانديز",
+            "Theo",
+            "Hernández",
+            "ثيو",
+            "تيو هيرنانديز",
+            "هيرنانديز",
+            "تيو"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835449707-465da9c2664a.webp",
+            "pageUrl": "https://www.fut.gg/players/232656-theo-hernandez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835507786-e2fb9075e36c.webp",
+            "pageUrl": "https://www.fut.gg/players/232656-theo-hernandez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "casemiro-fifa-17-tots",
+          "difficulty": "easy",
+          "brief": "Casemiro's TOTS card in FIFA 17, rated 93 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "كاسيميرو",
+            "Casemiro",
+            "TOTS"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/200145-carlos-henrique-venancio-casimiro/",
+              "quote": "Casemiro in FIFA 17 … 93 | CDM | CASEMIRO … TOTS"
+            }
+          ],
+          "tags": [
+            "old-card-casemiro"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Casemiro",
+            "كاسيميرو",
+            "كازيميرو",
+            "كاسميرو"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835549729-3ff15d7e6e18.webp",
+            "pageUrl": "https://www.fut.gg/players/200145-carlos-henrique-venancio-casimiro/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835591646-f12eb881eefe.webp",
+            "pageUrl": "https://www.fut.gg/players/200145-carlos-henrique-venancio-casimiro/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "jorginho-fifa-22-toty",
+          "difficulty": "medium",
+          "brief": "Jorginho's TOTY card in FIFA 22, rated 97 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "جورجينيو",
+            "Jorginho",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/205498-luiz-frello-filho-jorge/",
+              "quote": "Jorginho in FIFA 22 … 97 | CM | Jorginho … Team of the Year"
+            }
+          ],
+          "tags": [
+            "old-card-jorginho"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Jorginho",
+            "جورجينيو",
+            "جورجينهو",
+            "جورجينو"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835348100-2bc3dd4645ac.webp",
+            "pageUrl": "https://www.fut.gg/players/205498-luiz-frello-filho-jorge/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835389822-cb13aef1bd25.webp",
+            "pageUrl": "https://www.fut.gg/players/205498-luiz-frello-filho-jorge/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "yaya-toure-fifa-15-futties",
+          "difficulty": "medium",
+          "brief": "Yaya Touré's FUTTIES card in FIFA 15, rated 90 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "يايا توريه",
+            "Yaya Touré",
+            "FUTTIES"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/20289-yaya-toure/",
+              "quote": "Yaya Touré in FIFA 15 … 90 | CM | TOURÉ … Futties"
+            }
+          ],
+          "tags": [
+            "old-card-yaya-toure"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Yaya Touré",
+            "يايا توريه",
+            "Touré",
+            "توريه",
+            "يايا توري",
+            "توري"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835450673-f805fb7b2009.webp",
+            "pageUrl": "https://www.fut.gg/players/20289-yaya-toure/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835508351-cd969e49c23e.webp",
+            "pageUrl": "https://www.fut.gg/players/20289-yaya-toure/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "federico-valverde-fifa-23-tots",
+          "difficulty": "easy",
+          "brief": "Federico Valverde's TOTS card in FIFA 23, rated 93 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "فالفيردي",
+            "Federico Valverde",
+            "TOTS"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/239053-federico-valverde/",
+              "quote": "Federico Valverde in FIFA 23 … 93 | CM | Valverde … Team of the Season"
+            }
+          ],
+          "tags": [
+            "old-card-federico-valverde"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Federico Valverde",
+            "فالفيردي",
+            "Valverde",
+            "Fede Valverde",
+            "فيديريكو فالفيردي",
+            "فيدي فالفيردي",
+            "فالفردي"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835550404-18c9cea23c28.webp",
+            "pageUrl": "https://www.fut.gg/players/239053-federico-valverde/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835592260-514716109e4d.webp",
+            "pageUrl": "https://www.fut.gg/players/239053-federico-valverde/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "didier-drogba-fifa-16-tots",
+          "difficulty": "easy",
+          "brief": "Didier Drogba's TOTS card in FIFA 16, rated 86 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "دروغبا",
+            "Didier Drogba",
+            "TOTS"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/31432-didier-drogba/",
+              "quote": "Didier Drogba in FIFA 16 … 86 | ST | Drogba … TOTS"
+            }
+          ],
+          "tags": [
+            "old-card-didier-drogba"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Didier Drogba",
+            "دروغبا",
+            "Drogba",
+            "ديدييه دروغبا",
+            "دروقبا",
+            "دروجبا"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835348664-8f577cffd27d.webp",
+            "pageUrl": "https://www.fut.gg/players/31432-didier-drogba/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835390379-b0e00dcb845c.webp",
+            "pageUrl": "https://www.fut.gg/players/31432-didier-drogba/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "steven-gerrard-fifa-15-tots",
+          "difficulty": "easy",
+          "brief": "Steven Gerrard's TOTS card in FIFA 15, rated 88 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "جيرارد",
+            "Steven Gerrard",
+            "TOTS"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/13743-steven-gerrard/",
+              "quote": "Steven Gerrard in FIFA 15 … 88 | CAM | GERRARD … TOTS"
+            }
+          ],
+          "tags": [
+            "old-card-steven-gerrard"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Steven Gerrard",
+            "جيرارد",
+            "Gerrard",
+            "ستيفن جيرارد",
+            "جرارد"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835451976-984c1e3c16f5.webp",
+            "pageUrl": "https://www.fut.gg/players/13743-steven-gerrard/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835508935-9068cef07be8.webp",
+            "pageUrl": "https://www.fut.gg/players/13743-steven-gerrard/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "kaka-fifa-16-tots",
+          "difficulty": "easy",
+          "brief": "Kaká's TOTS card in FIFA 16, rated 88 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "كاكا",
+            "Kaká",
+            "TOTS"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/138449-ricardo-izecson-dos-santos-leite/",
+              "quote": "Kaká in FIFA 16 … 88 | CAM | Kaká … TOTS"
+            }
+          ],
+          "tags": [
+            "old-card-kaka"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Kaká",
+            "كاكا",
+            "ريكاردو كاكا"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835550992-9fb57d6ee4f5.webp",
+            "pageUrl": "https://www.fut.gg/players/138449-ricardo-izecson-dos-santos-leite/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835592863-6c89620a5472.webp",
+            "pageUrl": "https://www.fut.gg/players/138449-ricardo-izecson-dos-santos-leite/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "medhi-benatia-fifa-18-tots",
+          "difficulty": "medium",
+          "brief": "Medhi Benatia's TOTS card in FIFA 18, rated 94 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "بنعطية",
+            "Medhi Benatia",
+            "TOTS"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/177509-medhi-benatia/",
+              "quote": "Medhi Benatia in FIFA 18 … 94 | CB | BENATIA … TOTS"
+            }
+          ],
+          "tags": [
+            "old-card-medhi-benatia"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Medhi Benatia",
+            "بنعطية",
+            "Benatia",
+            "المهدي بنعطية",
+            "بن عطية"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835349266-e67db96902f2.webp",
+            "pageUrl": "https://www.fut.gg/players/177509-medhi-benatia/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835390973-7054aca88149.webp",
+            "pageUrl": "https://www.fut.gg/players/177509-medhi-benatia/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "bafetimbi-gomis-fifa-21-tots",
+          "difficulty": "easy",
+          "brief": "Bafétimbi Gomis's TOTS card in FIFA 21, rated 89 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "غوميز",
+            "Bafétimbi Gomis",
+            "TOTS"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/159145-bafetimbi-gomis/",
+              "quote": "Bafétimbi Gomis in FIFA 21 … 89 | ST | GOMIS … Team of the Season Moments"
+            }
+          ],
+          "tags": [
+            "old-card-bafetimbi-gomis"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Bafétimbi Gomis",
+            "غوميز",
+            "Gomis",
+            "بافيتيمبي غوميز",
+            "قوميز",
+            "غوميس",
+            "جوميز"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835452785-e06f9ef872dd.webp",
+            "pageUrl": "https://www.fut.gg/players/159145-bafetimbi-gomis/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835509532-41bde01cc7c8.webp",
+            "pageUrl": "https://www.fut.gg/players/159145-bafetimbi-gomis/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "salem-al-dawsari-fifa-22-tots",
+          "difficulty": "easy",
+          "brief": "Salem Al-Dawsari's TOTS card in FIFA 22, rated 90 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "سالم الدوسري",
+            "Salem Al-Dawsari",
+            "TOTS"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/210602-salem-al-dawsari/",
+              "quote": "Salem Al-Dawsari in FIFA 22 … 90 | LM | Al Dawsari … Team of the Season"
+            }
+          ],
+          "tags": [
+            "old-card-salem-al-dawsari"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Salem Al-Dawsari",
+            "سالم الدوسري",
+            "Al-Dawsari",
+            "الدوسري",
+            "سالم"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835551593-78682f61cf4b.webp",
+            "pageUrl": "https://www.fut.gg/players/210602-salem-al-dawsari/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835593466-e2fa0905335b.webp",
+            "pageUrl": "https://www.fut.gg/players/210602-salem-al-dawsari/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "arturo-vidal-fifa-17-totgs",
+          "difficulty": "medium",
+          "brief": "Arturo Vidal's TOTGS card in FIFA 17, rated 89 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "فيدال",
+            "Arturo Vidal",
+            "TOTGS"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/181872-arturo-vidal/",
+              "quote": "Arturo Vidal in FIFA 17 … 89 | CDM | VIDAL … TOTGS"
+            }
+          ],
+          "tags": [
+            "old-card-arturo-vidal"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Arturo Vidal",
+            "فيدال",
+            "Vidal",
+            "أرتورو فيدال",
+            "ارتورو"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835350009-beb8bcf380d6.webp",
+            "pageUrl": "https://www.fut.gg/players/181872-arturo-vidal/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835391610-fd2d8b485b54.webp",
+            "pageUrl": "https://www.fut.gg/players/181872-arturo-vidal/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        }
+      ]
+    },
+    {
+      "familyKey": "event-card-name-quick",
+      "name": "أي حدث هالبطاقة؟",
+      "description": "البطاقة كاملة والسؤال «وش اسم الحدث؟». بس أشهر أربعة أحداث: TOTY وTOTS وTeam of the Week وFUT Birthday. السؤال وجوابه وصورته من bank بالحرف (content-sources/video-games/fifa/event-cards.json).",
+      "playerSolve": "تعرف شكل الحدث من نظرة",
+      "modality": "image",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "capacity": 42,
+      "bank": [
+        {
+          "key": "roberto-firmino-fifa-22-fut-birthday",
+          "difficulty": "hard",
+          "brief": "Roberto Firmino's FUT Birthday card in FIFA 22, rated 92 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "فيرمينو",
+            "Roberto Firmino",
+            "FUT Birthday"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/201942-roberto-firmino-barbosa-de-oliveira/",
+              "quote": "Roberto Firmino in FIFA 22 … 92 | CF | Roberto Firmino … FUT Birthday"
+            }
+          ],
+          "tags": [
+            "old-card-roberto-firmino",
+            "event-card-fut-birthday"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "FUT Birthday",
+            "Birthday",
+            "فوت بيرثداي",
+            "فوت بيرث داي",
+            "بيرثداي",
+            "بيرث داي",
+            "عيد ميلاد فوت",
+            "عيد ميلاد"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835453754-358ca9253d34.webp",
+            "pageUrl": "https://www.fut.gg/players/201942-roberto-firmino-barbosa-de-oliveira/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "philippe-coutinho-fifa-19-fut-birthday",
+          "difficulty": "hard",
+          "brief": "Philippe Coutinho's FUT Birthday card in FIFA 19, rated 91 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "كوتينيو",
+            "Philippe Coutinho",
+            "FUT Birthday"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/189242-philippe-coutinho-correia/",
+              "quote": "Philippe Coutinho in FIFA 19 … 91 | CAM | COUTINHO … FUT BIRTHDAY"
+            }
+          ],
+          "tags": [
+            "old-card-philippe-coutinho",
+            "event-card-fut-birthday"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "FUT Birthday",
+            "Birthday",
+            "فوت بيرثداي",
+            "فوت بيرث داي",
+            "بيرثداي",
+            "بيرث داي",
+            "عيد ميلاد فوت",
+            "عيد ميلاد"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835510215-b1ac2ff72d58.webp",
+            "pageUrl": "https://www.fut.gg/players/189242-philippe-coutinho-correia/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "antoine-griezmann-fifa-20-fut-birthday",
+          "difficulty": "medium",
+          "brief": "Antoine Griezmann's FUT Birthday card in FIFA 20, rated 92 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "غريزمان",
+            "Antoine Griezmann",
+            "FUT Birthday"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/194765-antoine-griezmann/",
+              "quote": "Antoine Griezmann in FIFA 20 … 92 | CAM | GRIEZMANN … FUT Birthday"
+            }
+          ],
+          "tags": [
+            "old-card-antoine-griezmann",
+            "event-card-fut-birthday"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "FUT Birthday",
+            "Birthday",
+            "فوت بيرثداي",
+            "فوت بيرث داي",
+            "بيرثداي",
+            "بيرث داي",
+            "عيد ميلاد فوت",
+            "عيد ميلاد"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835552228-b0c67eff95cf.webp",
+            "pageUrl": "https://www.fut.gg/players/194765-antoine-griezmann/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "ngolo-kante-fifa-23-fut-birthday",
+          "difficulty": "medium",
+          "brief": "N'Golo Kanté's FUT Birthday card in FIFA 23, rated 92 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "كانتي",
+            "N'Golo Kanté",
+            "FUT Birthday"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/215914-ngolo-kante/",
+              "quote": "N'Golo Kanté in FIFA 23 … 92 | CDM | Kanté … FUT Birthday"
+            }
+          ],
+          "tags": [
+            "old-card-ngolo-kante",
+            "event-card-fut-birthday"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "FUT Birthday",
+            "Birthday",
+            "فوت بيرثداي",
+            "فوت بيرث داي",
+            "بيرثداي",
+            "بيرث داي",
+            "عيد ميلاد فوت",
+            "عيد ميلاد"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835594156-2c0105b71059.webp",
+            "pageUrl": "https://www.fut.gg/players/215914-ngolo-kante/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "wayne-rooney-fifa-18-fut-birthday",
+          "difficulty": "medium",
+          "brief": "Wayne Rooney's FUT Birthday card in FIFA 18, rated 90 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "روني",
+            "Wayne Rooney",
+            "FUT Birthday"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/54050-wayne-rooney/",
+              "quote": "Wayne Rooney in FIFA 18 … 90 | ST | ROONEY … FUT Birthday"
+            }
+          ],
+          "tags": [
+            "old-card-wayne-rooney",
+            "event-card-fut-birthday"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "FUT Birthday",
+            "Birthday",
+            "فوت بيرثداي",
+            "فوت بيرث داي",
+            "بيرثداي",
+            "بيرث داي",
+            "عيد ميلاد فوت",
+            "عيد ميلاد"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835350814-939d2056ac71.webp",
+            "pageUrl": "https://www.fut.gg/players/54050-wayne-rooney/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "marcelo-fifa-19-fut-birthday",
+          "difficulty": "medium",
+          "brief": "Marcelo's FUT Birthday card in FIFA 19, rated 90 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "مارسيلو",
+            "Marcelo",
+            "FUT Birthday"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/176676-marcelo-vieira-da-silva/",
+              "quote": "Marcelo in FIFA 19 … 90 | RM | MARCELO … FUT BIRTHDAY"
+            }
+          ],
+          "tags": [
+            "old-card-marcelo",
+            "event-card-fut-birthday"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "FUT Birthday",
+            "Birthday",
+            "فوت بيرثداي",
+            "فوت بيرث داي",
+            "بيرثداي",
+            "بيرث داي",
+            "عيد ميلاد فوت",
+            "عيد ميلاد"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835392321-ae32ee63192c.webp",
+            "pageUrl": "https://www.fut.gg/players/176676-marcelo-vieira-da-silva/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "neymar-fifa-19-toty",
+          "difficulty": "easy",
+          "brief": "Neymar's TOTY card in FIFA 19, rated 97 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "نيمار",
+            "Neymar",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/190871-neymar-da-silva-santos-jr/",
+              "quote": "Neymar in FIFA 19 … 97 | LW | NEYMAR JR … TOTY"
+            }
+          ],
+          "tags": [
+            "old-card-neymar",
+            "event-card-toty"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "TOTY",
+            "Team of the Year",
+            "توتي",
+            "تي او تي واي",
+            "تيم اوف ذا يير",
+            "فريق السنة",
+            "فريق العام",
+            "تشكيلة السنة"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835454757-c64e877d8ab4.webp",
+            "pageUrl": "https://www.fut.gg/players/190871-neymar-da-silva-santos-jr/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "gerard-pique-fifa-17-toty",
+          "difficulty": "medium",
+          "brief": "Gerard Piqué's TOTY card in FIFA 17, rated 95 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "بيكيه",
+            "Gerard Piqué",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/152729-gerard-pique-bernabeu/",
+              "quote": "Gerard Piqué in FIFA 17 … 95 | CB | PIQUÉ … TOTY"
+            }
+          ],
+          "tags": [
+            "old-card-gerard-pique",
+            "event-card-toty"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "TOTY",
+            "Team of the Year",
+            "توتي",
+            "تي او تي واي",
+            "تيم اوف ذا يير",
+            "فريق السنة",
+            "فريق العام",
+            "تشكيلة السنة"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835510806-93d8df19f913.webp",
+            "pageUrl": "https://www.fut.gg/players/152729-gerard-pique-bernabeu/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "luka-modric-fifa-19-toty",
+          "difficulty": "easy",
+          "brief": "Luka Modrić's TOTY card in FIFA 19, rated 99 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "مودريتش",
+            "Luka Modrić",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/177003-luka-modric/",
+              "quote": "Luka Modrić in FIFA 19 … 99 | CM | MODRIĆ … TOTY"
+            }
+          ],
+          "tags": [
+            "old-card-luka-modric",
+            "event-card-toty"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "TOTY",
+            "Team of the Year",
+            "توتي",
+            "تي او تي واي",
+            "تيم اوف ذا يير",
+            "فريق السنة",
+            "فريق العام",
+            "تشكيلة السنة"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835552811-27958a0f62f8.webp",
+            "pageUrl": "https://www.fut.gg/players/177003-luka-modric/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "luis-suarez-fifa-17-toty",
+          "difficulty": "easy",
+          "brief": "Luis Suárez's TOTY card in FIFA 17, rated 98 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "سواريز",
+            "Luis Suárez",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/176580-luis-suarez/",
+              "quote": "Luis Suárez in FIFA 17 … 98 | ST | SUÁREZ … TOTY"
+            }
+          ],
+          "tags": [
+            "old-card-luis-suarez",
+            "event-card-toty"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "TOTY",
+            "Team of the Year",
+            "توتي",
+            "تي او تي واي",
+            "تيم اوف ذا يير",
+            "فريق السنة",
+            "فريق العام",
+            "تشكيلة السنة"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835594722-082387548927.webp",
+            "pageUrl": "https://www.fut.gg/players/176580-luis-suarez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "riyad-mahrez-fifa-16-tots",
+          "difficulty": "hard",
+          "brief": "Riyad Mahrez's TOTS card in FIFA 16, rated 93 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "رياض محرز",
+            "Riyad Mahrez",
+            "TOTS"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/204485-riyad-mahrez/",
+              "quote": "Riyad Mahrez in FIFA 16 … 93 | RM | Mahrez … TOTS"
+            }
+          ],
+          "tags": [
+            "old-card-riyad-mahrez",
+            "event-card-tots"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "TOTS",
+            "Team of the Season",
+            "توتس",
+            "تي او تي اس",
+            "تيم اوف ذا سيزن",
+            "فريق الموسم",
+            "تشكيلة الموسم"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835351456-0efb713a9f4b.webp",
+            "pageUrl": "https://www.fut.gg/players/204485-riyad-mahrez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "mohamed-salah-fifa-22-tots",
+          "difficulty": "easy",
+          "brief": "Mohamed Salah's TOTS card in FIFA 22, rated 97 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "محمد صلاح",
+            "Mohamed Salah",
+            "TOTS"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/209331-mohamed-salah/",
+              "quote": "Mohamed Salah in FIFA 22 … 97 | RW | Salah … Team of the Season"
+            }
+          ],
+          "tags": [
+            "old-card-mohamed-salah",
+            "event-card-tots"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "TOTS",
+            "Team of the Season",
+            "توتس",
+            "تي او تي اس",
+            "تيم اوف ذا سيزن",
+            "فريق الموسم",
+            "تشكيلة الموسم"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835393147-f8eeaf295808.webp",
+            "pageUrl": "https://www.fut.gg/players/209331-mohamed-salah/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "eden-hazard-fifa-17-tots",
+          "difficulty": "medium",
+          "brief": "Eden Hazard's TOTS card in FIFA 17, rated 98 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "هازارد",
+            "Eden Hazard",
+            "TOTS"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/183277-eden-hazard/",
+              "quote": "Eden Hazard in FIFA 17 … 98 | LW | HAZARD … TOTS"
+            }
+          ],
+          "tags": [
+            "old-card-eden-hazard",
+            "event-card-tots"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "TOTS",
+            "Team of the Season",
+            "توتس",
+            "تي او تي اس",
+            "تيم اوف ذا سيزن",
+            "فريق الموسم",
+            "تشكيلة الموسم"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835455756-d1ad072a0590.webp",
+            "pageUrl": "https://www.fut.gg/players/183277-eden-hazard/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "harry-kane-fifa-22-tots",
+          "difficulty": "medium",
+          "brief": "Harry Kane's TOTS card in FIFA 22, rated 96 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "هاري كين",
+            "Harry Kane",
+            "TOTS"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/202126-harry-kane/",
+              "quote": "Harry Kane in FIFA 22 … 96 | ST | Kane … Team of the Season"
+            }
+          ],
+          "tags": [
+            "old-card-harry-kane",
+            "event-card-tots"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "TOTS",
+            "Team of the Season",
+            "توتس",
+            "تي او تي اس",
+            "تيم اوف ذا سيزن",
+            "فريق الموسم",
+            "تشكيلة الموسم"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835511454-3844e39cf6e9.webp",
+            "pageUrl": "https://www.fut.gg/players/202126-harry-kane/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "arjen-robben-fifa-17-tots",
+          "difficulty": "medium",
+          "brief": "Arjen Robben's TOTS card in FIFA 17, rated 95 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "روبن",
+            "Arjen Robben",
+            "TOTS"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/9014-arjen-robben/",
+              "quote": "Arjen Robben in FIFA 17 … 95 | RM | ROBBEN … TOTS"
+            }
+          ],
+          "tags": [
+            "old-card-arjen-robben",
+            "event-card-tots"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "TOTS",
+            "Team of the Season",
+            "توتس",
+            "تي او تي اس",
+            "تيم اوف ذا سيزن",
+            "فريق الموسم",
+            "تشكيلة الموسم"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835553394-17bf1b817447.webp",
+            "pageUrl": "https://www.fut.gg/players/9014-arjen-robben/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "raheem-sterling-fifa-19-team-of-the-week",
+          "difficulty": "medium",
+          "brief": "Raheem Sterling's Team of the Week card in FIFA 19, rated 93 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "ستيرلينغ",
+            "Raheem Sterling",
+            "Team of the Week"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/202652-raheem-sterling/",
+              "quote": "Raheem Sterling in FIFA 19 … 93 | LW | STERLING … TOTW"
+            }
+          ],
+          "tags": [
+            "old-card-raheem-sterling",
+            "event-card-team-of-the-week"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "Team of the Week",
+            "TOTW",
+            "تي او تي دبليو",
+            "تيم اوف ذا ويك",
+            "فريق الأسبوع",
+            "تشكيلة الأسبوع",
+            "In Form",
+            "ان فورم",
+            "انفورم"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835595299-d42337abcd0e.webp",
+            "pageUrl": "https://www.fut.gg/players/202652-raheem-sterling/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "andres-iniesta-fifa-16-team-of-the-week",
+          "difficulty": "medium",
+          "brief": "Andrés Iniesta's Team of the Week card in FIFA 16, rated 91 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "إنييستا",
+            "Andrés Iniesta",
+            "Team of the Week"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/41-andres-iniesta-lujan/",
+              "quote": "Andrés Iniesta in FIFA 16 … 91 | CM | Iniesta … Team of the Week"
+            }
+          ],
+          "tags": [
+            "old-card-andres-iniesta",
+            "event-card-team-of-the-week"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "Team of the Week",
+            "TOTW",
+            "تي او تي دبليو",
+            "تيم اوف ذا ويك",
+            "فريق الأسبوع",
+            "تشكيلة الأسبوع",
+            "In Form",
+            "ان فورم",
+            "انفورم"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835352104-592a13483bdc.webp",
+            "pageUrl": "https://www.fut.gg/players/41-andres-iniesta-lujan/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "wissam-ben-yedder-fifa-20-tots",
+          "difficulty": "medium",
+          "brief": "Wissam Ben Yedder's TOTS card in FIFA 20, rated 97 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "بن يدر",
+            "Wissam Ben Yedder",
+            "TOTS"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/199451-wissam-ben-yedder/",
+              "quote": "Wissam Ben Yedder in FIFA 20 … 97 | ST | BEN YEDDER … Team of the Season Moments"
+            }
+          ],
+          "tags": [
+            "old-card-wissam-ben-yedder",
+            "event-card-tots"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "TOTS",
+            "Team of the Season",
+            "توتس",
+            "تي او تي اس",
+            "تيم اوف ذا سيزن",
+            "فريق الموسم",
+            "تشكيلة الموسم"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835393801-2c8561636911.webp",
+            "pageUrl": "https://www.fut.gg/players/199451-wissam-ben-yedder/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "phil-foden-fifa-22-tots",
+          "difficulty": "easy",
+          "brief": "Phil Foden's TOTS card in FIFA 22, rated 92 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "فودين",
+            "Phil Foden",
+            "TOTS"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/237692-phil-foden/",
+              "quote": "Phil Foden in FIFA 22 … 92 | CAM | Foden … Team of the Season"
+            }
+          ],
+          "tags": [
+            "old-card-phil-foden",
+            "event-card-tots"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "TOTS",
+            "Team of the Season",
+            "توتس",
+            "تي او تي اس",
+            "تيم اوف ذا سيزن",
+            "فريق الموسم",
+            "تشكيلة الموسم"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835456774-bdae78924ca6.webp",
+            "pageUrl": "https://www.fut.gg/players/237692-phil-foden/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "jamal-musiala-fifa-23-tots",
+          "difficulty": "easy",
+          "brief": "Jamal Musiala's TOTS card in FIFA 23, rated 97 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "موسيالا",
+            "Jamal Musiala",
+            "TOTS"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/256790-jamal-musiala/",
+              "quote": "Jamal Musiala in FIFA 23 … 97 | CAM | Musiala … Team of the Season"
+            }
+          ],
+          "tags": [
+            "old-card-jamal-musiala",
+            "event-card-tots"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "TOTS",
+            "Team of the Season",
+            "توتس",
+            "تي او تي اس",
+            "تيم اوف ذا سيزن",
+            "فريق الموسم",
+            "تشكيلة الموسم"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835512080-ece4a0f446ce.webp",
+            "pageUrl": "https://www.fut.gg/players/256790-jamal-musiala/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "mauro-icardi-fifa-18-tots",
+          "difficulty": "easy",
+          "brief": "Mauro Icardi's TOTS card in FIFA 18, rated 95 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "إيكاردي",
+            "Mauro Icardi",
+            "TOTS"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/201399-mauro-icardi/",
+              "quote": "Mauro Icardi in FIFA 18 … 95 | ST | ICARDI … TOTS"
+            }
+          ],
+          "tags": [
+            "old-card-mauro-icardi",
+            "event-card-tots"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "TOTS",
+            "Team of the Season",
+            "توتس",
+            "تي او تي اس",
+            "تيم اوف ذا سيزن",
+            "فريق الموسم",
+            "تشكيلة الموسم"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835553970-83c0ea979c3a.webp",
+            "pageUrl": "https://www.fut.gg/players/201399-mauro-icardi/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "diego-costa-fifa-17-tots",
+          "difficulty": "easy",
+          "brief": "Diego Costa's TOTS card in FIFA 17, rated 94 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "دييغو كوستا",
+            "Diego Costa",
+            "TOTS"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/179844-diego-da-silva-costa/",
+              "quote": "Diego Costa in FIFA 17 … 94 | ST | COSTA … TOTS"
+            }
+          ],
+          "tags": [
+            "old-card-diego-costa",
+            "event-card-tots"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "TOTS",
+            "Team of the Season",
+            "توتس",
+            "تي او تي اس",
+            "تيم اوف ذا سيزن",
+            "فريق الموسم",
+            "تشكيلة الموسم"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835595882-59153dc20a4a.webp",
+            "pageUrl": "https://www.fut.gg/players/179844-diego-da-silva-costa/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "thiago-silva-fifa-15-toty",
+          "difficulty": "easy",
+          "brief": "Thiago Silva's TOTY card in FIFA 15, rated 93 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "تياغو سيلفا",
+            "Thiago Silva",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/164240-thiago-emiliano-da-silva/",
+              "quote": "Thiago Silva in FIFA 15 … 93 | CB | SILVA … TOTY"
+            }
+          ],
+          "tags": [
+            "old-card-thiago-silva",
+            "event-card-toty"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "TOTY",
+            "Team of the Year",
+            "توتي",
+            "تي او تي واي",
+            "تيم اوف ذا يير",
+            "فريق السنة",
+            "فريق العام",
+            "تشكيلة السنة"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835352667-22710fa9cb6c.webp",
+            "pageUrl": "https://www.fut.gg/players/164240-thiago-emiliano-da-silva/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "raphael-varane-fifa-19-toty",
+          "difficulty": "easy",
+          "brief": "Raphaël Varane's TOTY card in FIFA 19, rated 96 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "فاران",
+            "Raphaël Varane",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/201535-raphael-varane/",
+              "quote": "Raphaël Varane in FIFA 19 … 96 | CB | VARANE … TOTY"
+            }
+          ],
+          "tags": [
+            "old-card-raphael-varane",
+            "event-card-toty"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "TOTY",
+            "Team of the Year",
+            "توتي",
+            "تي او تي واي",
+            "تيم اوف ذا يير",
+            "فريق السنة",
+            "فريق العام",
+            "تشكيلة السنة"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835394396-2b945f02b3da.webp",
+            "pageUrl": "https://www.fut.gg/players/201535-raphael-varane/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "dani-alves-fifa-17-toty",
+          "difficulty": "easy",
+          "brief": "Dani Alves's TOTY card in FIFA 17, rated 93 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "داني ألفيس",
+            "Dani Alves",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/146530-daniel-alves-da-silva/",
+              "quote": "Dani Alves in FIFA 17 … 93 | RB | ALVES … TOTY"
+            }
+          ],
+          "tags": [
+            "old-card-dani-alves",
+            "event-card-toty"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "TOTY",
+            "Team of the Year",
+            "توتي",
+            "تي او تي واي",
+            "تيم اوف ذا يير",
+            "فريق السنة",
+            "فريق العام",
+            "تشكيلة السنة"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835457903-d0d3344ebf82.webp",
+            "pageUrl": "https://www.fut.gg/players/146530-daniel-alves-da-silva/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "leonardo-bonucci-fifa-18-toty",
+          "difficulty": "easy",
+          "brief": "Leonardo Bonucci's TOTY card in FIFA 18, rated 96 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "بونوتشي",
+            "Leonardo Bonucci",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/184344-leonardo-bonucci/",
+              "quote": "Leonardo Bonucci in FIFA 18 … 96 | CB | BONUCCI … TOTY"
+            }
+          ],
+          "tags": [
+            "old-card-leonardo-bonucci",
+            "event-card-toty"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "TOTY",
+            "Team of the Year",
+            "توتي",
+            "تي او تي واي",
+            "تيم اوف ذا يير",
+            "فريق السنة",
+            "فريق العام",
+            "تشكيلة السنة"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835512651-6f46f46cd3e9.webp",
+            "pageUrl": "https://www.fut.gg/players/184344-leonardo-bonucci/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "leon-goretzka-fifa-18-toty",
+          "difficulty": "medium",
+          "brief": "Leon Goretzka's TOTY card in FIFA 18, rated 93 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "غوريتسكا",
+            "Leon Goretzka",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/209658-leon-goretzka/",
+              "quote": "Leon Goretzka in FIFA 18 … 93 | CM | GORETZKA … TOTY"
+            }
+          ],
+          "tags": [
+            "old-card-leon-goretzka",
+            "event-card-toty"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "TOTY",
+            "Team of the Year",
+            "توتي",
+            "تي او تي واي",
+            "تيم اوف ذا يير",
+            "فريق السنة",
+            "فريق العام",
+            "تشكيلة السنة"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835554722-fe6450998de1.webp",
+            "pageUrl": "https://www.fut.gg/players/209658-leon-goretzka/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "vinicius-junior-fifa-23-fut-birthday",
+          "difficulty": "easy",
+          "brief": "Vinícius Júnior's FUT Birthday card in FIFA 23, rated 92 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "فينيسيوس",
+            "Vinícius Júnior",
+            "FUT Birthday"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/238794-vinicius-jose-de-oliveira-junior/",
+              "quote": "Vinícius Júnior in FIFA 23 … 92 | LW | Vinícius Jr. … FUT Birthday"
+            }
+          ],
+          "tags": [
+            "old-card-vinicius-junior",
+            "event-card-fut-birthday"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "FUT Birthday",
+            "Birthday",
+            "فوت بيرثداي",
+            "فوت بيرث داي",
+            "بيرثداي",
+            "بيرث داي",
+            "عيد ميلاد فوت",
+            "عيد ميلاد"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835596463-d02aa94eae7f.webp",
+            "pageUrl": "https://www.fut.gg/players/238794-vinicius-jose-de-oliveira-junior/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "leroy-sane-fifa-21-fut-birthday",
+          "difficulty": "easy",
+          "brief": "Leroy Sané's FUT Birthday card in FIFA 21, rated 91 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "ساني",
+            "Leroy Sané",
+            "FUT Birthday"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/222492-leroy-sane/",
+              "quote": "Leroy Sané in FIFA 21 … 91 | CAM | SANÉ … FUT Birthday"
+            }
+          ],
+          "tags": [
+            "old-card-leroy-sane",
+            "event-card-fut-birthday"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "FUT Birthday",
+            "Birthday",
+            "فوت بيرثداي",
+            "فوت بيرث داي",
+            "بيرثداي",
+            "بيرث داي",
+            "عيد ميلاد فوت",
+            "عيد ميلاد"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835353315-b6578b7faafc.webp",
+            "pageUrl": "https://www.fut.gg/players/222492-leroy-sane/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "timo-werner-fifa-19-fut-birthday",
+          "difficulty": "easy",
+          "brief": "Timo Werner's FUT Birthday card in FIFA 19, rated 91 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "فيرنر",
+            "Timo Werner",
+            "FUT Birthday"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/212188-timo-werner/",
+              "quote": "Timo Werner in FIFA 19 … 91 | RW | WERNER … FUT BIRTHDAY"
+            }
+          ],
+          "tags": [
+            "old-card-timo-werner",
+            "event-card-fut-birthday"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "FUT Birthday",
+            "Birthday",
+            "فوت بيرثداي",
+            "فوت بيرث داي",
+            "بيرثداي",
+            "بيرث داي",
+            "عيد ميلاد فوت",
+            "عيد ميلاد"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835394960-05c8750da362.webp",
+            "pageUrl": "https://www.fut.gg/players/212188-timo-werner/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "joao-felix-fifa-23-fut-birthday",
+          "difficulty": "easy",
+          "brief": "João Félix's FUT Birthday card in FIFA 23, rated 89 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "جواو فيليكس",
+            "João Félix",
+            "FUT Birthday"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/242444-joao-felix-sequeira/",
+              "quote": "João Félix in FIFA 23 … 89 | CF | João Félix … FUT Birthday"
+            }
+          ],
+          "tags": [
+            "old-card-joao-felix",
+            "event-card-fut-birthday"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "FUT Birthday",
+            "Birthday",
+            "فوت بيرثداي",
+            "فوت بيرث داي",
+            "بيرثداي",
+            "بيرث داي",
+            "عيد ميلاد فوت",
+            "عيد ميلاد"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835458744-295ac09fe5b8.webp",
+            "pageUrl": "https://www.fut.gg/players/242444-joao-felix-sequeira/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "robin-van-persie-fifa-18-fut-birthday",
+          "difficulty": "easy",
+          "brief": "Robin van Persie's FUT Birthday card in FIFA 18, rated 88 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "فان بيرسي",
+            "Robin van Persie",
+            "FUT Birthday"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/7826-robin-van-persie/",
+              "quote": "Robin van Persie in FIFA 18 … 88 | ST | VAN PERSIE … FUT Birthday"
+            }
+          ],
+          "tags": [
+            "old-card-robin-van-persie",
+            "event-card-fut-birthday"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "FUT Birthday",
+            "Birthday",
+            "فوت بيرثداي",
+            "فوت بيرث داي",
+            "بيرثداي",
+            "بيرث داي",
+            "عيد ميلاد فوت",
+            "عيد ميلاد"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835513210-88fc7a744d34.webp",
+            "pageUrl": "https://www.fut.gg/players/7826-robin-van-persie/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "jack-grealish-fifa-22-fut-birthday",
+          "difficulty": "easy",
+          "brief": "Jack Grealish's FUT Birthday card in FIFA 22, rated 89 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "غريليش",
+            "Jack Grealish",
+            "FUT Birthday"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/206517-jack-grealish/",
+              "quote": "Jack Grealish in FIFA 22 … 89 | LW | Grealish … FUT Birthday"
+            }
+          ],
+          "tags": [
+            "old-card-jack-grealish",
+            "event-card-fut-birthday"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "FUT Birthday",
+            "Birthday",
+            "فوت بيرثداي",
+            "فوت بيرث داي",
+            "بيرثداي",
+            "بيرث داي",
+            "عيد ميلاد فوت",
+            "عيد ميلاد"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835555443-fc62c9ccffcf.webp",
+            "pageUrl": "https://www.fut.gg/players/206517-jack-grealish/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "samuel-etoo-fifa-17-team-of-the-week",
+          "difficulty": "easy",
+          "brief": "Samuel Eto'o's Team of the Week card in FIFA 17, rated 86 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "إيتو",
+            "Samuel Eto'o",
+            "Team of the Week"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/9676-samuel-etoo/",
+              "quote": "Samuel Eto'o in FIFA 17 … 86 | ST | ETO'O … Team of the Week"
+            }
+          ],
+          "tags": [
+            "old-card-samuel-etoo",
+            "event-card-team-of-the-week"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "Team of the Week",
+            "TOTW",
+            "تي او تي دبليو",
+            "تيم اوف ذا ويك",
+            "فريق الأسبوع",
+            "تشكيلة الأسبوع",
+            "In Form",
+            "ان فورم",
+            "انفورم"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835597063-4687ab440d79.webp",
+            "pageUrl": "https://www.fut.gg/players/9676-samuel-etoo/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "francesco-totti-fifa-16-team-of-the-week",
+          "difficulty": "easy",
+          "brief": "Francesco Totti's Team of the Week card in FIFA 16, rated 82 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "توتي",
+            "Francesco Totti",
+            "Team of the Week"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/1238-francesco-totti/",
+              "quote": "Francesco Totti in FIFA 16 … 82 | ST | Totti … Team of the Week"
+            }
+          ],
+          "tags": [
+            "old-card-francesco-totti",
+            "event-card-team-of-the-week"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "Team of the Week",
+            "TOTW",
+            "تي او تي دبليو",
+            "تيم اوف ذا ويك",
+            "فريق الأسبوع",
+            "تشكيلة الأسبوع",
+            "In Form",
+            "ان فورم",
+            "انفورم"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835353916-db410fc8a81d.webp",
+            "pageUrl": "https://www.fut.gg/players/1238-francesco-totti/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "cesc-fabregas-fifa-17-team-of-the-week",
+          "difficulty": "easy",
+          "brief": "Cesc Fàbregas's Team of the Week card in FIFA 17, rated 89 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "فابريغاس",
+            "Cesc Fàbregas",
+            "Team of the Week"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/162895-francesc-fabregas-i-soler/",
+              "quote": "Cesc Fàbregas in FIFA 17 … 89 | CM | FÀBREGAS … Team of the Week"
+            }
+          ],
+          "tags": [
+            "old-card-cesc-fabregas",
+            "event-card-team-of-the-week"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "Team of the Week",
+            "TOTW",
+            "تي او تي دبليو",
+            "تيم اوف ذا ويك",
+            "فريق الأسبوع",
+            "تشكيلة الأسبوع",
+            "In Form",
+            "ان فورم",
+            "انفورم"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835395534-ac5a998a933d.webp",
+            "pageUrl": "https://www.fut.gg/players/162895-francesc-fabregas-i-soler/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "david-silva-fifa-18-team-of-the-week",
+          "difficulty": "easy",
+          "brief": "David Silva's Team of the Week card in FIFA 18, rated 93 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "دافيد سيلفا",
+            "David Silva",
+            "Team of the Week"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/168542-david-josue-jimenez-silva/",
+              "quote": "David Silva in FIFA 18 … 93 | CM | SILVA … Team of the Week"
+            }
+          ],
+          "tags": [
+            "old-card-david-silva",
+            "event-card-team-of-the-week"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "Team of the Week",
+            "TOTW",
+            "تي او تي دبليو",
+            "تيم اوف ذا ويك",
+            "فريق الأسبوع",
+            "تشكيلة الأسبوع",
+            "In Form",
+            "ان فورم",
+            "انفورم"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835459726-8a51ef922c48.webp",
+            "pageUrl": "https://www.fut.gg/players/168542-david-josue-jimenez-silva/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "sergio-busquets-fifa-15-team-of-the-week",
+          "difficulty": "easy",
+          "brief": "Sergio Busquets's Team of the Week card in FIFA 15, rated 86 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "بوسكيتس",
+            "Sergio Busquets",
+            "Team of the Week"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/189511-sergio-busquets-burgos/",
+              "quote": "Sergio Busquets in FIFA 15 … 86 | CDM | BUSQUETS … Team of the Week"
+            }
+          ],
+          "tags": [
+            "old-card-sergio-busquets",
+            "event-card-team-of-the-week"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "Team of the Week",
+            "TOTW",
+            "تي او تي دبليو",
+            "تيم اوف ذا ويك",
+            "فريق الأسبوع",
+            "تشكيلة الأسبوع",
+            "In Form",
+            "ان فورم",
+            "انفورم"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835513771-f3b3ecc9ddcc.webp",
+            "pageUrl": "https://www.fut.gg/players/189511-sergio-busquets-burgos/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "frank-lampard-fifa-16-team-of-the-week",
+          "difficulty": "easy",
+          "brief": "Frank Lampard's Team of the Week card in FIFA 16, rated 81 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "لامبارد",
+            "Frank Lampard",
+            "Team of the Week"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/5471-frank-lampard/",
+              "quote": "Frank Lampard in FIFA 16 … 81 | CM | Lampard … Team of the Week"
+            }
+          ],
+          "tags": [
+            "old-card-frank-lampard",
+            "event-card-team-of-the-week"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "Team of the Week",
+            "TOTW",
+            "تي او تي دبليو",
+            "تيم اوف ذا ويك",
+            "فريق الأسبوع",
+            "تشكيلة الأسبوع",
+            "In Form",
+            "ان فورم",
+            "انفورم"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835556010-d8bab3ef9004.webp",
+            "pageUrl": "https://www.fut.gg/players/5471-frank-lampard/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "thierry-henry-fifa-15-team-of-the-week",
+          "difficulty": "easy",
+          "brief": "Thierry Henry's Team of the Week card in FIFA 15, rated 80 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "تييري هنري",
+            "Thierry Henry",
+            "Team of the Week"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/1625-thierry-henry/",
+              "quote": "Thierry Henry in FIFA 15 … 80 | LM | HENRY … Team of the Week"
+            }
+          ],
+          "tags": [
+            "old-card-thierry-henry",
+            "event-card-team-of-the-week"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "Team of the Week",
+            "TOTW",
+            "تي او تي دبليو",
+            "تيم اوف ذا ويك",
+            "فريق الأسبوع",
+            "تشكيلة الأسبوع",
+            "In Form",
+            "ان فورم",
+            "انفورم"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835597632-b30f0dedb0ce.webp",
+            "pageUrl": "https://www.fut.gg/players/1625-thierry-henry/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "andrea-pirlo-fifa-16-team-of-the-week",
+          "difficulty": "easy",
+          "brief": "Andrea Pirlo's Team of the Week card in FIFA 16, rated 85 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "بيرلو",
+            "Andrea Pirlo",
+            "Team of the Week"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/7763-andrea-pirlo/",
+              "quote": "Andrea Pirlo in FIFA 16 … 85 | CM | Pirlo … Team of the Week"
+            }
+          ],
+          "tags": [
+            "old-card-andrea-pirlo",
+            "event-card-team-of-the-week"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "Team of the Week",
+            "TOTW",
+            "تي او تي دبليو",
+            "تيم اوف ذا ويك",
+            "فريق الأسبوع",
+            "تشكيلة الأسبوع",
+            "In Form",
+            "ان فورم",
+            "انفورم"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835354513-a23849d83ace.webp",
+            "pageUrl": "https://www.fut.gg/players/7763-andrea-pirlo/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "john-terry-fifa-15-tots",
+          "difficulty": "easy",
+          "brief": "John Terry's TOTS card in FIFA 15, rated 90 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "جون تيري",
+            "John Terry",
+            "TOTS"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/13732-john-terry/",
+              "quote": "John Terry in FIFA 15 … 90 | CB | TERRY … TOTS"
+            }
+          ],
+          "tags": [
+            "old-card-john-terry",
+            "event-card-tots"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "TOTS",
+            "Team of the Season",
+            "توتس",
+            "تي او تي اس",
+            "تيم اوف ذا سيزن",
+            "فريق الموسم",
+            "تشكيلة الموسم"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835396067-3e2843f63377.webp",
+            "pageUrl": "https://www.fut.gg/players/13732-john-terry/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        }
+      ]
+    },
+    {
+      "familyKey": "event-card-name",
+      "name": "وش اسم الحدث؟",
+      "description": "البطاقة كاملة والسؤال «وش اسم الحدث؟»، والخيارات أربعة أحداث من نفس الجزء. السؤال وجوابه وصورته من bank بالحرف (content-sources/video-games/fifa/event-cards.json).",
+      "playerSolve": "ألوان البطاقة ورسمتها والجزء يحددون الحدث",
+      "modality": "image",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "capacity": 39,
+      "bank": [
+        {
+          "key": "paul-pogba-fifa-19-headliners",
+          "difficulty": "medium",
+          "brief": "Paul Pogba's Headliners card in FIFA 19, rated 92 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "بوغبا",
+            "Paul Pogba",
+            "Headliners"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/195864-paul-pogba/",
+              "quote": "Paul Pogba in FIFA 19 … 92 | CM | POGBA … Headliners"
+            }
+          ],
+          "tags": [
+            "old-card-paul-pogba",
+            "event-card-headliners"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "Headliners",
+            "Man of the Match",
+            "Ones to Watch",
+            "FUT Birthday"
+          ],
+          "reasons": [
+            "ألوان Man of the Match قريبة منها ونزل في FIFA 19 بعد",
+            "Ones to Watch نزل في FIFA 19 بعد",
+            "FUT Birthday نزل في FIFA 19 بعد"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835460730-401061bb272c.webp",
+            "pageUrl": "https://www.fut.gg/players/195864-paul-pogba/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "son-heung-min-fifa-21-headliners",
+          "difficulty": "hard",
+          "brief": "Son Heung-min's Headliners card in FIFA 21, rated 89 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "سون",
+            "Son Heung-min",
+            "Headliners"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/200104-heung-min-son/",
+              "quote": "Son Heung-min in FIFA 21 … 89 | LM | SON … Headliners"
+            }
+          ],
+          "tags": [
+            "old-card-son-heung-min",
+            "event-card-headliners"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "Headliners",
+            "Man of the Match",
+            "What If",
+            "Record Breaker"
+          ],
+          "reasons": [
+            "ألوان Man of the Match قريبة منها ونزل في FIFA 21 بعد",
+            "What If نزل في FIFA 21 بعد",
+            "Record Breaker نزل في FIFA 21 بعد"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835514398-be85a9426cee.webp",
+            "pageUrl": "https://www.fut.gg/players/200104-heung-min-son/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "angel-di-maria-fifa-22-end-of-an-era",
+          "difficulty": "hard",
+          "brief": "Ángel Di María's End Of An Era card in FIFA 22, rated 96 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "دي ماريا",
+            "Ángel Di María",
+            "End Of An Era"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/183898-angel-di-maria/",
+              "quote": "Ángel Di María in FIFA 22 … 96 | RW | Di María … END OF AN ERA"
+            }
+          ],
+          "tags": [
+            "old-card-angel-di-maria",
+            "event-card-end-of-an-era"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "End Of An Era",
+            "FUT Birthday",
+            "Flashback",
+            "Shapeshifters"
+          ],
+          "reasons": [
+            "ألوان FUT Birthday قريبة منها ونزل في FIFA 22 بعد",
+            "Flashback نزل في FIFA 22 بعد",
+            "Shapeshifters نزل في FIFA 22 بعد"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835556608-0a6e8da1b653.webp",
+            "pageUrl": "https://www.fut.gg/players/183898-angel-di-maria/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "riyad-mahrez-fifa-19-ones-to-watch",
+          "difficulty": "hard",
+          "brief": "Riyad Mahrez's Ones to Watch card in FIFA 19, rated 88 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "رياض محرز",
+            "Riyad Mahrez",
+            "Ones to Watch"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/204485-riyad-mahrez/",
+              "quote": "Riyad Mahrez in FIFA 19 … 88 | RW | MAHREZ … Ones to Watch"
+            }
+          ],
+          "tags": [
+            "old-card-riyad-mahrez",
+            "event-card-ones-to-watch"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "Ones to Watch",
+            "TOTS",
+            "Headliners",
+            "FUT Birthday"
+          ],
+          "reasons": [
+            "ألوان TOTS قريبة منها ونزل في FIFA 19 بعد",
+            "Headliners نزل في FIFA 19 بعد",
+            "FUT Birthday نزل في FIFA 19 بعد"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835598257-04cd9fd6ba90.webp",
+            "pageUrl": "https://www.fut.gg/players/204485-riyad-mahrez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "luka-modric-fifa-22-winter-wildcards",
+          "difficulty": "easy",
+          "brief": "Luka Modrić's Winter Wildcards card in FIFA 22, rated 90 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "مودريتش",
+            "Luka Modrić",
+            "Winter Wildcards"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/177003-luka-modric/",
+              "quote": "Luka Modrić in FIFA 22 … 90 | CM | Modrić … WINTER WILDCARDS"
+            }
+          ],
+          "tags": [
+            "old-card-luka-modric",
+            "event-card-winter-wildcards"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "Winter Wildcards",
+            "Shapeshifters",
+            "Flashback",
+            "FUT Birthday"
+          ],
+          "reasons": [
+            "ألوان Shapeshifters قريبة منها ونزل في FIFA 22 بعد",
+            "ألوان Flashback قريبة منها ونزل في FIFA 22 بعد",
+            "FUT Birthday نزل في FIFA 22 بعد"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835355184-ad4bd7665403.webp",
+            "pageUrl": "https://www.fut.gg/players/177003-luka-modric/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "karim-benzema-fifa-23-winter-wildcards",
+          "difficulty": "easy",
+          "brief": "Karim Benzema's Winter Wildcards card in FIFA 23, rated 92 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "بنزيما",
+            "Karim Benzema",
+            "Winter Wildcards"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/165153-karim-benzema/",
+              "quote": "Karim Benzema in FIFA 23 … 92 | CM | Benzema … WINTER WILDCARDS"
+            }
+          ],
+          "tags": [
+            "old-card-karim-benzema",
+            "event-card-winter-wildcards"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "Winter Wildcards",
+            "Shapeshifters",
+            "Flashback",
+            "FUT Birthday"
+          ],
+          "reasons": [
+            "ألوان Shapeshifters قريبة منها ونزل في FIFA 23 بعد",
+            "Flashback نزل في FIFA 23 بعد",
+            "FUT Birthday نزل في FIFA 23 بعد"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835396687-17e5424935d2.webp",
+            "pageUrl": "https://www.fut.gg/players/165153-karim-benzema/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "raheem-sterling-fifa-22-winter-wildcards",
+          "difficulty": "medium",
+          "brief": "Raheem Sterling's Winter Wildcards card in FIFA 22, rated 90 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "ستيرلينغ",
+            "Raheem Sterling",
+            "Winter Wildcards"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/202652-raheem-sterling/",
+              "quote": "Raheem Sterling in FIFA 22 … 90 | RW | Sterling … WINTER WILDCARDS"
+            }
+          ],
+          "tags": [
+            "old-card-raheem-sterling",
+            "event-card-winter-wildcards"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "Winter Wildcards",
+            "Shapeshifters",
+            "Team of the Week",
+            "Rulebreakers"
+          ],
+          "reasons": [
+            "ألوان Shapeshifters قريبة منها ونزل في FIFA 22 بعد",
+            "Team of the Week نزل في FIFA 22 بعد",
+            "ألوان Rulebreakers قريبة منها ونزل في FIFA 22 بعد"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835461764-c14f7c6f34f0.webp",
+            "pageUrl": "https://www.fut.gg/players/202652-raheem-sterling/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "eden-hazard-fifa-19-futties",
+          "difficulty": "medium",
+          "brief": "Eden Hazard's FUTTIES card in FIFA 19, rated 91 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "هازارد",
+            "Eden Hazard",
+            "FUTTIES"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/183277-eden-hazard/",
+              "quote": "Eden Hazard in FIFA 19 … 91 | LW | HAZARD … FUTTIES"
+            }
+          ],
+          "tags": [
+            "old-card-eden-hazard",
+            "event-card-futties"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "FUTTIES",
+            "FUT Birthday",
+            "Flashback",
+            "Headliners"
+          ],
+          "reasons": [
+            "ألوان FUT Birthday قريبة منها ونزل في FIFA 19 بعد",
+            "Flashback نزل في FIFA 19 بعد",
+            "Headliners نزل في FIFA 19 بعد"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835514976-9c1eed86faf8.webp",
+            "pageUrl": "https://www.fut.gg/players/183277-eden-hazard/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "sergio-ramos-fifa-22-shapeshifters",
+          "difficulty": "easy",
+          "brief": "Sergio Ramos's Shapeshifters card in FIFA 22, rated 96 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "راموس",
+            "Sergio Ramos",
+            "Shapeshifters"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/155862-sergio-ramos-garcia/",
+              "quote": "Sergio Ramos in FIFA 22 … 96 | ST | Sergio Ramos … SHAPESHIFTERS"
+            }
+          ],
+          "tags": [
+            "old-card-sergio-ramos",
+            "event-card-shapeshifters"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "Shapeshifters",
+            "Winter Wildcards",
+            "Flashback",
+            "Rulebreakers"
+          ],
+          "reasons": [
+            "ألوان Winter Wildcards قريبة منها ونزل في FIFA 22 بعد",
+            "ألوان Flashback قريبة منها ونزل في FIFA 22 بعد",
+            "ألوان Rulebreakers قريبة منها ونزل في FIFA 22 بعد"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835557213-949e216e70bb.webp",
+            "pageUrl": "https://www.fut.gg/players/155862-sergio-ramos-garcia/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "marcelo-fifa-20-shapeshifters",
+          "difficulty": "medium",
+          "brief": "Marcelo's Shapeshifters card in FIFA 20, rated 91 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "مارسيلو",
+            "Marcelo",
+            "Shapeshifters"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/176676-marcelo-vieira-da-silva/",
+              "quote": "Marcelo in FIFA 20 … 91 | CAM | MARCELO … Shapeshifters"
+            }
+          ],
+          "tags": [
+            "old-card-marcelo",
+            "event-card-shapeshifters"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "Shapeshifters",
+            "Flashback",
+            "FUT Birthday",
+            "Future Stars"
+          ],
+          "reasons": [
+            "ألوان Flashback قريبة منها ونزل في FIFA 20 بعد",
+            "ألوان FUT Birthday قريبة منها ونزل في FIFA 20 بعد",
+            "Future Stars نزل في FIFA 20 بعد"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835598829-e42ccb62a28c.webp",
+            "pageUrl": "https://www.fut.gg/players/176676-marcelo-vieira-da-silva/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "sadio-mane-fifa-18-fut-birthday",
+          "difficulty": "medium",
+          "brief": "Sadio Mané's FUT Birthday card in FIFA 18, rated 86 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "ساديو ماني",
+            "Sadio Mané",
+            "FUT Birthday"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/208722-sadio-mane/",
+              "quote": "Sadio Mané in FIFA 18 … 86 | CF | MANÉ … FUT Birthday"
+            }
+          ],
+          "tags": [
+            "old-card-sadio-mane",
+            "event-card-fut-birthday"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "FUT Birthday",
+            "FUTMAS",
+            "Ones to Watch",
+            "Heroes"
+          ],
+          "reasons": [
+            "FUTMAS نزل في FIFA 18 بعد",
+            "Ones to Watch نزل في FIFA 18 بعد",
+            "Heroes نزل في FIFA 18 بعد"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835355748-33f751b9bf82.webp",
+            "pageUrl": "https://www.fut.gg/players/208722-sadio-mane/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "philippe-coutinho-fifa-19-man-of-the-match",
+          "difficulty": "hard",
+          "brief": "Philippe Coutinho's Man of the Match card in FIFA 19, rated 90 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "كوتينيو",
+            "Philippe Coutinho",
+            "Man of the Match"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/189242-philippe-coutinho-correia/",
+              "quote": "Philippe Coutinho in FIFA 19 … 90 | CM | COUTINHO … MOTM"
+            }
+          ],
+          "tags": [
+            "old-card-philippe-coutinho",
+            "event-card-man-of-the-match"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "Man of the Match",
+            "Headliners",
+            "Ones to Watch",
+            "Flashback"
+          ],
+          "reasons": [
+            "ألوان Headliners قريبة منها ونزل في FIFA 19 بعد",
+            "Ones to Watch نزل في FIFA 19 بعد",
+            "Flashback نزل في FIFA 19 بعد"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835397238-582610f99969.webp",
+            "pageUrl": "https://www.fut.gg/players/189242-philippe-coutinho-correia/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "thomas-muller-fifa-18-man-of-the-match",
+          "difficulty": "hard",
+          "brief": "Thomas Müller's Man of the Match card in FIFA 18, rated 90 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "مولر",
+            "Thomas Müller",
+            "Man of the Match"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/189596-thomas-muller/",
+              "quote": "Thomas Müller in FIFA 18 … 90 | CF | MÜLLER … MOTM"
+            }
+          ],
+          "tags": [
+            "old-card-thomas-muller",
+            "event-card-man-of-the-match"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "Man of the Match",
+            "Team of the Week",
+            "Heroes",
+            "Ones to Watch"
+          ],
+          "reasons": [
+            "Team of the Week نزل في FIFA 18 بعد",
+            "Heroes نزل في FIFA 18 بعد",
+            "Ones to Watch نزل في FIFA 18 بعد"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835462687-c5508920b74b.webp",
+            "pageUrl": "https://www.fut.gg/players/189596-thomas-muller/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "toni-kroos-fifa-18-tots",
+          "difficulty": "medium",
+          "brief": "Toni Kroos's TOTS card in FIFA 18, rated 96 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "كروس",
+            "Toni Kroos",
+            "TOTS"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/182521-toni-kroos/",
+              "quote": "Toni Kroos in FIFA 18 … 96 | CM | KROOS … TOTS"
+            }
+          ],
+          "tags": [
+            "old-card-toni-kroos",
+            "event-card-tots"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "TOTS",
+            "TOTY",
+            "Record Breaker",
+            "Team of the Week"
+          ],
+          "reasons": [
+            "ألوان TOTY قريبة منها ونزل في FIFA 18 بعد",
+            "ألوان Record Breaker قريبة منها ونزل في FIFA 18 بعد",
+            "Team of the Week نزل في FIFA 18 بعد"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835515689-ee9035dfc522.webp",
+            "pageUrl": "https://www.fut.gg/players/182521-toni-kroos/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "ousmane-dembele-fifa-21-flashback",
+          "difficulty": "easy",
+          "brief": "Ousmane Dembélé's Flashback card in FIFA 21, rated 91 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "ديمبيلي",
+            "Ousmane Dembélé",
+            "Flashback"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/231443-ousmane-dembele/",
+              "quote": "Ousmane Dembélé in FIFA 21 … 91 | RM | DEMBÉLÉ … Flashback SBC"
+            }
+          ],
+          "tags": [
+            "old-card-ousmane-dembele",
+            "event-card-flashback"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "Flashback",
+            "FUT Birthday",
+            "Headliners",
+            "What If"
+          ],
+          "reasons": [
+            "FUT Birthday نزل في FIFA 21 بعد",
+            "Headliners نزل في FIFA 21 بعد",
+            "What If نزل في FIFA 21 بعد"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835557825-f60cc9adfb66.webp",
+            "pageUrl": "https://www.fut.gg/players/231443-ousmane-dembele/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "kingsley-coman-fifa-22-winter-wildcards",
+          "difficulty": "medium",
+          "brief": "Kingsley Coman's Winter Wildcards card in FIFA 22, rated 89 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "كومان",
+            "Kingsley Coman",
+            "Winter Wildcards"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/213345-kingsley-coman/",
+              "quote": "Kingsley Coman in FIFA 22 … 89 | ST | Coman … WINTER WILDCARDS"
+            }
+          ],
+          "tags": [
+            "old-card-kingsley-coman",
+            "event-card-winter-wildcards"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "Winter Wildcards",
+            "Shapeshifters",
+            "Flashback",
+            "Rulebreakers"
+          ],
+          "reasons": [
+            "ألوان Shapeshifters قريبة منها ونزل في FIFA 22 بعد",
+            "ألوان Flashback قريبة منها ونزل في FIFA 22 بعد",
+            "ألوان Rulebreakers قريبة منها ونزل في FIFA 22 بعد"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835599517-02b3ff97a874.webp",
+            "pageUrl": "https://www.fut.gg/players/213345-kingsley-coman/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "jadon-sancho-fifa-19-future-stars",
+          "difficulty": "easy",
+          "brief": "Jadon Sancho's Future Stars card in FIFA 19, rated 90 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "سانشو",
+            "Jadon Sancho",
+            "Future Stars"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/233049-jadon-sancho/",
+              "quote": "Jadon Sancho in FIFA 19 … 90 | RW | SANCHO … Future Stars"
+            }
+          ],
+          "tags": [
+            "old-card-jadon-sancho",
+            "event-card-future-stars"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "Future Stars",
+            "Headliners",
+            "FUT Birthday",
+            "FUTMAS"
+          ],
+          "reasons": [
+            "Headliners نزل في FIFA 19 بعد",
+            "ألوان FUT Birthday قريبة منها ونزل في FIFA 19 بعد",
+            "FUTMAS نزل في FIFA 19 بعد"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835356340-5081e85f4408.webp",
+            "pageUrl": "https://www.fut.gg/players/233049-jadon-sancho/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "rodrygo-fifa-20-future-stars",
+          "difficulty": "easy",
+          "brief": "Rodrygo's Future Stars card in FIFA 20, rated 91 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "رودريغو",
+            "Rodrygo",
+            "Future Stars"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/243812-rodrygo-silva-de-goes/",
+              "quote": "Rodrygo in FIFA 20 … 91 | RM | RODRYGO … Future Stars"
+            }
+          ],
+          "tags": [
+            "old-card-rodrygo",
+            "event-card-future-stars"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "Future Stars",
+            "Shapeshifters",
+            "FUT Birthday",
+            "Headliners"
+          ],
+          "reasons": [
+            "Shapeshifters نزل في FIFA 20 بعد",
+            "FUT Birthday نزل في FIFA 20 بعد",
+            "Headliners نزل في FIFA 20 بعد"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835397843-fdcf21a34dc4.webp",
+            "pageUrl": "https://www.fut.gg/players/243812-rodrygo-silva-de-goes/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "marco-reus-fifa-19-headliners",
+          "difficulty": "easy",
+          "brief": "Marco Reus's Headliners card in FIFA 19, rated 92 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "رويس",
+            "Marco Reus",
+            "Headliners"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/188350-marco-reus/",
+              "quote": "Marco Reus in FIFA 19 … 92 | CAM | REUS … Headliners"
+            }
+          ],
+          "tags": [
+            "old-card-marco-reus",
+            "event-card-headliners"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "Headliners",
+            "Ones to Watch",
+            "Flashback",
+            "Man of the Match"
+          ],
+          "reasons": [
+            "Ones to Watch نزل في FIFA 19 بعد",
+            "Flashback نزل في FIFA 19 بعد",
+            "ألوان Man of the Match قريبة منها ونزل في FIFA 19 بعد"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835463858-84997f4ec190.webp",
+            "pageUrl": "https://www.fut.gg/players/188350-marco-reus/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "bruno-fernandes-fifa-21-headliners",
+          "difficulty": "easy",
+          "brief": "Bruno Fernandes's Headliners card in FIFA 21, rated 92 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "برونو فيرنانديز",
+            "Bruno Fernandes",
+            "Headliners"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/212198-bruno-miguel-borges-fernandes/",
+              "quote": "Bruno Fernandes in FIFA 21 … 92 | CAM | FERNANDES … Headliners Streak"
+            }
+          ],
+          "tags": [
+            "old-card-bruno-fernandes",
+            "event-card-headliners"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "Headliners",
+            "What If",
+            "Record Breaker",
+            "Flashback"
+          ],
+          "reasons": [
+            "What If نزل في FIFA 21 بعد",
+            "Record Breaker نزل في FIFA 21 بعد",
+            "Flashback نزل في FIFA 21 بعد"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835516302-f6523b06be07.webp",
+            "pageUrl": "https://www.fut.gg/players/212198-bruno-miguel-borges-fernandes/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "isco-fifa-19-futmas",
+          "difficulty": "easy",
+          "brief": "Isco's FUTMAS card in FIFA 19, rated 91 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "إيسكو",
+            "Isco",
+            "FUTMAS"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/197781-francisco-roman-alarcon-suarez/",
+              "quote": "Isco in FIFA 19 … 91 | CAM | ISCO … FUTMAS"
+            }
+          ],
+          "tags": [
+            "old-card-isco",
+            "event-card-futmas"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "FUTMAS",
+            "Future Stars",
+            "FUT Birthday",
+            "Headliners"
+          ],
+          "reasons": [
+            "Future Stars نزل في FIFA 19 بعد",
+            "FUT Birthday نزل في FIFA 19 بعد",
+            "Headliners نزل في FIFA 19 بعد"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835558384-ff368ba0f84b.webp",
+            "pageUrl": "https://www.fut.gg/players/197781-francisco-roman-alarcon-suarez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "marcus-rashford-fifa-19-heroes",
+          "difficulty": "easy",
+          "brief": "Marcus Rashford's Heroes card in FIFA 19, rated 87 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "راشفورد",
+            "Marcus Rashford",
+            "Heroes"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/231677-marcus-rashford/",
+              "quote": "Marcus Rashford in FIFA 19 … 87 | ST | RASHFORD … HERO"
+            }
+          ],
+          "tags": [
+            "old-card-marcus-rashford",
+            "event-card-heroes"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "Heroes",
+            "FUTMAS",
+            "Future Stars",
+            "Ones to Watch"
+          ],
+          "reasons": [
+            "FUTMAS نزل في FIFA 19 بعد",
+            "ألوان Future Stars قريبة منها ونزل في FIFA 19 بعد",
+            "Ones to Watch نزل في FIFA 19 بعد"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835600102-ba8d0ede5518.webp",
+            "pageUrl": "https://www.fut.gg/players/231677-marcus-rashford/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "alexis-sanchez-fifa-18-ones-to-watch",
+          "difficulty": "medium",
+          "brief": "Alexis Sánchez's Ones to Watch card in FIFA 18, rated 92 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "أليكسيس سانشيز",
+            "Alexis Sánchez",
+            "Ones to Watch"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/184941-alexis-sanchez/",
+              "quote": "Alexis Sánchez in FIFA 18 … 92 | LM | SÁNCHEZ … Ones To Watch"
+            }
+          ],
+          "tags": [
+            "old-card-alexis-sanchez",
+            "event-card-ones-to-watch"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "Ones to Watch",
+            "Team of the Week",
+            "Record Breaker",
+            "Man of the Match"
+          ],
+          "reasons": [
+            "ألوان Team of the Week قريبة منها ونزل في FIFA 18 بعد",
+            "Record Breaker نزل في FIFA 18 بعد",
+            "Man of the Match نزل في FIFA 18 بعد"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835356990-ff11a8c99201.webp",
+            "pageUrl": "https://www.fut.gg/players/184941-alexis-sanchez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "gonzalo-higuain-fifa-23-end-of-an-era",
+          "difficulty": "medium",
+          "brief": "Gonzalo Higuaín's End Of An Era card in FIFA 23, rated 88 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "هيغواين",
+            "Gonzalo Higuaín",
+            "End Of An Era"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/167664-gonzalo-higuain/",
+              "quote": "Gonzalo Higuaín in FIFA 23 … 88 | ST | Higuaín … End Of An Era"
+            }
+          ],
+          "tags": [
+            "old-card-gonzalo-higuain",
+            "event-card-end-of-an-era"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "End Of An Era",
+            "Flashback",
+            "Shapeshifters",
+            "FUT Centurions"
+          ],
+          "reasons": [
+            "ألوان Flashback قريبة منها ونزل في FIFA 23 بعد",
+            "Shapeshifters نزل في FIFA 23 بعد",
+            "FUT Centurions نزل في FIFA 23 بعد"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835398576-3c6f0b46b307.webp",
+            "pageUrl": "https://www.fut.gg/players/167664-gonzalo-higuain/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "giorgio-chiellini-fifa-22-end-of-an-era",
+          "difficulty": "easy",
+          "brief": "Giorgio Chiellini's End Of An Era card in FIFA 22, rated 96 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "كيليني",
+            "Giorgio Chiellini",
+            "End Of An Era"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/138956-giorgio-chiellini/",
+              "quote": "Giorgio Chiellini in FIFA 22 … 96 | CB | Chiellini … END OF AN ERA"
+            }
+          ],
+          "tags": [
+            "old-card-giorgio-chiellini",
+            "event-card-end-of-an-era"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "End Of An Era",
+            "Flashback",
+            "FUT Birthday",
+            "Winter Wildcards"
+          ],
+          "reasons": [
+            "Flashback نزل في FIFA 22 بعد",
+            "ألوان FUT Birthday قريبة منها ونزل في FIFA 22 بعد",
+            "Winter Wildcards نزل في FIFA 22 بعد"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835464769-83521dc651fa.webp",
+            "pageUrl": "https://www.fut.gg/players/138956-giorgio-chiellini/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "lorenzo-insigne-fifa-20-ultimate-scream",
+          "difficulty": "medium",
+          "brief": "Lorenzo Insigne's Ultimate Scream card in FIFA 20, rated 89 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "إنسيني",
+            "Lorenzo Insigne",
+            "Ultimate Scream"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/198219-lorenzo-insigne/",
+              "quote": "Lorenzo Insigne in FIFA 20 … 89 | CF | INSIGNE … Ultimate Scream"
+            }
+          ],
+          "tags": [
+            "old-card-lorenzo-insigne",
+            "event-card-ultimate-scream"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "Ultimate Scream",
+            "Team of the Week",
+            "Headliners",
+            "Record Breaker"
+          ],
+          "reasons": [
+            "ألوان Team of the Week قريبة منها ونزل في FIFA 20 بعد",
+            "ألوان Headliners قريبة منها ونزل في FIFA 20 بعد",
+            "Record Breaker نزل في FIFA 20 بعد"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835516887-b32b6d7f5f59.webp",
+            "pageUrl": "https://www.fut.gg/players/198219-lorenzo-insigne/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "hulk-fifa-20-ultimate-scream",
+          "difficulty": "easy",
+          "brief": "Hulk's Ultimate Scream card in FIFA 20, rated 86 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "هالك",
+            "Hulk",
+            "Ultimate Scream"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/189362-givanildo-vieira-de-souza/",
+              "quote": "Hulk in FIFA 20 … 86 | RM | HULK … Ultimate Scream"
+            }
+          ],
+          "tags": [
+            "old-card-hulk",
+            "event-card-ultimate-scream"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "Ultimate Scream",
+            "Flashback",
+            "Shapeshifters",
+            "Man of the Match"
+          ],
+          "reasons": [
+            "Flashback نزل في FIFA 20 بعد",
+            "Shapeshifters نزل في FIFA 20 بعد",
+            "ألوان Man of the Match قريبة منها ونزل في FIFA 20 بعد"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835559022-60efacc259be.webp",
+            "pageUrl": "https://www.fut.gg/players/189362-givanildo-vieira-de-souza/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "jamie-vardy-fifa-21-record-breaker",
+          "difficulty": "easy",
+          "brief": "Jamie Vardy's Record Breaker card in FIFA 21, rated 88 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "فاردي",
+            "Jamie Vardy",
+            "Record Breaker"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/208830-jamie-vardy/",
+              "quote": "Jamie Vardy in FIFA 21 … 88 | ST | VARDY … Record Breaker"
+            }
+          ],
+          "tags": [
+            "old-card-jamie-vardy",
+            "event-card-record-breaker"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "Record Breaker",
+            "What If",
+            "Headliners",
+            "FUTTIES"
+          ],
+          "reasons": [
+            "What If نزل في FIFA 21 بعد",
+            "Headliners نزل في FIFA 21 بعد",
+            "FUTTIES نزل في FIFA 21 بعد"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835600690-9215d2aa7154.webp",
+            "pageUrl": "https://www.fut.gg/players/208830-jamie-vardy/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "dries-mertens-fifa-21-rulebreakers",
+          "difficulty": "medium",
+          "brief": "Dries Mertens's Rulebreakers card in FIFA 21, rated 87 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "ميرتنز",
+            "Dries Mertens",
+            "Rulebreakers"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/175943-dries-mertens/",
+              "quote": "Dries Mertens in FIFA 21 … 87 | CF | MERTENS … Rule Breakers"
+            }
+          ],
+          "tags": [
+            "old-card-dries-mertens",
+            "event-card-rulebreakers"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "Rulebreakers",
+            "What If",
+            "Future Stars",
+            "FUT Birthday"
+          ],
+          "reasons": [
+            "What If نزل في FIFA 21 بعد",
+            "ألوان Future Stars قريبة منها ونزل في FIFA 21 بعد",
+            "FUT Birthday نزل في FIFA 21 بعد"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835357630-3b39e580e253.webp",
+            "pageUrl": "https://www.fut.gg/players/175943-dries-mertens/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "casemiro-fifa-22-rulebreakers",
+          "difficulty": "easy",
+          "brief": "Casemiro's Rulebreakers card in FIFA 22, rated 90 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "كاسيميرو",
+            "Casemiro",
+            "Rulebreakers"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/200145-carlos-henrique-venancio-casimiro/",
+              "quote": "Casemiro in FIFA 22 … 90 | CDM | Casemiro … RULEBREAKERS"
+            }
+          ],
+          "tags": [
+            "old-card-casemiro",
+            "event-card-rulebreakers"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "Rulebreakers",
+            "Headliners",
+            "Shapeshifters",
+            "Winter Wildcards"
+          ],
+          "reasons": [
+            "Headliners نزل في FIFA 22 بعد",
+            "ألوان Shapeshifters قريبة منها ونزل في FIFA 22 بعد",
+            "ألوان Winter Wildcards قريبة منها ونزل في FIFA 22 بعد"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835399206-ee60d87fe4cb.webp",
+            "pageUrl": "https://www.fut.gg/players/200145-carlos-henrique-venancio-casimiro/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "jordi-alba-fifa-23-fut-centurions",
+          "difficulty": "easy",
+          "brief": "Jordi Alba's FUT Centurions card in FIFA 23, rated 88 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "جوردي ألبا",
+            "Jordi Alba",
+            "FUT Centurions"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/189332-jordi-alba-ramos/",
+              "quote": "Jordi Alba in FIFA 23 … 88 | LB | Jordi Alba … FUT CENTURIONS"
+            }
+          ],
+          "tags": [
+            "old-card-jordi-alba",
+            "event-card-fut-centurions"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "FUT Centurions",
+            "Out of Position",
+            "Winter Wildcards",
+            "Rulebreakers"
+          ],
+          "reasons": [
+            "Out of Position نزل في FIFA 23 بعد",
+            "Winter Wildcards نزل في FIFA 23 بعد",
+            "Rulebreakers نزل في FIFA 23 بعد"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835465782-a1df1c634774.webp",
+            "pageUrl": "https://www.fut.gg/players/189332-jordi-alba-ramos/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "trent-alexander-arnold-fifa-22-flashback",
+          "difficulty": "easy",
+          "brief": "Trent Alexander-Arnold's Flashback card in FIFA 22, rated 95 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "ألكسندر أرنولد",
+            "Trent Alexander-Arnold",
+            "Flashback"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/231281-trent-alexander-arnold/",
+              "quote": "Trent Alexander-Arnold in FIFA 22 … 95 | CM | Alexander-Arnold … Flashback Player"
+            }
+          ],
+          "tags": [
+            "old-card-trent-alexander-arnold",
+            "event-card-flashback"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "Flashback",
+            "Shapeshifters",
+            "Rulebreakers",
+            "FUT Birthday"
+          ],
+          "reasons": [
+            "ألوان Shapeshifters قريبة منها ونزل في FIFA 22 بعد",
+            "ألوان Rulebreakers قريبة منها ونزل في FIFA 22 بعد",
+            "FUT Birthday نزل في FIFA 22 بعد"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835517502-d804e2ba92ba.webp",
+            "pageUrl": "https://www.fut.gg/players/231281-trent-alexander-arnold/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "david-luiz-fifa-20-shapeshifters",
+          "difficulty": "easy",
+          "brief": "David Luiz's Shapeshifters card in FIFA 20, rated 91 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "دافيد لويز",
+            "David Luiz",
+            "Shapeshifters"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/179944-david-luiz-moreira-marinho/",
+              "quote": "David Luiz in FIFA 20 … 91 | CDM | DAVID LUIZ … Shapeshifters"
+            }
+          ],
+          "tags": [
+            "old-card-david-luiz",
+            "event-card-shapeshifters"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "Shapeshifters",
+            "Flashback",
+            "Future Stars",
+            "Ultimate Scream"
+          ],
+          "reasons": [
+            "ألوان Flashback قريبة منها ونزل في FIFA 20 بعد",
+            "Future Stars نزل في FIFA 20 بعد",
+            "Ultimate Scream نزل في FIFA 20 بعد"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835559593-7bd67d32485d.webp",
+            "pageUrl": "https://www.fut.gg/players/179944-david-luiz-moreira-marinho/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "edinson-cavani-fifa-20-futmas",
+          "difficulty": "easy",
+          "brief": "Edinson Cavani's FUTMAS card in FIFA 20, rated 89 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "كافاني",
+            "Edinson Cavani",
+            "FUTMAS"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/179813-edinson-cavani/",
+              "quote": "Edinson Cavani in FIFA 20 … 89 | ST | CAVANI … FUTmas"
+            }
+          ],
+          "tags": [
+            "old-card-edinson-cavani",
+            "event-card-futmas"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "FUTMAS",
+            "FUT Birthday",
+            "Headliners",
+            "Heroes"
+          ],
+          "reasons": [
+            "ألوان FUT Birthday قريبة منها ونزل في FIFA 20 بعد",
+            "Headliners نزل في FIFA 20 بعد",
+            "Heroes نزل في FIFA 20 بعد"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835601267-6172f9a0bcc6.webp",
+            "pageUrl": "https://www.fut.gg/players/179813-edinson-cavani/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "theo-hernandez-fifa-23-out-of-position",
+          "difficulty": "medium",
+          "brief": "Theo Hernández's Out of Position card in FIFA 23, rated 88 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "ثيو هيرنانديز",
+            "Theo Hernández",
+            "Out of Position"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/232656-theo-hernandez/",
+              "quote": "Theo Hernández in FIFA 23 … 88 | LW | Hernández … Out of Position"
+            }
+          ],
+          "tags": [
+            "old-card-theo-hernandez",
+            "event-card-out-of-position"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "Out of Position",
+            "Shapeshifters",
+            "Rulebreakers",
+            "Winter Wildcards"
+          ],
+          "reasons": [
+            "Shapeshifters نزل في FIFA 23 بعد",
+            "Rulebreakers نزل في FIFA 23 بعد",
+            "Winter Wildcards نزل في FIFA 23 بعد"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835358318-166a4520d575.webp",
+            "pageUrl": "https://www.fut.gg/players/232656-theo-hernandez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "bukayo-saka-fifa-21-future-stars",
+          "difficulty": "easy",
+          "brief": "Bukayo Saka's Future Stars card in FIFA 21, rated 90 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "ساكا",
+            "Bukayo Saka",
+            "Future Stars"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/246669-bukayo-saka/",
+              "quote": "Bukayo Saka in FIFA 21 … 90 | RM | SAKA … Future Stars"
+            }
+          ],
+          "tags": [
+            "old-card-bukayo-saka",
+            "event-card-future-stars"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "Future Stars",
+            "Rulebreakers",
+            "What If",
+            "Headliners"
+          ],
+          "reasons": [
+            "ألوان Rulebreakers قريبة منها ونزل في FIFA 21 بعد",
+            "What If نزل في FIFA 21 بعد",
+            "Headliners نزل في FIFA 21 بعد"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835399867-3be759f3ffc5.webp",
+            "pageUrl": "https://www.fut.gg/players/246669-bukayo-saka/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "serge-gnabry-fifa-22-headliners",
+          "difficulty": "medium",
+          "brief": "Serge Gnabry's Headliners card in FIFA 22, rated 89 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "غنابري",
+            "Serge Gnabry",
+            "Headliners"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/206113-serge-gnabry/",
+              "quote": "Serge Gnabry in FIFA 22 … 89 | RM | Gnabry … HEADLINERS STREAK"
+            }
+          ],
+          "tags": [
+            "old-card-serge-gnabry",
+            "event-card-headliners"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "Headliners",
+            "Rulebreakers",
+            "Team of the Week",
+            "FUT Birthday"
+          ],
+          "reasons": [
+            "Rulebreakers نزل في FIFA 22 بعد",
+            "Team of the Week نزل في FIFA 22 بعد",
+            "FUT Birthday نزل في FIFA 22 بعد"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835466759-59c3210d16e9.webp",
+            "pageUrl": "https://www.fut.gg/players/206113-serge-gnabry/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "sergio-busquets-fifa-23-end-of-an-era",
+          "difficulty": "easy",
+          "brief": "Sergio Busquets's End Of An Era card in FIFA 23, rated 95 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "بوسكيتس",
+            "Sergio Busquets",
+            "End Of An Era"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/189511-sergio-busquets-burgos/",
+              "quote": "Sergio Busquets in FIFA 23 … 95 | CDM | Sergio Busquets … End Of An Era"
+            }
+          ],
+          "tags": [
+            "old-card-sergio-busquets",
+            "event-card-end-of-an-era"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "End Of An Era",
+            "Flashback",
+            "FUT Centurions",
+            "FUT Birthday"
+          ],
+          "reasons": [
+            "ألوان Flashback قريبة منها ونزل في FIFA 23 بعد",
+            "FUT Centurions نزل في FIFA 23 بعد",
+            "ألوان FUT Birthday قريبة منها ونزل في FIFA 23 بعد"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835518228-2737f3637d62.webp",
+            "pageUrl": "https://www.fut.gg/players/189511-sergio-busquets-burgos/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "wissam-ben-yedder-fifa-20-shapeshifters",
+          "difficulty": "medium",
+          "brief": "Wissam Ben Yedder's Shapeshifters card in FIFA 20, rated 90 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "بن يدر",
+            "Wissam Ben Yedder",
+            "Shapeshifters"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/199451-wissam-ben-yedder/",
+              "quote": "Wissam Ben Yedder in FIFA 20 … 90 | RW | BEN YEDDER … Shapeshifters"
+            }
+          ],
+          "tags": [
+            "old-card-wissam-ben-yedder",
+            "event-card-shapeshifters"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "Shapeshifters",
+            "FUTMAS",
+            "Headliners",
+            "Future Stars"
+          ],
+          "reasons": [
+            "FUTMAS نزل في FIFA 20 بعد",
+            "Headliners نزل في FIFA 20 بعد",
+            "Future Stars نزل في FIFA 20 بعد"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835560440-e1ce57611aa2.webp",
+            "pageUrl": "https://www.fut.gg/players/199451-wissam-ben-yedder/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        }
+      ]
+    },
+    {
+      "familyKey": "event-card-rating",
+      "name": "كم ريت بطاقة الحدث؟",
+      "description": "بطاقة حدث والتقييم مشال منها، والسؤال «كم ريت هالبطاقة؟». مؤشر واحد لكل الأسئلة (75 إلى 99). السؤال وجوابه وصورته من bank بالحرف (content-sources/video-games/fifa/event-cards.json).",
+      "playerSolve": "تقدّر من باقي أرقام البطاقة ونوع الحدث",
+      "modality": "image",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "closestSliderMode": "numeric-range",
+      "status": "active",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "capacity": 16,
+      "bank": [
+        {
+          "key": "mesut-ozil-fifa-23-end-of-an-era",
+          "difficulty": "medium",
+          "brief": "Mesut Özil's End Of An Era card in FIFA 23, rated 93 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "أوزيل",
+            "Mesut Özil",
+            "End Of An Era"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/176635-mesut-ozil/",
+              "quote": "Mesut Özil in FIFA 23 … 93 | CAM | Özil … End Of An Era"
+            }
+          ],
+          "tags": [
+            "old-card-mesut-ozil"
+          ],
+          "prompt": "كم ريت هالبطاقة؟",
+          "correctValue": 93,
+          "slider": {
+            "min": 75,
+            "max": 99,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835601879-21777201942c.webp",
+            "pageUrl": "https://www.fut.gg/players/176635-mesut-ozil/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835358989-b9309dab766d.webp",
+            "pageUrl": "https://www.fut.gg/players/176635-mesut-ozil/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "zlatan-ibrahimovic-fifa-20-ultimate-scream",
+          "difficulty": "medium",
+          "brief": "Zlatan Ibrahimović's Ultimate Scream card in FIFA 20, rated 88 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "إبراهيموفيتش",
+            "Zlatan Ibrahimović",
+            "Ultimate Scream"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/41236-zlatan-ibrahimovic/",
+              "quote": "Zlatan Ibrahimović in FIFA 20 … 88 | ST | IBRAHIMOVIĆ … Ultimate Scream"
+            }
+          ],
+          "tags": [
+            "old-card-zlatan-ibrahimovic"
+          ],
+          "prompt": "كم ريت هالبطاقة؟",
+          "correctValue": 88,
+          "slider": {
+            "min": 75,
+            "max": 99,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835400460-4682992fb43d.webp",
+            "pageUrl": "https://www.fut.gg/players/41236-zlatan-ibrahimovic/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835467777-da26a2bdb56c.webp",
+            "pageUrl": "https://www.fut.gg/players/41236-zlatan-ibrahimovic/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "lionel-messi-fifa-15-record-breaker",
+          "difficulty": "easy",
+          "brief": "Lionel Messi's Record Breaker card in FIFA 15, rated 95 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "ميسي",
+            "Lionel Messi",
+            "Record Breaker"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/158023-lionel-messi/",
+              "quote": "Lionel Messi in FIFA 15 … 95 | CF | MESSI … Record Breaker"
+            }
+          ],
+          "tags": [
+            "old-card-lionel-messi"
+          ],
+          "prompt": "كم ريت هالبطاقة؟",
+          "correctValue": 95,
+          "slider": {
+            "min": 75,
+            "max": 99,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835518845-b3ca085aab95.webp",
+            "pageUrl": "https://www.fut.gg/players/158023-lionel-messi/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835561087-35ff90fec67a.webp",
+            "pageUrl": "https://www.fut.gg/players/158023-lionel-messi/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "virgil-van-dijk-fifa-18-ones-to-watch",
+          "difficulty": "medium",
+          "brief": "Virgil van Dijk's Ones to Watch card in FIFA 18, rated 83 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "فان دايك",
+            "Virgil van Dijk",
+            "Ones to Watch"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/203376-virgil-van-dijk/",
+              "quote": "Virgil van Dijk in FIFA 18 … 83 | CB | VAN DIJK … Ones To Watch"
+            }
+          ],
+          "tags": [
+            "old-card-virgil-van-dijk"
+          ],
+          "prompt": "كم ريت هالبطاقة؟",
+          "correctValue": 83,
+          "slider": {
+            "min": 75,
+            "max": 99,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835602558-1d97ff0b9f66.webp",
+            "pageUrl": "https://www.fut.gg/players/203376-virgil-van-dijk/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835359580-599eb491be1e.webp",
+            "pageUrl": "https://www.fut.gg/players/203376-virgil-van-dijk/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "erling-haaland-fifa-21-futties",
+          "difficulty": "easy",
+          "brief": "Erling Haaland's FUTTIES card in FIFA 21, rated 84 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "هالاند",
+            "Erling Haaland",
+            "FUTTIES"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/239085-erling-haaland/",
+              "quote": "Erling Haaland in FIFA 21 … 84 | ST | Haaland … Futties"
+            }
+          ],
+          "tags": [
+            "old-card-erling-haaland"
+          ],
+          "prompt": "كم ريت هالبطاقة؟",
+          "correctValue": 84,
+          "slider": {
+            "min": 75,
+            "max": 99,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835401096-1a841c3d4daa.webp",
+            "pageUrl": "https://www.fut.gg/players/239085-erling-haaland/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835468943-b1beb46a0121.webp",
+            "pageUrl": "https://www.fut.gg/players/239085-erling-haaland/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "gareth-bale-fifa-15-futties",
+          "difficulty": "medium",
+          "brief": "Gareth Bale's FUTTIES card in FIFA 15, rated 90 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "بيل",
+            "Gareth Bale",
+            "FUTTIES"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/173731-gareth-bale/",
+              "quote": "Gareth Bale in FIFA 15 … 90 | RM | BALE … Futties"
+            }
+          ],
+          "tags": [
+            "old-card-gareth-bale"
+          ],
+          "prompt": "كم ريت هالبطاقة؟",
+          "correctValue": 90,
+          "slider": {
+            "min": 75,
+            "max": 99,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835519390-0ec14c24dd93.webp",
+            "pageUrl": "https://www.fut.gg/players/173731-gareth-bale/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835561660-81ff9d88f1bf.webp",
+            "pageUrl": "https://www.fut.gg/players/173731-gareth-bale/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "franck-ribery-fifa-22-shapeshifters",
+          "difficulty": "hard",
+          "brief": "Franck Ribéry's Shapeshifters card in FIFA 22, rated 98 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "ريبيري",
+            "Franck Ribéry",
+            "Shapeshifters"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/156616-franck-ribery/",
+              "quote": "Franck Ribéry in FIFA 22 … 98 | LW | Ribéry … SHAPESHIFTERS"
+            }
+          ],
+          "tags": [
+            "old-card-franck-ribery"
+          ],
+          "prompt": "كم ريت هالبطاقة؟",
+          "correctValue": 98,
+          "slider": {
+            "min": 75,
+            "max": 99,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835603133-f0eeb532331e.webp",
+            "pageUrl": "https://www.fut.gg/players/156616-franck-ribery/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835360171-887813f4be7a.webp",
+            "pageUrl": "https://www.fut.gg/players/156616-franck-ribery/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "paulo-dybala-fifa-23-world-cup",
+          "difficulty": "hard",
+          "brief": "Paulo Dybala's World Cup card in FIFA 23, rated 86 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "ديبالا",
+            "Paulo Dybala",
+            "World Cup"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/211110-paulo-dybala/",
+              "quote": "Paulo Dybala in FIFA 23 … 86 | CF | Dybala … World Cup Player"
+            }
+          ],
+          "tags": [
+            "old-card-paulo-dybala"
+          ],
+          "prompt": "كم ريت هالبطاقة؟",
+          "correctValue": 86,
+          "slider": {
+            "min": 75,
+            "max": 99,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835401712-1a6be475331e.webp",
+            "pageUrl": "https://www.fut.gg/players/211110-paulo-dybala/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835469834-cb3573a82fa3.webp",
+            "pageUrl": "https://www.fut.gg/players/211110-paulo-dybala/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "son-heung-min-fifa-15-man-of-the-match",
+          "difficulty": "hard",
+          "brief": "Son Heung-min's Man of the Match card in FIFA 15, rated 78 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "سون",
+            "Son Heung-min",
+            "Man of the Match"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/200104-heung-min-son/",
+              "quote": "Son Heung-min in FIFA 15 … 78 | LM | SON … MOTM"
+            }
+          ],
+          "tags": [
+            "old-card-son-heung-min"
+          ],
+          "prompt": "كم ريت هالبطاقة؟",
+          "correctValue": 78,
+          "slider": {
+            "min": 75,
+            "max": 99,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835520018-740c340ce538.webp",
+            "pageUrl": "https://www.fut.gg/players/200104-heung-min-son/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835562226-d99634840778.webp",
+            "pageUrl": "https://www.fut.gg/players/200104-heung-min-son/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "zinedine-zidane-fifa-20-icon",
+          "difficulty": "easy",
+          "brief": "Zinedine Zidane's Icon card in FIFA 20, rated 96 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "زيدان",
+            "Zinedine Zidane",
+            "Icon"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/1397-zinedine-zidane/",
+              "quote": "Zinedine Zidane in FIFA 20 … 96 | CAM | ZIDANE … Icon / Legend"
+            }
+          ],
+          "tags": [
+            "old-card-zinedine-zidane"
+          ],
+          "prompt": "كم ريت هالبطاقة؟",
+          "correctValue": 96,
+          "slider": {
+            "min": 75,
+            "max": 99,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835603717-90608e6a6375.webp",
+            "pageUrl": "https://www.fut.gg/players/1397-zinedine-zidane/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835360885-005bacdf4599.webp",
+            "pageUrl": "https://www.fut.gg/players/1397-zinedine-zidane/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "david-beckham-fifa-21-icon",
+          "difficulty": "easy",
+          "brief": "David Beckham's Icon card in FIFA 21, rated 92 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "بيكهام",
+            "David Beckham",
+            "Icon"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/250-david-beckham/",
+              "quote": "David Beckham in FIFA 21 … 92 | RM | BECKHAM … Icon / Legend"
+            }
+          ],
+          "tags": [
+            "old-card-david-beckham"
+          ],
+          "prompt": "كم ريت هالبطاقة؟",
+          "correctValue": 92,
+          "slider": {
+            "min": 75,
+            "max": 99,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835402477-4d5d59d767a0.webp",
+            "pageUrl": "https://www.fut.gg/players/250-david-beckham/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835470764-1c762d515ccc.webp",
+            "pageUrl": "https://www.fut.gg/players/250-david-beckham/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "firas-al-buraikan-fifa-23-world-cup",
+          "difficulty": "easy",
+          "brief": "Firas Al-Buraikan's World Cup card in FIFA 23, rated 77 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "فراس البريكان",
+            "Firas Al-Buraikan",
+            "World Cup"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/238545-firas-al-birekan/",
+              "quote": "Firas Al-Buraikan in FIFA 23 … 77 | ST | Al Birekan … World Cup Player"
+            }
+          ],
+          "tags": [
+            "old-card-firas-al-buraikan"
+          ],
+          "prompt": "كم ريت هالبطاقة؟",
+          "correctValue": 77,
+          "slider": {
+            "min": 75,
+            "max": 99,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835520644-01e4792c31ca.webp",
+            "pageUrl": "https://www.fut.gg/players/238545-firas-al-birekan/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835562792-39f1e552ab6c.webp",
+            "pageUrl": "https://www.fut.gg/players/238545-firas-al-birekan/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "salman-al-faraj-fifa-22-man-of-the-match",
+          "difficulty": "easy",
+          "brief": "Salman Al-Faraj's Man of the Match card in FIFA 22, rated 79 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "سلمان الفرج",
+            "Salman Al-Faraj",
+            "Man of the Match"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/191269-salman-al-faraj/",
+              "quote": "Salman Al-Faraj in FIFA 22 … 79 | CM | Al Faraj … Domestic Man of the Match"
+            }
+          ],
+          "tags": [
+            "old-card-salman-al-faraj"
+          ],
+          "prompt": "كم ريت هالبطاقة؟",
+          "correctValue": 79,
+          "slider": {
+            "min": 75,
+            "max": 99,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835604303-5e465058b33d.webp",
+            "pageUrl": "https://www.fut.gg/players/191269-salman-al-faraj/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835361502-656af235733d.webp",
+            "pageUrl": "https://www.fut.gg/players/191269-salman-al-faraj/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "yasser-al-shahrani-fifa-16-tots",
+          "difficulty": "easy",
+          "brief": "Yasser Al-Shahrani's TOTS card in FIFA 16, rated 82 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "ياسر الشهراني",
+            "Yasser Al-Shahrani",
+            "TOTS"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/210603-yasser-al-shahrani/",
+              "quote": "Yasser Al-Shahrani in FIFA 16 … 82 | LWB | Al Shahrani … TOTS"
+            }
+          ],
+          "tags": [
+            "old-card-yasser-al-shahrani"
+          ],
+          "prompt": "كم ريت هالبطاقة؟",
+          "correctValue": 82,
+          "slider": {
+            "min": 75,
+            "max": 99,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835403140-8c33b8e60160.webp",
+            "pageUrl": "https://www.fut.gg/players/210603-yasser-al-shahrani/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835471799-e170a159a88d.webp",
+            "pageUrl": "https://www.fut.gg/players/210603-yasser-al-shahrani/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "bukayo-saka-fifa-22-team-of-the-week",
+          "difficulty": "easy",
+          "brief": "Bukayo Saka's Team of the Week card in FIFA 22, rated 87 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "ساكا",
+            "Bukayo Saka",
+            "Team of the Week"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/246669-bukayo-saka/",
+              "quote": "Bukayo Saka in FIFA 22 … 87 | RM | Saka … Team of the Week"
+            }
+          ],
+          "tags": [
+            "old-card-bukayo-saka"
+          ],
+          "prompt": "كم ريت هالبطاقة؟",
+          "correctValue": 87,
+          "slider": {
+            "min": 75,
+            "max": 99,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835521446-221c05bce2ad.webp",
+            "pageUrl": "https://www.fut.gg/players/246669-bukayo-saka/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835563355-7c898a22c392.webp",
+            "pageUrl": "https://www.fut.gg/players/246669-bukayo-saka/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "ousmane-dembele-fifa-17-ones-to-watch",
+          "difficulty": "easy",
+          "brief": "Ousmane Dembélé's Ones to Watch card in FIFA 17, rated 85 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "ديمبيلي",
+            "Ousmane Dembélé",
+            "Ones to Watch"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/231443-ousmane-dembele/",
+              "quote": "Ousmane Dembélé in FIFA 17 … 85 | RM | DEMBÉLÉ … Ones To Watch"
+            }
+          ],
+          "tags": [
+            "old-card-ousmane-dembele"
+          ],
+          "prompt": "كم ريت هالبطاقة؟",
+          "correctValue": 85,
+          "slider": {
+            "min": 75,
+            "max": 99,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835605005-acd09155d396.webp",
+            "pageUrl": "https://www.fut.gg/players/231443-ousmane-dembele/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          },
+          "wholePicture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798835362468-c90f69a64dd4.webp",
+            "pageUrl": "https://www.fut.gg/players/231443-ousmane-dembele/",
             "licence": "unknown (EA game art, via FUT.GG)"
           }
         }

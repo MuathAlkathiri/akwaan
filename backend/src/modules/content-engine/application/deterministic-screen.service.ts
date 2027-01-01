@@ -79,6 +79,7 @@ import {
 import {
   asksNumberOfPicture,
   extractContentIdentity,
+  isOldCardEntry,
   compareContentIdentities,
   FC_CARD_ENTITY_PREFIX,
   isSongEntity,
@@ -619,6 +620,8 @@ function closestBatchIdentities(
         ? `closest-drawn:${entity}`
         : `closest-drawn:${String(drawn.familyKey)}:${drawn.variant}`,
     ];
+  // «كم ريت هالبطاقة؟»: each bank entry is one card of its own.
+  if (isOldCardEntry(entity)) return [`closest-card:${entity}`];
   if (!isSongEntity(entity)) {
     // «هذا القميص لُبس في أي موسم؟»: the photo is the question, as it is
     // against history (owner, 2027-01-01).

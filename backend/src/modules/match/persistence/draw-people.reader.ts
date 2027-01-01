@@ -20,7 +20,10 @@ export type NamePeople = (references: readonly string[]) => string[];
 
 /** A song added to the library is known here within this long. */
 const FRESH_MS = 10 * 60_000;
-const PLAYERS_PATH = 'content-sources/video-games/fifa/old-cards.json';
+/** Each has the players it was the first to need. */
+const PLAYER_PATHS = ['old-cards.json', 'event-cards.json'].map((file) =>
+  join('content-sources/video-games/fifa', file),
+);
 
 export const namePeopleBy =
   (
@@ -95,15 +98,20 @@ export class DrawPeopleReader {
 }
 
 /** EA's id of each player to the name the FIFA card families use. */
-async function readPlayers(): Promise<ReadonlyMap<string, string>> {
+export async function readPlayers(): Promise<ReadonlyMap<string, string>> {
+  const lists = await Promise.all(PLAYER_PATHS.map(playersOf));
+  return new Map(lists.flat());
+}
+
+async function playersOf(path: string): Promise<Array<[string, string]>> {
   for (let at = process.cwd(); ; at = dirname(at)) {
     try {
       const { players } = JSON.parse(
-        await readFile(join(at, PLAYERS_PATH), 'utf8'),
+        await readFile(join(at, path), 'utf8'),
       ) as { players: Array<{ key: string; id: number }> };
-      return new Map(players.map(({ key, id }) => [String(id), key]));
+      return players.map(({ key, id }) => [String(id), key]);
     } catch {
-      if (dirname(at) === at) return new Map();
+      if (dirname(at) === at) return [];
     }
   }
 }

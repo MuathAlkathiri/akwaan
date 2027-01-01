@@ -9,6 +9,7 @@ export const BOMB_KINDS = [
   'ball',
   'games/fifa/owner',
   'games/fifa/rating',
+  'games/fifa/event',
   'games/cod/weapon',
   'games/cod/map',
 ] as const;

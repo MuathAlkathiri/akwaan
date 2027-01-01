@@ -493,7 +493,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754777042-7d9c9794b224.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754777042-7d9c9794b224.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835528305-97ac4a6f6e9c.webp"
    },
    "family": "card-rating"
   },
@@ -538,7 +539,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754777978-2a67258f9895.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754777978-2a67258f9895.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835570135-aa9cba0fdcd2.webp"
    },
    "family": "card-rating"
   },
@@ -626,7 +628,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754778884-9cd239d55bdd.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754778884-9cd239d55bdd.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835611926-8f38887fbc19.webp"
    },
    "family": "card-rating"
   },
@@ -671,7 +674,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754779754-5301ba5a88a5.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754779754-5301ba5a88a5.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835369160-3cf2cec7615c.webp"
    },
    "family": "card-rating"
   },
@@ -716,7 +720,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754780856-538605aa5a3a.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754780856-538605aa5a3a.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835415847-56f937d45ce3.webp"
    },
    "family": "card-rating"
   },
@@ -848,7 +853,9 @@
      "quote": "long_name: Lionel Andrés Messi Cuccittini | club_name: FC Barcelona | overall: 94"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835540345-821f65d7e923.webp"
+   },
    "family": null
   },
   {
@@ -937,7 +944,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754783588-9fd6e7e139d1.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754783588-9fd6e7e139d1.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835483731-20e7c918bebd.webp"
    },
    "family": "card-rating"
   },
@@ -1117,7 +1125,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754787090-63339836c13c.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754787090-63339836c13c.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835528895-0cc114e7a9b9.webp"
    },
    "family": "card-rating"
   },
@@ -1250,7 +1259,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754788871-918f6a9279db.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754788871-918f6a9279db.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835570737-3f12bfc3d147.webp"
    },
    "family": "card-rating"
   },
@@ -1295,7 +1305,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754789758-98c0b077da47.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754789758-98c0b077da47.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835612500-ca6bb864833c.webp"
    },
    "family": "card-rating"
   },
@@ -1383,7 +1394,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754790599-00de11b17eb6.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754790599-00de11b17eb6.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835369721-3515b2c1d5df.webp"
    },
    "family": "card-rating"
   },
@@ -1428,7 +1440,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754791474-43c76fe268bd.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754791474-43c76fe268bd.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835416652-3a6b09ecf611.webp"
    },
    "family": "card-rating"
   },
@@ -1473,7 +1486,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754792304-797ae7a1d0ed.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754792304-797ae7a1d0ed.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835484746-53859f69b2a2.webp"
    },
    "family": "card-rating"
   },
@@ -1698,7 +1712,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754796550-88d29f8e83ca.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754796550-88d29f8e83ca.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835529665-c33de205ef6c.webp"
    },
    "family": "card-rating"
   },
@@ -1743,7 +1758,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754797395-160d24260fe9.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754797395-160d24260fe9.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835571441-e140a05d3c02.webp"
    },
    "family": "card-rating"
   },
@@ -1788,7 +1804,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754798233-93cdce52efed.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754798233-93cdce52efed.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835613081-905aa00d3186.webp"
    },
    "family": "card-rating"
   },
@@ -1832,7 +1849,9 @@
      "quote": "long_name: Mohamed Salah Ghaly | club_name: Liverpool | overall: 90"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835582559-903f6f4f7992.webp"
+   },
    "family": null
   },
   {
@@ -1964,7 +1983,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754799868-d6c66623438d.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754799868-d6c66623438d.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835370328-5181f93ed76c.webp"
    },
    "family": "card-rating"
   },
@@ -2099,7 +2119,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754802490-d9486dbd27fe.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754802490-d9486dbd27fe.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835417768-43b6e7f9ff44.webp"
    },
    "family": "card-rating"
   },
@@ -2275,7 +2296,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754804204-c6af5268e825.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754804204-c6af5268e825.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835485733-414f55f5ca59.webp"
    },
    "family": "card-rating"
   },
@@ -2365,7 +2387,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754805870-a01700b96612.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754805870-a01700b96612.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835530282-4129529ac940.webp"
    },
    "family": "card-rating"
   },
@@ -2410,7 +2433,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754806718-84e803bd0a00.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754806718-84e803bd0a00.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835572022-29f60cd6c6fe.webp"
    },
    "family": "card-rating"
   },
@@ -2500,7 +2524,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754808457-fa4e45349f22.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754808457-fa4e45349f22.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835613672-991973a96428.webp"
    },
    "family": "card-rating"
   },
@@ -2676,7 +2701,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754810167-e50e9c1149b3.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754810167-e50e9c1149b3.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835370947-ccd54a47b29d.webp"
    },
    "family": "card-rating"
   },
@@ -2766,7 +2792,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754811886-c8ee992ede3a.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754811886-c8ee992ede3a.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835418729-d785490f6ae6.webp"
    },
    "family": "card-rating"
   },
@@ -2856,7 +2883,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754813590-228ce974f8a6.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754813590-228ce974f8a6.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835486759-e3b7b55511c8.webp"
    },
    "family": "card-rating"
   },
@@ -2901,7 +2929,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754814437-3591102f36fb.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754814437-3591102f36fb.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835530924-80d17926949c.webp"
    },
    "family": "card-rating"
   },
@@ -3212,7 +3241,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754818679-1f4e9def7992.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754818679-1f4e9def7992.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835572615-c87edca72530.webp"
    },
    "family": "card-rating"
   },
@@ -3257,7 +3287,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754819555-7c826dacef48.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754819555-7c826dacef48.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835614850-7dc52d13ed14.webp"
    },
    "family": "card-rating"
   },
@@ -3302,7 +3333,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754820446-45679e897053.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754820446-45679e897053.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835371690-81f3afdf9e56.webp"
    },
    "family": "card-rating"
   },
@@ -3525,7 +3557,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754823789-3a7bd825251a.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754823789-3a7bd825251a.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835419733-032e3c7d707a.webp"
    },
    "family": "card-rating"
   },
@@ -3656,7 +3689,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754824595-a4a809f4d43f.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754824595-a4a809f4d43f.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835487826-7eddf00df2c4.webp"
    },
    "family": "card-rating"
   },
@@ -3746,7 +3780,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754826361-c5ac7d08315a.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754826361-c5ac7d08315a.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835531743-e16dd7d1fd7f.webp"
    },
    "family": "card-rating"
   },
@@ -3791,7 +3826,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754827209-a1d825e40311.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754827209-a1d825e40311.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835573222-d0c2ff5fcf59.webp"
    },
    "family": "card-rating"
   },
@@ -3836,7 +3872,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754828064-e3b3c57132a3.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754828064-e3b3c57132a3.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835615636-228780daf19b.webp"
    },
    "family": "card-rating"
   },
@@ -3969,7 +4006,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754829771-da8380aee09c.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754829771-da8380aee09c.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835372274-708355d7d075.webp"
    },
    "family": "card-rating"
   },
@@ -4104,7 +4142,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754832477-a33806eb367c.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754832477-a33806eb367c.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835420714-f89644c54d10.webp"
    },
    "family": "card-rating"
   },
@@ -4149,7 +4188,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754833371-d7170f1f23da.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754833371-d7170f1f23da.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835488730-c3f4c66b97b8.webp"
    },
    "family": "card-rating"
   },
@@ -4239,7 +4279,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754835081-36185a13b0fe.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754835081-36185a13b0fe.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835532409-e26b1b18bd02.webp"
    },
    "family": "card-rating"
   },
@@ -4595,7 +4636,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754840447-caeef6a60ecc.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754840447-caeef6a60ecc.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835573892-16929907db16.webp"
    },
    "family": "card-rating"
   },
@@ -4726,7 +4768,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754841280-51fa582b6c6c.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754841280-51fa582b6c6c.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835616291-f28bc4c12b00.webp"
    },
    "family": "card-rating"
   },
@@ -4771,7 +4814,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754842299-416c6f3690ea.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754842299-416c6f3690ea.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835372860-7e2ede6b88b7.webp"
    },
    "family": "card-rating"
   },
@@ -4861,7 +4905,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754844028-7e8d54eb1add.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754844028-7e8d54eb1add.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835421852-7c53c5e6ea0d.webp"
    },
    "family": "card-rating"
   },
@@ -5037,7 +5082,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754845676-132b02f5135f.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754845676-132b02f5135f.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835489741-7a939639a1dd.webp"
    },
    "family": "card-rating"
   },
@@ -5082,7 +5128,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754846612-b3af8918ef21.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754846612-b3af8918ef21.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835533049-7bd1d1c2c814.webp"
    },
    "family": "card-rating"
   },
@@ -5172,7 +5219,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754848319-da8b353d7982.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754848319-da8b353d7982.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835574470-61cb2ee1018a.webp"
    },
    "family": "card-rating"
   },
@@ -5262,7 +5310,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754850012-92c72c535455.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754850012-92c72c535455.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835616854-92cd67567e03.webp"
    },
    "family": "card-rating"
   },
@@ -5307,7 +5356,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754850882-0966e0de60e3.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754850882-0966e0de60e3.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835373548-1dcde0ba4ef2.webp"
    },
    "family": "card-rating"
   },
@@ -5620,7 +5670,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754856200-fdaa58ae1b30.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754856200-fdaa58ae1b30.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835422698-653f03edbadb.webp"
    },
    "family": "card-rating"
   },
@@ -5665,7 +5716,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754857080-ca40349299fb.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754857080-ca40349299fb.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835490692-95239427da9a.webp"
    },
    "family": "card-rating"
   },
@@ -5710,7 +5762,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754857890-849cee7596a0.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754857890-849cee7596a0.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835533628-2fa5d3f9d430.webp"
    },
    "family": "card-rating"
   },
@@ -5755,7 +5808,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754858689-26418bffdd14.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754858689-26418bffdd14.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835575132-9b0fd76196d8.webp"
    },
    "family": "card-rating"
   },
@@ -5800,7 +5854,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754859595-9afb24a25978.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754859595-9afb24a25978.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835617477-d88af57becb6.webp"
    },
    "family": "card-rating"
   },
@@ -5845,7 +5900,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754860448-1b96c857dc4e.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754860448-1b96c857dc4e.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835374106-4d48d4c25844.webp"
    },
    "family": "card-rating"
   },
@@ -6199,7 +6255,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754865162-bcd0e99d4285.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754865162-bcd0e99d4285.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835423721-e29389aab80a.webp"
    },
    "family": "card-rating"
   },
@@ -6287,7 +6344,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754866001-6960c889547f.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754866001-6960c889547f.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835491746-1b253f11e5a5.webp"
    },
    "family": "card-rating"
   },
@@ -6332,7 +6390,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754866888-20d338be7f5b.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754866888-20d338be7f5b.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835534217-ab77cfae60b2.webp"
    },
    "family": "card-rating"
   },
@@ -6467,7 +6526,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754869359-5024cc6c68ec.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754869359-5024cc6c68ec.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835575697-6bbef4058770.webp"
    },
    "family": "card-rating"
   },
@@ -6557,7 +6617,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754871181-2b26e8edc64d.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754871181-2b26e8edc64d.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835618076-e45b6489482a.webp"
    },
    "family": "card-rating"
   },
@@ -6602,7 +6663,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754872001-52e86d28dcc3.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754872001-52e86d28dcc3.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835374741-0dedc15c38ec.webp"
    },
    "family": "card-rating"
   },
@@ -6647,7 +6709,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754872879-8b3b90f091a0.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754872879-8b3b90f091a0.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835424743-d65cb45a1fb9.webp"
    },
    "family": "card-rating"
   },
@@ -6780,7 +6843,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754874794-f061e95bbd62.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754874794-f061e95bbd62.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835492746-d057b8f5ce0b.webp"
    },
    "family": "card-rating"
   },
@@ -6825,7 +6889,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754875784-f607a5b0eea0.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754875784-f607a5b0eea0.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835534900-d1aa96628235.webp"
    },
    "family": "card-rating"
   },
@@ -7050,7 +7115,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754880268-c5d945d714c5.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754880268-c5d945d714c5.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835576342-881a8d352c45.webp"
    },
    "family": "card-rating"
   },
@@ -7095,7 +7161,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754881214-f29c4fa57688.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754881214-f29c4fa57688.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835618647-3e4e56ebde13.webp"
    },
    "family": "card-rating"
   },
@@ -7183,7 +7250,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754882078-4ee9538ab18f.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754882078-4ee9538ab18f.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835375306-205909e5ea41.webp"
    },
    "family": "card-rating"
   },
@@ -7318,7 +7386,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754884657-b4e28a6cd486.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754884657-b4e28a6cd486.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835425715-6bd58b32d411.webp"
    },
    "family": "card-rating"
   },
@@ -7363,7 +7432,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754885585-8487e1f69f71.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754885585-8487e1f69f71.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835493426-45c2933cba05.webp"
    },
    "family": "card-rating"
   },
@@ -7451,7 +7521,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754886482-1f275325cd50.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754886482-1f275325cd50.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835535437-09b740230f5e.webp"
    },
    "family": "card-rating"
   },
@@ -7631,7 +7702,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754890086-ba1b06a853a2.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754890086-ba1b06a853a2.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835577802-1618f4152409.webp"
    },
    "family": "card-rating"
   },
@@ -7676,7 +7748,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754890919-ac3f3980a1ec.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754890919-ac3f3980a1ec.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835619231-51ca9595955b.webp"
    },
    "family": "card-rating"
   },
@@ -7721,7 +7794,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754891780-fe6999bc6949.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754891780-fe6999bc6949.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835375885-cfa6f4a101e8.webp"
    },
    "family": "card-rating"
   },
@@ -7942,7 +8016,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754894461-11d8c6f7544a.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754894461-11d8c6f7544a.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835426740-db77a22ff7f8.webp"
    },
    "family": "card-rating"
   },
@@ -7987,7 +8062,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754895378-8ea1f0dcda33.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754895378-8ea1f0dcda33.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835494015-b98367f781e0.webp"
    },
    "family": "card-rating"
   },
@@ -8077,7 +8153,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754897085-eef43fb9a1a9.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754897085-eef43fb9a1a9.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835536018-4875ff57d514.webp"
    },
    "family": "card-rating"
   },
@@ -8388,7 +8465,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754901494-21eca67c9627.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754901494-21eca67c9627.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835578368-1183445c998d.webp"
    },
    "family": "card-rating"
   },
@@ -8476,7 +8554,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754902400-7d300dc0c412.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754902400-7d300dc0c412.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835619871-10d97c541397.webp"
    },
    "family": "card-rating"
   },
@@ -8521,7 +8600,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754903213-f1d16424f9ab.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754903213-f1d16424f9ab.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835376435-61438e94bd95.webp"
    },
    "family": "card-rating"
   },
@@ -8566,7 +8646,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754904443-611e692d5fd8.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754904443-611e692d5fd8.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835427996-301329fa4102.webp"
    },
    "family": "card-rating"
   },
@@ -8832,7 +8913,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754908485-9c1d62c67e2d.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754908485-9c1d62c67e2d.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835494819-be5b9db4b867.webp"
    },
    "family": "card-rating"
   },
@@ -8877,7 +8959,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754909306-9566be43edd7.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754909306-9566be43edd7.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835536614-1be9a4c0184a.webp"
    },
    "family": "card-rating"
   },
@@ -8967,7 +9050,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754910979-136e41a5d3b3.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754910979-136e41a5d3b3.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835579000-81d5f56af0ca.webp"
    },
    "family": "card-rating"
   },
@@ -9057,7 +9141,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754912688-a68cae6c9e57.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754912688-a68cae6c9e57.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835620470-2f56c01142cc.webp"
    },
    "family": "card-rating"
   },
@@ -9102,7 +9187,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754913633-6eee7d48fbc3.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754913633-6eee7d48fbc3.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835377094-060cc3fd4f8b.webp"
    },
    "family": "card-rating"
   },
@@ -9192,7 +9278,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754915312-a0297c737447.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754915312-a0297c737447.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835428748-192347395241.webp"
    },
    "family": "card-rating"
   },
@@ -9282,7 +9369,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754917026-4c336390acb5.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754917026-4c336390acb5.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835495402-68817991baa2.webp"
    },
    "family": "card-rating"
   },
@@ -9372,7 +9460,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754918804-d9cf23c0ad3c.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754918804-d9cf23c0ad3c.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835537178-24639e5af7a5.webp"
    },
    "family": "card-rating"
   },
@@ -9507,7 +9596,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754921423-9ccb088b41dc.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754921423-9ccb088b41dc.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835579568-9af54054330b.webp"
    },
    "family": "card-rating"
   },
@@ -9552,7 +9642,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754922248-f1cd9796631d.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754922248-f1cd9796631d.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835621050-e8e4d7a9f3a3.webp"
    },
    "family": "card-rating"
   },
@@ -9642,7 +9733,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754923900-8b1e3f08e93f.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754923900-8b1e3f08e93f.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835377661-74b8e35b20d6.webp"
    },
    "family": "card-rating"
   },
@@ -9687,7 +9779,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754924872-df5db26a244a.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754924872-df5db26a244a.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835429771-bc373c597d8c.webp"
    },
    "family": "card-rating"
   },
@@ -9865,7 +9958,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754927486-6ffc0b974235.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754927486-6ffc0b974235.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835495963-17d3bc095678.webp"
    },
    "family": "card-rating"
   },
@@ -10043,7 +10137,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754930280-a07925fd449e.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754930280-a07925fd449e.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835537881-a7b7a8845840.webp"
    },
    "family": "card-rating"
   },
@@ -10131,7 +10226,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754931132-3a33ea605c48.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754931132-3a33ea605c48.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835580213-06b31899fe8b.webp"
    },
    "family": "card-rating"
   },
@@ -10221,7 +10317,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754932919-aa305522a877.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754932919-aa305522a877.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835621889-bba2c05f0e68.webp"
    },
    "family": "card-rating"
   },
@@ -10399,7 +10496,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754935578-cf3c66c5ab49.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754935578-cf3c66c5ab49.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835378292-d9017deab7da.webp"
    },
    "family": "card-rating"
   },
@@ -10444,7 +10542,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754936478-40031bd22206.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754936478-40031bd22206.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835430756-13fa139692ab.webp"
    },
    "family": "card-rating"
   },
@@ -10489,7 +10588,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754937308-73f56b5a373f.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754937308-73f56b5a373f.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835496531-fe8cf74751a7.webp"
    },
    "family": "card-rating"
   },
@@ -10714,7 +10814,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754941726-de6462353be7.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754941726-de6462353be7.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835538594-c4901a6f70e5.webp"
    },
    "family": "card-rating"
   },
@@ -10802,7 +10903,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754942647-284f262bea7b.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754942647-284f262bea7b.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835580810-0c2dc763e216.webp"
    },
    "family": "card-rating"
   },
@@ -10890,7 +10992,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754943487-e30246b3014d.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754943487-e30246b3014d.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835622497-bd9079f147aa.webp"
    },
    "family": "card-rating"
   },
@@ -10935,7 +11038,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754944333-ffb89c5e6db4.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754944333-ffb89c5e6db4.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835378871-d44214923032.webp"
    },
    "family": "card-rating"
   },
@@ -10980,7 +11084,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754945182-2db64cec76f6.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754945182-2db64cec76f6.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835431776-470ab6e81bb8.webp"
    },
    "family": "card-rating"
   },
@@ -11158,7 +11263,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754947820-c26408b1cb13.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754947820-c26408b1cb13.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835497094-5e8f6e8a4cc5.webp"
    },
    "family": "card-rating"
   },
@@ -11291,7 +11397,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754949575-5bf6f653c3f0.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754949575-5bf6f653c3f0.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835539203-c7754e6a9b94.webp"
    },
    "family": "card-rating"
   },
@@ -11379,7 +11486,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754950686-410b3ebbb238.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754950686-410b3ebbb238.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835581377-6e8dd1acf798.webp"
    },
    "family": "card-rating"
   },
@@ -11469,7 +11577,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754952469-4fe968495ff3.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754952469-4fe968495ff3.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835623156-4afe14ec13e5.webp"
    },
    "family": "card-rating"
   },
@@ -11559,7 +11668,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754954219-4ecebe91a5a5.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754954219-4ecebe91a5a5.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835379439-3caad2fb939f.webp"
    },
    "family": "card-rating"
   },
@@ -11692,7 +11802,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754955977-8b19c16034f9.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754955977-8b19c16034f9.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835432740-1d9dac37ce8f.webp"
    },
    "family": "card-rating"
   },
@@ -11737,7 +11848,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754956871-546042e69f9d.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754956871-546042e69f9d.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835497688-f32383c3a632.webp"
    },
    "family": "card-rating"
   },
@@ -12005,7 +12117,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754961455-1cc1bfd81647.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754961455-1cc1bfd81647.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835539784-8c15d7fbe717.webp"
    },
    "family": "card-rating"
   },
@@ -12095,7 +12208,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754963281-604120ebca8a.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754963281-604120ebca8a.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835581941-62c2faba3abd.webp"
    },
    "family": "card-rating"
   },
@@ -12140,7 +12254,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754964184-4ce681f611a7.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754964184-4ce681f611a7.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835623733-67babb71274a.webp"
    },
    "family": "card-rating"
   },
@@ -12230,7 +12345,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754965964-c49ef0c2204f.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754965964-c49ef0c2204f.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835380030-c34a8b2a618e.webp"
    },
    "family": "card-rating"
   },
@@ -12320,7 +12436,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754967742-8a548deafc34.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754967742-8a548deafc34.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835433880-81f9d168b316.webp"
    },
    "family": "card-rating"
   },
@@ -12408,7 +12525,8 @@
     }
    ],
    "pictures": {
-    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754968613-adc2707224fe.webp"
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754968613-adc2707224fe.webp",
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798835498249-e59272e79214.webp"
    },
    "family": "card-rating"
   }
