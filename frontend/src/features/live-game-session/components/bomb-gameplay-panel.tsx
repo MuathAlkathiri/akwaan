@@ -15,9 +15,10 @@ import {
   type BombVoiceState,
   useBombVoiceInput,
 } from "../hooks/use-bomb-voice-input";
-import type {
-  VoiceAttemptMeta,
-  VoiceMicStatus,
+import {
+  voiceEngineKind,
+  type VoiceAttemptMeta,
+  type VoiceMicStatus,
 } from "../hooks/use-voice-input";
 import {
   useBeforeServerInstant,
@@ -53,6 +54,7 @@ import {
   BOMB_ALONE,
   BOMB_COPY,
   BOMB_LAST_BEAT_PHASE,
+  BOMB_TYPED,
   bombAtLine,
   bombBoomTitle,
   bombMomentOf,
@@ -69,6 +71,7 @@ import {
   BombPhoneBoom,
   BombPhoneWait,
 } from "./bomb-phone-screen";
+import { BombTypedPhone } from "./bomb-typed-phone";
 import { BombClip } from "./bomb-clip";
 import { BombPicture } from "./bomb-picture";
 import { usePhoneSounds } from "../match/components/stage/phone-sound";
@@ -216,6 +219,10 @@ export function BombGameplayPanel({
   // A far player's own phone shows it too, in the words of a team.
   const farShows = useShowsQuestion();
   const showsQuestion = Boolean(phonesOnly) || farShows;
+  // A game on phones types first. Its field is never disabled and stays in the
+  // page through the other side's turn, so a keyboard once open stays open;
+  // the mic waits for a tap.
+  const typedFirst = phone && Boolean(phonesOnly);
   const [answer, setAnswer] = useState("");
   // One guard for every answer path. Typing, Enter and a final voice transcript
   // all converge on `submitAnswer`, so closing the window there closes it for
@@ -234,7 +241,7 @@ export function BombGameplayPanel({
   // previous verdict had not come back yet is not. Only the latest is kept,
   // and it is sent the moment the previous one is answered wrong.
   const queuedRef = useRef<
-    { value: string; alternatives: string[] } | { skip: true }
+    { value: string; alternatives: string[]; typed?: true } | { skip: true }
   >();
   const submitAnswerRef = useRef<
     (value: string, alternatives?: string[], spoken?: boolean) => void
@@ -290,6 +297,8 @@ export function BombGameplayPanel({
       ? challengeCountWindow({ visibleFrom, serverNowMs })
       : undefined;
   const lastOutcome = parseBombLastOutcome(runtimeState.lastOutcomeJson);
+  // This phone has held the bomb in this challenge, so it may again.
+  const hasHeldRef = useRef(false);
   // What this screen last showed outside a beat: the closed question's Scope
   // and whether this phone held the bomb are no longer in the runtime.
   const lastShownRef = useRef<{
@@ -458,6 +467,7 @@ export function BombGameplayPanel({
   const answerEnabled = turnOpen && !beat && !clipWaiting;
   const roundId = round?.id ?? "";
   const itemIndex = next.index;
+  if (canSubmit) hasHeldRef.current = true;
   if (!beat) {
     lastShownRef.current = {
       itemIndex,
@@ -472,10 +482,13 @@ export function BombGameplayPanel({
   const shownTeamId = beat ? beat.teamId : activeTeamId;
 
   useEffect(() => {
+    // An iPhone opens its keyboard for a tap alone. Focus without one would
+    // only make the field look ready, so there it waits for the tap.
+    if (typedFirst && voiceEngineKind() === "ios") return;
     if (answerEnabled) {
       answerInputRef.current?.focus();
     }
-  }, [answerEnabled, activeTeamId]);
+  }, [answerEnabled, activeTeamId, typedFirst]);
 
   // Any authoritative move releases the guard: a new item, the turn passing to
   // the other team, the phase changing, or this phone losing the right to act
@@ -539,11 +552,14 @@ export function BombGameplayPanel({
           outcome === "unknown") &&
         pending?.text
       ) {
-        setAnswer((current) => current || pending.text!);
+        const waiting = queuedRef.current;
+        const typed =
+          waiting && "typed" in waiting ? waiting.value : pending.text;
+        setAnswer((current) => current || typed);
       }
       // Disabling the field closed the phone keyboard; a player who has to
       // try again should not have to tap the field to get it back.
-      if (outcome && !pending?.spoken)
+      if (outcome && !pending?.spoken && !typedFirst)
         window.setTimeout(() => answerInputRef.current?.focus(), 0);
       // The next spoken try, if one came in meanwhile, goes now. A move of the
       // question clears the queue before this runs, so it never answers the
@@ -555,14 +571,18 @@ export function BombGameplayPanel({
           if (queued && "skip" in queued) {
             skipItemRef.current("voice");
           } else if (queued) {
-            submitAnswerRef.current(queued.value, queued.alternatives, true);
+            submitAnswerRef.current(
+              queued.value,
+              queued.alternatives,
+              !queued.typed,
+            );
           }
         }, 0);
       } else {
         queuedRef.current = undefined;
       }
     },
-    [clearMissedTimer],
+    [clearMissedTimer, typedFirst],
   );
 
   // The server processed the command and answered at `ackRevision`. A wrong
@@ -671,6 +691,17 @@ export function BombGameplayPanel({
           !(queuedRef.current && "skip" in queuedRef.current)
         ) {
           queuedRef.current = { value: trimmed, alternatives };
+        } else if (
+          typedFirst &&
+          !spoken &&
+          pendingRef.current?.kind === "answer"
+        ) {
+          // The field stays open while a try is judged, so the next one can
+          // be sent before the verdict. It goes as soon as that is in.
+          if (trimmed !== pendingRef.current.text) {
+            queuedRef.current = { value: trimmed, alternatives: [], typed: true };
+          }
+          setAnswer("");
         }
         return;
       }
@@ -713,9 +744,11 @@ export function BombGameplayPanel({
         release("not-sent");
         return;
       }
-      if (!spoken) setAnswer("");
+      // A queued try cleared the field when it was sent; what is there now is
+      // the one after it.
+      if (!spoken) setAnswer((current) => (current.trim() === trimmed ? "" : current));
     },
-    [answerEnabled, follow, gameplayCommand, itemIndex, roundId, release],
+    [answerEnabled, follow, gameplayCommand, itemIndex, roundId, release, typedFirst],
   );
 
   useEffect(() => {
@@ -831,6 +864,9 @@ export function BombGameplayPanel({
     connection,
     holding: Boolean(beat) || clipWaiting,
     lifecycleKey: `${roundId}:${shownTeamId ?? ""}:${beat?.itemIndex ?? itemIndex}:${phase}${clipWaiting ? ":clip" : ""}`,
+    ...(typedFirst
+      ? { listenOnTapFor: `${roundId}:${activeTeamId ?? ""}` }
+      : {}),
     onAnswer: submitSpokenAnswer,
     onSkip: skipByVoice,
     onReading: offerReading,
@@ -981,6 +1017,129 @@ export function BombGameplayPanel({
               }
             : {})}
           {...(moment.answer ? { answer: moment.answer } : {})}
+        />
+      );
+    }
+    const pressed = () => {
+      // Asked for inside the tap, which is the one time an iPhone opens its
+      // keyboard. Somebody answering by voice has no use for it.
+      if (!voice.listening) answerInputRef.current?.focus();
+    };
+    if (typedFirst && (role === "holder" || (role === "waiting" && (alone || hasHeldRef.current)))) {
+      const other = sides.find((side) => side.id !== shownTeamId);
+      const holding = role === "holder";
+      const closed = moment.kind === "beat";
+      return (
+        <BombTypedPhone
+          seconds={activeSide?.seconds ?? clockSeconds}
+          share={share}
+          hurry={hurry}
+          still={Boolean(beat)}
+          prompt={item.prompt}
+          {...(item.type === "image" && mediaUrl
+            ? {
+                picture: (
+                  <BombPhonePicture
+                    key={`${item.index}:${mediaUrl}`}
+                    url={mediaUrl}
+                    alt={pictureAlt}
+                    decoded={pictureOf(mediaUrl)}
+                    grey={item.grey}
+                  />
+                ),
+              }
+            : {})}
+          inputRef={answerInputRef}
+          answer={answer}
+          onAnswer={(value) => {
+            setAnswer(value);
+            setNotice(undefined);
+          }}
+          {...(holding
+            ? {
+                holder: {
+                  ...(other
+                    ? {
+                        otherLine: (alone
+                          ? BOMB_ALONE.otherLeft
+                          : bombOtherLeftLine)(other.name, other.seconds),
+                        ...(alone
+                          ? { throwLabel: BOMB_ALONE.throwAt(other.name) }
+                          : {}),
+                      }
+                    : {}),
+                  ...(resolvingExpiration
+                    ? {
+                        status: alone
+                          ? BOMB_ALONE.timeUp
+                          : "انتهى وقتكم. نحسب النتيجة…",
+                      }
+                    : {}),
+                  ...(notice
+                    ? {
+                        notice:
+                          notice === "incorrect"
+                            ? `${missed ? `«${missed}» ` : ""}${BOMB_TYPED.wrong}`
+                            : ANSWER_NOTICES[notice],
+                        wrong: notice === "incorrect",
+                      }
+                    : {}),
+                  ...(closed
+                    ? {
+                        closed: {
+                          right: moment.right,
+                          answer: moment.answer ?? "",
+                        },
+                      }
+                    : {}),
+                  onSubmit: (event) => {
+                    event.preventDefault();
+                    pressed();
+                    submitAnswer(answer);
+                  },
+                  canSend: answerEnabled && Boolean(answer.trim()),
+                  onSkip: () => {
+                    pressed();
+                    skip();
+                  },
+                  canSkip:
+                    canSkip &&
+                    !beat &&
+                    !skipLocked &&
+                    !sending &&
+                    connection === "connected",
+                  mic:
+                    voice.state === "unsupported"
+                      ? "none"
+                      : voice.state === "permission-denied"
+                        ? "blocked"
+                        : voice.listening
+                          ? "listening"
+                          : "off",
+                  onMic: voice.toggleMute,
+                },
+              }
+            : {
+                waiting: {
+                  title: bombAtLine(teamName(shownTeamId)),
+                  ...(!alone
+                    ? { line: BOMB_COPY.waitLine }
+                    : beat
+                      ? {}
+                      : { line: BOMB_ALONE.waitLine(teamName(shownTeamId)) }),
+                  ...(ownSide
+                    ? {
+                        stopped: {
+                          label: alone
+                            ? BOMB_ALONE.stoppedAt
+                            : BOMB_COPY.stoppedAt,
+                          seconds: ownSide.seconds,
+                        },
+                      }
+                    : {}),
+                  ...(closed && moment.answer ? { answer: moment.answer } : {}),
+                },
+              })}
         />
       );
     }

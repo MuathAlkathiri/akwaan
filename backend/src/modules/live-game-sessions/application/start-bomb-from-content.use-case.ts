@@ -25,7 +25,10 @@ import {
 import { LiveSessionDomainError } from '../domain/live-session.errors';
 import { startingTeamOf } from '../domain/starting-team';
 import { BOMB_MODE_KEY } from '../domain/bomb-gameplay.plugin';
-import { BOMB_TEAM_CLOCK_MS } from '../domain/live-game-mode.registry';
+import {
+  BOMB_TEAM_CLOCK_MS,
+  MINI_BOMB_TEAM_CLOCK_MS,
+} from '../domain/live-game-mode.registry';
 import { LIVE_SESSION_CLOCK, LiveSessionClock } from './live-session-clock';
 import {
   findEligibleTeamParticipant,
@@ -257,7 +260,10 @@ export class StartBombGameplayFromContent {
     const clockCommandId = randomUUID();
     const clockNow = this.clock.now();
     const previousSessionRevision = session.revision;
-    session.allocateChallengeTeamClocks(BOMB_TEAM_CLOCK_MS, clockNow);
+    session.allocateChallengeTeamClocks(
+      session.onPhonesOnly ? MINI_BOMB_TEAM_CLOCK_MS : BOMB_TEAM_CLOCK_MS,
+      clockNow,
+    );
     session.completeCommand(clockCommandId, clockNow);
     await this.sessions.save(session, previousSessionRevision);
 

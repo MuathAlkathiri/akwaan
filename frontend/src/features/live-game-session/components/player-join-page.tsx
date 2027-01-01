@@ -336,6 +336,10 @@ export function PlayerJoinPage({
   }
 
   const room = metadata.data;
+  // A game on phones types its answers: the mic is asked for where it is
+  // pressed. On an iPhone asking opens the speech engine, and iOS 27 hears
+  // nothing in the ones after the first.
+  const typesAnswers = room.teams.some((team) => team.playerNames);
   const requiresTeam = room.assignmentPolicy === "explicit";
   const teamOnlyJoin = room.mode.key === "bomb" && requiresTeam;
   const roomFull =
@@ -394,7 +398,7 @@ export function PlayerJoinPage({
           setNotice(undefined);
           // Back at the first screen (a taken character), it is still theirs.
           if (linked) setChangedTeamId(teamId);
-          askForMic();
+          if (!typesAnswers) askForMic();
           join.mutate(teamId);
         }}
         onBack={() => {
@@ -451,7 +455,7 @@ export function PlayerJoinPage({
         if (requiresTeam && !joinsLinked) {
           setStep(2);
         } else {
-          askForMic();
+          if (!typesAnswers) askForMic();
           join.mutate(linked?.id);
         }
       }}

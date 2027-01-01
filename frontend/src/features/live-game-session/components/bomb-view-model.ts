@@ -249,6 +249,14 @@ export const BOMB_ALONE = {
   won: "التحدي لك!",
 } as const;
 
+/** «القنبلة» in a game on phones, where the answer is typed. */
+export const BOMB_TYPED = {
+  /** The field before the keyboard is open. */
+  tapToType: "اضغط واكتب الجواب",
+  micBlocked: "المايك مقفول",
+  wrong: "غلط",
+} as const;
+
 /** «القنبلة عند معذه». */
 export function bombAtLine(name: string): string {
   return personPhrase("bomb", name);

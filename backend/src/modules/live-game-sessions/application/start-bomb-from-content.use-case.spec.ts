@@ -1,5 +1,12 @@
 import { StartBombGameplayFromContent } from './start-bomb-from-content.use-case';
 
+// Two different numbers, so each game is seen to read its own.
+jest.mock('../domain/live-game-mode.registry', () => ({
+  ...jest.requireActual('../domain/live-game-mode.registry'),
+  BOMB_TEAM_CLOCK_MS: 45_000,
+  MINI_BOMB_TEAM_CLOCK_MS: 61_000,
+}));
+
 /**
  * A launch reads its items with the rules publishing checked them by, so a
  * text card that was published with many names has to open as well. The
@@ -21,9 +28,11 @@ describe('StartBombGameplayFromContent reads a text card as publishing did', () 
     (input: { initialState: { questionsJson: string } }) =>
       Promise.reject(new Error(`launched ${input.initialState.questionsJson}`)),
   );
+  const allocate = jest.fn();
   const launch = (
     first: object,
     teams: Array<{ id: string; active: boolean }> = [],
+    onPhonesOnly = false,
   ) => {
     const documents = Array.from({ length: 10 }, (_, index) =>
       document(index, index === 0 ? first : {}),
@@ -32,6 +41,7 @@ describe('StartBombGameplayFromContent reads a text card as publishing did', () 
       {
         findById: async () => ({
           controllerActorId: 'host',
+          onPhonesOnly,
           serialize: () => ({
             status: 'active',
             teams,
@@ -42,7 +52,7 @@ describe('StartBombGameplayFromContent reads a text card as publishing did', () 
               connected: true,
             })),
           }),
-          allocateChallengeTeamClocks: () => undefined,
+          allocateChallengeTeamClocks: allocate,
           completeCommand: () => undefined,
         }),
         save: async () => undefined,
@@ -133,5 +143,16 @@ describe('StartBombGameplayFromContent reads a text card as publishing did', () 
     await expect(launch(item, teamsOfTwo)).rejects.toThrow(
       /^launched (?!.*revealUrl)/,
     );
+  });
+
+  it.each([
+    ['a Match with a TV', false, 45_000],
+    ['a mini match', true, 61_000],
+  ])('gives %s its own clock', async (_, onPhonesOnly, ms) => {
+    allocate.mockClear();
+    await expect(launch({}, teamsOfTwo, onPhonesOnly)).rejects.toThrow(
+      'launched',
+    );
+    expect(allocate).toHaveBeenCalledWith(ms, expect.any(Date));
   });
 });
