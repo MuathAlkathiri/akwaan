@@ -31,6 +31,91 @@ export interface LaTahriqhaPantryOption {
   label: string;
 }
 
+/**
+ * A list of keys whose pick is refused instead of burning. They are pantry keys
+ * (a misspelling would let the ingredient burn), so they are picked, not typed.
+ * The form keeps them as one «، » line, so save and reload are unchanged.
+ */
+function RefusedKeyPicker({
+  title,
+  itemLabel,
+  addLabel,
+  testId,
+  line,
+  pantry,
+  onChange,
+}: {
+  title: string;
+  itemLabel: string;
+  addLabel: string;
+  testId: string;
+  line: string | undefined;
+  pantry: LaTahriqhaPantryOption[];
+  onChange: (line: string) => void;
+}) {
+  const keys = parseLaTahriqhaNameKeys(line);
+  const save = (next: string[]) =>
+    onChange(next.filter((key) => key.trim()).join("، "));
+  return (
+    <div className="space-y-2" data-testid={`${testId}s`}>
+      <span className="block text-small font-semibold">{title}</span>
+      {keys.map((key, index) => (
+        <div key={index} className="flex items-center gap-2">
+          <select
+            value={key}
+            onChange={(event) =>
+              save(
+                keys.map((current, position) =>
+                  position === index ? event.target.value : current,
+                ),
+              )
+            }
+            aria-label={`${itemLabel} ${index + 1}`}
+            data-testid={`${testId}-${index}`}
+            className="h-10 w-full rounded-md border bg-background px-2 text-small"
+          >
+            {!pantry.some((option) => option.key === key) ? (
+              <option value={key}>{key} (ليس في المكتبة)</option>
+            ) : null}
+            {pantry.map((option) => (
+              <option key={option.key} value={option.key}>
+                {option.label}
+              </option>
+            ))}
+          </select>
+          <button
+            type="button"
+            onClick={() => save(keys.filter((_, position) => position !== index))}
+            aria-label={`احذف ${itemLabel} ${index + 1}`}
+            data-testid={`${testId}-remove-${index}`}
+            className="grid size-9 shrink-0 place-items-center rounded-md border-2 border-border bg-muted text-muted-foreground"
+          >
+            <X className="size-4" aria-hidden />
+          </button>
+        </div>
+      ))}
+      <select
+        value=""
+        onChange={(event) => {
+          if (event.target.value) save([...keys, event.target.value]);
+        }}
+        aria-label={addLabel}
+        data-testid={`${testId}-add`}
+        className="h-10 w-full rounded-md border bg-background px-2 text-small"
+      >
+        <option value="">{addLabel}…</option>
+        {pantry
+          .filter((option) => !keys.includes(option.key))
+          .map((option) => (
+            <option key={option.key} value={option.key}>
+              {option.label}
+            </option>
+          ))}
+      </select>
+    </div>
+  );
+}
+
 export function LaTahriqhaFields({
   value,
   onChange,
@@ -63,15 +148,6 @@ export function LaTahriqhaFields({
     onChange({
       ...value,
       ingredientKeys: keys.filter((_, position) => position !== index),
-    });
-  // Name keys are pantry keys too (a misspelling would let the title
-  // ingredient burn instead of being refused), so they are picked, not typed.
-  // The form keeps them as one «، » line, so save and reload are unchanged.
-  const nameKeys = parseLaTahriqhaNameKeys(value.nameKeys);
-  const setNameKeys = (next: string[]) =>
-    onChange({
-      ...value,
-      nameKeys: next.filter((key) => key.trim()).join("، "),
     });
   const correct = value.ingredients.filter(
     (ingredient) => ingredient.correct,
@@ -232,69 +308,24 @@ export function LaTahriqhaFields({
             <Plus className="size-4" aria-hidden />
             أضف مكوّنًا
           </button>
-          <div className="space-y-2" data-testid="la-tahriqha-name-keys">
-            <span className="block text-small font-semibold">
-              مكوّنات مذكورة في اسم الطبق (اختيارية، من المكتبة)
-            </span>
-            {nameKeys.map((key, index) => (
-              <div key={index} className="flex items-center gap-2">
-                <select
-                  value={key}
-                  onChange={(event) =>
-                    setNameKeys(
-                      nameKeys.map((current, position) =>
-                        position === index ? event.target.value : current,
-                      ),
-                    )
-                  }
-                  aria-label={`مكوّن الاسم ${index + 1}`}
-                  data-testid={`la-tahriqha-name-key-${index}`}
-                  className="h-10 w-full rounded-md border bg-background px-2 text-small"
-                >
-                  {!pantry.some((option) => option.key === key) ? (
-                    <option value={key}>{key} (ليس في المكتبة)</option>
-                  ) : null}
-                  {pantry.map((option) => (
-                    <option key={option.key} value={option.key}>
-                      {option.label}
-                    </option>
-                  ))}
-                </select>
-                <button
-                  type="button"
-                  onClick={() =>
-                    setNameKeys(
-                      nameKeys.filter((_, position) => position !== index),
-                    )
-                  }
-                  aria-label={`احذف مكوّن الاسم ${index + 1}`}
-                  data-testid={`la-tahriqha-name-key-remove-${index}`}
-                  className="grid size-9 shrink-0 place-items-center rounded-md border-2 border-border bg-muted text-muted-foreground"
-                >
-                  <X className="size-4" aria-hidden />
-                </button>
-              </div>
-            ))}
-            <select
-              value=""
-              onChange={(event) => {
-                if (event.target.value)
-                  setNameKeys([...nameKeys, event.target.value]);
-              }}
-              aria-label="أضف مكوّنًا مذكورًا في الاسم"
-              data-testid="la-tahriqha-name-key-add"
-              className="h-10 w-full rounded-md border bg-background px-2 text-small"
-            >
-              <option value="">أضف مكوّنًا مذكورًا في الاسم…</option>
-              {pantry
-                .filter((option) => !nameKeys.includes(option.key))
-                .map((option) => (
-                  <option key={option.key} value={option.key}>
-                    {option.label}
-                  </option>
-                ))}
-            </select>
-          </div>
+          <RefusedKeyPicker
+            title="مكوّنات مذكورة في اسم الطبق (اختيارية، من المكتبة)"
+            itemLabel="مكوّن الاسم"
+            addLabel="أضف مكوّنًا مذكورًا في الاسم"
+            testId="la-tahriqha-name-key"
+            line={value.nameKeys}
+            pantry={pantry}
+            onChange={(nameKeys) => onChange({ ...value, nameKeys })}
+          />
+          <RefusedKeyPicker
+            title="مكوّنات موجودة أحيانًا وليست أساسية (تُرفض بدون حرق)"
+            itemLabel="مكوّن غير أساسي"
+            addLabel="أضف مكوّنًا غير أساسي"
+            testId="la-tahriqha-extra-key"
+            line={value.extraKeys}
+            pantry={pantry}
+            onChange={(extraKeys) => onChange({ ...value, extraKeys })}
+          />
           <p className="text-caption text-muted-foreground">
             المكوّنات الأساسية (ملح، ماء، زيت…) والمذكورة في الاسم لا تدخل ضمن
             مكوّنات الطبق؛ الخادم يرفضها عند الحفظ.

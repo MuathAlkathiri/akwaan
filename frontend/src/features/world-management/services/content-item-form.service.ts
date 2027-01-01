@@ -620,6 +620,8 @@ export interface LaTahriqhaFormState {
   ingredientKeys?: string[];
   /** Typed: comma or «،» separated pantry keys named in the dish. */
   nameKeys?: string;
+  /** Typed: real but non-essential pantry keys, one line like `nameKeys`. */
+  extraKeys?: string;
   dishName: string;
   dishNote: string;
   /** Empty means the product baseline; an author only fills this to override. */
@@ -673,6 +675,7 @@ export function toLaTahriqhaFormState(
           inputMode: "typed" as const,
           ingredientKeys: laTahriqhaTypedKeyRows(payload.ingredientKeys),
           nameKeys: (payload.nameKeys ?? []).join("، "),
+          extraKeys: (payload.extraKeys ?? []).join("، "),
         }
       : {}),
     dishName: payload.dishName?.ar ?? "",
@@ -1532,6 +1535,9 @@ export function buildContentItemPayload(values: ContentItemFormValues) {
   const laTahriqhaNameKeys = parseLaTahriqhaNameKeys(
     values.laTahriqha.nameKeys,
   );
+  const laTahriqhaExtraKeys = parseLaTahriqhaNameKeys(
+    values.laTahriqha.extraKeys,
+  );
   const laTahriqhaMechanicPayload = values.laTahriqha.enabled
     ? {
         variant: "la-tahriqha" as const,
@@ -1547,6 +1553,9 @@ export function buildContentItemPayload(values: ContentItemFormValues) {
               ),
               ...(laTahriqhaNameKeys.length
                 ? { nameKeys: laTahriqhaNameKeys }
+                : {}),
+              ...(laTahriqhaExtraKeys.length
+                ? { extraKeys: laTahriqhaExtraKeys }
                 : {}),
             }
           : {}),

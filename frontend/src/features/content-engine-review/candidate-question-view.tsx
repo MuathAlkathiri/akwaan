@@ -108,7 +108,7 @@ type DishView = {
   dishNote?: string;
   cards: Array<{ localId: string; label: string; correct: boolean }>;
   /** Present only for a typed dish (`inputMode: "typed"`). */
-  typed?: { ingredientKeys: string[]; nameKeys: string[] };
+  typed?: { ingredientKeys: string[]; nameKeys: string[]; extraKeys: string[] };
 };
 
 const stringList = (raw: unknown): string[] =>
@@ -125,6 +125,7 @@ function laTahriqhaDishOf(candidate: ReviewCandidate): DishView | null {
         inputMode?: string;
         ingredientKeys?: unknown;
         nameKeys?: unknown;
+        extraKeys?: unknown;
         ingredients?: Array<{ localId?: string; label?: { ar?: string }; correct?: boolean }>;
       }
     | undefined;
@@ -145,6 +146,7 @@ function laTahriqhaDishOf(candidate: ReviewCandidate): DishView | null {
           typed: {
             ingredientKeys: stringList(payload.ingredientKeys),
             nameKeys: stringList(payload.nameKeys),
+            extraKeys: stringList(payload.extraKeys),
           },
         }
       : {}),
@@ -428,6 +430,11 @@ export function CandidateQuestionView({
                 {dish.typed.nameKeys.length > 0 && (
                   <p className="text-caption text-muted-foreground" data-testid="batch-card-dish-name-keys">
                     مذكور في الاسم: {dish.typed.nameKeys.join("، ")}
+                  </p>
+                )}
+                {dish.typed.extraKeys.length > 0 && (
+                  <p className="text-caption text-muted-foreground" data-testid="batch-card-dish-extra-keys">
+                    مو أساسي (يُرفض بدون حرق): {dish.typed.extraKeys.join("، ")}
                   </p>
                 )}
               </div>

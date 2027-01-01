@@ -222,3 +222,20 @@ spices now behave like staples, and near-same ingredients are one pick and one
 place in the reveal. The refused list and the groups are in
 `world-content.constants.ts`; the most one fixed five may fill is 4 dishes of a
 Scope, held by `la-tahriqha-dish-data.spec.ts`.
+
+### 10.4 Real but not essential: refused, no burn (owner, 2026-12-27 — amends §10.2)
+«بخصوص الاطباق صراحه مااقدر أأكد اذا المكونات صح ولالا … راجعها وتأكد من المعلومات واقبلها»
+
+The owner handed the dish review to sources: every dish was read again on the web.
+Most of what that found is real but not essential (a side, a garnish, a sauce, a
+variant). Accepting it all would let one memorised five fill 7 of 22 Saudi
+dishes, and burning on it would be unfair. So a dish has a second list,
+`extraKeys`: a pick is refused with «هذا مو أساسي في الطبق، اختر غيره», does not
+count and does not burn (`LA_TAHRIQHA_INGREDIENT_NOT_ESSENTIAL`).
+
+- A new find goes there by default. It joins `ingredientKeys` only when it is
+  cooked in the dish itself and the limits of §10.3 still hold.
+- Near-same words follow each other: when one word of a §10.3 group is on any of
+  the dish's lists, the others may not burn.
+- `extraKeys` are pantry keys and never overlap `ingredientKeys`. Like
+  `nameKeys`, they are not sent to a phone before the reveal.

@@ -117,13 +117,14 @@ dish. Spec: `docs/superpowers/specs/2026-12-18-la-tahriqha-typed-ingredients-des
 - **What counts:** a dish's `ingredientKeys` are **every** true core ingredient
   (at least five, no upper limit; protein variants included unless the dish
   name states the protein). Any of them counts as correct. Scoring is unchanged:
-  3 correct = 3, 4 = 4, 5 = 7 (full dish). **Any pick that is not one of the
-  dish's ingredients burns the dish** (0). Feedback only at resolution.
+  3 correct = 3, 4 = 4, 5 = 7 (full dish). **Any pick that is on none of the
+  dish's lists burns the dish** (0); the refused lists are below. Feedback only
+  at resolution.
 - **Parent/sibling rule (Data):** the captain types the natural word. If the
   dish has جبن موزاريلا and he types «جبن», جبن is not one of its keys and the
   dish burns. So when a pantry parent, child or near sibling of a core key is
-  something players would call correct for that dish, list it in `typedKeys`
-  too (pizza with mozzarella → `جبن موزاريلا` and `جبن`). Staple parents (سكر،
+  something players would call correct for that dish, list it in `typedKeys`,
+  or in `extraKeys` when it is not essential (pizza with mozzarella → `جبن موزاريلا` and `جبن`). Staple parents (سكر،
   زيت، بصل…) need nothing: their pick is refused, not burned. The pantry's
   groups (general ← specific and siblings):
   - لحم ← لحم غنم، لحم بقر، لحم حاشي، لحم مفروم
@@ -174,6 +175,14 @@ dish. Spec: `docs/superpowers/specs/2026-12-18-la-tahriqha-typed-ingredients-des
 - **Name-key rule:** an ingredient named in the dish title (دجاج in «كبسة
   دجاج») is the dish's `nameKeys`; a pick of one is refused the same way with
   «مذكور في اسم الطبق، اختر غيره». `nameKeys` never overlap `ingredientKeys`.
+- **Non-essential rule (owner, 2026-12-27, spec §10.4):** an ingredient that some
+  recipes of the dish do use but that is not essential — served beside it, a
+  garnish, a sauce, a variant — is one of the dish's `extraKeys`. A pick is
+  refused the same way with «هذا مو أساسي في الطبق، اختر غيره»: no score, no
+  burn. This is the default for any newly found ingredient; put it in
+  `typedKeys` only when it is cooked in the dish and the memorised-answer test
+  still passes. When a word of a near-same group is on any list of the dish, the
+  group's other words go in `extraKeys` too (زبادي listed → لبن never burns).
 - **Single-recipe rule (§10.2):** a typed dish needs one agreed recipe. Recipes
   that differ only in the protein still count as one (مضغوط، جريش); a dish whose
   recipes differ beyond the protein (فلافل حمص/فول، مطبق حلو/مالح), or with fewer
@@ -181,16 +190,18 @@ dish. Spec: `docs/superpowers/specs/2026-12-18-la-tahriqha-typed-ingredients-des
 - **Dish record fields** (`content-sources/food/<scope>/dishes.json`, Data role,
   owner approves with `status: "approved"`): `singleRecipe: true`; `typedKeys` —
   every true core ingredient as pantry `canonicalKey`s, found in at least two
-  sources, none a staple, none in `nameKeys`; `nameKeys`; `coreCheck:
+  sources, none a staple, none in `nameKeys`; `nameKeys`; `extraKeys`; `coreCheck:
   { keys, sourceIds }` with `keys` equal to `typedKeys` as a set and at least two
   `sourceIds` from the record's `sources`. Every key must exist in the pantry.
 - **Payload:** `mechanicPayload.inputMode: 'typed'`, `ingredientKeys` (≥5
-  different ones, pantry keys, no staple or common spice), `nameKeys`. Policy codes include
+  different ones, pantry keys, no staple or common spice), `nameKeys`,
+  `extraKeys`. Policy codes include
   `LA_TAHRIQHA_TYPED_KEY_COUNT_INVALID`, `LA_TAHRIQHA_TYPED_KEYS_DUPLICATE`,
   `LA_TAHRIQHA_TYPED_STAPLE_KEY`, `LA_TAHRIQHA_TYPED_NAME_KEY_INVALID`,
   `LA_TAHRIQHA_TYPED_NAME_KEY_OVERLAP`, `LA_TAHRIQHA_TYPED_KEY_UNKNOWN`,
   `LA_TAHRIQHA_TYPED_NAME_KEY_UNKNOWN` (a name key outside the pantry — a
-  misspelling would let the title ingredient burn instead of being refused).
+  misspelling would let the title ingredient burn instead of being refused), and
+  `LA_TAHRIQHA_TYPED_EXTRA_KEY_INVALID`, `…_OVERLAP`, `…_UNKNOWN` for `extraKeys`.
 - **Switches, both default off:** `ENGINE_LA_TAHRIQHA_TYPED_ENABLED` (the engine
   composes typed items from approved records) and
   `LA_TAHRIQHA_TYPED_PLAY_ENABLED` (the launcher draws typed dishes instead of
@@ -199,7 +210,8 @@ dish. Spec: `docs/superpowers/specs/2026-12-18-la-tahriqha-typed-ingredients-des
   any World until the owner approves it.
 - **Typed data (2026-12-27):** 46 of the 57 dishes carry `typedKeys`; the other
   eleven are left out, each with its reason. Every key's sites, the keys that only
-  one site lists (`doubtful`, not accepted) and the exclusions are in
+  one site lists (`doubtful`, not accepted), the non-essential keys (`extra`, and
+  `extraFamily` for the near-same words) and the exclusions are in
   `content-sources/food/typed-evidence.json`. A key needs two sites.
 
 ### Before switching on

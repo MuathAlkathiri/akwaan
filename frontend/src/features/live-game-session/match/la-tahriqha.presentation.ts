@@ -46,6 +46,7 @@ export const LA_TAHRIQHA_REFUSALS: Record<string, string> = {
   LA_TAHRIQHA_INGREDIENT_STAPLE: "هذا يدخل في أطباق كثيرة، اختر غيره",
   LA_TAHRIQHA_INGREDIENT_NEAR_SAME: "اخترتوا مثله، اختر غيره",
   LA_TAHRIQHA_INGREDIENT_IN_DISH_NAME: "مذكور في اسم الطبق، اختر غيره",
+  LA_TAHRIQHA_INGREDIENT_NOT_ESSENTIAL: "هذا مو أساسي في الطبق، اختر غيره",
 };
 
 /** 3 right pays 3, 4 pays 4, and all 5 pays 7. */

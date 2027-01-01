@@ -195,6 +195,7 @@ export class StartLaTahriqhaGameplay {
           media: item.media ?? null,
           inputMode: 'typed' as const,
           nameKeys: (authored.nameKeys ?? []).map(normalizeAnswer),
+          extraKeys: (authored.extraKeys ?? []).map(normalizeAnswer),
           ingredients: keys.map((key) => ({
             localId: key,
             label: pantryLabels.get(key)!,

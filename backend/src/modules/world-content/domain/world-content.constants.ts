@@ -467,6 +467,10 @@ export const LA_TAHRIQHA_NEAR_SAME_MESSAGE_AR = 'اخترتوا مثله، اخ�
 /** Refusal copy for an ingredient already named in the dish title. */
 export const LA_TAHRIQHA_NAME_KEY_MESSAGE_AR = 'مذكور في اسم الطبق، اختر غيره';
 
+/** Refusal copy for a real but non-essential ingredient of the dish. */
+export const LA_TAHRIQHA_EXTRA_KEY_MESSAGE_AR =
+  'هذا مو أساسي في الطبق، اختر غيره';
+
 /** Countries Signature: «رسالة من المسافر». */
 export const TRAVEL_CALL_SLUG = 'travel-call';
 /** Three rounds per launch; one ContentItem is one place. */

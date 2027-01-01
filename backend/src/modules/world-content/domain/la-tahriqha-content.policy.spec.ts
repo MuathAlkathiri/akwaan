@@ -6,6 +6,7 @@ import {
   validateLaTahriqhaPayload,
 } from './la-tahriqha-content.policy';
 import {
+  LA_TAHRIQHA_EXTRA_KEY_MESSAGE_AR,
   LA_TAHRIQHA_NAME_KEY_MESSAGE_AR,
   LA_TAHRIQHA_STAPLE_KEYS,
   LA_TAHRIQHA_STAPLE_MESSAGE_AR,
@@ -344,6 +345,32 @@ describe('لا تحرقها typed content contract', () => {
     expect(
       tcodes({ ...typed(), nameKeys: [7 as unknown as string] }),
     ).toContain('LA_TAHRIQHA_TYPED_NAME_KEY_INVALID');
+  });
+
+  it('typed checks the non-essential keys: strings, in the pantry, never essential', () => {
+    const pantry = new Set(
+      ['رز', 'دجاج', 'طماطم', 'جزر', 'زبيب', 'كبسة', 'كاجو'].map(
+        normalizeAnswer,
+      ),
+    );
+    const extra = (keys: unknown) => ({
+      ...typed(),
+      extraKeys: keys as string[],
+    });
+    expect(tcodes(extra(['كاجو']), pantry)).toEqual([]);
+    expect(tcodes(extra([' ']))).toContain(
+      'LA_TAHRIQHA_TYPED_EXTRA_KEY_INVALID',
+    );
+    expect(tcodes(extra([7]))).toContain('LA_TAHRIQHA_TYPED_EXTRA_KEY_INVALID');
+    expect(tcodes(extra(['رز']), pantry)).toContain(
+      'LA_TAHRIQHA_TYPED_EXTRA_KEY_OVERLAP',
+    );
+    expect(tcodes(extra(['كاجوو']), pantry)).toContain(
+      'LA_TAHRIQHA_TYPED_EXTRA_KEY_UNKNOWN',
+    );
+    expect(LA_TAHRIQHA_EXTRA_KEY_MESSAGE_AR).toBe(
+      'هذا مو أساسي في الطبق، اختر غيره',
+    );
   });
 
   it('typed rejects a bad timerSeconds and accepts a valid one', () => {
