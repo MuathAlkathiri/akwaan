@@ -39,7 +39,6 @@ export type View =
       count: number;
       place: RegionPlace | null;
     }
-  | { at: "locked" }
   | { at: "off" }
   | { at: "down" };
 
@@ -75,7 +74,6 @@ export function useBomb() {
     pressed.current = false;
     const code = bombCode(cause);
     if (code === "BOMB_OFF") setView({ at: "off" });
-    else if (code === "BOMB_LOCKED") setView({ at: "locked" });
     else setView({ at: "down" });
   }, []);
 
@@ -132,8 +130,6 @@ export function useBomb() {
           return setView({ at: "follow", followed, state });
         keepThrow(null);
       }
-      if (me.lockedUntil && Date.parse(me.lockedUntil) > Date.now())
-        return setView({ at: "locked" });
       const offer = await ask();
       if (pressed.current) await take(offer);
     } catch (cause) {

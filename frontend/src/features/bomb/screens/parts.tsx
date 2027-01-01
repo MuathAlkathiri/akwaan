@@ -315,24 +315,27 @@ export function Ending({
   outcome: "survived" | "blew-up";
   count: number;
   moved?: string | null;
-  again?: boolean;
+  /** Another bomb: right under the main button, or a quiet link below. */
+  again?: "second" | "quiet";
   /** Something else on the screen is the one thing to press. */
   beside?: boolean;
 }) {
+  const another = again && (
+    <button type="button" className={styles[again]} onClick={bomb.another}>
+      امسك قنبلة ثانية
+    </button>
+  );
   return (
     <>
       <MiniLink beside={beside} />
+      {again === "second" && another}
       <ShareResult
         outcome={outcome}
         count={count}
         board={bomb.board}
         place={bomb.place}
       />
-      {again && (
-        <button type="button" className={styles.quiet} onClick={bomb.another}>
-          امسك قنبلة ثانية
-        </button>
-      )}
+      {again === "quiet" && another}
       <RegionTable
         board={bomb.board}
         place={bomb.place}

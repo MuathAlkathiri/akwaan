@@ -490,6 +490,10 @@
   margin-top: 10px;
   transform: rotate(1.5deg);
 }
+/* No line between them: the tilted title needs room of its own. */
+.wreck h1 + .name {
+  margin-top: 12px;
+}
 .wreck .go {
   transform: rotate(1.6deg);
 }

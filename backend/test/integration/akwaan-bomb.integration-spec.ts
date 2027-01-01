@@ -54,7 +54,7 @@ interface Verdict {
   outcome: string;
   correctOptionId: string;
   count: number;
-  lockedUntil: string | null;
+  lockedUntil: null;
   regionPlace: { key: string; place: number; moved: string } | null;
 }
 interface ThrowState {
@@ -67,7 +67,7 @@ interface ThrowState {
   canName: boolean;
 }
 interface Me {
-  lockedUntil: string | null;
+  lockedUntil: null;
   region: string | null;
   regionFixed: boolean;
   openTurn:
@@ -434,39 +434,131 @@ describe('قنبلة أكوان over HTTP', () => {
   });
 
   describe('when it blows up', () => {
-    it('locks that phone alone until midnight in Riyadh', async () => {
-      now = new Date('2027-01-05T20:59:00Z'); // 23:59
+    it('gives that phone a new bomb straight away, with its own count', async () => {
+      // Somebody else's bomb is waiting; the new one is still a new one.
+      const thrower = phone();
+      const thrown = await play(thrower);
       const loser = phone();
-      expect(await play(loser, false)).toMatchObject({
+      const first = await hold(loser);
+      await toss(thrower, thrown.turnId);
+      wait(1000);
+      expect(await answer(loser, first, false)).toMatchObject({
         outcome: 'blew-up',
-        count: 0,
-        lockedUntil: '2027-01-05T21:00:00.000Z',
+        lockedUntil: null,
       });
-      expect((await me(loser)).lockedUntil).toBe('2027-01-05T21:00:00.000Z');
-      const refusal = await request(app.getHttpServer())
-        .post('/bomb/offers')
-        .set('x-bomb-phone', loser)
-        .send({});
-      expect(refusal.body).toMatchObject({
-        code: 'BOMB_LOCKED',
-        details: { lockedUntil: '2027-01-05T21:00:00.000Z' },
+      expect(await me(loser)).toMatchObject({
+        lockedUntil: null,
+        openTurn: null,
       });
-      expect(
-        await refused('turns', loser, { offerId: 'new-1', region: null }),
-      ).toBe('BOMB_LOCKED');
-      await hold(phone());
-      now = new Date('2027-01-05T21:00:00Z'); // 00:00
-      expect((await me(loser)).lockedUntil).toBeNull();
-      await hold(loser);
+      const next = await offer(loser);
+      expect(next).toMatchObject({ count: 0, from: { kind: 'maqmaq' } });
+      const second = await take(loser, next.offerId);
+      await start(loser, second.turnId);
+      expect(second.turnId).not.toBe(first.turnId);
+      expect(second.question.prompt).not.toBe(first.question.prompt);
+      const won = await answer(loser, second);
+      expect(won).toMatchObject({ outcome: 'survived', count: 1 });
+      await toss(loser, second.turnId);
+      // Once: after it, the waiting one is for this phone as for any other.
+      expect((await offer(loser)).from.kind).toBe('stranger');
+      const over = await rows('bomb_bombs').find({ state: 'done' }).toArray();
+      expect(over).toHaveLength(1);
     });
 
-    it('locks for the day the seven seconds ended in', async () => {
+    it('still gives a friend’s bomb to a phone one just went off on', async () => {
+      const friend = phone();
+      const { turnId } = await play(friend);
+      const { link } = await toss(friend, turnId, 'نوف');
+      const loser = phone();
+      await play(loser, false);
+      expect(await offer(loser, link!)).toMatchObject({
+        linkState: 'ok',
+        from: { name: 'نوف' },
+      });
+    });
+
+    it('lets in a phone that was locked earlier today', async () => {
+      const id = phone();
+      await play(id);
+      // As the version before this one left it.
+      await rows('bomb_phones').updateMany(
+        {},
+        {
+          $set: { lockedDay: '2027-01-05' },
+          $unset: { bombId: 1, busyUntil: 1 },
+        },
+      );
+      expect((await me(id)).lockedUntil).toBeNull();
+      expect((await play(id)).outcome).toBe('survived');
+    });
+
+    it('keeps the numbers and names right when it goes off twice in a day', async () => {
+      const id = phone();
+      const first = await play(id, false, 'hail');
+      const second = await play(id, false, 'hail');
+      expect(
+        await send('post', `turns/${first.turnId}/name`, id, { name: 'سعد' }),
+      ).toEqual({ name: 'سعد', shown: false });
+      expect((await freshBoard()).last!.name).toBeNull();
+      expect(
+        await send('post', `turns/${second.turnId}/name`, id, { name: 'فهد' }),
+      ).toEqual({ name: 'فهد', shown: true });
+      const seen = await freshBoard();
+      // «انفجرت اليوم على شخص واحد»: two explosions, one person.
+      expect(seen.blewUpToday).toBe(1);
+      expect(seen.last!.name).toBe('فهد');
+      expect(seen.regions.find(({ key }) => key === 'hail')).toMatchObject({
+        turns: 2,
+        blewUp: 2,
+      });
+      await play(phone(), false);
+      expect((await freshBoard()).blewUpToday).toBe(2);
+      now = new Date('2027-01-05T21:00:00Z'); // 00:00
+      await play(id, false);
+      expect((await freshBoard()).blewUpToday).toBe(1);
+    });
+
+    it('catches one new bomb at a time when the last one ran out', async () => {
+      const id = phone();
+      const old = await hold(id);
+      wait(13_000);
+      const asked = await Promise.all(
+        Array.from({ length: 4 }, () =>
+          request(app.getHttpServer())
+            .post('/bomb/turns')
+            .set('x-bomb-phone', id)
+            .send({ offerId: `new-${randomUUID()}`, region: null }),
+        ),
+      );
+      await app.get(BombSweeper).sweep();
+      const held = await rows('bomb_bombs').find({ state: 'held' }).toArray();
+      expect(held).toHaveLength(1);
+      expect(held[0].turnId).not.toBe(old.turnId);
+      const given = asked.filter(({ status }) => status === 200);
+      expect(given.length).toBeGreaterThan(0);
+      expect((await me(id)).openTurn!.turnId).toBe(held[0].turnId);
+    });
+
+    it('takes another bomb after one that was gone, and the last ran out', async () => {
+      const id = phone();
+      await hold(id);
+      wait(13_000);
+      expect(
+        await refused('turns', id, { offerId: randomUUID(), region: null }),
+      ).toBe('BOMB_OFFER_GONE');
+      await hold(id);
+    });
+
+    it('counts for the day the seven seconds ended in', async () => {
       now = new Date('2027-01-05T20:59:30Z');
       const id = phone();
       await hold(id);
       now = new Date('2027-01-05T21:10:00Z');
       await app.get(BombSweeper).sweep();
-      expect((await me(id)).lockedUntil).toBeNull();
+      expect((await freshBoard()).blewUpToday).toBe(0);
+      expect(
+        await rows('bomb_days').findOne({ _id: '2027-01-05' }),
+      ).toMatchObject({ exploded: 1 });
       expect(await rows('bomb_turns').findOne({})).toMatchObject({
         result: 'late',
       });
@@ -521,7 +613,8 @@ describe('قنبلة أكوان over HTTP', () => {
       expect(await refused(`turns/${turn.turnId}/start`, id, {})).toBe(
         'BOMB_TURN_OVER',
       );
-      expect((await me(id)).lockedUntil).not.toBeNull();
+      expect((await me(id)).openTurn).toBeNull();
+      expect((await freshBoard()).blewUpToday).toBe(1);
     });
 
     it('ends the turn of a phone that left, and tells its thrower', async () => {
@@ -533,7 +626,7 @@ describe('قنبلة أكوان over HTTP', () => {
       await hold(gone);
       wait(13_000);
       // Even before the sweeper has passed.
-      expect((await me(gone)).lockedUntil).not.toBeNull();
+      expect((await me(gone)).openTurn).toBeNull();
       expect((await me(thrower)).news).toMatchObject([
         { throwId: turnId, state: 'blew-up', canName: true },
       ]);
@@ -820,6 +913,76 @@ describe('قنبلة أكوان over HTTP', () => {
       expect(
         (await board()).regions.find(({ key }) => key === 'najran')!.turns,
       ).toBe(1);
+    });
+
+    describe('a phone’s first three turns of the day', () => {
+      const najran = async () => {
+        const { turns, blewUp, needed } = (await freshBoard()).regions.find(
+          ({ key }) => key === 'najran',
+        )!;
+        return { turns, blewUp, needed };
+      };
+      const counted = { turns: 3, blewUp: 1, needed: 17 };
+
+      it('are its region’s, and the fourth is only its own', async () => {
+        const id = phone();
+        await play(id, false, 'najran');
+        for (let n = 0; n < 2; n += 1)
+          await toss(id, (await play(id, true, 'najran')).turnId);
+        expect(await najran()).toEqual(counted);
+
+        // Enough for a place, so that only the rule keeps the fourth silent.
+        await rows('bomb_days').updateOne(
+          { _id: '2027-01-05' },
+          { $inc: { 'regions.najran.right': 30 } },
+        );
+        const fourth = await play(id, false, 'najran');
+        expect(fourth).toMatchObject({
+          outcome: 'blew-up',
+          regionPlace: null,
+        });
+        expect(await najran()).toMatchObject({ turns: 33, blewUp: 1 });
+        // The rest of the day is about everybody's every turn.
+        expect((await freshBoard()).last).not.toBeNull();
+        const other = await play(phone(), true, 'najran');
+        expect(other.regionPlace).toMatchObject({ key: 'najran', place: 1 });
+
+        now = new Date('2027-01-05T21:00:00Z'); // 00:00
+        await play(id, true, 'najran');
+        expect((await najran()).turns).toBe(1);
+      });
+
+      it('are not used up by an answer sent again, or at once', async () => {
+        const id = phone();
+        for (let n = 0; n < 3; n += 1) {
+          const turn = await hold(id, 'najran');
+          const right = n > 0;
+          const { id: optionId } = turn.question.options.find(
+            ({ text }) => (text === RIGHT) === right,
+          )!;
+          // At once: one of them ends the turn, the others may be too early.
+          await Promise.all(
+            Array.from({ length: 4 }, () =>
+              request(app.getHttpServer())
+                .post(`/bomb/turns/${turn.turnId}/answer`)
+                .set('x-bomb-phone', id)
+                .send({ optionId }),
+            ),
+          );
+          const first = await answer(id, turn, right);
+          expect(await answer(id, turn, !right)).toEqual(first);
+          if (right) await toss(id, turn.turnId);
+          expect((await najran()).turns).toBe(n + 1);
+        }
+        expect(await najran()).toEqual(counted);
+      });
+
+      it('are not used up by turns with no region', async () => {
+        const unknown = phone();
+        for (let n = 0; n < 4; n += 1) await play(unknown, false);
+        await play(unknown, false, 'najran');
+        expect((await najran()).turns).toBe(1);
+      });
     });
 
     it('counts no region for one that is unknown, outside or made up', async () => {

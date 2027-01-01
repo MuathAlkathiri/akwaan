@@ -31,6 +31,7 @@ export function BlewUpScreen({
   count: number;
   moved: RegionPlace | null;
 }) {
+  const before = survivedBefore(count);
   return (
     <section className={cn(styles.screen, styles.wreck)}>
       <div className={styles.middle}>
@@ -39,9 +40,11 @@ export function BlewUpScreen({
         </div>
       </div>
       <h1>انفجرت عندك</h1>
-      <p className={styles.under}>
-        <Line>{survivedBefore(count)}</Line>
-      </p>
+      {before && (
+        <p className={styles.under}>
+          <Line>{before}</Line>
+        </p>
+      )}
       <SignName
         label="اعترف"
         said={(name) => `الكل يشوف الحين: انفجرت عند ${name}`}
@@ -52,6 +55,7 @@ export function BlewUpScreen({
         outcome="blew-up"
         count={count}
         moved={movedLine(moved)}
+        again="second"
       />
     </section>
   );
@@ -99,37 +103,6 @@ export function NewsScreen({
       <button type="button" className={styles.quiet} onClick={bomb.another}>
         امسك قنبلة ثانية
       </button>
-      <RegionTable board={bomb.board} place={bomb.place} />
-    </section>
-  );
-}
-
-/** Back on a day it already went off here. */
-export function LockedScreen({ bomb }: { bomb: Bomb }) {
-  const told = bomb.news.find((item) => item.canName) ?? bomb.news[0];
-  return (
-    <section className={styles.screen}>
-      {told && (
-        <div className={styles.board}>
-          <button
-            type="button"
-            className={styles.news}
-            onClick={() => bomb.showNews(told)}
-          >
-            {newsText(told).title}
-          </button>
-        </div>
-      )}
-      <div className={styles.middle}>
-        <LookCharacter
-          characterKey="astronaut"
-          pose="sad"
-          className={styles.character}
-        />
-      </div>
-      <h1>انقفلت عليك لبكرة</h1>
-      <p className={styles.under}>انفجرت عندك اليوم. ترجع لك بعد 12 الليل</p>
-      <MiniLink />
       <RegionTable board={bomb.board} place={bomb.place} />
     </section>
   );

@@ -4,7 +4,6 @@ import { ArrivedScreen } from "./screens/arrived-screen";
 import {
   BlewUpScreen,
   DownScreen,
-  LockedScreen,
   NewsScreen,
   OffScreen,
 } from "./screens/end-screens";
@@ -52,8 +51,6 @@ export function BombPage() {
             count={view.count}
             moved={view.place}
           />
-        ) : view.at === "locked" ? (
-          <LockedScreen bomb={bomb} />
         ) : view.at === "off" ? (
           <OffScreen />
         ) : (
