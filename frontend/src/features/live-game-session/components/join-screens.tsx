@@ -2,6 +2,7 @@
 
 import { Pencil } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { StandaloneHomeLogo } from "@/components/install/standalone-home";
 import { useState, type KeyboardEvent, type ReactNode } from "react";
 import { LookButton } from "@/components/look/look-button";
@@ -348,6 +349,8 @@ export interface JoinTeamOption {
   name: string;
   slot: TeamSlot;
   avatarKeys: readonly string[];
+  /** Who they are, where the room says so (a mini match). */
+  playerNames?: readonly string[];
   /** The side with fewer players: «ناقصهم لاعب». */
   short: boolean;
   full: boolean;
@@ -464,6 +467,16 @@ export function JoinTeamStep({
                     ))}
                   </span>
                 )}
+                {team.playerNames && team.playerNames.length > 0 && (
+                  <span className="mt-1 line-clamp-2 text-[17px] font-bold leading-[24px] [overflow-wrap:anywhere]">
+                    {team.playerNames.map((player, index) => (
+                      <bdi key={index}>
+                        {index > 0 && "، "}
+                        {player}
+                      </bdi>
+                    ))}
+                  </span>
+                )}
               </span>
             </button>
           ))}
@@ -545,6 +558,39 @@ export function JoinCodeScreen({
           أو امسح الباركود من الشاشة
         </p>
       </form>
+    </JoinPhone>
+  );
+}
+
+/** A game on phones only closes its door as it begins. */
+export function JoinStartedScreen() {
+  return (
+    <JoinPhone testId="join-started">
+      <JoinHeader />
+      <div
+        role="alert"
+        className={cn(
+          "mx-auto box-border flex w-full max-w-[560px] flex-1 flex-col px-[18px] pb-[min(3.848cqh,30px)] pt-[min(1.284cqh,10px)] text-center",
+          sideways.code,
+        )}
+      >
+        <div className="flex flex-1 flex-col items-center justify-center gap-[min(1.284cqh,10px)]">
+          <LookCharacter
+            characterKey="robot"
+            pose="sad"
+            className="block h-[min(24cqh,188px)] w-auto"
+          />
+          <LookTitle
+            mark="بدأت"
+            className="!mt-[min(1.797cqh,14px)] text-[36px] leading-[50px]"
+          >
+            المباراة{" "}
+          </LookTitle>
+        </div>
+        <LookButton asChild className={PRIMARY}>
+          <Link href="/mini">العب ضد خويك</Link>
+        </LookButton>
+      </div>
     </JoinPhone>
   );
 }

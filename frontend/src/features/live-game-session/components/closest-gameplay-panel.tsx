@@ -55,6 +55,7 @@ import { usePhonesOnly } from "../hooks/use-phones-only";
 import { useShowsQuestion } from "../far/far-view";
 import {
   CLOSEST_ALONE,
+  CLOSEST_TEAM,
   CLOSEST_COPY,
   closestAnchorHint,
   closestAnswerLabel,
@@ -483,10 +484,12 @@ export function ClosestGameplayPanel({
   // presentation they already had.
   const phone = useMobileSurface();
   // No TV: this phone also shows what the room would have seen there.
-  const alone = usePhonesOnly();
+  const phonesOnly = usePhonesOnly();
+  // One player a side: that player is spoken to alone.
+  const alone = phonesOnly?.onePlayerASide ? phonesOnly : undefined;
   // A far player's own phone shows it too, in the words of a team.
   const farShows = useShowsQuestion();
-  const showsQuestion = Boolean(alone) || farShows;
+  const showsQuestion = Boolean(phonesOnly) || farShows;
   const [estimate, setEstimate] = useState("");
   // Local, presentational only. `gameplayCommand` is fire-and-forget, so there is
   // no in-flight promise to await: this simply closes the window in which a
@@ -1034,7 +1037,7 @@ export function ClosestGameplayPanel({
   }
 
   /** A phone with nothing of its own to do. */
-  const eyesUp = farShows
+  const eyesUp = farShows || (phonesOnly && !alone)
     ? "لحظة…"
     : !alone
     ? "عيونكم على الشاشة"
@@ -1221,7 +1224,9 @@ export function ClosestGameplayPanel({
     const ownSlot = teamIdentityOf(ownTeamId, allTeams).slot;
     const otherId = teams.find((id) => id !== ownTeamId) ?? "";
     // With no TV this phone is where both answers are told.
-    const told = alone && form !== "voice" && item?.slider ? form : undefined;
+    const told =
+      phonesOnly && form !== "voice" && item?.slider ? form : undefined;
+    const say = alone ? CLOSEST_ALONE : CLOSEST_TEAM;
     const ownAnswer = result.answers[ownTeamId];
     const otherAnswer = result.answers[otherId];
     const title =
@@ -1241,7 +1246,7 @@ export function ClosestGameplayPanel({
             : CLOSEST_COPY.even);
     const line = told
       ? told !== "hue" && typeof ownAnswer !== "number"
-        ? CLOSEST_ALONE.ownNone[told]
+        ? say.ownNone[told]
         : ""
       : form === "number"
         ? formatValue(result.correctValue)
@@ -1296,7 +1301,7 @@ export function ClosestGameplayPanel({
                     slot: teamIdentityOf(marker.teamId, allTeams).slot,
                     name:
                       marker.teamId === ownTeamId
-                        ? CLOSEST_ALONE.own[told]
+                        ? say.own[told]
                         : teamName(marker.teamId),
                     at: marker.at,
                     ...(told === "number"
@@ -1325,7 +1330,7 @@ export function ClosestGameplayPanel({
                 />
               </QuestionTile>
             )}
-            {swatch(ownAnswer, CLOSEST_ALONE.own.hue, CLOSEST_ALONE.ownNone.hue)}
+            {swatch(ownAnswer, say.own.hue, say.ownNone.hue)}
             {swatch(
               otherAnswer,
               CLOSEST_ALONE.other.hue(teamName(otherId)),

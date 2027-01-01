@@ -917,6 +917,17 @@ export class GameplayRuntime {
     );
   }
 
+  /**
+   * With no TV: the phones the next start waits for. Kept with whatever this
+   * transaction saves, so on its own it is no change. A Match with a TV keeps
+   * no such list and gets none.
+   */
+  waitForPhones(phones: readonly string[]): void {
+    if (this.state.phones?.length && phones.length) {
+      this.state.phones = [...phones];
+    }
+  }
+
   /** The mechanic keeps a list of ready phones, and this one is not on it. */
   private isMissingFromReadyList(participantId?: string): boolean {
     const list = this.state.runtimeState.presentationReadyParticipantIdsJson;

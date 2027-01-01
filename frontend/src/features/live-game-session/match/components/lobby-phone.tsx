@@ -8,6 +8,11 @@ import { cn, getApiErrorMessage } from "@/lib/utils";
 import { useLiveSession } from "../../hooks/live-session-context";
 import { InviteCodeContext } from "../../components/invite-friends";
 import { MicAsk } from "../../components/mic-ask";
+import {
+  isOnePlayerASide,
+  PHONES_MAX_PLAYERS,
+  PHONES_TEAM_CAPACITY,
+} from "../../hooks/one-player-a-side";
 import { usePhonesOnly } from "../../hooks/use-phones-only";
 import { useMicPermission } from "../../mic-permission";
 import { playersInRoom } from "../../participants";
@@ -117,6 +122,20 @@ export function JoinWait({ participantId }: { participantId?: string }) {
   // button on a short phone.
   const crowded = mates.length > 3;
   const isCaptain = team.captainParticipantId === me.id;
+  // With no TV the sides are teams from the third player on: the room is theirs
+  // to fill and to sort out. One against one there is nothing here to press.
+  const inTeams = !phonesOnly || !phonesOnly.onePlayerASide;
+  const players = playersInRoom(snapshot);
+  const canInvite =
+    inTeams && !(phonesOnly && players.length >= PHONES_MAX_PLAYERS);
+  const canSwitch =
+    inTeams &&
+    !(
+      phonesOnly &&
+      (players.length < 3 ||
+        players.filter((person) => person.teamId === other?.id).length >=
+          PHONES_TEAM_CAPACITY)
+    );
   // The line about the microphone takes its room from the player's own
   // character on a short phone, never from the teammates under it.
   const micLine = mic === "unasked" || mic === "blocked";
@@ -231,7 +250,7 @@ export function JoinWait({ participantId }: { participantId?: string }) {
           )}
         </div>
         <MicAsk explainBlocked className="mt-2 mb-[min(1.797cqh,14px)] flex-none" />
-        {joinCode && !phonesOnly && (
+        {joinCode && canInvite && (
           <button
             type="button"
             data-testid="invite-friends"
@@ -241,7 +260,7 @@ export function JoinWait({ participantId }: { participantId?: string }) {
             نادِ أصحابك
           </button>
         )}
-        {other && chooseOwnTeam && !phonesOnly && (
+        {other && chooseOwnTeam && canSwitch && (
           <button
             type="button"
             data-testid="join-wait-switch"
@@ -280,7 +299,7 @@ export function PhoneOffline({ header }: { header?: ReactNode }) {
           <PhoneFrameHeader
             teamName={seat.team.name}
             slot={seat.slot}
-            alone={seat.snapshot.screens === "phones"}
+            alone={isOnePlayerASide(seat.snapshot)}
             {...(seat.score ? { score: seat.score } : {})}
           />
         ))}

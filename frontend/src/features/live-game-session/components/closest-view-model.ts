@@ -113,6 +113,16 @@ export const CLOSEST_ALONE = {
   otherNone: "ما فيه",
 } as const;
 
+/** Where there is no TV and a side is a team: its own half of the reveal. */
+export const CLOSEST_TEAM = {
+  own: CLOSEST_COPY.own,
+  ownNone: {
+    number: "ما اخترتوا رقم",
+    hue: "ما اخترتوا لون",
+    line: "ما اخترتوا مكان",
+  },
+} as const;
+
 /** «معذه أقرب!»: on a phone after the reveal. */
 export function closestNearerTitle(teamName: string): string {
   return `${teamName} أقرب!`;

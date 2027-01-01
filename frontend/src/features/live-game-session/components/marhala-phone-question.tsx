@@ -118,7 +118,8 @@ export function MarhalaPhoneChoose({
     <QuestionFrame testId="marhala-phone-level">
       <QuestionStage className={styles.choose ?? ""}>
         {board}
-        <QuestionTitle main>{copy.choose}</QuestionTitle>
+        {/* A teammate reads whose choice it is, and the board needs the room. */}
+        {!(board && holder) && <QuestionTitle main>{copy.choose}</QuestionTitle>}
         {/* The board says where they stand. */}
         {!board && position}
         {!board && <QuestionLine>{copy.chooseLine}</QuestionLine>}

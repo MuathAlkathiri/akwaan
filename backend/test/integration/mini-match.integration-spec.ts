@@ -111,10 +111,16 @@ describe('mini match', () => {
         requestId: randomUUID(),
         ...body,
       });
-  const join = (code: string, displayName: string) =>
+  const join = (code: string, displayName: string, requestedTeamId?: string) =>
     http()
       .post(`/live-game-session-join/${code}`)
-      .send({ displayName, joinRequestId: randomUUID() });
+      .send({
+        displayName,
+        joinRequestId: randomUUID(),
+        ...(requestedTeamId ? { requestedTeamId } : {}),
+      });
+  const resolve = (code: string) =>
+    http().get(`/live-game-session-join/${code}`);
   const act = (
     seat: Seat,
     path: string,
@@ -229,11 +235,71 @@ describe('mini match', () => {
     );
   });
 
-  it('refuses a third person, and a thief typing a player’s name', async () => {
+  it('refuses a thief typing a player’s name', async () => {
     const { first } = await room();
-    const third = await join(String(first.joinCode), 'ريم').expect(409);
-    expect(codeOf(third)).toBe('SESSION_FULL');
-    await join(String(first.joinCode), 'فهد').expect(409);
+    const resolved = data(await resolve(String(first.joinCode)).expect(200));
+    await join(
+      String(first.joinCode),
+      'فهد',
+      resolved.teams[0].id as string,
+    ).expect(409);
+  });
+
+  it('seats two without asking, lets the next ones pick, and closes at eight', async () => {
+    const first = data(await open().expect(201)) as Seat;
+    const code = String(first.joinCode);
+    expect(data(await resolve(code).expect(200))).toMatchObject({
+      assignmentPolicy: 'balanced',
+      teams: [],
+      teamCapacity: 4,
+      maximumParticipantCount: 8,
+    });
+    await join(code, 'فهد').expect(201);
+
+    const choice = data(await resolve(code).expect(200));
+    expect(choice.assignmentPolicy).toBe('explicit');
+    expect(
+      choice.teams.map((team: { name: string; playerCount: number }) => [
+        team.name,
+        team.playerCount,
+      ]),
+    ).toEqual([
+      ['الأزرق', 1],
+      ['الوردي', 1],
+    ]);
+    // A friend chooses whose side to be on, so the page says who is where.
+    expect(
+      choice.teams.map((team: { playerNames: string[] }) => team.playerNames),
+    ).toEqual([['نورة'], ['فهد']]);
+    expect(codeOf(await join(code, 'ريم').expect(400))).toBe(
+      'TEAM_SELECTION_REQUIRED',
+    );
+    const [blue, pink] = choice.teams.map((team: { id: string }) => team.id);
+    for (const name of ['ريم', 'سعد', 'هند']) {
+      await join(code, name, blue).expect(201);
+    }
+    expect(codeOf(await join(code, 'علي', blue).expect(409))).toBe('TEAM_FULL');
+    // Two in the same second: both get in.
+    await Promise.all(
+      ['علي', 'لمى'].map((name) => join(code, name, pink).expect(201)),
+    );
+    const eighth = data(await join(code, 'بدر', pink).expect(201)) as Seat;
+    expect(
+      eighth.snapshot.teams.map((team: { name: string }) => team.name),
+    ).toEqual(['الأزرق', 'الوردي']);
+    expect(codeOf(await join(code, 'زائد', pink).expect(409))).toBe(
+      'SESSION_FULL',
+    );
+    await act(first, 'mini-match/begin').expect(200);
+    expect(codeOf(await resolve(code).expect(409))).toBe('SESSION_STARTED');
+  });
+
+  it('closes the room to latecomers once the game has begun', async () => {
+    const { first } = await room();
+    await act(first, 'mini-match/begin').expect(200);
+    expect(codeOf(await join(String(first.joinCode), 'ريم').expect(409))).toBe(
+      'SESSION_STARTED',
+    );
   });
 
   it('refuses a credential of another room, and a changed side', async () => {

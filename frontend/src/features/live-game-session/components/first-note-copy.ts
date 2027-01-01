@@ -31,6 +31,11 @@ const TEAM = {
     stolen ? FIRST_NOTE_COPY.stolen : FIRST_NOTE_COPY.known,
 };
 
+/** With no TV the song sounds from the phone that plays it. */
+export function firstNotePlayHere(seconds: number): string {
+  return `${firstNoteSecondsLabel(seconds)}، من جوالك`;
+}
+
 const ONE: typeof TEAM = {
   bidTitle: "من كم ثانية تعرفها؟",
   youOpen: "أنت تبدأ",
@@ -40,8 +45,7 @@ const ONE: typeof TEAM = {
   ifRight: (seconds) =>
     `لو صح تاخذ ${firstNotePointsLabel(firstNoteReward(seconds))}`,
   play: "شغّل المقطع",
-  // With no TV the song sounds here.
-  playLine: (seconds) => `${firstNoteSecondsLabel(seconds)}، من جوالك`,
+  playLine: firstNotePlayHere,
   send: "أرسل الجواب",
   deciding: () => "القرار عند الخصم",
   youSaid: (seconds) => `قلت ${firstNoteSecondsLabel(seconds)}`,
@@ -63,6 +67,16 @@ const ONE: typeof TEAM = {
 export const useFirstNoteCopy = () => (useOnePlayer() ? ONE : TEAM);
 
 /** What only a phone with no TV beside it has to say. */
+const NO_TV_TEAM = {
+  rivalMissed: (said: string | undefined) =>
+    said ? `جوابهم غلط: ${said}` : "خلص وقتهم، وتقدرون تسرقونها",
+  song: "الأغنية",
+  mine: "جوابكم",
+  theirs: "جوابهم",
+};
+export const useFirstNoteNoTv = (): typeof NO_TV_TEAM =>
+  useOnePlayer() ? FIRST_NOTE_ALONE : NO_TV_TEAM;
+
 export const FIRST_NOTE_ALONE = {
   /** The steal is this phone's: why it opened. */
   rivalMissed: (said: string | undefined) =>

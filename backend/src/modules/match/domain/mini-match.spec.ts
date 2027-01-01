@@ -46,8 +46,9 @@ describe('the Worlds a mini match opens', () => {
 
 const NOW = new Date('2026-12-30T12:00:00.000Z');
 const ago = (seconds: number) => new Date(NOW.getTime() - seconds * 1000);
-const here = { connected: true, lastSeenAt: ago(300) };
-const away = (seconds: number) => ({
+const here = { teamId: 'a', connected: true, lastSeenAt: ago(300) };
+const away = (seconds: number, teamId = 'b') => ({
+  teamId,
   connected: false,
   lastSeenAt: ago(seconds),
 });
@@ -58,7 +59,7 @@ const view = (extra: Partial<MiniMatchView> = {}): MiniMatchView => ({
   stage: MatchStage.CHALLENGE,
   paused: false,
   stageEnteredAt: ago(60),
-  players: [here, here],
+  players: [here, { ...here, teamId: 'b' }],
   ...extra,
 });
 
@@ -78,6 +79,21 @@ describe('what the server does in a mini game nobody hosts', () => {
     expect(
       miniMatchStep(view({ ...paused, players: [here, away(2)] }), NOW),
     ).toBeUndefined();
+  });
+
+  it('plays on while one of a side is still here', () => {
+    const mates = [here, away(60), { ...here, teamId: 'b' }];
+    expect(miniMatchStep(view({ players: mates }), NOW)).toBeUndefined();
+    const paused = { stage: MatchStage.BOARD, paused: true };
+    expect(miniMatchStep(view({ ...paused, players: mates }), NOW)).toBe(
+      'resume',
+    );
+    // The side is gone when its last player is.
+    const both = [here, away(60), away(9)];
+    expect(miniMatchStep(view({ players: both }), NOW)).toBeUndefined();
+    expect(
+      miniMatchStep(view({ players: [here, away(60), away(10)] }), NOW),
+    ).toBe('pause');
   });
 
   it('leaves a board nobody paused alone', () => {
@@ -108,11 +124,13 @@ describe('what the server does in a mini game nobody hosts', () => {
     ).toBeUndefined();
   });
 
-  it('lets a player end it once the other is away two minutes', () => {
-    expect(canEndWithoutOpponent(away(119), NOW)).toBe(false);
-    expect(canEndWithoutOpponent(away(120), NOW)).toBe(true);
-    expect(canEndWithoutOpponent(here, NOW)).toBe(false);
-    expect(canEndWithoutOpponent(undefined, NOW)).toBe(true);
+  it('lets a player end it once the whole other side is away two minutes', () => {
+    expect(canEndWithoutOpponent([away(119)], NOW)).toBe(false);
+    expect(canEndWithoutOpponent([away(120)], NOW)).toBe(true);
+    expect(canEndWithoutOpponent([here], NOW)).toBe(false);
+    expect(canEndWithoutOpponent([], NOW)).toBe(true);
+    expect(canEndWithoutOpponent([away(300), away(119)], NOW)).toBe(false);
+    expect(canEndWithoutOpponent([away(300), away(120)], NOW)).toBe(true);
   });
 
   it('counts days by Riyadh', () => {

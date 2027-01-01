@@ -1,4 +1,5 @@
 import { randomInt, randomUUID } from 'crypto';
+import type { LiveGameSession } from './live-game-session';
 import { LiveSessionDomainError } from './live-session.errors';
 
 export type TeamAssignmentPolicy = 'explicit' | 'balanced' | 'host-assigned';
@@ -40,6 +41,24 @@ export function generateJoinCode(length = 7): string {
  */
 export const LIVE_SESSION_MAX_PLAYERS = 12;
 export const LIVE_SESSION_MAX_TEAM_PLAYERS = 6;
+
+/**
+ * How a phone coming in now gets its side.
+ *
+ * On phones alone the first two sit opposite each other without being asked,
+ * so one against one opens as it always has. Whoever comes after them picks.
+ */
+export function assignmentPolicyNow(
+  session: LiveGameSession,
+  access: LiveSessionJoinAccess,
+): TeamAssignmentPolicy {
+  const { assignmentPolicy } = access.serialize();
+  return session.onPhonesOnly &&
+    assignmentPolicy === 'explicit' &&
+    session.activeTeamPlayers().length < 2
+    ? 'balanced'
+    : assignmentPolicy;
+}
 
 function capped(requested: number | undefined, limit: number): number {
   return requested === undefined ? limit : Math.min(requested, limit);

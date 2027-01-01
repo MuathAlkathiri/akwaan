@@ -335,6 +335,8 @@ describe('Match module architecture', () => {
       'live-game-sessions/application/live-session-lifecycle.use-cases',
       'live-game-sessions/infrastructure/public-join-rate-limiter',
       'live-game-sessions/domain/player-avatars',
+      // How many that room holds, which the session enforces too.
+      'live-game-sessions/domain/phones-session-limits',
     ];
     const imported = new Set<string>();
     for (const path of matchFiles) {

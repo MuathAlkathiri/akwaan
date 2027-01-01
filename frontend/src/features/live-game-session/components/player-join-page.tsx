@@ -19,6 +19,7 @@ import {
 import type { ParticipantCredential } from "../model";
 import { askForMic, useMicPermission } from "../mic-permission";
 import { participantCredentialStorage } from "../storage/participant-credential-storage";
+import { PHONES_MAX_PLAYERS } from "../hooks/one-player-a-side";
 import { InviteFriendsProvider } from "./invite-friends";
 import { LiveSessionProvider } from "./live-session-provider";
 import { nameProblem } from "../name-problem";
@@ -28,6 +29,7 @@ import { PLAYER_CHARACTER_KEYS } from "./player-characters";
 import {
   JoinCodeScreen,
   JoinConnectionScreen,
+  JoinStartedScreen,
   JoinNameStep,
   JoinTeamStep,
   type JoinTeamOption,
@@ -42,6 +44,9 @@ function errorCode(error: unknown): string | undefined {
     : undefined;
 }
 
+/** A game on phones only closes its door as it begins. */
+const ROOM_STARTED = "SESSION_STARTED";
+
 /** The server read the code and it opens no room. Only these blame the code. */
 const CODE_REFUSALS = new Set([
   "JOIN_ACCESS_UNAVAILABLE",
@@ -51,6 +56,7 @@ const CODE_REFUSALS = new Set([
   "SESSION_NOT_JOINABLE",
   "SESSION_EXPIRED",
   "SESSION_NOT_FOUND",
+  ROOM_STARTED,
 ]);
 
 function codeIsRefused(error: unknown): boolean {
@@ -77,9 +83,11 @@ function seatIsGone(error: unknown): boolean {
 /** What a refused join tells the player, in the room's words. */
 function refusal(code: string | undefined, most?: number): string {
   if (code === "SESSION_FULL") {
-    // A mini match seats two.
-    return most === 2 ? "الغرفة مليانة" : "الغرفة مليانة: 12 لاعب بالكثير";
+    return most === PHONES_MAX_PLAYERS
+      ? `الغرفة مليانة: ${PHONES_MAX_PLAYERS} لاعبين بالكثير`
+      : "الغرفة مليانة: 12 لاعب بالكثير";
   }
+  if (code === ROOM_STARTED) return "المباراة بدأت";
   if (code === "TEAM_FULL") return "هالفريق مليان، اختر الثاني";
   return "ما قدرنا ندخلك. جرّب مرة ثانية";
 }
@@ -206,7 +214,13 @@ export function PlayerJoinPage({
         setStep(1);
         return;
       }
-      setNotice(refusal(code, metadata.data?.maximumParticipantCount));
+      // Nothing was refused: somebody else sat down first, and from the third
+      // player on a side is chosen.
+      setNotice(
+        code === "TEAM_SELECTION_REQUIRED"
+          ? undefined
+          : refusal(code, metadata.data?.maximumParticipantCount),
+      );
       // The link's team was right a moment ago: now the player has to choose.
       if (code === "TEAM_FULL" || code === "TEAM_SELECTION_REQUIRED") {
         setStep(2);
@@ -308,6 +322,7 @@ export function PlayerJoinPage({
         />
       );
     }
+    if (errorCode(metadata.error) === ROOM_STARTED) return <JoinStartedScreen />;
     return (
       <JoinCodeScreen
         // A fresh page for the new code: nothing of this one carries over.
@@ -342,6 +357,7 @@ export function PlayerJoinPage({
     name: team.name,
     slot: teamIdentity(TEAM_SLOT_ORDER[index % TEAM_SLOT_ORDER.length]).slot,
     avatarKeys: team.avatarKeys ?? [],
+    playerNames: team.playerNames ?? [],
     short: smallestTeamId === team.id,
     full:
       room.teamCapacity !== undefined &&

@@ -245,12 +245,12 @@ export function Top5TrapsPanel({
 
   const own =
     stageTeams.find((team) => team.id === ownTeamId) ?? stageTeams[0]!;
-  const alone = phonesOnly !== undefined;
+  const alone = phonesOnly?.onePlayerASide === true;
   const sides: Top5PhoneSides = {
     own,
     rival: stageTeams.find((team) => team !== own)!,
     alone,
-    showScores: alone || farShows,
+    showScores: phonesOnly !== undefined || farShows,
   };
   const holderName = personOf(holder.participantId)?.displayName;
   const who =

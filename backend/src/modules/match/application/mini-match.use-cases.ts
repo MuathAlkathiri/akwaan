@@ -17,6 +17,10 @@ import {
   LIVE_GAME_SESSION_REPOSITORY,
   LiveGameSessionRepository,
 } from '../../live-game-sessions/domain/live-game-session.repository';
+import {
+  PHONES_MAX_PLAYERS,
+  PHONES_TEAM_CAPACITY,
+} from '../../live-game-sessions/domain/phones-session-limits';
 import { WorldRepository } from '../../world-content/persistence/world.repository';
 import { MatchStage, MatchStatus } from '../domain/match.constants';
 import {
@@ -140,9 +144,10 @@ export class MiniMatchUseCases {
       const access = await this.createAccess.execute({
         sessionId,
         actorId,
-        assignmentPolicy: 'balanced',
-        maximumParticipantCount: 2,
-        teamCapacity: 1,
+        // The first two sit opposite each other; from the third on they pick.
+        assignmentPolicy: 'explicit',
+        maximumParticipantCount: PHONES_MAX_PLAYERS,
+        teamCapacity: PHONES_TEAM_CAPACITY,
       });
       const joined = await this.joinSession.execute({
         joinCode: access.joinCode,
@@ -159,14 +164,15 @@ export class MiniMatchUseCases {
     }
   }
 
-  /** «يلا»: the first player starts the game once both are in. */
+  /** «يلا»: the first player starts the game once each side has somebody. */
   async begin(sessionId: string, actor: LiveSessionActor): Promise<void> {
     const { session } = await this.seat(sessionId, actor, true);
     if (session.serialize().status === 'active') return;
-    if (session.activeTeamPlayers().length < 2) {
+    const sides = new Set(session.activeTeamPlayers().map((p) => p.teamId));
+    if (sides.size < 2) {
       throw new MatchDomainError(
         'MINI_MATCH_WAITING_FOR_FRIEND',
-        'Both players must be in before the game begins',
+        'Each side needs a player before the game begins',
       );
     }
     const match = await this.requireMatch(sessionId);
@@ -213,7 +219,7 @@ export class MiniMatchUseCases {
     });
   }
 
-  /** «النتيجة»: from the last result to the end, for both phones. */
+  /** «النتيجة»: from the last result to the end, for every phone. */
   async finish(sessionId: string, actor: LiveSessionActor): Promise<void> {
     const { session } = await this.seat(sessionId, actor);
     await this.finishAs(sessionId, session.controllerActorId);
@@ -227,7 +233,7 @@ export class MiniMatchUseCases {
         'There are still challenges to play',
       );
     }
-    // The other phone pressed first: this one is already there.
+    // Another phone pressed first: this one is already there.
     if (match.stage !== MatchStage.CHALLENGE_RESULT) return;
     await this.matches.continueFromChallengeResult({
       sessionId,
@@ -237,16 +243,17 @@ export class MiniMatchUseCases {
     });
   }
 
-  /** Leaving a game whose other player has been gone two minutes. */
+  /** Leaving a game whose whole other side has been gone two minutes. */
   async end(sessionId: string, actor: LiveSessionActor): Promise<void> {
     const { session, participantId } = await this.seat(sessionId, actor);
-    const opponent = session
+    const { teamId } = session.participantById(participantId);
+    const opponents = session
       .activeTeamPlayers()
-      .find((player) => player.id !== participantId);
-    if (!canEndWithoutOpponent(opponent, this.clock.now())) {
+      .filter((player) => player.teamId !== teamId);
+    if (!canEndWithoutOpponent(opponents, this.clock.now())) {
       throw new MatchDomainError(
         'MINI_MATCH_OPPONENT_PRESENT',
-        'The game can end this way only when the other player is gone',
+        'The game can end this way only when the other side is gone',
       );
     }
     const match = await this.repository.findActiveBySessionId(sessionId);
