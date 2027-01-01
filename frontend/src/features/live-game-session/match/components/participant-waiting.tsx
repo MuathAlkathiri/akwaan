@@ -178,7 +178,7 @@ export function ParticipantWaiting({
         </p>
       )}
       {isCaptain && !matchComplete && <CaptainBadge />}
-      {!matchComplete && <MicAsk />}
+      {!matchComplete && snapshot?.screens !== "phones" && <MicAsk />}
       <InviteFriendsButton />
     </section>
   );

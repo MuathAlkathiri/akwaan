@@ -36,6 +36,14 @@ import { miniSnapshot } from "./mini-match-fixture";
 const api = vi.hoisted(() => ({
   resolveJoinCode: vi.fn(),
   getJoinAccess: vi.fn(),
+  joinLiveSession: vi.fn(),
+}));
+const mic = vi.hoisted(() => ({ askForMic: vi.fn() }));
+vi.mock("@/features/live-game-session/mic-permission", async (load) => ({
+  ...(await load<
+    typeof import("@/features/live-game-session/mic-permission")
+  >()),
+  ...mic,
 }));
 vi.mock("@/features/live-game-session/api/live-session-api", async (load) => ({
   ...(await load<
@@ -203,6 +211,31 @@ describe("joining by the link", () => {
     expect(side("t1")).toBeDisabled();
     expect(side("t2")).toHaveTextContent("فهد");
     expect(side("t2")).toBeEnabled();
+  });
+
+  it.each([
+    ["does not ask for the microphone: answers are typed", true, 0],
+    ["asks for it in a Match with a TV, as before", false, 1],
+  ])("%s", async (_, phones, asked) => {
+    const full = room(["نورة"], ["فهد"]);
+    api.resolveJoinCode.mockResolvedValue({
+      ...full,
+      teams: full.teams.map(({ playerNames, ...team }) =>
+        phones ? { ...team, playerNames } : team,
+      ),
+    });
+    api.joinLiveSession.mockReturnValue(new Promise(() => {}));
+    open();
+    fireEvent.change(await screen.findByLabelText("اسمك"), {
+      target: { value: "ريم" },
+    });
+    fireEvent.click(screen.getByTestId("join-next"));
+    await screen.findByTestId("join-team");
+    fireEvent.click(document.querySelector('[data-team-option="t2"]')!);
+    const confirm = screen.queryByTestId("join-submit");
+    if (confirm) fireEvent.click(confirm);
+    await vi.waitFor(() => expect(api.joinLiveSession).toHaveBeenCalled());
+    expect(mic.askForMic).toHaveBeenCalledTimes(asked);
   });
 
   it("says eight is full", async () => {
