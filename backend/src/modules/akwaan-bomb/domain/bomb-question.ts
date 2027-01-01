@@ -1,103 +1,77 @@
 import { randomInt } from 'crypto';
-import {
-  mentionsIsrael,
-  playerVisibleTextsOf,
-} from '../../world-content/domain/banned-mentions.policy';
-import { readMultipleChoicePayload } from '../../world-content/domain/multiple-choice-payload';
-
-/** What a stranger can read and tap in seven seconds. */
-export const BOMB_PROMPT_MAX = 45;
-export const BOMB_OPTION_MAX = 18;
-export const BOMB_OPTIONS_MAX = 4;
-/** Phones on a mobile network load it while the bomb waits. */
-export const BOMB_PICTURE_MAX_BYTES = 1_500_000;
-
-export interface BombQuestion {
-  id: string;
-  worldId: string;
-  prompt: string;
-  options: string[];
-  /** The right option's place in `options`. */
-  correct: number;
-  picture?: string;
-}
-
-/** A stored item as the pool reads it: lean, and only these fields. */
-export interface BombQuestionSource {
-  _id: unknown;
-  worldId: unknown;
-  prompt?: { ar?: string };
-  media?: {
-    type?: string;
-    assets?: { url?: string; size?: number }[];
-  };
-  answerPayload?: unknown;
-}
-
-const length = (text: string) => [...text].length;
-
-/** The item as the bomb asks it, or nothing when it does not fit. */
-export function readBombQuestion(
-  item: BombQuestionSource,
-): BombQuestion | undefined {
-  const prompt = item.prompt?.ar?.trim() ?? '';
-  if (!prompt || length(prompt) > BOMB_PROMPT_MAX) return undefined;
-  const choices = readMultipleChoicePayload(item.answerPayload);
-  if (!choices.ok || choices.options.length > BOMB_OPTIONS_MAX)
-    return undefined;
-  const options = choices.options.map(({ label }) => label.ar.trim());
-  if (options.some((label) => length(label) > BOMB_OPTION_MAX))
-    return undefined;
-  const picture = onePicture(item.media);
-  if (picture === false) return undefined;
-  if (playerVisibleTextsOf(item).some(mentionsIsrael)) return undefined;
-  return {
-    id: String(item._id),
-    worldId: String(item.worldId),
-    prompt,
-    options,
-    correct: choices.options.findIndex(
-      ({ id }) => id.trim() === choices.correctOptionId,
-    ),
-    ...(picture ? { picture } : {}),
-  };
-}
-
-/** Its address, nothing for a question without one, `false` when unfit. */
-function onePicture(
-  media: BombQuestionSource['media'],
-): string | undefined | false {
-  const type = media?.type ?? 'none';
-  if (type === 'none') return undefined;
-  const assets = media?.assets ?? [];
-  const url = assets[0]?.url;
-  if (type !== 'image' || assets.length !== 1 || !url) return false;
-  if ((assets[0].size ?? 0) > BOMB_PICTURE_MAX_BYTES) return false;
-  return url;
-}
 
 /**
- * The World first, evenly, and then one of its questions, so that the World
- * with the most questions does not take over. Nothing this phone has seen,
- * until it has seen everything.
+ * What a question is about, from the topic down. Each step is an even choice:
+ * a topic, then a game of it, then what is asked of that game.
+ */
+export const BOMB_KINDS = [
+  'anime',
+  'ball',
+  'games/fifa/owner',
+  'games/fifa/rating',
+  'games/cod/weapon',
+  'games/cod/map',
+] as const;
+export type BombKind = (typeof BOMB_KINDS)[number];
+export type BombTopic = BombKind extends infer K
+  ? K extends `${infer T}/${string}`
+    ? T
+    : K
+  : never;
+
+export interface BombQuestion {
+  /** The number the owner reviews it by. Never given to another question. */
+  id: string;
+  kind: BombKind;
+  prompt: string;
+  /** The right one first. */
+  options: string[];
+  picture: string;
+  /** Where it came from. For us, never for a player. */
+  source?: string;
+}
+
+export const topicOf = ({ kind }: Pick<BombQuestion, 'kind'>): BombTopic =>
+  kind.split('/')[0] as BombTopic;
+
+const oneOf = <T>(all: readonly T[]): T => all[randomInt(all.length)];
+
+/**
+ * A topic first, whatever its size, then evenly down to one question. Nothing
+ * of a topic that this phone has seen, until it has seen all of it.
  */
 export function pickBombQuestion(
-  pool: readonly BombQuestion[],
+  deck: readonly BombQuestion[],
   seen: ReadonlySet<string>,
-  { withoutPicture = false }: { withoutPicture?: boolean } = {},
-): BombQuestion | undefined {
-  const usable = withoutPicture ? pool.filter((q) => !q.picture) : pool;
-  const fresh = usable.filter(({ id }) => !seen.has(id));
-  const from = fresh.length ? fresh : usable;
-  if (!from.length) return undefined;
-  const worlds = [...new Set(from.map(({ worldId }) => worldId))];
-  const world = worlds[randomInt(worlds.length)];
-  const own = from.filter(({ worldId }) => worldId === world);
-  return own[randomInt(own.length)];
+  {
+    shown = [],
+    topic,
+    not,
+  }: {
+    /** Topics this turn has had already. */
+    shown?: readonly BombTopic[];
+    /** This one and no other. */
+    topic?: BombTopic;
+    /** The question that is there now. */
+    not?: string;
+  } = {},
+): BombQuestion {
+  const topics = [...new Set(deck.map(topicOf))];
+  const others = topics.filter((one) => !shown.includes(one));
+  const chosen = topic ?? oneOf(others.length ? others : topics);
+  const own = deck.filter((q) => topicOf(q) === chosen && q.id !== not);
+  const fresh = own.filter(({ id }) => !seen.has(id));
+  let from = fresh.length ? fresh : own;
+  const step = (q: BombQuestion, depth: number) => q.kind.split('/')[depth];
+  for (let depth = 1; step(from[0], depth); depth += 1) {
+    const way = oneOf([...new Set(from.map((q) => step(q, depth)))]);
+    from = from.filter((q) => step(q, depth) === way);
+  }
+  return oneOf(from);
 }
 
 /** Its choices in a new order, and where the right one landed. */
-export function dealBombQuestion({ options, correct }: BombQuestion): {
+export function dealBombQuestion({ options }: Pick<BombQuestion, 'options'>): {
   options: string[];
   correct: number;
 } {
@@ -108,6 +82,6 @@ export function dealBombQuestion({ options, correct }: BombQuestion): {
   }
   return {
     options: order.map((index) => options[index]),
-    correct: order.indexOf(correct),
+    correct: order.indexOf(0),
   };
 }

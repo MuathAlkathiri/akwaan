@@ -434,6 +434,22 @@
 .turn[data-picture][data-running] .bomb {
   width: min(24vw, 15dvh, 110px);
 }
+/* A short screen: the bomb moves to the corner and the picture has its place. */
+@media (max-height: 640px) {
+  .turn[data-picture][data-running] .middle {
+    position: absolute;
+    z-index: 1;
+    top: 6px;
+    left: 8px;
+    width: auto;
+  }
+  .turn[data-picture][data-running] .bomb {
+    width: 66px;
+  }
+  .picture {
+    object-position: center bottom;
+  }
+}
 .wait {
   min-height: 60px;
 }
