@@ -3,6 +3,7 @@
 import { createContext, useContext, type ReactNode } from "react";
 import { teamIdentityOf } from "@/lib/team-identity";
 import { forName } from "../../components/bomb-view-model";
+import { isOnePlayerASide } from "../../hooks/one-player-a-side";
 import type { LiveSessionSnapshot } from "../../model";
 import type { MatchChallengeResult } from "../types";
 import { ChallengeResultActionContext } from "./challenge-result-action";
@@ -55,6 +56,7 @@ export function PhoneResult({
   valueOf?: (teamId: string, won: boolean) => ReactNode;
 }) {
   const phone = usePhoneResult();
+  const one = isOnePlayerASide(snapshot);
   const mine = phone?.teamId;
   const winnerId = result.tie ? null : result.winnerTeamId;
   const winner = snapshot.teams.find((team) => team.id === winnerId);
@@ -84,7 +86,9 @@ export function PhoneResult({
           {!winner
             ? "تعادل!"
             : winner.id === mine
-              ? "التحدي لك!"
+              ? one
+                ? "التحدي لك!"
+                : "التحدي لكم!"
               : `التحدي ${forName(winner.name)}!`}
         </h1>
         <QuestionLine>

@@ -329,6 +329,15 @@ export class ResolveJoinCode {
                   .filter((participant) => participant.teamId === team.id)
                   .map((participant) => participant.avatarKey)
                   .filter((key): key is PlayerAvatarKey => key !== undefined),
+                // A room opened by a link a friend sent says who is in it, so
+                // the next one in can choose whose side to be on.
+                ...(session.onPhonesOnly
+                  ? {
+                      playerNames: players
+                        .filter((participant) => participant.teamId === team.id)
+                        .map((participant) => participant.displayName),
+                    }
+                  : {}),
               }))
           : [],
       // Which characters are gone. A player picking a taken one is refused, so

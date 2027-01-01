@@ -25,6 +25,7 @@ import {
 } from "./stage/stage-context";
 import { QuestionVerdict } from "../../components/question-verdict";
 import { useLiveSession } from "../../hooks/live-session-context";
+import { isOnePlayerASide } from "../../hooks/one-player-a-side";
 import { useLiveSessionClock } from "../../hooks/live-session-clock-context";
 import type { LiveSessionSnapshot } from "../../model";
 import type { MatchStageKey } from "../types";
@@ -213,9 +214,11 @@ export function MobileGameplayShell({
       ? serverAnchorMs + Math.max(0, nowMs - (snapshotReceivedAtMs ?? nowMs))
       : undefined,
   );
-  /** Played on phones only: a side is one player, and this is their screen. */
-  const alone = snapshot?.screens === "phones";
-  const sounds = alone && turnAlert;
+  /** Played on phones only: this is the player's screen, and the only one. */
+  const noTv = snapshot?.screens === "phones";
+  /** And a side is one player. */
+  const alone = isOnePlayerASide(snapshot);
+  const sounds = noTv && turnAlert;
   const turns = useTurnCue(turnAlert && snapshot ? phase : undefined, sounds);
   usePrimeTurnSound(turnAlert);
   usePhoneSoundUnlock(sounds);
@@ -263,7 +266,7 @@ export function MobileGameplayShell({
   // over the copy, and the frame under it draws no names of its own.
   const copyUp = useFarView()?.copyUp === true;
   const ownFrame =
-    alone || ryoOnStage || pickOnStage || lobbyOnStage || endOnStage;
+    noTv || ryoOnStage || pickOnStage || lobbyOnStage || endOnStage;
   const framed =
     (ownFrame || copyUp) && team !== undefined && identity !== undefined;
   // The bar must not say who won before the room's screen does.

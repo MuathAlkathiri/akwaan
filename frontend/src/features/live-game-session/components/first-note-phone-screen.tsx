@@ -20,7 +20,11 @@ import {
   firstNoteSecondsLabel,
 } from "../match/first-note.presentation";
 import { useButtonLines } from "./button-lines";
-import { FIRST_NOTE_ALONE, useFirstNoteCopy } from "./first-note-copy";
+import {
+  FIRST_NOTE_ALONE,
+  firstNotePlayHere,
+  useFirstNoteCopy,
+} from "./first-note-copy";
 import styles from "./first-note-phone.module.css";
 import {
   ClipBars,
@@ -319,7 +323,7 @@ export function FirstNotePhoneAnswer({
               data-testid="first-note-play-clip"
               disabled={Boolean(holder) || playBusy}
               onClick={onPlay}
-              note={copy.playLine(seconds)}
+              note={(audio ? firstNotePlayHere : copy.playLine)(seconds)}
             >
               {copy.play}
             </QuestionButton>

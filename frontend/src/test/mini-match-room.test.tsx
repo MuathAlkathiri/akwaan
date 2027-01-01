@@ -129,8 +129,10 @@ describe("the first player's room", () => {
 
   it("begins with this player's own credential once both are in", async () => {
     mount("p1");
-    // Nobody left to invite.
-    expect(screen.queryByTestId("invite-friends")).toBeNull();
+    // More may still come, by the same link; the start is the first button.
+    expect(screen.getByTestId("invite-friends")).toHaveTextContent(
+      /^أرسل الرابط$/,
+    );
     const start = screen.getByTestId("waiting-room-start");
     expect(start).toHaveTextContent("ابدأ المباراة");
     fireEvent.click(start);

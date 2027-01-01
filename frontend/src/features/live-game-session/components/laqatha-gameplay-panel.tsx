@@ -46,7 +46,7 @@ import {
   QuestionPlain,
 } from "../match/components/stage/question-moments";
 import { BidiText } from "@/components/akwaan/bidi-text";
-import { LAQATHA_ALONE, useLaqathaCopy } from "./laqatha-copy";
+import { useLaqathaCopy, useLaqathaNoTv } from "./laqatha-copy";
 import {
   LaqathaCinema,
   LaqathaClueLadder,
@@ -207,6 +207,7 @@ export function LaqathaGameplayPanel({
   // No TV: this phone also shows, and sounds, what the room would have.
   const alone = Boolean(usePhonesOnly()) && phone;
   const copy = useLaqathaCopy();
+  const noTv = useLaqathaNoTv();
   const connected = connection === "connected";
   // «3، 2، 1، يلا!» before the first movie only, on the server's clock.
   const serverAnchorMs = snapshot ? Date.parse(snapshot.serverTimestamp) : NaN;
@@ -385,7 +386,7 @@ export function LaqathaGameplayPanel({
             <>
               <QuestionTiles single>
                 <QuestionTile
-                  label={LAQATHA_ALONE.answer}
+                  label={noTv.answer}
                   gold
                   testId="laqatha-phone-film"
                 >
@@ -395,12 +396,12 @@ export function LaqathaGameplayPanel({
               {(mine || theirs) && (
                 <QuestionTiles single={!mine || !theirs}>
                   {mine && (
-                    <QuestionTile label={LAQATHA_ALONE.mine}>
+                    <QuestionTile label={noTv.mine}>
                       <BidiText>{mine}</BidiText>
                     </QuestionTile>
                   )}
                   {theirs && (
-                    <QuestionTile label={LAQATHA_ALONE.theirs}>
+                    <QuestionTile label={noTv.theirs}>
                       <BidiText>{theirs}</BidiText>
                     </QuestionTile>
                   )}
@@ -439,7 +440,7 @@ export function LaqathaGameplayPanel({
                     clock,
                     ...(rivalOut
                       ? {
-                          rivalMissed: LAQATHA_ALONE.rivalMissed(
+                          rivalMissed: noTv.rivalMissed(
                             view.failedAnswers[rivalId!],
                           ),
                         }

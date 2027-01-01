@@ -267,8 +267,10 @@ describe('mini match', () => {
       ['الأزرق', 1],
       ['الوردي', 1],
     ]);
-    // Names stay with the players: the page shows who is where by character.
-    expect(JSON.stringify(choice)).not.toContain('نورة');
+    // A friend chooses whose side to be on, so the page says who is where.
+    expect(
+      choice.teams.map((team: { playerNames: string[] }) => team.playerNames),
+    ).toEqual([['نورة'], ['فهد']]);
     expect(codeOf(await join(code, 'ريم').expect(400))).toBe(
       'TEAM_SELECTION_REQUIRED',
     );

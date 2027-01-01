@@ -232,10 +232,12 @@ export function ryoAfter(input: {
 }
 
 /**
- * The same phone when there is no TV and a side is one player: the line the
- * room laughs at, whose point it is, and the facts the screen would have shown.
+ * The same phone when there is no TV: the line the room laughs at, whose point
+ * it is, and the facts the screen would have shown. Said to one player, or to
+ * a team.
  */
 export function ryoAfterAlone(input: {
+  team?: boolean;
   mine: keyof RyoSides<unknown>;
   outcome: RyoRoundOutcome;
   selectedAnswer: string | undefined;
@@ -251,24 +253,27 @@ export function ryoAfterAlone(input: {
   const other = mine === "reader" ? "answerer" : "reader";
   const line =
     deltas[mine] > 0
-      ? "النقطة لك"
+      ? input.team
+        ? "النقطة لكم"
+        : "النقطة لك"
       : deltas[other] > 0
         ? `النقطة ${forName(names[other])}`
         : undefined;
   const answering = mine === "answerer";
+  const own = (one: string, team: string) => (input.team ? team : one);
   return {
     title: ryoEnding(outcome, names.reader),
     ...(line ? { line } : {}),
     rows: [
       { label: "الجواب الصح", value: correctAnswer, right: true },
       {
-        label: answering ? "جوابك" : `جواب ${names.answerer}`,
+        label: answering ? own("جوابك", "جوابكم") : `جواب ${names.answerer}`,
         value: selectedAnswer ?? "بدون جواب",
       },
       ...(outcome.answered
         ? [
             {
-              label: answering ? "سرك" : `سر ${names.answerer}`,
+              label: answering ? own("سرك", "سركم") : `سر ${names.answerer}`,
               value: ryoSecretStamp(outcome.secret),
             },
           ]
@@ -276,7 +281,7 @@ export function ryoAfterAlone(input: {
       ...(outcome.read
         ? [
             {
-              label: answering ? `توقّع ${names.reader}` : "توقّعك",
+              label: answering ? `توقّع ${names.reader}` : own("توقّعك", "توقّعكم"),
               value: ryoDecisionRevealLabel(outcome.read),
             },
           ]

@@ -7,6 +7,7 @@ import { LookStage } from "@/components/look/look-stage";
 import { teamIdentities, type TeamSlot } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
 import { useLiveSession } from "../hooks/live-session-context";
+import { isOnePlayerASide } from "../hooks/one-player-a-side";
 import { useMobileParticipantId } from "../match/components/mobile-gameplay-shell";
 import type { GameplayRuntimeSnapshot } from "../model";
 import { STALE_REVISION_CODES } from "../realtime/live-session-socket";
@@ -101,8 +102,9 @@ export function BombHolderSetup({
   const me = useMobileParticipantId();
   const glow = useStageGlow();
   const setup = readBombHolderSetup(runtime.modeState) ?? [];
-  // No TV and one player a side: said to two people, not to two teams.
-  const alone = snapshot?.screens === "phones";
+  const noTv = snapshot?.screens === "phones";
+  // One player a side: said to two people, not to two teams.
+  const alone = isOnePlayerASide(snapshot);
   const ready = alone ? "جاهزين" : "الفريقين جاهزين";
   const people = snapshot?.participants ?? [];
   const nameOf = (id: string | null) =>
@@ -297,7 +299,7 @@ export function BombHolderSetup({
         body={
           allReady
             ? (starter ??
-              (alone ? ready : "الفريقين جاهزين، والبداية من الشاشة"))
+              (noTv ? ready : "الفريقين جاهزين، والبداية من الشاشة"))
             : alone
               ? "لحظة…"
               : "الوقت واقف لين يجهز الفريقين."

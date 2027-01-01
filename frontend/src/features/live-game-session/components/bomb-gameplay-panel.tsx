@@ -210,10 +210,12 @@ export function BombGameplayPanel({
   // screen reads `false` and keeps its existing room presentation untouched.
   const phone = useMobileSurface();
   // No TV: this phone also shows what the room would have read there.
-  const alone = usePhonesOnly();
+  const phonesOnly = usePhonesOnly();
+  // One player a side: that player is spoken to alone.
+  const alone = phonesOnly?.onePlayerASide ? phonesOnly : undefined;
   // A far player's own phone shows it too, in the words of a team.
   const farShows = useShowsQuestion();
-  const showsQuestion = Boolean(alone) || farShows;
+  const showsQuestion = Boolean(phonesOnly) || farShows;
   const [answer, setAnswer] = useState("");
   // One guard for every answer path. Typing, Enter and a final voice transcript
   // all converge on `submitAnswer`, so closing the window there closes it for

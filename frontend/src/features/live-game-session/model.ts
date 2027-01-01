@@ -329,6 +329,8 @@ export interface LiveSessionJoinMetadata {
     playerCount?: number;
     /** The characters already on this side. */
     avatarKeys?: string[];
+    /** Their names, in a game on phones only. */
+    playerNames?: string[];
   }>;
   /** Characters already worn in this room; choosing one of these is refused. */
   takenAvatarKeys?: string[];

@@ -174,6 +174,7 @@ export function RyoActPhone({
   readerSlot,
   secret,
   mine,
+  noTv = false,
   seconds,
   fraction = 1,
 }: {
@@ -183,6 +184,8 @@ export function RyoActPhone({
   /** Only on the phone that sent it. */
   secret: RyoSecret | undefined;
   mine: boolean;
+  /** There is no screen to look at. */
+  noTv?: boolean;
   seconds?: number;
   fraction?: number;
 }) {
@@ -196,6 +199,8 @@ export function RyoActPhone({
             <>
               مثّل على <bdi>{readerName}</bdi>!
             </>
+          ) : noTv ? (
+            "لحظة…"
           ) : (
             "عيونكم على الشاشة"
           )}

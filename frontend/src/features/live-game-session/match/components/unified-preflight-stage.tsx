@@ -13,6 +13,7 @@ import {
 import { usePlayableWorlds } from "@/features/worlds/hooks/use-player-catalog";
 import { useFarView } from "../../far/far-view";
 import { useLiveSession } from "../../hooks/live-session-context";
+import { isOnePlayerASide } from "../../hooks/one-player-a-side";
 import { CaptainBadge } from "./captain-crown";
 import { ChallengePreflight } from "./challenge-preflight";
 import { ChallengeLobby } from "./challenge-lobby";
@@ -123,11 +124,8 @@ export function UnifiedPreflightStage({
         doubleControl={preflight.doubleControl}
         onDoubleChange={setMatchDouble}
         {...(me?.displayName ? { playerName: me.displayName } : {})}
-        isCaptain={
-          snapshot.screens !== "phones" &&
-          Boolean(me && myTeam?.captainParticipantId === me.id)
-        }
-        alone={snapshot.screens === "phones"}
+        isCaptain={Boolean(me && myTeam?.captainParticipantId === me.id)}
+        alone={isOnePlayerASide(snapshot)}
         {...(myTeam
           ? {
               teamName: myTeam.name,

@@ -23,7 +23,7 @@ import {
 } from "../match/components/stage/question-frame";
 import type { LaqathaClueView } from "../match/laqatha.presentation";
 import { useButtonLines } from "./button-lines";
-import { LAQATHA_ALONE, useLaqathaCopy } from "./laqatha-copy";
+import { useLaqathaCopy, useLaqathaNoTv } from "./laqatha-copy";
 import styles from "./laqatha-phone.module.css";
 import cinema from "./laqatha-stage.module.css";
 import { LaqathaCoin } from "./laqatha-tv-screen";
@@ -344,6 +344,7 @@ export function LaqathaPhoneOut({
   clock?: LaqathaClock | undefined;
 }) {
   const copy = useLaqathaCopy();
+  const noTv = useLaqathaNoTv();
   if (!clues)
     return (
       <QuestionFrame testId="laqatha-phone-out">
@@ -360,14 +361,14 @@ export function LaqathaPhoneOut({
         <ClueStage clues={clues} />
       ) : (
         <QuestionStage>
-          <QuestionTitle main>{LAQATHA_ALONE.rivalTypes}</QuestionTitle>
+          <QuestionTitle main>{noTv.rivalTypes}</QuestionTitle>
         </QuestionStage>
       )}
       <QuestionSheet tone="theirs" slot={slot} {...ring(clock, 3)}>
         <QuestionWaiting slot={slot} title={copy.out}>
           <QuestionLine>{line}</QuestionLine>
           {clues.length > 0 && (
-            <QuestionLine>{LAQATHA_ALONE.rivalPlays}</QuestionLine>
+            <QuestionLine>{noTv.rivalPlays}</QuestionLine>
           )}
         </QuestionWaiting>
       </QuestionSheet>

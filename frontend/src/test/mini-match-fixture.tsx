@@ -35,6 +35,7 @@ export function miniSnapshot({
   stage = "board",
   screens = "phones",
   friend = true,
+  mates = [],
   match = {},
   ...over
 }: {
@@ -42,9 +43,12 @@ export function miniSnapshot({
   stage?: string;
   screens?: "tv" | "phones";
   friend?: boolean;
+  /** Players past the first two, each on the side given: the sides then have team names. */
+  mates?: readonly (readonly ["t1" | "t2", string])[];
   match?: Record<string, unknown>;
   [key: string]: unknown;
 } = {}): LiveSessionSnapshot {
+  const teams = mates.length > 0;
   const { unified, ...rest } = match as { unified?: object };
   return {
     sessionId: "s1",
@@ -55,10 +59,17 @@ export function miniSnapshot({
     ...(screens === "phones" ? { screens, hostParticipantId: "p1" } : {}),
     round: { number: 1 },
     teams: [
-      { id: "t1", name: "نورة", active: true, clock: clock(18_000) },
+      {
+        id: "t1",
+        name: teams ? "الأزرق" : "نورة",
+        ...(teams ? { captainParticipantId: "p1" } : {}),
+        active: true,
+        clock: clock(18_000),
+      },
       {
         id: "t2",
-        name: friend ? "فهد" : "خويك",
+        name: teams ? "الوردي" : friend ? "فهد" : "خويك",
+        ...(teams ? { captainParticipantId: "p2" } : {}),
         active: true,
         clock: clock(30_000),
       },
@@ -66,6 +77,7 @@ export function miniSnapshot({
     participants: [
       person("p1", "نورة", "t1"),
       ...(friend ? [person("p2", "فهد", "t2")] : []),
+      ...mates.map(([teamId, name], index) => person(`p${index + 3}`, name, teamId)),
     ],
     availableActions: [],
     match: {

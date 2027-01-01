@@ -58,6 +58,7 @@ import type { MatchActor } from "../match/types";
 import { useInteractionDeadline } from "../hooks/use-interaction-deadline";
 import { useLiveSessionClock } from "../hooks/live-session-clock-context";
 import { useLiveSession } from "../hooks/live-session-context";
+import { usePhonesOnly } from "../hooks/use-phones-only";
 import type { GameplayRuntimeSnapshot, LiveSessionSnapshot } from "../model";
 import { STALE_REVISION_CODES } from "../realtime/live-session-socket";
 import { navigatorName, readNavigator } from "./closest-view-model";
@@ -207,6 +208,7 @@ export function TravelCallGameplayPanel({
       : undefined;
   const messagesLeft = view.clueCount - 1 - view.clueIndex;
   const buttonLines = useButtonLines();
+  const noTv = Boolean(usePhonesOnly());
   const nextMessageSeconds =
     remainingMs !== undefined && messagesLeft > 0
       ? Math.max(
@@ -567,7 +569,8 @@ export function TravelCallGameplayPanel({
         />
       );
       const under = country ? photo?.caption : reveal.country;
-      if (view.solo) {
+      // With no TV this phone is where both sides' pins are told.
+      if (view.solo || noTv) {
         return (
           <TravelCallSoloReveal
             {...(photo ? { photo } : {})}
@@ -656,7 +659,7 @@ export function TravelCallGameplayPanel({
         <TravelCallPhoneWaiting
           {...(view.phase === "briefing"
             ? { title: question, line: "ثواني وتوصلكم أول رسالة" }
-            : { title: view.solo ? "ثواني ونبدأ" : "عيونكم على الشاشة" })}
+            : { title: noTv ? "ثواني ونبدأ" : "عيونكم على الشاشة" })}
         />
       );
     }
