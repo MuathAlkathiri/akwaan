@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { runtimeConfig } from "@/config/runtime-config";
-import { isPostId } from "./result-link";
+import { isPostId } from "@/lib/x-reply";
 
 /**
  * The post on X this pack's results are replies to, as Admin set it. Nothing

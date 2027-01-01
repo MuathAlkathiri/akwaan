@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { AdminButton, AdminErrorBanner } from "@/components/admin";
 import { AdminTable } from "@/components/shared";
 import { countLabel, dayMonthLabel } from "@/features/trial-stats/model";
+import { XPostForm } from "@/features/trial-stats/x-post-form";
 import apiClient from "@/lib/api/client";
 import { cn } from "@/lib/utils";
 
@@ -23,6 +24,7 @@ type Count =
 /** The server's `GET /admin/bomb`, as it answers. */
 interface BombReport {
   enabled: boolean;
+  postId?: string | null;
   days: {
     day: string;
     exploded: number;
@@ -64,6 +66,10 @@ export function BombPanel() {
       apiClient.put("/admin/bomb/switch", { enabled }),
     ...change,
   });
+  const post = useMutation({
+    mutationFn: (link: string) => apiClient.put("/admin/bomb/post", { link }),
+    onSuccess: change.onSuccess,
+  });
   const clear = useMutation({
     mutationFn: (turnId: string) =>
       apiClient.delete(`/admin/bomb/names/${turnId}`),
@@ -78,7 +84,7 @@ export function BombPanel() {
       />
     );
   if (!report.data) return <p className="text-brand-slate">جاري التحميل…</p>;
-  const { enabled, days, names } = report.data;
+  const { enabled, postId, days, names } = report.data;
   return (
     <>
       <div className="flex items-center justify-between gap-3">
@@ -105,6 +111,13 @@ export function BombPanel() {
           />
         </button>
       </div>
+
+      <XPostForm
+        label="منشور X اللي يردون عليه بنتيجتهم"
+        name="القنبلة"
+        postId={postId}
+        onSave={post.mutateAsync}
+      />
 
       {days.length ? (
         <AdminTable

@@ -370,8 +370,12 @@ const { outputFiles: bombCode } = await build({
   stdin: {
     contents: `
       import { renderToStaticMarkup } from "react-dom/server";
-      import { BombMark } from "@/features/live-game-session/match/components/stage/bomb-dial";
-      export const markup = renderToStaticMarkup(<BombMark />);`,
+      import { BombMark, BoomBurst } from "@/features/live-game-session/match/components/stage/bomb-dial";
+      export const markup = renderToStaticMarkup(<BombMark />);
+      export const boom = renderToStaticMarkup(<BoomBurst />);
+      export { cardText } from "@/features/bomb/copy";
+      export { REGION_KEYS } from "@/features/bomb/regions";
+      export { PAD } from "@/features/bomb/link-card/words";`,
     loader: "tsx",
     resolveDir: ROOT,
   },
@@ -414,6 +418,98 @@ for (const [name, title] of Object.entries({
       .jpeg({ quality: 86, chromaSubsampling: "4:4:4", mozjpeg: true })
       .toBuffer(),
   );
+
+/**
+ * How a bomb ended, for a reply on X: the two pictures, and apart from them
+ * every word they can say, because the numbers between the words change. The
+ * server puts them together (`result-link-card.tsx`). No grain here either.
+ */
+const { boom, cardText, REGION_KEYS, PAD } = bombModule.exports;
+const ring = `<circle cx="62" cy="72" r="37" fill="none" stroke="${GOLD}" stroke-width="5"/>`;
+/** Room for the number: the shine on the bomb makes way for a whole ring. */
+const ringed = bombModule.exports.markup.replace(
+  /<path d="M34 66[^>]*>(?:<\/path>)?/,
+  ring,
+);
+if (!ringed.includes(ring)) throw new Error("BombMark has no shine any more");
+const resultFonts = `
+  @font-face{font-family:Estedad;src:url(${dataUrl("src/app/fonts/Estedad/Estedad-ExtraBold.woff2", "font/woff2")})}
+  @font-face{font-family:Title;src:url(${dataUrl("src/app/fonts/Lalezar/Lalezar-Regular.ttf", "font/ttf")})}`;
+for (const [name, art] of Object.entries({ fire: boom, bomb: ringed }))
+  save(
+    `src/features/bomb/link-card/${name}.png`,
+    await sharp(
+      await draw({
+        width: 1200,
+        height: 630,
+        html: `<style>${resultFonts}
+          body{--look-cream:${CREAM};--brand-navy:${css.match(/--brand-navy: ([^;]+);/)[1]};background:radial-gradient(circle at 300px 320px,#402578 0,#33254f 300px,#1e1e22 640px)}
+          img{position:absolute;top:48px;right:70px;height:74px}
+          .art,.art>div{position:absolute;left:58px;top:58px;width:500px!important;height:500px!important}
+          .art>div{left:0;top:0}
+          svg{width:100%;height:100%;overflow:visible}
+          span{position:absolute;inset:0;display:grid;place-items:center;transform:rotate(-5deg)}
+          rect[class]{transform:translateX(-12px)}
+          strong{font:400 124px Title;color:#fff;-webkit-text-stroke:16px ${INK};paint-order:stroke fill}
+        </style><img src="${logo}"><div class="art">${art.replaceAll("hsl(var(--brand-gold))", GOLD)}</div>`,
+      }),
+    )
+      .png({ compressionLevel: 9 })
+      .toBuffer(),
+  );
+
+const WORD_STYLE = {
+  title: "font-size:104px;line-height:1.3;color:#fff",
+  line: "font-size:42px;color:#cfc5f0",
+  chip: `font-size:40px;color:${INK}`,
+};
+const said = { title: new Set(), line: new Set(), chip: new Set() };
+for (const result of [
+  ...[0, 1, 2, 3, 11].map((count) => ({ outcome: "blew-up", count })),
+  { outcome: "survived", count: 1234567890 },
+  ...REGION_KEYS.map((key, at) => ({
+    outcome: "friend",
+    region: { key, place: at + 1 },
+  })),
+])
+  for (const [kind, text] of Object.entries(
+    cardText({ count: 0, region: null, ...result }),
+  ))
+    for (const word of text?.split(" ") ?? [])
+      for (const part of /^\d+$/.test(word) ? word : [word])
+        said[kind].add(part);
+const words = {};
+const wordPage = await browser.newPage({
+  viewport: { width: 900, height: 300 },
+});
+for (const [kind, set] of Object.entries(said)) {
+  words[kind] = {};
+  for (const word of [" ", ...[...set].sort()]) {
+    await wordPage.setContent(
+      `<!doctype html><html lang="ar" dir="rtl"><style>${resultFonts}*{margin:0}b{position:absolute;left:0;top:0;padding:${PAD}px;white-space:pre;font-family:Estedad;font-weight:800;${WORD_STYLE[kind]}}</style><b>${word}</b>`,
+    );
+    await wordPage.evaluate(() => document.fonts.ready);
+    const box = await wordPage.evaluate(() => {
+      const { width, height } = document
+        .querySelector("b")
+        .getBoundingClientRect();
+      return { width: Math.round(width), height: Math.round(height) };
+    });
+    const shot = await wordPage.screenshot({
+      omitBackground: true,
+      clip: { x: 0, y: 0, ...box },
+    });
+    words[kind][word] = {
+      width: box.width - 2 * PAD,
+      height: box.height - 2 * PAD,
+      src: `data:image/png;base64,${(await sharp(shot).png({ compressionLevel: 9 }).toBuffer()).toString("base64")}`,
+    };
+  }
+}
+save(
+  "src/features/bomb/link-card/words.json",
+  Buffer.from(`${JSON.stringify(words, null, 1)}\n`),
+);
 
 /** The email's logo and characters, at twice the size they are shown. */
 const trimmed = async (shot, width) =>

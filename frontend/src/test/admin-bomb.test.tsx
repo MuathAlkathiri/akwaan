@@ -66,6 +66,29 @@ describe("the bomb in Admin", () => {
     await waitFor(() => expect(power).toHaveAttribute("aria-checked", "true"));
   });
 
+  it("saves the post that results are replies to, and takes it away", async () => {
+    show();
+    const field = await screen.findByLabelText(/منشور X/);
+    expect(field).toHaveValue("");
+    const link = "https://x.com/playakwaan/status/123";
+    fireEvent.change(field, { target: { value: ` ${link} ` } });
+    answer(report({ postId: "123" }));
+    fireEvent.click(screen.getByRole("button", { name: "احفظ منشور القنبلة" }));
+    const clear = await screen.findByRole("button", {
+      name: "شيل منشور القنبلة",
+    });
+    expect(api.put).toHaveBeenLastCalledWith("/admin/bomb/post", { link });
+    expect(screen.getByLabelText(/منشور X/)).toHaveValue(
+      "https://x.com/i/status/123",
+    );
+    fireEvent.click(clear);
+    await waitFor(() =>
+      expect(api.put).toHaveBeenLastCalledWith("/admin/bomb/post", {
+        link: "",
+      }),
+    );
+  });
+
   it("shows the day's numbers", async () => {
     show();
     const row = (await screen.findByText("2 يناير")).closest("tr")!;

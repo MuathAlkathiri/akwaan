@@ -264,6 +264,10 @@ export class BombState {
   @Prop({ type: Boolean })
   enabled?: boolean;
 
+  /** With the switch: the post on X that results are replies to. */
+  @Prop({ type: String })
+  postId?: string | null;
+
   @Prop({ type: String })
   turnId?: string;
 
