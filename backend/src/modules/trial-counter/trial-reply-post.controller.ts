@@ -1,5 +1,4 @@
 import {
-  BadRequestException,
   Body,
   Controller,
   Get,
@@ -8,33 +7,20 @@ import {
   Put,
   UseGuards,
 } from '@nestjs/common';
-import {
-  ApiBearerAuth,
-  ApiOperation,
-  ApiProperty,
-  ApiTags,
-} from '@nestjs/swagger';
-import { IsString, Matches, MaxLength } from 'class-validator';
+import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { IsString, Matches } from 'class-validator';
 import { Roles } from '../../common/decorators/roles.decorator';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
 import { RolesGuard } from '../../common/guards/roles.guard';
+import { savedPostId, XPostLinkDto } from '../../common/x-post/x-post-link.dto';
 import { UserRole } from '../users/schemas/user.schema';
 import { PACK_ID } from './trial-counter.domain';
-import { postIdFromLink } from './trial-reply-post.domain';
 import { TrialReplyPostRepository } from './trial-reply-post.repository';
 
 export class TrialPackParamDto {
   @IsString()
   @Matches(PACK_ID)
   packId!: string;
-}
-
-export class TrialReplyPostDto {
-  /** The post's own link on X. Empty takes the post away. */
-  @ApiProperty({ example: 'https://x.com/playakwaan/status/1234567890' })
-  @IsString()
-  @MaxLength(300)
-  link!: string;
 }
 
 /** What the trial's result asks: which post to reply to, if any. */
@@ -78,11 +64,9 @@ export class TrialReplyPostAdminController {
   })
   async save(
     @Param() { packId }: TrialPackParamDto,
-    @Body() { link }: TrialReplyPostDto,
+    @Body() body: XPostLinkDto,
   ) {
-    const postId = link.trim() ? postIdFromLink(link) : null;
-    if (link.trim() && !postId)
-      throw new BadRequestException('Not a link to a post on X.');
+    const postId = savedPostId(body);
     await this.posts.save(packId, postId);
     return { data: { packId, postId } };
   }

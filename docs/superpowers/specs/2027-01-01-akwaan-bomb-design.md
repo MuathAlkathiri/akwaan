@@ -130,6 +130,11 @@ One small server (0.5 CPU, 512 MB) also runs the real matches, so the page must 
 - Web Share where it exists, else a WhatsApp link and a copy button.
 - Link pictures (Open Graph): one for the page, one for a friend's link. No player's name in the picture.
 - After either ending: share the result («انفجرت عندي بعد 14 شخص»).
+- «شارك نتيجتك» as a reply on X (owner, 2027-01-01): when Admin has set a post, the button is a plain link that opens X
+  on a reply to it, with the result's address and no words. Without a post it shares as before.
+- The result's address shows a picture of it: «انفجرت عندي», «نجيت منها», or «فجّرت خويي» after a throw to a friend that
+  blew up, which has the button too. The gold chip says «دورك، عندك 7 ثواني», or the region's place when it is ranked.
+- Whoever presses the picture gets a bomb. The address holds no name and no phone.
 
 ## Counted, without personal data
 

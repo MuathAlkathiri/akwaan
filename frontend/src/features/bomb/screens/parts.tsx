@@ -2,9 +2,11 @@
 
 import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import { copyToClipboard, shareOrCopy } from "@/lib/share";
+import { isPostId, xReplyUrl } from "@/lib/x-reply";
 import { countBomb, type Board, type Signed } from "../bomb.api";
 import { NAME_LATE, neededLine, resultText, rowLine } from "../copy";
 import { REGIONS, type Place } from "../regions";
+import { bombResultPath, type BombResult } from "../result-link";
 import type { useBomb } from "../use-bomb";
 import styles from "../bomb.module.css";
 
@@ -41,19 +43,36 @@ export function MiniLink({ beside = false }: { beside?: boolean }) {
 
 const pageUrl = () => `${window.location.origin}/bomb`;
 
+/** A reply to the owner's post when there is one, or else the phone's share. */
 export function ShareResult({
   outcome,
   count,
   board,
   place,
 }: {
-  outcome: "survived" | "blew-up";
+  outcome: BombResult["outcome"];
   count: number;
   board: Board | null;
   place: Place;
 }) {
   const [said, setSaid] = useState("");
   const row = board?.regions.find((region) => region.key === place);
+  const postId = board?.postId;
+  if (isPostId(postId)) {
+    const region = row?.place ? { key: row.key, place: row.place } : null;
+    return (
+      // A real link, so the tap itself opens the X app and no phone stops it.
+      <a
+        className={styles.second}
+        href={xReplyUrl(postId, bombResultPath({ outcome, count, region }))}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={() => countBomb("share")}
+      >
+        شارك نتيجتك
+      </a>
+    );
+  }
   return (
     <>
       <button

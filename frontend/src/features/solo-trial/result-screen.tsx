@@ -9,6 +9,7 @@ import { PHONE_GOLD_BUTTON } from "@/features/live-game-session/components/bomb-
 import { TeamMascot } from "@/features/live-game-session/match/components/stage/team-mascot";
 import { downloadBlob, shareImageOrDownload, shareOrCopy } from "@/lib/share";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { xReplyUrl } from "@/lib/x-reply";
 import { cn } from "@/lib/utils";
 import {
   OpponentSays,
@@ -17,7 +18,7 @@ import {
   useScreen,
 } from "./challenges/shared";
 import type { TrialPack } from "./pack";
-import { resultPath, xReplyUrl } from "./result-link";
+import { resultPath } from "./result-link";
 import type { Side, TrialResult } from "./rules";
 import { resultTaunt } from "./taunts";
 import type { TrialEvent } from "./track";
@@ -283,8 +284,8 @@ export function ResultScreen({
             <a
               href={xReplyUrl(
                 replyTo,
-                trialShareText(shared, opponentName),
                 `${resultPath(pack.id, shared)}?from=friends`,
+                trialShareText(shared, opponentName),
               )}
               target="_blank"
               rel="noopener noreferrer"

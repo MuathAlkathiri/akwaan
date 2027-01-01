@@ -408,6 +408,96 @@ describe("«قنبلة أكوان»", () => {
     },
   );
 
+  describe("«شارك نتيجتك»", () => {
+    const POST = "2004857312345678901";
+    const reply = (code: string) =>
+      `https://x.com/intent/tweet?in_reply_to=${POST}&url=${encodeURIComponent(`https://playakwaan.com/bomb/r/${code}`)}`;
+    const withPost = (x = {}) => {
+      replies["/bomb/board"] = {
+        ...(replies["/bomb/board"] as object),
+        postId: POST,
+        ...x,
+      };
+    };
+    const shareLink = () => screen.findByRole("link", { name: "شارك نتيجتك" });
+    const ending = (x = {}) =>
+      thrown({
+        state: "blew-up",
+        target: { name: "سعد", region: null },
+        bomb: { count: 15, blewUp: true },
+        ...x,
+      });
+    const openNews = async (news: object) => {
+      replies["/bomb/me"] = me({ news: [news] });
+      render(<BombPage />);
+      fireEvent.click(
+        await screen.findByRole("button", { name: /رميتك فجّرت/ }),
+      );
+    };
+
+    it("is a link to a reply, with the result's address and no words", async () => {
+      withPost();
+      replies["/bomb/turns/u1/answer"] = { ...verdict("blew-up"), count: 4 };
+      await catchIt();
+      press("ثور");
+      await at("blew-up");
+      const link = await shareLink();
+      expect(link).toHaveAttribute("href", reply("b-4"));
+      expect(link).toHaveAttribute("target", "_blank");
+      fireEvent.click(link);
+      expect(asked("/bomb/counts").at(-1)!.body).toEqual({ event: "share" });
+    });
+
+    it("carries the player's region once it is ranked", async () => {
+      replies["/bomb/me"] = me({ region: "western", regionFixed: true });
+      withPost({
+        regions: [
+          {
+            key: "western",
+            place: 1,
+            rate: 80,
+            turns: 9,
+            blewUp: 2,
+            needed: 0,
+          },
+        ],
+      });
+      replies["/bomb/turns/u1/answer"] = { ...verdict("blew-up"), count: 0 };
+      await catchIt();
+      press("ثور");
+      await at("blew-up");
+      expect(await shareLink()).toHaveAttribute("href", reply("b-0-western-1"));
+    });
+
+    it.each([null, undefined, "", "12&text=x"])(
+      "is the phone's own share without a post: %j",
+      async (postId) => {
+        withPost({ postId });
+        replies["/bomb/turns/u1/answer"] = verdict("blew-up");
+        await catchIt();
+        press("ثور");
+        await at("blew-up");
+        expect(
+          screen.getByRole("button", { name: "شارك نتيجتك" }),
+        ).toBeInTheDocument();
+        expect(screen.queryByRole("link", { name: "شارك نتيجتك" })).toBeNull();
+      },
+    );
+
+    it("is there when a throw went off on a friend", async () => {
+      withPost();
+      await openNews(ending());
+      expect(await shareLink()).toHaveAttribute("href", reply("f"));
+    });
+
+    it("is not there when it went off on a stranger", async () => {
+      withPost();
+      await openNews(ending({ to: "stranger" }));
+      await at("news");
+      expect(screen.queryByText("شارك نتيجتك")).toBeNull();
+    });
+  });
+
   it("names the one who confessed after the thrower was told", async () => {
     const over = thrown({
       state: "blew-up",

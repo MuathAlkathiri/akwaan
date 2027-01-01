@@ -128,11 +128,11 @@ export class BombGame {
   ) {}
 
   async board() {
-    const [enabled, board] = await Promise.all([
-      this.power.on(),
+    const [settings, board] = await Promise.all([
+      this.power.read(),
       this.tally.board(),
     ]);
-    return { enabled, ...board };
+    return { ...settings, ...board };
   }
 
   async me(phoneId: string): Promise<BombMe> {

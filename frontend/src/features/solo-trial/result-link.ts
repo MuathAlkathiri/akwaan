@@ -1,4 +1,3 @@
-import { SITE_URL } from "@/lib/site";
 import { closestResult } from "./closest-rules";
 import type { TrialChallenge, TrialPack } from "./pack";
 import {
@@ -67,27 +66,3 @@ export function readResultCode(
 
 export const resultPath = (packId: string, result: TrialResult) =>
   `/try/${packId}/r/${resultCode(result)}`;
-
-const POST_ID = /^[1-9]\d{0,18}$/;
-
-/** Whether the server's answer is a post's number and nothing else. */
-export const isPostId = (value: unknown): value is string =>
-  typeof value === "string" && POST_ID.test(value);
-
-/**
- * X's own composer, open on a reply to `postId` with the words and the link
- * already in it. The player still posts it, from their own account.
- * https://docs.x.com/x-for-websites/post-button/guides/web-intent
- */
-export function xReplyUrl(postId: string, text: string, path: string): string {
-  // `encodeURIComponent`, not URLSearchParams: a «+» for a space is shown as
-  // it is by some versions of the app.
-  const query = Object.entries({
-    in_reply_to: postId,
-    text,
-    url: `${SITE_URL}${path}`,
-  })
-    .map(([key, value]) => `${key}=${encodeURIComponent(value)}`)
-    .join("&");
-  return `https://x.com/intent/tweet?${query}`;
-}
