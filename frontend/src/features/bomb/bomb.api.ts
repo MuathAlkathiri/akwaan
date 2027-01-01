@@ -43,6 +43,8 @@ export interface Question {
   prompt: string;
   options: { id: string; text: string }[];
   imageUrl: string | null;
+  /** Something is taken off its picture, which comes back with the answer. */
+  partial?: boolean;
 }
 
 export interface Me {
@@ -79,6 +81,12 @@ export interface Turn {
   question: Question;
 }
 
+/** A skip's reply: the next question, and the skipped one's whole picture. */
+export interface SkippedTurn extends Turn {
+  /** A server from before whole pictures does not send it. */
+  skippedRevealUrl?: string | null;
+}
+
 export interface RegionPlace {
   key: RegionKey;
   place: number;
@@ -88,6 +96,11 @@ export interface RegionPlace {
 export interface Verdict {
   outcome: "survived" | "blew-up";
   correctOptionId: string;
+  /**
+   * The whole picture, when the question's had something taken off it. A
+   * server from before whole pictures does not send it.
+   */
+  revealUrl?: string | null;
   count: number;
   regionPlace: RegionPlace | null;
 }
@@ -202,7 +215,9 @@ export const bombApi = {
   },
   /** Another question and another clock. Sent again, it is the same one. */
   skip: ({ turnId, skipsLeft }: Turn) =>
-    again(() => call<Turn>("POST", `/turns/${id(turnId)}/skip`, { skipsLeft })),
+    again(() =>
+      call<SkippedTurn>("POST", `/turns/${id(turnId)}/skip`, { skipsLeft }),
+    ),
   start: ({ turnId, skipsLeft }: Turn) =>
     again(() =>
       call<{ seconds: number }>("POST", `/turns/${id(turnId)}/start`, {

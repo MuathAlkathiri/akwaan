@@ -1708,6 +1708,8 @@ export interface GenerateInput {
    * from a dataset is not asked again in a later batch.
    */
   existingEntityIds?: readonly string[];
+  /** Questions each FIFA player is in already; see `planFamilyBank`. */
+  playerUses?: ReadonlyMap<string, number>;
   /** رسالة من المسافر: places an earlier batch refused, drawn last. */
   triedEntityIds?: readonly string[];
   /** Recent «ممل» / «غامض» rejections; see `formatOwnerRejections`. */
@@ -2685,6 +2687,7 @@ export class CandidateGeneratorService {
       used: new Set(input.existingEntityIds ?? []),
       mechanicKey: input.context.mechanicKey,
       freshOnly: Boolean(input.generationSpec?.automatic),
+      playerUses: input.playerUses,
     });
     // A slot whose own template had no entry left drew one of another
     // template of its family: it is written in that template now — its fixed
@@ -3157,6 +3160,10 @@ export class CandidateGeneratorService {
             .map((slot) => slot?.variantKey),
           usedEntityIds: input.existingEntityIds,
           songUses: await this.songSounds?.songUses(
+            input.context.worldKey ?? '',
+            input.context.scopeKey,
+          ),
+          singerUses: await this.songSounds?.singerUses?.(
             input.context.worldKey ?? '',
             input.context.scopeKey,
           ),

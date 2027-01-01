@@ -919,11 +919,14 @@ const bankEntryOf = (identity: ContentIdentity): string | null => {
     : null;
 };
 
-/** The families that show one old Ultimate Team card and ask its edition. */
+/**
+ * The families that show one old Ultimate Team card and ask its edition, or
+ * one event card and ask its event, its player or its rating.
+ */
 const OLD_CARD_ENTRY = new RegExp(
-  `^${FAMILY_BANK_ENTITY_PREFIX}card-edition(?:-quick)?:`,
+  `^${FAMILY_BANK_ENTITY_PREFIX}(?:card-edition(?:-quick)?|event-card-(?:name(?:-quick)?|player|rating)):`,
 );
-const isOldCardEntry = (entityId: string): boolean =>
+export const isOldCardEntry = (entityId: string): boolean =>
   OLD_CARD_ENTRY.test(entityId);
 
 /** One song in one family, as the engine marks it, heard or read. */
@@ -1621,7 +1624,7 @@ export function compareContentIdentities(
   }
 
   // 1b''''. «هذي البطاقة من أي جزء؟» is one sentence over many old FIFA cards,
-  // and its answer is one of eight editions: the card shown is the question.
+  // and its answers repeat (an edition, an event): the card shown is the question.
   // Each bank entry is one card, so two entries are two questions.
   if (
     bankA &&

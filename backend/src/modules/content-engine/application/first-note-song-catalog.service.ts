@@ -181,6 +181,8 @@ export class FirstNoteSongCatalogService {
     usedEntityIds?: readonly string[];
     /** Questions each song is in already, by track id, of every family. */
     songUses?: ReadonlyMap<string, number>;
+    /** Questions of the Scope each song's singer is in already. */
+    singerUses?: (trackId: number) => number;
   }): Promise<FirstNoteSongCatalog | null> {
     const pinned = firstNoteSongsOf(input.scopeKey, this.pinnedSongs);
     const fromPins = pinned
@@ -356,6 +358,7 @@ export class FirstNoteSongCatalogService {
       variantKeys: readonly (string | undefined)[];
       usedEntityIds?: readonly string[];
       songUses?: ReadonlyMap<string, number>;
+      singerUses?: (trackId: number) => number;
     },
     scope: FirstNoteSongScope,
   ): Promise<FirstNoteSongCatalog> {
@@ -371,8 +374,27 @@ export class FirstNoteSongCatalogService {
     for (const fame of FIRST_NOTE_SONG_FAMES) {
       needed[fame] = (needed[fame] ?? 0) + untiered;
     }
-    const ordered = this.orderOf(input.scopeKey);
+    const tasteful = this.orderOf(input.scopeKey);
     const chosen: FirstNotePinnedSong[] = [];
+    /** The least heard singers first (owner, 2027-01-01), then as given. */
+    const leastHeard = (songs: readonly FirstNotePinnedSong[]) => {
+      const met = new Map<number, number>();
+      for (const { artist } of chosen)
+        met.set(artist.artistId, (met.get(artist.artistId) ?? 0) + 1);
+      return songs
+        .map((song) => {
+          const before = met.get(song.artist.artistId) ?? 0;
+          met.set(song.artist.artistId, before + 1);
+          return {
+            song,
+            round: (input.singerUses?.(song.trackId) ?? 0) + before,
+          };
+        })
+        .sort((a, b) => a.round - b.round)
+        .map(({ song }) => song);
+    };
+    const ordered = (songs: readonly FirstNotePinnedSong[]) =>
+      input.singerUses ? leastHeard(tasteful(songs)) : tasteful(songs);
     for (const fame of FIRST_NOTE_SONG_FAMES) {
       const want = needed[fame] ?? 0;
       if (!want) continue;
@@ -396,9 +418,10 @@ export class FirstNoteSongCatalogService {
         .filter((song) => song.sourced !== undefined)
         .sort((a, b) => b.sourced! - a.sourced!);
       chosen.push(
-        ...singersFirst(found)
-          .sort((a, b) => uses(a) - uses(b))
-          .slice(0, input.count - chosen.length),
+        ...(input.singerUses
+          ? leastHeard([...found].sort((a, b) => uses(a) - uses(b)))
+          : singersFirst(found).sort((a, b) => uses(a) - uses(b))
+        ).slice(0, input.count - chosen.length),
       );
     }
     if (!chosen.length) return { songs: [] };

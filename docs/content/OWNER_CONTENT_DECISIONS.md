@@ -5,6 +5,7 @@ through `decisions.py`, which returns only the entries that apply to a request. 
 whole file into a prompt.
 
 - **Snapshot:** ledger v2 · 2026-12-04 · repo commit 9dbe324b (`feat/new-identity`)
+- **2027-01-01 additions:** D-144 (بطاقات أحداث FIFA: مين اللاعب، وش اسم الحدث، كم الريت).
 - **2026-12-19 additions:** D-142 (البحر والبادية والطيور: الأسئلة النصية تسأل عن حيوانات أوسع من قائمة Gate 1؛ الصور و«خمّن المخفي» كما هي).
 - **2026-12-13 additions:** D-140 (القنبلة: السؤال اللي ما له صورة سؤاله القصير في prompt.ar ويظهر عنوانًا عاديًا، والمحرك يرسم محتواه (سطر الأغنية بمربع ؟ الأصفر، أو كلماتها، أو تفاصيل سؤال اللعبة) صورةً للعنصر في قالب البطاقة النصية؛ توضيح، وD-020 وD-021 باقيين بدون تغيير). D-141 (الأغاني، القنبلة: «الكلمة الناقصة» تعرض سطرًا واحدًا من الأغنية حتى 6 كلمات مع الفراغ، و«اسم الأغنية أو الفنان» تبقى على 4 كلمات؛ يعدّل حد الكلمات المكتوب في WORLD.md وملفات SCOPE.md).
 - **2026-12-12 additions:** D-138 (خمّن المخفي: الحيوانات محتوى منشور، المحرك يقترح والمراجعة توافق؛ الأعمدة عقد في الكود).
@@ -1233,6 +1234,31 @@ whole file into a prompt.
 - enforced: `fifa-old-cards.spec.ts`؛ `test_build_fifa_old_cards.py`؛ human (الصور)
 - decision: تُعرض بطاقة قديمة لأي لاعب مشهور ويُسأل عن جزئها، أو يُشال منها التقييم ويُسأل عنه. بدون أسعار.
 - note: وافق المالك في 2026-12-31 على تحميل نحو 12 صورة من FUT.GG للتجربة فقط («إيه، حمّلها»). وفي 2027-01-01 وافق على تنزيل الباقي («نزل كل اللي باقي») وعلى رفع الـ221 صورة. ثم وافق على فتح العوائل الثلاث («إيه، افتحها»). البيانات والمستبعد في `content-sources/video-games/fifa/DATA.md`.
+
+### D-145 · الصورة الناقصة ترجع كاملة بعد الجواب
+
+- date: 2027-01-01
+- type: rule
+- status: active
+- supersedes: none
+- enforced: `bomb-gameplay.plugin.spec.ts`؛ `closest-gameplay.plugin.spec.ts`؛ `akwaan-bomb.integration-spec.ts` (الكاملة ما تنرسل قبل الجواب)؛ `bomb-answer-beat.test.tsx`؛ `closest-media.test.tsx`؛ `bomb-page.test.tsx`
+- decision: أي بطاقة انشال منها شي (الريت أو اللاعب) تظهر كاملة بمكانها بعد ما ينتهي السؤال: صح، خطأ، تخطي، أو انفجار. في «مين أقرب» والقنبلة و«قنبلة أكوان».
+- note: كلام المالك: «خلينا نعرض الشي الناقص مع الكشف بعد ماتتم الاجابه». الصورة الكاملة تنكتب في `wholePicture` بالبنك (`revealMedia` في السؤال)، وفي `reveal` لأسئلة «قنبلة أكوان».
+
+---
+
+### D-144 · بطاقات أحداث FIFA: مين اللاعب، وش اسم الحدث، كم الريت
+
+- date: 2027-01-01
+- provenance: owner, chat (شاف 16 سؤال عينة ووافق على الشكل)
+- applies: world=video-games; scope=fifa; mechanic=closest,read-your-opponent,bomb; family=event-card-player,event-card-name-quick,event-card-name,event-card-rating
+- type: exception
+- status: active
+- supersedes: none؛ نفس استثناء D-143 من «إصدار واحد» (D-117)
+- enforced: `fifa-old-cards.spec.ts`؛ `bomb-deck.spec.ts`؛ human (الصور)
+- decision: بطاقات الأحداث مع الذهبية للتنويع. القنبلة: «مين اللاعب؟» بدون صورته واسمه ومكانه يبقى فاضي بدون علامة استفهام، و«وش اسم الحدث؟». اقرأ خصمك: «وش اسم الحدث؟». مين أقرب: «كم ريت هالبطاقة؟». و«كم الريت؟» في «قنبلة أكوان» بس، لأن فيها أربعة خيارات.
+- limit: بطاقتين بالكثير لكل لاعب، لأن تكرار اللاعب يبين من أول نظرة إنه نفس السؤال («إيه، طبّقه»، نفس الليلة). صاروا 190 بطاقة لـ132 لاعب.
+- note: الريت واسم الحدث من مصدر واحد (FUT.GG)، والمالك عنده خبر. التفصيل في `content-sources/video-games/fifa/DATA.md`.
 
 ---
 

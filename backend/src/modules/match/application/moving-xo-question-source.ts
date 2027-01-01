@@ -128,6 +128,10 @@ export class MovingXoQuestionSourceProvider
             turnNumber: request.turnNumber,
             turnsPerScope: TURNS_PER_SCOPE,
           },
+          matchContentItemIds: [
+            ...context.matchContentItemIds,
+            ...request.presentedContentItemIds,
+          ],
         });
       } catch (error) {
         if (!this.isDepletion(error)) throw error;
@@ -343,6 +347,7 @@ export class MovingXoQuestionSourceProvider
       screens: match.screens,
       challengeTypeId: String(configuration.challengeTypeId),
       selectedScopeIds: match.selectedScopeIds(challenge.occurrenceIndex),
+      matchContentItemIds: match.playedContentItemIds(),
       ...(match.isReplay ? { replay: replayedTurnSequence(match) ?? [] } : {}),
     };
   }
@@ -357,6 +362,8 @@ interface MovingXoDrawContext {
   screens: MatchScreens;
   challengeTypeId: string;
   selectedScopeIds: string[];
+  /** What the Match asked before this challenge. */
+  matchContentItemIds: string[];
   /** Set on a replay: the only puzzles this position may serve, in order. */
   replay?: string[];
 }

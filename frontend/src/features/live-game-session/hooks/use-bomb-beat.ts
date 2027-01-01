@@ -31,8 +31,16 @@ export function useBombMedia(
   const loaded = useRef(new Map<string, Loading>());
   const [, repaint] = useState(0);
   const key = media.map(({ type, url }) => `${type} ${url}`).join("\n");
+  // For the whole life of the screen, not of one list: a picture asked for by
+  // an earlier list must still repaint when it comes.
+  const mounted = useRef(false);
   useEffect(() => {
-    let gone = false;
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
+  }, []);
+  useEffect(() => {
     const wanted = new Map(
       key
         .split("\n")
@@ -61,7 +69,7 @@ export function useBombMedia(
       const settle = () => {
         if (entry.settled) return;
         entry.settled = true;
-        if (!gone) repaint((count) => count + 1);
+        if (mounted.current) repaint((count) => count + 1);
       };
       element.src = url;
       if (typeof element.decode === "function") {
@@ -71,9 +79,6 @@ export function useBombMedia(
         element.onerror = settle;
       }
     }
-    return () => {
-      gone = true;
-    };
   }, [key]);
   return {
     isReady: (url) => loaded.current.get(url)?.settled ?? false,

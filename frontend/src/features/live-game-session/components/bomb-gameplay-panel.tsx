@@ -290,20 +290,44 @@ export function BombGameplayPanel({
       ? challengeCountWindow({ visibleFrom, serverNowMs })
       : undefined;
   const lastOutcome = parseBombLastOutcome(runtimeState.lastOutcomeJson);
+  // What this screen last showed outside a beat: the closed question's Scope
+  // and whether this phone held the bomb are no longer in the runtime.
+  const lastShownRef = useRef<{
+    itemIndex: number;
+    scopeName: string | undefined;
+    isActor: boolean;
+  }>();
   // The question the server is on. Its picture is fetched the moment this
   // screen hears of it, with the few after it on the room's screen.
   const next = bombItemOf(runtime);
   // A phone that will not hold the bomb never draws that picture.
   const drawsNext = !phone || showsQuestion || canSubmit || canSkip;
-  const { isReady, pictureOf } = useBombMedia(
-    !drawsNext
+  const holders = readBombHolders(runtime.modeState);
+  // The closed question's picture with nothing taken off it, for the screens
+  // that draw that question: asked for once the server has told it.
+  const lastShown = lastShownRef.current;
+  const heldIt =
+    lastOutcome &&
+    (lastShown?.itemIndex === lastOutcome.itemIndex
+      ? lastShown.isActor
+      : lastOutcome.teamId &&
+          participantId &&
+          holders[lastOutcome.teamId] === participantId);
+  const wholeUrl =
+    lastOutcome?.revealUrl &&
+    (!phone || showsQuestion || heldIt)
+      ? getMediaUrl(lastOutcome.revealUrl)
+      : undefined;
+  const { isReady, pictureOf } = useBombMedia([
+    ...(wholeUrl ? [{ type: "image", url: wholeUrl }] : []),
+    ...(!drawsNext
       ? []
       : [next, ...(phone ? [] : (runtime.upcomingMedia ?? []))]
           .filter((media) => media.url && media.type !== "none")
           // A clip is the room's screen's alone, and `useBombClip` has this one.
           .filter((media) => media.type !== "audio" || (!phone && media !== next))
-          .map((media) => ({ type: media.type, url: getMediaUrl(media.url) })),
-  );
+          .map((media) => ({ type: media.type, url: getMediaUrl(media.url) }))),
+  ]);
   // The answer beat: the closed question stays on every screen, with its
   // answer, until the instant the server set for the next one.
   const serverOffsetMs =
@@ -434,13 +458,6 @@ export function BombGameplayPanel({
   const answerEnabled = turnOpen && !beat && !clipWaiting;
   const roundId = round?.id ?? "";
   const itemIndex = next.index;
-  // What this screen last showed outside a beat: the closed question's Scope
-  // and whether this phone held the bomb are no longer in the runtime.
-  const lastShownRef = useRef<{
-    itemIndex: number;
-    scopeName: string | undefined;
-    isActor: boolean;
-  }>();
   if (!beat) {
     lastShownRef.current = {
       itemIndex,
@@ -842,7 +859,15 @@ export function BombGameplayPanel({
         grey: false,
       }
     : next;
-  const mediaUrl = item.url ? getMediaUrl(item.url) : "";
+  // It takes the asked picture's place whole, or not at all.
+  const whole =
+    wholeUrl &&
+    item.type === "image" &&
+    item.index === lastOutcome?.itemIndex &&
+    pictureOf(wholeUrl)
+      ? wholeUrl
+      : undefined;
+  const mediaUrl = whole ?? (item.url ? getMediaUrl(item.url) : "");
 
   const allTeams = snapshot?.teams ?? [];
   const teamName = (id: string | undefined) =>
@@ -851,7 +876,6 @@ export function BombGameplayPanel({
     id ? snapshot?.participants.find((person) => person.id === id) : undefined;
 
   // Who plays for each side: the holder the team chose, when the server says.
-  const holders = readBombHolders(runtime.modeState);
   const holderOf = (teamId: string) => {
     const person = personOf(
       teamId === activeTeamId && !beat && round.activeParticipantId

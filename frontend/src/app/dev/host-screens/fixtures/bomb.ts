@@ -214,6 +214,25 @@ const booming = withState({
   bench: { clocks: { a: 0, b: 38, running: null } },
 });
 
+/** A card without its player, and whole once closed. Serve the two to see it. */
+const CARD = "https://bench-media.test/card-asked.webp";
+const card = () => presenting("مين اللاعب؟", 4, CARD);
+const withWhole = (runtime: BenchRuntime): BenchRuntime => {
+  const state = runtime.modeState as Record<string, unknown>;
+  return {
+    ...runtime,
+    modeState: {
+      ...state,
+      lastOutcomeJson: JSON.stringify({
+        ...JSON.parse(String(state.lastOutcomeJson)),
+        correctAnswer: "غاريث بيل",
+        revealUrl: "https://bench-media.test/card-whole.webp",
+      }),
+    },
+  } as BenchRuntime;
+};
+const cardBeat = withWhole(inBeat(card(), "correct", "غاريث بيل"));
+
 const HOLDER_ACTIONS = ["mode:submit-answer", "mode:skip"];
 
 /** The questions the bomb stopped on, the last one on a clock that ran out. */
@@ -296,6 +315,22 @@ export const bomb: MechanicBenchFixture = {
       "أسطورة زيلدا: دموع المملكة (The Legend of Zelda: Tears of the Kingdom)",
     ),
     "beat-text": inBeat(presenting(LONG_PROMPT, 4), "correct", "زين الدين زيدان"),
+    card: card(),
+    "beat-whole": cardBeat,
+    "boom-whole": withWhole({
+      ...booming,
+      ...card(),
+      modeState: booming.modeState,
+      activeRound: {
+        ...card().activeRound,
+        modeState: {
+          ...card().activeRound.modeState,
+          phase: "boom",
+          endedBy: "clock-expired",
+          boomUntil: at(3_100),
+        },
+      },
+    } as BenchRuntime),
     boom: booming,
     "count-before": counting("before"),
     count: counting(1),
@@ -356,6 +391,7 @@ export const bomb: MechanicBenchFixture = {
         availableActions: HOLDER_ACTIONS,
       },
     },
+    "beat-whole": { participantId: "p-b1", runtime: cardBeat },
     "beat-wait": {
       participantId: "p-a2",
       runtime: {

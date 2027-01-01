@@ -32,9 +32,18 @@ const DECK: BombQuestion[] = (
     prompt: `سؤال ${kind} ${n}`,
     options: [RIGHT, 'غلط', 'خطأ', 'لا'],
     picture: `https://media.test/${kind}/${n}.webp`,
+    // Every question hides something but the anime ones.
+    ...(kind === 'anime'
+      ? {}
+      : { reveal: `https://media.test/${kind}/${n}-whole.webp` }),
     source: 'the-source',
   })),
 );
+/** The whole picture of what a question showed. */
+const wholeOf = ({ imageUrl }: Question) =>
+  imageUrl!.includes('/anime/')
+    ? null
+    : imageUrl!.replace('.webp', '-whole.webp');
 const topic = ({ imageUrl }: Question) => imageUrl!.split('/')[3];
 const COLLECTIONS = [
   'bomb_bombs',
@@ -66,9 +75,11 @@ interface Turn {
   skipsLeft: number;
   question: Question;
 }
+type Skipped = Turn & { skippedRevealUrl: string | null };
 interface Verdict {
   outcome: string;
   correctOptionId: string;
+  revealUrl: string | null;
   count: number;
   lockedUntil: null;
   regionPlace: { key: string; place: number; moved: string } | null;
@@ -176,7 +187,7 @@ describe('قنبلة أكوان over HTTP', () => {
       )!.id,
     });
   const skip = (id: string, { turnId, skipsLeft }: Turn) =>
-    send<Turn>('post', `turns/${turnId}/skip`, id, { skipsLeft });
+    send<Skipped>('post', `turns/${turnId}/skip`, id, { skipsLeft });
   const play = async (
     id: string,
     right = true,
@@ -294,12 +305,14 @@ describe('قنبلة أكوان over HTTP', () => {
         prompt: expect.any(String) as string,
         options: expect.any(Array) as unknown[],
         imageUrl: expect.stringContaining('https://media.test/') as string,
+        // It says that something is hidden, and nothing of what.
+        ...(wholeOf(turn.question) ? { partial: true } : {}),
       },
     });
     expect(started).toEqual({ seconds: 7 });
     // The ids are ours, so neither they nor «correct» may be there.
     const sent = JSON.stringify([given, turn, started, await me(id)]);
-    expect(sent).not.toMatch(/correct|the-source|topic/i);
+    expect(sent).not.toMatch(/correct|the-source|topic|whole|reveal/i);
     expect(turn.question.options.map((option) => Object.keys(option))).toEqual(
       Array(4).fill(['id', 'text']),
     );
@@ -307,6 +320,65 @@ describe('قنبلة أكوان over HTTP', () => {
     expect(
       turn.question.options.find((option) => option.id === correctOptionId),
     ).toMatchObject({ text: RIGHT });
+  });
+
+  describe('a picture with something taken off it', () => {
+    it.each([
+      ['right', true],
+      ['wrong', false],
+    ])(
+      'comes back whole with a %s answer, sent twice too',
+      async (_, right) => {
+        const id = phone();
+        const turn = await hold(id);
+        const verdict = await answer(id, turn, right);
+        expect(verdict.revealUrl).toBe(wholeOf(turn.question));
+        expect(await answer(id, turn, right)).toEqual(verdict);
+      },
+    );
+
+    it('comes back whole when the time ran out', async () => {
+      const id = phone();
+      const turn = await hold(id);
+      wait(60_000);
+      expect(await answer(id, turn)).toMatchObject({
+        outcome: 'blew-up',
+        revealUrl: wholeOf(turn.question),
+      });
+    });
+
+    it('comes back whole after a skip, and the next one stays hidden', async () => {
+      const id = phone();
+      let turn: Turn = await hold(id);
+      for (let skips = 0; skips < 2; skips += 1) {
+        const next = await skip(id, turn);
+        const { skippedRevealUrl, ...rest } = next;
+        expect(skippedRevealUrl).toBe(wholeOf(turn.question));
+        expect(JSON.stringify(rest)).not.toMatch(/whole/);
+        // A page opened again is told of neither.
+        expect(JSON.stringify(await me(id))).not.toMatch(/whole/);
+        // The reply was lost and it asks again.
+        expect(await skip(id, turn)).toEqual(next);
+        await start(id, turn.turnId);
+        turn = next;
+      }
+    });
+
+    it('is not told for one that was swapped, which was never asked', async () => {
+      const id = phone();
+      const turn = await take(id, (await offer(id)).offerId);
+      const swapped = await send<Turn>(
+        'post',
+        `turns/${turn.turnId}/swap`,
+        id,
+        {
+          skipsLeft: turn.skipsLeft,
+        },
+      );
+      expect(JSON.stringify([swapped, await me(id)])).not.toMatch(
+        /whole|reveal/i,
+      );
+    });
   });
 
   it('puts the right answer in every place', async () => {

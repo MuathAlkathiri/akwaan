@@ -41,6 +41,7 @@ import {
   type VoiceMimicSubmissionPayload,
 } from "./voice-mimic-recorder";
 import { getMediaUrl } from "@/lib/api/media-url";
+import { useBombMedia } from "../hooks/use-bomb-beat";
 import {
   challengeCountWindow,
   countStartOnDevice,
@@ -139,6 +140,8 @@ interface ClosestItem {
     url: string;
     altText?: AuthoredText;
   } | null;
+  /** The picture with nothing taken off it; sent with the reveal only. */
+  revealMedia?: { type: "image" | "audio"; url: string } | null;
   slider?: ClosestSlider;
   /** «تذكّر اللون»: what the phone needs to paint the asked part itself. */
   colourPart?: ColourPartUrls;
@@ -597,6 +600,19 @@ export function ClosestGameplayPanel({
   );
   const pictureUp = hiddenInMs !== undefined && hiddenInMs > 0;
   const pictureTaken = timedPicture && !revealed && !pictureUp;
+  // A card asked with something taken off it. Its whole picture comes with the
+  // reveal, so that is when it is asked for, by a screen that draws it.
+  const wholeUrl =
+    revealed &&
+    (!phone || alone) &&
+    item?.slider?.mode === "numeric-range" &&
+    item.revealMedia?.type === "image" &&
+    item.revealMedia.url
+      ? getMediaUrl(item.revealMedia.url)
+      : undefined;
+  const { pictureOf: wholePictureOf } = useBombMedia(
+    wholeUrl ? [{ type: "image", url: wholeUrl }] : [],
+  );
   const actorTeamId =
     typeof state.actorTeamId === "string" ? state.actorTeamId : "";
   const ownSubmitted = actorTeamId ? submitted[actorTeamId] : false;
@@ -972,10 +988,15 @@ export function ClosestGameplayPanel({
       })
     : undefined;
   const navSlot = navigator ? teamIdentityOf(navigator.teamId, allTeams).slot : "1";
-  const pictureUrl =
+  const askedUrl =
     item?.media?.type === "image" && item.media.url && !pictureTaken
       ? getMediaUrl(item.media.url)
       : undefined;
+  // It takes the asked picture's place whole, or not at all.
+  const pictureUrl =
+    askedUrl && wholeUrl && wholePictureOf(wholeUrl) ? wholeUrl : askedUrl;
+  /** The reveal shows the question's picture: it has something to add. */
+  const pictureTells = timedPicture || Boolean(wholeUrl);
   // A description can name what the question asks.
   const pictureAlt =
     (farShows ? "" : authoredText(item?.media?.altText)) || "صورة السؤال";
@@ -1152,7 +1173,7 @@ export function ClosestGameplayPanel({
             answerAt={answerAt}
             formatValue={formatValue}
             {...(tieLine ? { tieLine } : {})}
-            {...(timedPicture && pictureUrl
+            {...(pictureTells && pictureUrl
               ? {
                   picture: (
                     // eslint-disable-next-line @next/next/no-img-element
@@ -1249,10 +1270,11 @@ export function ClosestGameplayPanel({
         delta={winnerId && winnerId === ownTeamId ? 1 : 0}
         title={title}
         line={line}
-        {...((told === "hue" || (told && timedPicture)) && pictureUrl
+        {...((told === "hue" || (told && pictureTells)) && pictureUrl
           ? {
               // The picture in its true colour is the colour's answer; the one
-              // that was taken away is back to be counted.
+              // that was taken away is back to be counted, and a card asked
+              // with something off it is whole.
               picture: (
                 <QuestionPicture
                   testId="closest-question-image"

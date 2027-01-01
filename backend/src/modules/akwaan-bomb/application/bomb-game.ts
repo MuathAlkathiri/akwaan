@@ -56,6 +56,8 @@ export interface AskedQuestion {
   prompt: string;
   options: { id: string; text: string }[];
   imageUrl: string | null;
+  /** Something is taken off its picture, which comes back with the answer. */
+  partial?: true;
 }
 
 export interface CaughtTurn {
@@ -63,6 +65,11 @@ export interface CaughtTurn {
   count: number;
   skipsLeft: number;
   question: AskedQuestion;
+}
+
+/** A skip's reply: the next question, and the skipped one's whole picture. */
+export interface SkippedTurn extends CaughtTurn {
+  skippedRevealUrl: string | null;
 }
 
 export interface OpenTurn {
@@ -77,6 +84,8 @@ export interface OpenTurn {
 export interface BombVerdict {
   outcome: 'survived' | 'blew-up';
   correctOptionId: string;
+  /** The whole picture, when the question's had something taken off it. */
+  revealUrl: string | null;
   count: number;
   /** Nobody is locked any more. Kept for pages opened before that. */
   lockedUntil: null;
@@ -291,7 +300,7 @@ export class BombGame {
     phoneId: string,
     turnId: string,
     skipsLeft: number,
-  ): Promise<CaughtTurn> {
+  ): Promise<SkippedTurn> {
     const phone = phoneKey(phoneId);
     const now = this.clock.now();
     const mine = {
@@ -307,14 +316,14 @@ export class BombGame {
     });
     if (skipped) {
       this.tally.count('skip');
-      return caught(skipped);
+      return afterSkip(skipped);
     }
     // This very press was served already: the question it gave.
     const held = await this.bombs
       .findOne({ ...mine, skipped: { $gt: BOMB_SKIPS - skipsLeft } })
       .lean();
     if (!held) throw new BombRefusal('BOMB_TURN_OVER');
-    return caught(held);
+    return afterSkip(held);
   }
 
   /** Once: asked again, the seconds that already run go on. */
@@ -370,6 +379,7 @@ export class BombGame {
     return {
       outcome: turn.result === 'right' ? 'survived' : 'blew-up',
       correctOptionId: String(turn.correct),
+      revealUrl: turn.reveal ?? null,
       count: turn.count ?? 0,
       lockedUntil: null,
       regionPlace: turn.moved ?? null,
@@ -521,6 +531,7 @@ export class BombGame {
     const deadline = new Date(now.getTime() + BOMB_START_MS);
     const held = { question: heldQuestion(question), deadline };
     const topic = topicOf(question);
+    const whole = bomb.question?.reveal;
     const dealt = await this.bombs
       .findOneAndUpdate(
         mine,
@@ -533,9 +544,17 @@ export class BombGame {
               },
             }
           : {
-              $set: { ...held, topics: [...shown, topic] },
+              $set: {
+                ...held,
+                topics: [...shown, topic],
+                ...(whole ? { skippedReveal: whole } : {}),
+              },
               $inc: { skipped: 1 },
-              $unset: { started: 1, swapped: 1 },
+              $unset: {
+                started: 1,
+                swapped: 1,
+                ...(whole ? {} : { skippedReveal: 1 }),
+              },
             },
         { new: true },
       )
@@ -665,6 +684,7 @@ export class BombGame {
             started: 1,
             swapped: 1,
             skipped: 1,
+            skippedReveal: 1,
           },
         },
         { new: true },
@@ -754,6 +774,7 @@ export class BombGame {
           result,
           count,
           correct: bomb.question!.correct,
+          ...(bomb.question!.reveal ? { reveal: bomb.question!.reveal } : {}),
           ...(moved ? { moved } : {}),
         },
       },
@@ -987,15 +1008,22 @@ function heldQuestion(question: BombQuestion): HeldQuestion {
     prompt: question.prompt,
     ...dealBombQuestion(question),
     picture: question.picture,
+    ...(question.reveal ? { reveal: question.reveal } : {}),
   };
 }
 
-/** Field by field: the right choice is in the same object. */
-function asked({ prompt, options, picture }: HeldQuestion): AskedQuestion {
+/** Field by field: the right choice and the whole picture are in there too. */
+function asked({
+  prompt,
+  options,
+  picture,
+  reveal,
+}: HeldQuestion): AskedQuestion {
   return {
     prompt,
     options: options.map((text, index) => ({ id: String(index), text })),
     imageUrl: picture ?? null,
+    ...(reveal ? { partial: true as const } : {}),
   };
 }
 
@@ -1014,6 +1042,11 @@ const caught = (bomb: Bomb): CaughtTurn => ({
   count: bomb.count,
   skipsLeft: skipsLeftOf(bomb),
   question: asked(bomb.question!),
+});
+
+const afterSkip = (bomb: Bomb): SkippedTurn => ({
+  ...caught(bomb),
+  skippedRevealUrl: bomb.skippedReveal ?? null,
 });
 
 function openTurn(bomb: Bomb, now: Date): OpenTurn {

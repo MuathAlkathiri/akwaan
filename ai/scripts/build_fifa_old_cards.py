@@ -9,7 +9,10 @@ catalog (`KNOWLEDGE.md`):
 
     python3 ai/scripts/build_fifa_old_cards.py --fetch   # read the pages (text only)
     python3 ai/scripts/build_fifa_old_cards.py           # write rows and families
+    python3 ai/scripts/build_fifa_old_cards.py --catalog # write the families only, no cached pages needed
     python3 ai/scripts/build_fifa_old_cards.py --check   # fail if the catalog is out of date
+
+It writes the event-card families (`fifa_event_cards.py`) with them.
 
 To grow it: add a player to `players` (EA id, FUT.GG slug, names), then run the
 first two. A card keeps the family it was given, so adding players changes no
@@ -34,6 +37,7 @@ from collections import Counter
 from pathlib import Path
 from typing import Any, Iterable
 
+import fifa_event_cards as event_cards
 from family_catalog import families, put_family
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -295,11 +299,16 @@ def why_tempting(other: Row, row: Row) -> str:
 
 
 def picture_of(row: Row, kind: str) -> Row:
-    """The stored picture, once there is one."""
-    stored = (row.get("pictures") or {}).get(kind)
-    if not stored:
+    """The stored picture, once there is one, and the whole card for after the answer."""
+    stored = row.get("pictures") or {}
+    if not stored.get(kind):
         return {}
-    return {"picture": {"url": stored, "pageUrl": row["sources"][0]["url"], "licence": "unknown (EA game art, via FUT.GG)"}}
+
+    def pinned(url: str) -> Row:
+        return {"url": url, "pageUrl": row["sources"][0]["url"], "licence": "unknown (EA game art, via FUT.GG)"}
+
+    whole = {"wholePicture": pinned(stored["full"])} if kind != "full" and stored.get("full") else {}
+    return {"picture": pinned(stored[kind]), **whole}
 
 
 def bank_entry(row: Row, player: Row, own: list[Row]) -> Row:
@@ -437,6 +446,10 @@ def with_families(knowledge: str, data: Row) -> str:
     challenges = list(families(knowledge)[0]["mechanicFit"])
     for key in (RATING, EDITION, QUICK):
         knowledge = put_family(knowledge, catalog_family(key, data, challenges))
+    events = event_cards.load()
+    players = {player["key"]: player for player in [*data["players"], *events["players"]]}
+    for key in event_cards.FAMILIES:
+        knowledge = put_family(knowledge, event_cards.catalog_family(key, events, players, challenges, picture_of))
     return knowledge
 
 
@@ -444,6 +457,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--fetch", action="store_true", help="read the players' pages and rosters into the workbench")
     parser.add_argument("--check", action="store_true", help="write nothing; fail if the catalog is out of date")
+    parser.add_argument("--catalog", action="store_true", help="write the families from the data files as they are")
     args = parser.parse_args()
     data = json.loads(DATA.read_text(encoding="utf-8"))
     if args.fetch:
@@ -452,6 +466,9 @@ def main() -> int:
     before = KNOWLEDGE.read_text(encoding="utf-8")
     if args.check:
         return int(with_families(before, data) != before)
+    if args.catalog:
+        KNOWLEDGE.write_text(with_families(before, data), encoding="utf-8")
+        return 0
     data = build_rows(data)
     DATA.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     KNOWLEDGE.write_text(with_families(before, data), encoding="utf-8")

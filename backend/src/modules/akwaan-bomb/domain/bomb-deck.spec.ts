@@ -13,7 +13,7 @@ describe('the bomb’s deck', () => {
 
   it.each(bombDeck.map((question) => [question.id, question] as const))(
     'can ask number %s in seven seconds',
-    (id, { kind, prompt, options, picture }) => {
+    (id, { kind, prompt, options, picture, reveal }) => {
       expect(id).toMatch(/^[1-9]\d*$/);
       expect(BOMB_KINDS).toContain(kind);
       expect(length(prompt)).toBeGreaterThan(0);
@@ -24,12 +24,16 @@ describe('the bomb’s deck', () => {
         expect(length(option)).toBeGreaterThan(0);
         expect(length(option)).toBeLessThanOrEqual(18);
       }
-      const { protocol, host, search } = new URL(picture);
-      expect([protocol, host, search]).toEqual([
-        'https:',
-        'media.playakwaan.com',
-        '',
-      ]);
+      for (const address of reveal ? [picture, reveal] : [picture]) {
+        const { protocol, host, search } = new URL(address);
+        expect([protocol, host, search]).toEqual([
+          'https:',
+          'media.playakwaan.com',
+          '',
+        ]);
+      }
+      // What comes back whole is another file than the one that was asked.
+      expect(reveal).not.toBe(picture);
       expect([prompt, ...options].some(mentionsIsrael)).toBe(false);
     },
   );
