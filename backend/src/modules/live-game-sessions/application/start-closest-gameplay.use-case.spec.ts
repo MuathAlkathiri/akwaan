@@ -2,6 +2,7 @@ import { familyBankEntityId } from '../../content-engine/domain/family-bank';
 import {
   closestSoundLengthMedia,
   normalizeRuntimeSlider,
+  StartClosestGameplay,
 } from './start-closest-gameplay.use-case';
 
 describe('«تقليد الصوت» recording length in play', () => {
@@ -68,5 +69,82 @@ describe('the sound of a question that asks how long it is', () => {
         metadata: { entityId: familyBankEntityId('song-duration', 'k') },
       }),
     ).toBeUndefined();
+  });
+});
+
+describe('a picture asked with something taken off it', () => {
+  const picture = (url: string) => ({ type: 'image', assets: [{ url }] });
+  /** What a launch keeps of its three questions; the first is `first`. */
+  const launch = async (first: object) => {
+    const create = jest.fn<
+      Promise<never>,
+      [{ initialState: { itemsJson: string } }]
+    >(() => Promise.reject(new Error('launched')));
+    const start = new StartClosestGameplay(
+      {
+        findById: async () => ({
+          controllerActorId: 'host',
+          serialize: () => ({
+            status: 'active',
+            teams: ['a', 'b'].map((id) => ({ id, active: true })),
+            participants: ['a', 'b'].map((teamId) => ({
+              id: `player-${teamId}`,
+              teamId,
+              role: 'team-player',
+              connected: true,
+            })),
+          }),
+        }),
+      } as never,
+      {} as never,
+      {
+        findById: async (id: string) => ({
+          _id: id,
+          worldId: 'world',
+          status: 'ready',
+          compatibleChallengeTypeIds: ['type'],
+          prompt: { ar: 'كم ريت هالبطاقة؟' },
+          answerPayload: { mode: 'closest', correctValue: 91 },
+          ...(id === '1' ? first : {}),
+        }),
+      } as never,
+      { findById: async () => ({ _id: 'type', slug: 'closest' }) } as never,
+      {
+        findByWorldAndSlot: async () => ({ challengeTypeId: 'type' }),
+      } as never,
+      { execute: create } as never,
+      ...(Array.from({ length: 4 }, () => ({})) as [
+        never,
+        never,
+        never,
+        never,
+      ]),
+    );
+    await expect(
+      start.execute({
+        sessionId: 'session',
+        actorId: 'host',
+        worldId: 'world',
+        slotKey: 'slot_1' as never,
+        contentItemIds: ['1', '2', '3'],
+      }),
+    ).rejects.toThrow('launched');
+    return JSON.parse(create.mock.calls[0][0].initialState.itemsJson) as {
+      revealMedia?: unknown;
+    }[];
+  };
+
+  it('keeps the whole one for the reveal', async () => {
+    const [card, other] = await launch({
+      media: picture('/no-rating.webp'),
+      revealMedia: picture('/whole.webp'),
+    });
+    expect(card.revealMedia).toEqual(picture('/whole.webp'));
+    expect(other).not.toHaveProperty('revealMedia');
+  });
+
+  it('keeps none beside a question that shows no picture', async () => {
+    const [card] = await launch({ revealMedia: picture('/whole.webp') });
+    expect(card).not.toHaveProperty('revealMedia');
   });
 });

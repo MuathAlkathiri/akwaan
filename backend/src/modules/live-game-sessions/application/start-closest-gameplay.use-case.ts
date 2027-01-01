@@ -25,6 +25,7 @@ import {
   LiveGameSessionRepository,
 } from '../domain/live-game-session.repository';
 import { LiveSessionDomainError } from '../domain/live-session.errors';
+import { toSafeRevealPicture } from '../domain/safe-question-media';
 import { startingTeamOf } from '../domain/starting-team';
 import {
   CLOSEST_ITEM_COUNT,
@@ -243,10 +244,12 @@ export class StartClosestGameplay {
       );
       const colourPart = colourPartVersion(item!);
       const soundLength = closestSoundLengthMedia(item!);
+      const wholePicture = toSafeRevealPicture(item!);
       return {
         id: String(item!._id),
         prompt: item!.prompt,
         media: soundLength ?? item!.media ?? null,
+        ...(wholePicture ? { revealMedia: item!.revealMedia } : {}),
         correctValue: (
           item!.answerPayload as {
             mode: ChallengeAnswerMode.CLOSEST;

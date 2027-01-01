@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { GameplayRuntimeSnapshot } from "@/features/live-game-session/model";
 
@@ -101,6 +101,41 @@ describe("مين أقرب — question media", () => {
       "https://cdn/closest.mp3",
     );
     expect(document.querySelector("img")).toBeNull();
+  });
+
+  it("puts the whole card in the asked one's place on the TV's reveal", async () => {
+    const width = vi
+      .spyOn(HTMLImageElement.prototype, "naturalWidth", "get")
+      .mockReturnValue(800);
+    Object.defineProperty(HTMLImageElement.prototype, "decode", {
+      configurable: true,
+      value: () => Promise.resolve(),
+    });
+    try {
+      const runtime = runtimeWithItem({
+        media: { type: "image", url: "https://cdn/card.webp" },
+        revealMedia: { type: "image", url: "https://cdn/whole.webp" },
+        slider: { mode: "numeric-range", min: 75, max: 99, step: 1 },
+      });
+      Object.assign(runtime.modeState, {
+        phase: "revealed",
+        revealedResultJson: JSON.stringify({
+          correctValue: 91,
+          answers: { "team-1": 90, "team-2": 80 },
+          distances: { "team-1": 1, "team-2": 11 },
+          winnerTeamId: "team-1",
+          tie: false,
+        }),
+      });
+      render(<ClosestGameplayPanel runtime={runtime} />);
+      const shown = () =>
+        screen.getByTestId("closest-question-image").getAttribute("src");
+      expect(shown()).toBe("https://cdn/card.webp");
+      await waitFor(() => expect(shown()).toBe("https://cdn/whole.webp"));
+    } finally {
+      width.mockRestore();
+      delete (HTMLImageElement.prototype as { decode?: unknown }).decode;
+    }
   });
 
   it("leaves the holder's pointer unaffected by media presence", () => {
