@@ -116,13 +116,10 @@ describe('World Content architecture', () => {
     // Everything left is the legacy question bridge or an existing challenge
     // launcher reading the content a mechanic is about to play.
     expect(legacyImporters.sort()).toEqual([
-      // «قنبلة أكوان» asks published items outside a match. Read only: it reuses
-      // the multiple-choice reader and the banned-mentions rule, for its
-      // questions and for the names people type.
-      'modules/akwaan-bomb/akwaan-bomb.module.ts',
-      'modules/akwaan-bomb/application/bomb-questions.ts',
+      // «قنبلة أكوان» has its own questions. It reuses the banned-mentions rule
+      // alone, for them and for the names people type.
+      'modules/akwaan-bomb/domain/bomb-deck.spec.ts',
       'modules/akwaan-bomb/domain/bomb-name.ts',
-      'modules/akwaan-bomb/domain/bomb-question.ts',
       // «تذكّر اللون» reads the question's own picture and its approval to cut
       // out the asked part. Read only.
       'modules/live-game-sessions/application/colour-part.service.spec.ts',

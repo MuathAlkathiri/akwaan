@@ -15,7 +15,7 @@ The look and the feel come from the prototype: `ai/workbench/artifacts/launch-bo
 - It blows up on you: that bomb is over, and you get a new one («نفتح له قنبلة جديدة», changed 2027-01-01 after
   the first test; before that the phone was locked until tomorrow). The next person plays normally.
 - The names: the last person it blew up on, and who threw it at them.
-- Questions come from the live production questions, picked very randomly.
+- Questions come from a deck of picture questions made for it, in three topics picked evenly.
 
 ## The rules
 
@@ -55,18 +55,25 @@ Arabic number words must agree: شخص واحد، شخصين، 3 أشخاص، 11
 
 ## Questions
 
-- Source: PUBLISHED items in ACTIVE Worlds that already carry answer choices. Never typed-answer items with
-  invented choices, never audio, never drafts.
-- Fit for 7 seconds: short prompt (start at 45 characters), short choices (start at 18), and one picture at
-  most. Report how many items pass, for each World, before settling the limits.
-- "Very random": pick the World evenly first, then the item, so a big World does not take over.
-  Kashkool follows its World's status; no special case.
-- Show the item's choices in a random order. If it has four, keep four.
+- Source: its own deck of picture questions, chosen by the owner (2027-01-01; before that, the published items
+  that carry choices): `backend/src/modules/akwaan-bomb/domain/bomb-deck.data.json`, one question on each line.
+  To take one out, delete the line with its number. Numbers are never used again. A test checks every line.
+- Three topics: anime, football (`ball`) and games. Games are FIFA cards (whose card, which rating) and
+  Call of Duty (weapons, maps).
+- Each topic is equally likely, whatever its size. Inside games the two games are equally likely, then the two
+  kinds of each.
+- A phone sees nothing of a topic twice until it has seen all of it.
+- «تخطي» brings a topic this turn has not shown, so two skips show all three. If only seen questions are left
+  there, a seen one comes rather than the same topic. A new bomb starts with any topic.
+- A picture that will not load is changed once for another of the same topic, and costs no skip.
+- Fit for 7 seconds: the prompt at most 45 characters, four choices of at most 18, and one picture on our own
+  media address. Its file name says nothing about the answer when we name it ourselves.
+- Show the choices in a random order.
 - A picture must be fully loaded BEFORE the 7 seconds start.
 - The correct answer never reaches the browser before the player has answered. The server judges.
   Allow a few seconds of network grace on the server, and count 7 in the page.
 - Playing here changes nothing about the account's or match's no-repeat history.
-- Read only: no question is edited, and nothing is generated. No paid AI anywhere.
+- Nothing is generated. No paid AI anywhere.
 
 ## Region (owner, 2027-01-01: the bombs go round the regions of Saudi Arabia)
 
@@ -109,7 +116,7 @@ Arabic number words must agree: شخص واحد، شخصين، 3 أشخاص، 11
 
 One small server (0.5 CPU, 512 MB) also runs the real matches, so the page must be cheap:
 
-- The page itself is static. The question pool sits in memory and is refreshed every few minutes.
+- The page itself is static. The deck is part of the server and sits in memory.
 - One round trip to catch and one to answer. The board numbers may be cached for a few seconds.
 - Following a throw: slow polling that slows further and stops when the page is hidden.
 - Atomic updates, so two phones can never hold one bomb.

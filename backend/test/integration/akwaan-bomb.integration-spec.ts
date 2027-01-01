@@ -1,12 +1,13 @@
 import { randomUUID } from 'crypto';
 import request from 'supertest';
 import { INestApplication } from '@nestjs/common';
-import { Connection, Types } from 'mongoose';
+import { Connection } from 'mongoose';
 import { BombClock } from '../../src/modules/akwaan-bomb/application/bomb-clock';
-import { BombQuestions } from '../../src/modules/akwaan-bomb/application/bomb-questions';
 import { BombSweeper } from '../../src/modules/akwaan-bomb/application/bomb-sweeper';
 import { BombSwitch } from '../../src/modules/akwaan-bomb/application/bomb-switch';
 import { BombTally } from '../../src/modules/akwaan-bomb/application/bomb-tally';
+import { BOMB_DECK } from '../../src/modules/akwaan-bomb/domain/bomb-deck';
+import type { BombQuestion } from '../../src/modules/akwaan-bomb/domain/bomb-question';
 import { createIntegrationTestApp } from '../helpers/test-app';
 import {
   connectTestDatabase,
@@ -21,6 +22,20 @@ import { loginForToken } from '../helpers/auth-helper';
 
 const SUITE = 'akwaan_bomb';
 const RIGHT = 'صحيح';
+/** Three topics, and every question of it knows its own in `imageUrl`. */
+const DECK: BombQuestion[] = (
+  ['anime', 'ball', 'games/fifa/rating', 'games/cod/map'] as const
+).flatMap((kind) =>
+  [1, 2, 3].map((n) => ({
+    id: `${kind}-${n}`,
+    kind,
+    prompt: `سؤال ${kind} ${n}`,
+    options: [RIGHT, 'غلط', 'خطأ', 'لا'],
+    picture: `https://media.test/${kind}/${n}.webp`,
+    source: 'the-source',
+  })),
+);
+const topic = ({ imageUrl }: Question) => imageUrl!.split('/')[3];
 const COLLECTIONS = [
   'bomb_bombs',
   'bomb_turns',
@@ -181,46 +196,18 @@ describe('قنبلة أكوان over HTTP', () => {
   const rows = (name: string) =>
     database.db!.collection<{ _id: string } & Record<string, unknown>>(name);
 
-  const world = new Types.ObjectId();
-  const closed = new Types.ObjectId();
-  const item = (n: number, patch: object = {}) => ({
-    worldId: world,
-    scopeId: new Types.ObjectId(),
-    status: 'ready',
-    prompt: { ar: `سؤال رقم ${n}` },
-    answerPayload: {
-      mode: 'multiple_choice',
-      correctOptionId: 'the-right-one',
-      options: [
-        { id: 'the-right-one', label: { ar: RIGHT } },
-        { id: 'b', label: { ar: 'غلط' } },
-        { id: 'c', label: { ar: 'خطأ' } },
-      ],
-    },
-    ...patch,
-  });
-
   beforeAll(async () => {
     database = await connectTestDatabase(SUITE);
     await resetTestDatabase(database);
     await seedIntegrationFixtures(database);
-    await database.db!.collection('worlds').deleteMany({});
-    await database.db!.collection('content_items').deleteMany({});
-    await database.db!.collection('worlds').insertMany([
-      { _id: world, name: 'مفتوح', slug: 'open-world', status: 'active' },
-      { _id: closed, name: 'مقفل', slug: 'closed-world', status: 'draft' },
-    ]);
-    await database
-      .db!.collection('content_items')
-      .insertMany([
-        ...Array.from({ length: 6 }, (_, n) => item(n)),
-        item(90, { status: 'draft', prompt: { ar: 'مسودة' } }),
-        item(91, { worldId: closed, prompt: { ar: 'عالم مقفل' } }),
-      ]);
     app = await createIntegrationTestApp({
       env: { MONGODB_URI: isolatedTestDatabaseUri(SUITE) },
       configure: (builder) =>
-        builder.overrideProvider(BombClock).useValue({ now: () => now }),
+        builder
+          .overrideProvider(BombClock)
+          .useValue({ now: () => now })
+          .overrideProvider(BOMB_DECK)
+          .useValue(DECK),
     });
     admin = await loginForToken(app, fixtureCredentials.admin);
     user = await loginForToken(app, fixtureCredentials.user);
@@ -305,15 +292,15 @@ describe('قنبلة أكوان over HTTP', () => {
       question: {
         prompt: expect.any(String) as string,
         options: expect.any(Array) as unknown[],
-        imageUrl: null,
+        imageUrl: expect.stringContaining('https://media.test/') as string,
       },
     });
     expect(started).toEqual({ seconds: 7 });
     // The ids are ours, so neither they nor «correct» may be there.
     const sent = JSON.stringify([given, turn, started, await me(id)]);
-    expect(sent).not.toMatch(/correct|the-right-one/i);
+    expect(sent).not.toMatch(/correct|the-source|topic/i);
     expect(turn.question.options.map((option) => Object.keys(option))).toEqual(
-      Array(3).fill(['id', 'text']),
+      Array(4).fill(['id', 'text']),
     );
     const { correctOptionId } = await answer(id, turn, false);
     expect(
@@ -323,24 +310,32 @@ describe('قنبلة أكوان over HTTP', () => {
 
   it('puts the right answer in every place', async () => {
     const places = new Set<string>();
-    for (let i = 0; i < 60 && places.size < 3; i += 1) {
+    for (let i = 0; i < 90 && places.size < 4; i += 1) {
       const turn = await take(phone(), `new-${randomUUID()}`);
       places.add(turn.question.options.find(({ text }) => text === RIGHT)!.id);
     }
-    expect(places.size).toBe(3);
+    expect(places.size).toBe(4);
   });
 
-  it('asks only published questions of open Worlds, never one twice', async () => {
+  it('asks nothing twice before all of its topic was seen', async () => {
     const id = phone();
-    const asked: string[] = [];
-    for (let i = 0; i < 6; i += 1) {
-      const turn = await hold(id);
-      asked.push(turn.question.prompt);
-      await answer(id, turn);
-      await toss(id, turn.turnId);
+    const asked: Question[] = [];
+    for (let n = 0; n < 12; n += 1) {
+      const { question } = await hold(id);
+      asked.push(question);
+      await me(id);
+      wait(13_000);
     }
-    expect(new Set(asked).size).toBe(6);
-    expect(asked.every((prompt) => prompt.startsWith('سؤال رقم'))).toBe(true);
+    for (const [name, size] of [
+      ['anime', 3],
+      ['ball', 3],
+      ['games', 6],
+    ] as const) {
+      const own = asked.filter((question) => topic(question) === name);
+      expect(new Set(own.slice(0, size).map(({ prompt }) => prompt)).size).toBe(
+        Math.min(own.length, size),
+      );
+    }
   });
 
   it('lets one phone alone hold a bomb that many reach for', async () => {
@@ -672,7 +667,7 @@ describe('قنبلة أكوان over HTTP', () => {
     it('gives two new questions, each with its own seven seconds', async () => {
       const id = phone();
       let turn = await hold(id);
-      const prompts = [turn.question.prompt];
+      const topics = [topic(turn.question)];
       for (const skipsLeft of [1, 0]) {
         wait(6_000);
         const next = await skip(id, turn);
@@ -681,7 +676,7 @@ describe('قنبلة أكوان over HTTP', () => {
           count: turn.count,
           skipsLeft,
         });
-        prompts.push(next.question.prompt);
+        topics.push(topic(next.question));
         // Nothing runs until the page says that the question is on screen.
         wait(20_000);
         expect((await me(id)).openTurn).toMatchObject({
@@ -697,7 +692,8 @@ describe('قنبلة أكوان over HTTP', () => {
         });
         turn = next;
       }
-      expect(new Set(prompts).size).toBe(3);
+      // Both games are one topic.
+      expect(topics.sort()).toEqual(['anime', 'ball', 'games']);
       expect(await seen()).toBe(3);
       // None is left, whatever the page says it has.
       for (const skipsLeft of [0, -1])
@@ -1222,105 +1218,86 @@ describe('قنبلة أكوان over HTTP', () => {
     });
   });
 
-  it('asks the Puzzles World nothing with a picture, and other Worlds still', async () => {
-    const worlds = database.db!.collection('worlds');
-    const items = database.db!.collection('content_items');
-    // Staging has both slugs, production the second.
-    const puzzles = ['puzzles', 'world-1786388973542'].map((slug) => ({
-      _id: new Types.ObjectId(),
-      name: slug,
-      slug,
-      status: 'active',
-    }));
-    const media = {
-      type: 'image',
-      assets: [{ url: 'https://media.test/a.webp', size: 90_000 }],
-    };
-    const added = [
-      ...puzzles.flatMap(({ _id: worldId }, n) => [
-        item(200 + n, { worldId, media, prompt: { ar: 'لغز بصورة' } }),
-        item(210 + n, { worldId, prompt: { ar: `لغز ${n}` } }),
-      ]),
-      item(220, { media, prompt: { ar: 'سؤال بصورة' } }),
-    ];
-    await worlds.insertMany(puzzles);
-    const { insertedIds } = await items.insertMany(added);
-    try {
-      await app.get(BombQuestions).refresh();
-      const prompts = (await app.get(BombQuestions).all()).map(
-        ({ prompt }) => prompt,
-      );
-      expect(prompts).toEqual(
-        expect.arrayContaining(['لغز 0', 'لغز 1', 'سؤال بصورة']),
-      );
-      expect(prompts).not.toContain('لغز بصورة');
-    } finally {
-      await items.deleteMany({ _id: { $in: Object.values(insertedIds) } });
-      await worlds.deleteMany({ _id: { $in: puzzles.map(({ _id }) => _id) } });
-      await app.get(BombQuestions).refresh();
-    }
+  it('changes a picture that would not load once, before the clock', async () => {
+    const id = phone();
+    const swap = (own: Turn) =>
+      send<Turn>('post', `turns/${own.turnId}/swap`, id, {});
+    const turn = await take(id, `new-${randomUUID()}`);
+    wait(20_000);
+    const swapped = await swap(turn);
+    // The same topic, another picture, and no skip spent.
+    expect(swapped).toMatchObject({ turnId: turn.turnId, skipsLeft: 2 });
+    expect(topic(swapped.question)).toBe(topic(turn.question));
+    expect(swapped.question.imageUrl).not.toBe(turn.question.imageUrl);
+    expect(await refused(`turns/${turn.turnId}/swap`, id, {})).toBe(
+      'BOMB_TURN_OVER',
+    );
+    wait(20_000);
+    await start(id, turn.turnId);
+    // A question from a skip may be changed too, and its topic stays its own.
+    const next = await skip(id, swapped);
+    const other = await swap(next);
+    expect(other.skipsLeft).toBe(1);
+    expect(topic(other.question)).toBe(topic(next.question));
+    await start(id, turn.turnId);
+    const last = await skip(id, other);
+    expect(
+      new Set([turn, next, last].map(({ question }) => topic(question))).size,
+    ).toBe(3);
+    await start(id, turn.turnId);
+    expect((await answer(id, last)).outcome).toBe('survived');
   });
 
-  it('changes a picture that would not load once, before the clock', async () => {
-    const items = database.db!.collection('content_items');
-    await items.updateMany(
-      { status: 'ready' },
-      {
+  describe('a bomb in hand from before the deck', () => {
+    /** As the last version wrote it. */
+    const old = async (id: string, patch: object = {}) => {
+      const turn = await hold(id);
+      await rows('bomb_bombs').updateOne({ turnId: turn.turnId }, {
         $set: {
-          media: { type: 'image', assets: [{ url: '/uploads/a.png' }] },
+          question: {
+            id: '6b21a5365bc44f123281211e',
+            prompt: 'سؤال قديم',
+            options: ['غلط', RIGHT, 'خطأ'],
+            correct: 1,
+            ...patch,
+          },
         },
-      },
-    );
-    await items.insertOne(item(50, { prompt: { ar: 'بدون صورة' } }));
-    await app.get(BombQuestions).refresh();
-    try {
-      let id = phone();
-      let turn = await take(id, `new-${randomUUID()}`);
-      while (!turn.question.imageUrl) {
-        id = phone();
-        turn = await take(id, `new-${randomUUID()}`);
-      }
-      wait(20_000);
+        $unset: { topics: 1 },
+      } as object);
+      const { openTurn } = await me(id);
+      return openTurn as Turn;
+    };
+
+    it('is answered as it was', async () => {
+      const id = phone();
+      const turn = await old(id);
+      expect(turn.question).toMatchObject({
+        prompt: 'سؤال قديم',
+        imageUrl: null,
+      });
+      expect((await answer(id, turn)).outcome).toBe('survived');
+    });
+
+    it('can be skipped, and its picture changed', async () => {
+      const id = phone();
+      const next = await skip(id, await old(id));
+      await start(id, next.turnId);
+      const last = await skip(id, next);
+      expect(topic(last.question)).not.toBe(topic(next.question));
+
+      const other = phone();
+      const turn = await old(other, { picture: 'https://media.test/old.png' });
+      await rows('bomb_bombs').updateOne({ turnId: turn.turnId }, {
+        $unset: { started: 1 },
+      } as object);
       const swapped = await send<Turn>(
         'post',
         `turns/${turn.turnId}/swap`,
-        id,
+        other,
         {},
       );
-      expect(swapped).toMatchObject({
-        turnId: turn.turnId,
-        question: { prompt: 'بدون صورة', imageUrl: null },
-      });
-      expect(await refused(`turns/${turn.turnId}/swap`, id, {})).toBe(
-        'BOMB_TURN_OVER',
-      );
-      wait(20_000);
-      await start(id, turn.turnId);
-      // That cost no skip, and a question from a skip may be changed too.
-      expect(swapped.skipsLeft).toBe(2);
-      let next = await skip(id, swapped);
-      if (!next.question.imageUrl) {
-        await start(id, turn.turnId);
-        next = await skip(id, next);
-      }
-      expect(next.question.imageUrl).not.toBeNull();
-      const other = await send<Turn>(
-        'post',
-        `turns/${turn.turnId}/swap`,
-        id,
-        {},
-      );
-      expect(other).toMatchObject({
-        skipsLeft: next.skipsLeft,
-        question: { imageUrl: null },
-      });
-      await start(id, turn.turnId);
-      expect((await answer(id, other)).outcome).toBe('survived');
-    } finally {
-      await items.updateMany({ status: 'ready' }, { $unset: { media: 1 } });
-      await items.deleteOne({ 'prompt.ar': 'بدون صورة' });
-      await app.get(BombQuestions).refresh();
-    }
+      expect(topic(swapped.question)).toBeTruthy();
+    });
   });
 
   it('keeps no phone id and no address', async () => {

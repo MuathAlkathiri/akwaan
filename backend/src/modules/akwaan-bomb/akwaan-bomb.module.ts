@@ -1,16 +1,11 @@
 import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
-import {
-  ContentItem,
-  ContentItemSchema,
-} from '../world-content/schemas/content-item.schema';
-import { World, WorldSchema } from '../world-content/schemas/world.schema';
 import { BombClock } from './application/bomb-clock';
 import { BombGame } from './application/bomb-game';
-import { BombQuestions } from './application/bomb-questions';
 import { BombSweeper } from './application/bomb-sweeper';
 import { BombSwitch } from './application/bomb-switch';
 import { BombTally } from './application/bomb-tally';
+import { BOMB_DECK, bombDeck } from './domain/bomb-deck';
 import { BombLimiter } from './domain/bomb-limiter';
 import {
   Bomb,
@@ -36,19 +31,16 @@ import { BombController } from './presentation/bomb.controller';
       { name: BombPhone.name, schema: BombPhoneSchema },
       { name: BombDay.name, schema: BombDaySchema },
       { name: BombState.name, schema: BombStateSchema },
-      // Read, never written.
-      { name: ContentItem.name, schema: ContentItemSchema },
-      { name: World.name, schema: WorldSchema },
     ]),
   ],
   controllers: [BombController, BombAdminController],
   providers: [
     BombClock,
     BombGame,
-    BombQuestions,
     BombSweeper,
     BombSwitch,
     BombTally,
+    { provide: BOMB_DECK, useValue: bombDeck },
     { provide: BombLimiter, useFactory: () => new BombLimiter() },
   ],
 })
