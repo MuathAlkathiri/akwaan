@@ -1,6 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import type { Model } from 'mongoose';
+import { CANONICAL_WORLD_ALIASES } from '../../content-engine/application/authoring-target-aliases';
 import {
   ChallengeAnswerMode,
   ContentItemStatus,
@@ -51,9 +52,15 @@ export class BombQuestions {
 
   private async read(): Promise<void> {
     try {
-      const open = await this.worlds.distinct('_id', {
-        status: WorldContentStatus.ACTIVE,
-      });
+      const [open, puzzles] = await Promise.all([
+        this.worlds.distinct('_id', { status: WorldContentStatus.ACTIVE }),
+        // Their pictures are for counting and tracing: longer than seven
+        // seconds (owner, 2027-01-01). Their other questions stay.
+        this.worlds.distinct('_id', {
+          slug: { $in: CANONICAL_WORLD_ALIASES.puzzles },
+        }),
+      ]);
+      const noPictures = new Set(puzzles.map(String));
       const pool: BombQuestion[] = [];
       const cursor = this.items
         .find(
@@ -68,7 +75,9 @@ export class BombQuestions {
         .cursor();
       for await (const item of cursor) {
         const question = readBombQuestion(item as BombQuestionSource);
-        if (question) pool.push(question);
+        if (!question) continue;
+        if (question.picture && noPictures.has(question.worldId)) continue;
+        pool.push(question);
       }
       this.pool = pool;
       this.staleAt = Date.now() + FRESH_MS;

@@ -868,6 +868,45 @@ describe('قنبلة أكوان over HTTP', () => {
     });
   });
 
+  it('asks the Puzzles World nothing with a picture, and other Worlds still', async () => {
+    const worlds = database.db!.collection('worlds');
+    const items = database.db!.collection('content_items');
+    // Staging has both slugs, production the second.
+    const puzzles = ['puzzles', 'world-1786388973542'].map((slug) => ({
+      _id: new Types.ObjectId(),
+      name: slug,
+      slug,
+      status: 'active',
+    }));
+    const media = {
+      type: 'image',
+      assets: [{ url: 'https://media.test/a.webp', size: 90_000 }],
+    };
+    const added = [
+      ...puzzles.flatMap(({ _id: worldId }, n) => [
+        item(200 + n, { worldId, media, prompt: { ar: 'لغز بصورة' } }),
+        item(210 + n, { worldId, prompt: { ar: `لغز ${n}` } }),
+      ]),
+      item(220, { media, prompt: { ar: 'سؤال بصورة' } }),
+    ];
+    await worlds.insertMany(puzzles);
+    const { insertedIds } = await items.insertMany(added);
+    try {
+      await app.get(BombQuestions).refresh();
+      const prompts = (await app.get(BombQuestions).all()).map(
+        ({ prompt }) => prompt,
+      );
+      expect(prompts).toEqual(
+        expect.arrayContaining(['لغز 0', 'لغز 1', 'سؤال بصورة']),
+      );
+      expect(prompts).not.toContain('لغز بصورة');
+    } finally {
+      await items.deleteMany({ _id: { $in: Object.values(insertedIds) } });
+      await worlds.deleteMany({ _id: { $in: puzzles.map(({ _id }) => _id) } });
+      await app.get(BombQuestions).refresh();
+    }
+  });
+
   it('changes a picture that would not load once, before the clock', async () => {
     const items = database.db!.collection('content_items');
     await items.updateMany(
