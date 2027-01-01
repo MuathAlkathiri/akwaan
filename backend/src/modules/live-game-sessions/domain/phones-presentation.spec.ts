@@ -90,6 +90,20 @@ describe('presenting without a TV', () => {
     expect(runtime.revision).toBe(revision + 1);
   });
 
+  it('stops waiting for a teammate who left, and never asks a TV game for phones', () => {
+    const runtime = bomb([...PHONES, 'phone-c']);
+    ready(runtime, 'phone-a');
+    ready(runtime, 'phone-b');
+    expect(runtime.areAllRequiredSurfacesReady()).toBe(false);
+    runtime.waitForPhones(PHONES);
+    expect(runtime.areAllRequiredSurfacesReady()).toBe(true);
+    const tv = bomb();
+    tv.waitForPhones(PHONES);
+    expect(tv.requiredPresentationSurfaces()).toEqual([
+      { capability: 'shared' },
+    ]);
+  });
+
   it('keeps waiting for the TV in a Match that has one', () => {
     const runtime = bomb();
     expect(runtime.requiredPresentationSurfaces()).toEqual([

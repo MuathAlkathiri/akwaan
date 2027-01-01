@@ -3,7 +3,8 @@ import { MatchScreens, MatchStage, MatchStatus } from './match.constants';
 
 /**
  * «أكوان مصغّر», stage 1 (owner, 2026-12-30): the real Match, one World long,
- * on two phones. No account hosts it, so the server does what a host does.
+ * on the players' phones, 2 to 8 of them (2027-01-01). No account hosts it, so
+ * the server does what a host does.
  */
 
 /**
@@ -29,14 +30,15 @@ export const MINI_MATCH_WORLD_SLUGS: readonly string[] = [
   'world', // الدول
 ];
 
-/** A player gone this long pauses the challenge. */
+/** A side gone this long pauses the challenge. */
 export const MINI_MATCH_AWAY_PAUSE_MS = 10_000;
-/** A player gone this long lets the other end the game. */
+/** A side gone this long lets the other end the game. */
 export const MINI_MATCH_AWAY_END_MS = 2 * 60_000;
 /** The last result leaves for the end by itself after this. */
 export const MINI_MATCH_LAST_RESULT_MS = 45_000;
 
 export interface MiniMatchPlayer {
+  teamId?: string;
   connected: boolean;
   lastSeenAt: Date;
 }
@@ -57,14 +59,16 @@ export function miniMatchStep(
 ): 'pause' | 'resume' | 'finish' | undefined {
   if (view.screens !== 'phones') return undefined;
   if (view.stage === MatchStage.CHALLENGE) {
-    return view.players.some((player) =>
-      awayFor(player, MINI_MATCH_AWAY_PAUSE_MS, now),
+    return sidesOf(view.players).some((side) =>
+      sideAwayFor(side, MINI_MATCH_AWAY_PAUSE_MS, now),
     )
       ? 'pause'
       : undefined;
   }
   if (view.paused) {
-    return view.players.every((player) => player.connected)
+    return sidesOf(view.players).every((side) =>
+      side.some((player) => player.connected),
+    )
       ? 'resume'
       : undefined;
   }
@@ -80,10 +84,25 @@ export function miniMatchStep(
 }
 
 export function canEndWithoutOpponent(
-  opponent: MiniMatchPlayer | undefined,
+  opponents: readonly MiniMatchPlayer[],
   now: Date,
 ): boolean {
-  return !opponent || awayFor(opponent, MINI_MATCH_AWAY_END_MS, now);
+  return sideAwayFor(opponents, MINI_MATCH_AWAY_END_MS, now);
+}
+
+/** While one teammate is here the side plays on, and the game with it. */
+function sidesOf(players: readonly MiniMatchPlayer[]): MiniMatchPlayer[][] {
+  return [...new Set(players.map((player) => player.teamId))].map((teamId) =>
+    players.filter((player) => player.teamId === teamId),
+  );
+}
+
+function sideAwayFor(
+  side: readonly MiniMatchPlayer[],
+  ms: number,
+  now: Date,
+): boolean {
+  return side.every((player) => awayFor(player, ms, now));
 }
 
 function awayFor(player: MiniMatchPlayer, ms: number, now: Date): boolean {

@@ -391,6 +391,8 @@ export class PresentationReady {
       const runtime = await context.findRuntime(command.sessionId);
       if (!runtime) throw new GameplayRuntimeNotFoundError(command.sessionId);
       now = this.clock.now();
+      // Somebody may have left, or come back, since the challenge opened.
+      runtime.waitForPhones(session.phonesToWaitFor().map(({ id }) => id));
       if (
         command.actor.kind === 'participant' &&
         command.actor.sessionId !== command.sessionId

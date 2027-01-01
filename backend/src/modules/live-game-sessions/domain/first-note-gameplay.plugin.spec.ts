@@ -337,9 +337,9 @@ describe('First Note one-minute answer clock', () => {
       ).toMatchObject({ answerDeadlineAt: null, answerSeconds: 60 });
   });
 
-  // With no TV the clip sounds on the phone of whoever may hear it, and only
-  // once the seconds are bought.
-  it('gives the song only to the phone that answers when there is no TV', () => {
+  // With no TV the clip sounds on the phones of the side that may hear it, and
+  // only once the seconds are bought.
+  it('gives the song only to the side that answers when there is no TV', () => {
     const phone = (state: GameplayModeState, teamId: string) =>
       FIRST_NOTE_GAMEPLAY_PLUGIN.projectRuntimeStateForActor!(state, {
         controller: false,
@@ -355,6 +355,33 @@ describe('First Note one-minute answer clock', () => {
     const rival = owner === 't1' ? 't2' : 't1';
     expect(phone(answer, owner).audioJson).toContain('s1.mp3');
     expect(phone(answer, rival).audioJson).toBeUndefined();
+    // A teammate hears it too, and still cannot play it.
+    const mate = FIRST_NOTE_GAMEPLAY_PLUGIN.projectRuntimeStateForActor!(
+      {
+        ...answer,
+        teamActionJson: JSON.stringify({
+          rotations: [],
+          nextSequence: 2,
+          assignments: [
+            {
+              teamId: owner,
+              participantId: owner === 't1' ? 'p1' : 'p2',
+              action: 'first-note.turn',
+              openedAt: '2026-01-01T00:00:00.000Z',
+              sequence: 1,
+            },
+          ],
+        }),
+      },
+      {
+        controller: false,
+        phonesOnly: true,
+        participantId: 'mate',
+        teamId: owner,
+      } as never,
+    );
+    expect(mate.audioJson).toContain('s1.mp3');
+    expect(mate.canPlayClip).toBe(false);
     expect(JSON.stringify(phone(answer, owner))).not.toContain('الأماكن');
     const steal = run(
       answer,

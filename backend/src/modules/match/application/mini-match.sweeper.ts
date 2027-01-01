@@ -20,8 +20,8 @@ import { MATCH_CLOCK, MatchClock } from './match-clock';
 import { MiniMatchUseCases } from './mini-match.use-cases';
 
 /**
- * The host a mini game does not have: pauses a challenge when a player drops,
- * resumes it when they are back, and leaves the last result if nobody presses.
+ * The host a mini game does not have: pauses a challenge when a side has nobody
+ * left, resumes it when somebody is back, and leaves the last result if nobody presses.
  *
  * Every pass reads the database, so a restart loses nothing. Two servers
  * passing at once are settled by the Match's own revision check.
@@ -35,7 +35,7 @@ export class MiniMatchSweeper
   private running = false;
 
   private static readonly INTERVAL_MS = 2_000;
-  /** A stage older than this belongs to a game both players left. */
+  /** A stage older than this belongs to a game its players left. */
   private static readonly LOOKBACK_MS = 6 * 60 * 60 * 1000;
 
   constructor(

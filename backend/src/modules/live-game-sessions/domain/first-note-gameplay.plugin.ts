@@ -593,9 +593,13 @@ function publicState(
     holder.held;
   return {
     ...phoneSafe,
-    // With no TV the clip sounds on the phone that plays it, and no other
-    // phone is given the song.
-    ...(actor.phonesOnly && canPlayClip ? { audioJson: shared.audioJson } : {}),
+    // With no TV the clip sounds on the answering team's phones, when one of
+    // them plays it. The other team's phones are never given the song.
+    ...(actor.phonesOnly &&
+    (phase === 'answering' || phase === 'steal') &&
+    valid.answerOwnerTeamId === teamId
+      ? { audioJson: shared.audioJson }
+      : {}),
     actorTeamId: teamId,
     isAssignedActor: holder.held,
     ...('holderParticipantId' in holder && holder.holderParticipantId

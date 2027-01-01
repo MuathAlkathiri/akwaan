@@ -20,6 +20,7 @@ const statuses: Record<string, HttpStatus> = {
   JOIN_ACCESS_REVOKED: HttpStatus.GONE,
   SESSION_NOT_JOINABLE: HttpStatus.CONFLICT,
   SESSION_FULL: HttpStatus.CONFLICT,
+  SESSION_STARTED: HttpStatus.CONFLICT,
   TEAM_FULL: HttpStatus.CONFLICT,
   DISPLAY_NAME_TAKEN: HttpStatus.CONFLICT,
   NO_NEXT_SESSION: HttpStatus.NOT_FOUND,

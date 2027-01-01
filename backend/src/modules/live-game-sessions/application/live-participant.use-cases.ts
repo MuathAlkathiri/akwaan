@@ -1,6 +1,9 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import { randomUUID } from 'crypto';
-import { LiveSessionJoinAccess } from '../domain/live-session-join-access';
+import {
+  assignmentPolicyNow,
+  LiveSessionJoinAccess,
+} from '../domain/live-session-join-access';
 import {
   LIVE_SESSION_JOIN_ACCESS_REPOSITORY,
   LiveSessionJoinAccessRepository,
@@ -164,6 +167,12 @@ export class JoinLiveSession {
       );
       return result;
     }
+    if (session.closedToNewPhones) {
+      throw new LiveSessionDomainError(
+        'SESSION_STARTED',
+        'The game in this room has already begun',
+      );
+    }
     const accessState = access.serialize();
     const activePlayers = state.participants.filter(
       (participant) =>
@@ -227,8 +236,9 @@ export class JoinLiveSession {
         team.active &&
         (!accessState.teamScopeId || team.id === accessState.teamScopeId),
     );
-    if (accessState.assignmentPolicy === 'host-assigned') return undefined;
-    if (accessState.assignmentPolicy === 'explicit') {
+    const policy = assignmentPolicyNow(session, access);
+    if (policy === 'host-assigned') return undefined;
+    if (policy === 'explicit') {
       if (
         !requestedTeamId ||
         !eligibleTeams.some((team) => team.id === requestedTeamId)
