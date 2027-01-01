@@ -4,6 +4,7 @@ import { BoardSlot } from '../domain/board-definition.policy';
 import { WorldContentStatus } from '../domain/world-content.constants';
 import { ContentAssetRef } from '../domain/world-content.types';
 import { WorldRepository } from '../persistence/world.repository';
+import { SharedContentReads } from './shared-content-reads';
 import { ScopeService, ScopeSummary } from './scope.service';
 import { WorldService, WorldSummary } from './world.service';
 
@@ -80,6 +81,9 @@ export interface PlayableScope {
  */
 @Injectable()
 export class PlayerCatalogService {
+  /** The list, read once for everybody who asks within a short time. */
+  private readonly listing = new SharedContentReads<PlayableWorld[]>();
+
   constructor(
     private readonly worlds: WorldService,
     private readonly scopes: ScopeService,
@@ -97,7 +101,11 @@ export class PlayerCatalogService {
    * without being able to walk into it. Archived Worlds are not announcements
    * and are not listed at all.
    */
-  async listPlayableWorlds(): Promise<PlayableWorld[]> {
+  listPlayableWorlds(): Promise<PlayableWorld[]> {
+    return this.listing.get('worlds', () => this.readPlayableWorlds());
+  }
+
+  private async readPlayableWorlds(): Promise<PlayableWorld[]> {
     const summaries = await this.worlds.list();
     return summaries
       .filter((world) => world.status !== WorldContentStatus.ARCHIVED)

@@ -157,6 +157,25 @@ describe("choosing the World of a mini match", () => {
     expect(screen.getByTestId("world-pick")).toBeEnabled();
   });
 
+  // Under a crowd the first request may fail: that is not "no such page".
+  it("offers another try when the server does not answer", async () => {
+    const answer = mocks.get.getMockImplementation()!;
+    mocks.get.mockRejectedValue(new Error("Network Error"));
+    mount();
+    fireEvent.click(
+      await screen.findByRole(
+        "button",
+        { name: "جرّب مرة ثانية" },
+        { timeout: 10_000 },
+      ),
+    );
+    expect(screen.queryByTestId("state-404")).toBeNull();
+    mocks.get.mockImplementation(answer);
+    expect(
+      await screen.findByTestId("world-pick", {}, { timeout: 10_000 }),
+    ).toBeInTheDocument();
+  }, 25_000);
+
   it("offers nothing while the game is switched off", async () => {
     enabled = false;
     mount();
@@ -166,6 +185,15 @@ describe("choosing the World of a mini match", () => {
 });
 
 describe("the four Scopes", () => {
+  it("says the place is crowded when the server is limiting", async () => {
+    const refused = await refusal("JOIN_RATE_EXCEEDED");
+    mocks.post.mockRejectedValue(refused);
+    mount();
+    await turnTo("test");
+    fireEvent.click(screen.getByTestId("world-pick"));
+    expect(await screen.findByText(/فيه زحمة الحين/)).toBeInTheDocument();
+  });
+
   it("are the server's draw for this phone, and the room opens with them", async () => {
     mount();
     await toName();

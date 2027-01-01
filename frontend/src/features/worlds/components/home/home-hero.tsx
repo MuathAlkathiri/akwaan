@@ -19,7 +19,7 @@ const SCENE_MS = 4_600;
 const SCENE_ORDER = Object.keys(HERO_SCENES);
 
 /**
- * The top of the home page: what the game is, one thing to press, and a
+ * The top of the home page: what the game is, one main thing to press, and a
  * television that plays a moment of each challenge that can be played today.
  *
  * The television only replays our own drawings. It is given the challenges and
@@ -29,12 +29,15 @@ export function HomeHero({
   challenges,
   disabled,
   onPlayNow,
+  miniOpen = false,
   joinHere = false,
   onJoin,
 }: {
   challenges: readonly HomeChallenge[];
   disabled: boolean;
   onPlayNow: () => void;
+  /** The two-phone game is open, so its button stands beside the main one. */
+  miniOpen?: boolean;
   /**
    * Signed in on a small phone, the header keeps «ادخل بكود» in its menu, so
    * the way to the code box stands here. Anywhere else it would say it twice.
@@ -51,15 +54,24 @@ export function HomeHero({
           لعبة{" "}
         </LookTitle>
         <p className={styles.sub}>شاشة وحدة، وكل واحد بجواله</p>
-        <LookButton
-          id="hero-play-now"
-          data-testid="hero-play-now"
-          disabled={disabled}
-          onClick={onPlayNow}
-          className={styles.play}
-        >
-          العب الحين
-        </LookButton>
+        <div className={styles.actions}>
+          <LookButton
+            id="hero-play-now"
+            data-testid="hero-play-now"
+            disabled={disabled}
+            onClick={onPlayNow}
+            className={styles.play}
+          >
+            العب الحين
+          </LookButton>
+          {miniOpen && (
+            <LookButton asChild tone="cream" className={styles.mini}>
+              <Link href="/mini" data-testid="hero-mini">
+                العب ضد خويك
+              </Link>
+            </LookButton>
+          )}
+        </div>
       </div>
       <div data-testid="hero-more" className={styles.more}>
         {joinHere && (

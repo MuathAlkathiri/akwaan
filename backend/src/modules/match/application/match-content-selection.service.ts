@@ -12,6 +12,7 @@ import {
 } from './content-exposure.service';
 import { MatchDomainError } from '../domain/match.errors';
 import { ScopeRepository } from '../../world-content/persistence/scope.repository';
+import type { ContentItem } from '../../world-content/schemas/content-item.schema';
 import { ideaKeyOf } from '../../world-content/domain/same-idea';
 import { isTextCardPayload } from '../../world-content/domain/bomb-content.policy';
 import { ContentMediaType } from '../../world-content/domain/world-content.constants';
@@ -31,6 +32,11 @@ type PoolInput = {
   usedContentItemIds: string[];
   exposureScope?: ContentExposureScope;
   now?: Date;
+  /**
+   * What `listEligible` gave for these Scopes or more, in place of reading it
+   * again. For a check before a Match exists; a launch never passes it.
+   */
+  candidates?: readonly MatchSelectableContentItem[];
 };
 
 /**
@@ -119,8 +125,9 @@ export class MatchContentSelector {
      * asks whether a position can be filled leaves it out.
      */
     playedChallenges?: readonly (readonly string[])[];
+    candidates?: PoolInput['candidates'];
   }): Promise<string[]> {
-    await this.assertNotReplay(input.matchId);
+    if (!input.candidates) await this.assertNotReplay(input.matchId);
     const required = input.requirements.contentItemCount;
     const { eligible, seen } = await this.pool(input);
     // Kept separate from `eligible` so a shortage can say *why*: a catalog that
@@ -345,6 +352,32 @@ export class MatchContentSelector {
     return counts;
   }
 
+  /**
+   * Every item that could fill this position whoever plays: the draw's own
+   * pool without anybody's history, as plain objects that may be kept.
+   */
+  async listEligible(
+    input: Omit<PoolInput, 'exposureScope' | 'candidates'>,
+  ): Promise<MatchSelectableContentItem[]> {
+    return this.eligible(input, (document) => document.toObject());
+  }
+
+  /** These items without the ones this account may not be shown again. */
+  async withoutSeen(
+    items: readonly MatchSelectableContentItem[],
+    exposureScope: ContentExposureScope,
+    now: Date,
+  ): Promise<MatchSelectableContentItem[]> {
+    const unseen = new Set(
+      await this.exposures.selectable(
+        exposureScope,
+        items.map((item) => item.id),
+        now,
+      ),
+    );
+    return items.filter((item) => unseen.has(item.id));
+  }
+
   /** The songs this occurrence already asked about, when the pool has any. */
   private async playedSongs(
     pool: readonly MatchSelectableContentItem[],
@@ -401,11 +434,18 @@ export class MatchContentSelector {
     return appearances;
   }
 
-  /** The candidate pool of one position, and which of it this account has seen. */
-  private async pool(input: PoolInput): Promise<{
-    eligible: MatchSelectableContentItem[];
-    seen: Set<string>;
-  }> {
+  private async eligible(
+    input: PoolInput,
+    read: (document: ContentItem) => SelectableDocument = (document) =>
+      document,
+  ): Promise<MatchSelectableContentItem[]> {
+    const used = new Set(input.usedContentItemIds);
+    if (input.candidates) {
+      const selected = new Set(input.selectedScopeIds);
+      return input.candidates.filter(
+        (item) => selected.has(item.scopeId) && !used.has(item.id),
+      );
+    }
     const [documents, scopes] = await Promise.all([
       this.items.listPlayableForOccurrence({
         worldId: input.worldId,
@@ -418,10 +458,12 @@ export class MatchContentSelector {
       scopes.map((scope) => [String(scope._id), scope.slug]),
     );
 
-    const used = new Set(input.usedContentItemIds);
-    const eligible = documents
+    return documents
       .map((document) =>
-        toMatchSelectable(document, scopeSlugs.get(String(document.scopeId))),
+        toMatchSelectable(
+          read(document),
+          scopeSlugs.get(String(document.scopeId)),
+        ),
       )
       .filter((item) => !used.has(item.id))
       .filter(
@@ -431,6 +473,14 @@ export class MatchContentSelector {
           !input.requirements.isPlayableItem ||
           input.requirements.isPlayableItem(item),
       );
+  }
+
+  /** The candidate pool of one position, and which of it this account has seen. */
+  private async pool(input: PoolInput): Promise<{
+    eligible: MatchSelectableContentItem[];
+    seen: Set<string>;
+  }> {
+    const eligible = await this.eligible(input);
     const unseen = new Set(
       input.exposureScope
         ? await this.exposures.selectable(
@@ -701,19 +751,22 @@ function hasSoundClue(payload: Record<string, unknown>): boolean {
   );
 }
 
+/** What is read of a stored ContentItem. */
+type SelectableDocument = {
+  _id: unknown;
+  worldId: unknown;
+  scopeId: unknown;
+  prompt?: unknown;
+  answerPayload?: { mode?: string };
+  media?: unknown;
+  mechanicPayload?: Record<string, unknown>;
+  metadata?: { entityId?: string; familyKey?: string };
+  isFallback?: boolean;
+};
+
 /** A stored ContentItem as a launcher's `isPlayableItem` reads it. */
 export function toMatchSelectable(
-  document: {
-    _id: unknown;
-    worldId: unknown;
-    scopeId: unknown;
-    prompt?: unknown;
-    answerPayload?: { mode?: string };
-    media?: unknown;
-    mechanicPayload?: Record<string, unknown>;
-    metadata?: { entityId?: string; familyKey?: string };
-    isFallback?: boolean;
-  },
+  document: SelectableDocument,
   scopeSlug?: string,
 ): MatchSelectableContentItem {
   const payload = document.mechanicPayload ?? {};

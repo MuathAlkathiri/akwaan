@@ -5,6 +5,7 @@ import { ContentAssetRef } from '../domain/world-content.types';
 import { ChallengeType } from './challenge-type.schema';
 import { ContentAssetDefinition } from './world-content-shared.schema';
 import { World } from './world.schema';
+import { announceChanges } from '../persistence/content-changes';
 
 /**
  * Binds a global Challenge Type into one board position of one World.
@@ -45,6 +46,7 @@ export class WorldChallengeConfiguration extends Document {
 export const WorldChallengeConfigurationSchema = SchemaFactory.createForClass(
   WorldChallengeConfiguration,
 );
+announceChanges(WorldChallengeConfigurationSchema);
 // One configuration per generic board position. Challenge Type uniqueness is
 // enforced by the domain policy so legacy boards can be migrated safely first.
 WorldChallengeConfigurationSchema.index(

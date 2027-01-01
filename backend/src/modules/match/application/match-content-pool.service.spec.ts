@@ -107,6 +107,25 @@ describe('MatchContentPool', () => {
     });
   });
 
+  it('asks about a Scope by itself only to say what is wrong with it', async () => {
+    const service = pool();
+    const findById = jest.spyOn(
+      (service as unknown as { scopes: ScopeRepository }).scopes,
+      'findById',
+    );
+    const check = (scopeIds: string[]) =>
+      service.assertOccurrencePool({
+        occurrenceIndex: 0,
+        worldId: WORLD_ID,
+        scopeIds,
+        boardChallengeTypeIds: ['type-ryo'],
+      });
+    await check(['s1', 's2', 's3', 's4']);
+    expect(findById).not.toHaveBeenCalled();
+    await expect(check(['s1', 's5'])).rejects.toThrow('is archived');
+    await expect(check(['missing'])).rejects.toThrow('does not exist');
+  });
+
   describe('playing ContentItems from the pool', () => {
     const selectedScopeIds = ['s1', 's2', 's3', 's4'];
     const items = [

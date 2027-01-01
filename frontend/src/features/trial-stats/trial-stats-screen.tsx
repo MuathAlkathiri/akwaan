@@ -12,6 +12,7 @@ import {
   AdminSegmented,
   AdminSelect,
 } from "@/components/admin";
+import { BombPanel } from "@/features/bomb/admin-panel";
 import { StatCard } from "@/components/dashboard/admin-dashboard";
 import { AdminTable } from "@/components/shared";
 import { percentLabel } from "@/features/dashboard/overview";
@@ -105,6 +106,9 @@ export function TrialStatsScreen() {
         <Numbers stats={stats.data} />
       )}
 
+      <Section title="قنبلة أكوان" testId="bomb-panel">
+        <BombPanel />
+      </Section>
       <Section title="منشور الردود على X" testId="trial-reply-posts">
         <ReplyPosts packs={packOptions(knownPacks)} />
       </Section>

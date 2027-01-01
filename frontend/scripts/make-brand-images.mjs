@@ -1,6 +1,6 @@
 /**
  * Redraws every picture that carries أكوان outside its own pages: the link
- * previews (the home page's and a trial result's), the browser and home-screen icons, and the two pictures in the
+ * previews (the home page's, a trial result's and the bomb's), the browser and home-screen icons, and the two pictures in the
  * sign-in email. Run it from the frontend directory and commit what it wrote:
  *
  *     node scripts/make-brand-images.mjs                 # every picture
@@ -359,6 +359,59 @@ for (const [name, { lead, mark, glow, poses }] of Object.entries(RESULTS))
       }),
     )
       .png({ compressionLevel: 9 })
+      .toBuffer(),
+  );
+
+/**
+ * «قنبلة أكوان»: the page's own preview, and the one a friend's link shows. No
+ * name is ever drawn: the link does not carry one.
+ */
+const { outputFiles: bombCode } = await build({
+  stdin: {
+    contents: `
+      import { renderToStaticMarkup } from "react-dom/server";
+      import { BombMark } from "@/features/live-game-session/match/components/stage/bomb-dial";
+      export const markup = renderToStaticMarkup(<BombMark />);`,
+    loader: "tsx",
+    resolveDir: ROOT,
+  },
+  alias: { "@": join(ROOT, "src") },
+  jsx: "automatic",
+  bundle: true,
+  write: false,
+  outdir: "bomb",
+  format: "cjs",
+  platform: "node",
+});
+const bombModule = { exports: {} };
+new Function(
+  "module",
+  "exports",
+  "require",
+  bombCode.find((file) => file.path.endsWith(".js")).text,
+)(bombModule, bombModule.exports, createRequire(import.meta.url));
+for (const [name, title] of Object.entries({
+  link: "القنبلة وصلتك",
+  "link-thrown": "خويك رمى عليك قنبلة",
+}))
+  save(
+    `public/bomb/${name}.jpg`,
+    await sharp(
+      await draw({
+        width: 1200,
+        height: 630,
+        html: `<style>
+          @font-face{font-family:Title;src:url(${dataUrl("src/app/fonts/Lalezar/Lalezar-Regular.ttf", "font/ttf")});size-adjust:115%;ascent-override:92%;descent-override:38%;line-gap-override:0%}
+          body{--look-cream:${CREAM};--brand-navy:${css.match(/--brand-navy: ([^;]+);/)[1]};--brand-gold:${css.match(/--brand-gold: ([^;]+);/)[1]};background:radial-gradient(ellipse 560px 420px at 27% 52%,rgba(74,42,158,.9),rgba(74,42,158,.4) 55%,transparent),${look("page")};color:#fff;font-family:Title}
+          img{position:absolute;top:44px;right:70px;height:84px}
+          h1{position:absolute;right:70px;top:176px;width:600px;font-weight:400;font-size:104px;line-height:1.25;text-wrap:balance}
+          p{position:absolute;right:70px;bottom:56px;padding:4px 40px 14px;border-radius:34px;background:${GOLD};color:${INK};font-size:54px;line-height:1.5}
+          svg{position:absolute;left:70px;top:84px;width:440px;height:480px;overflow:visible;transform:rotate(-8deg)}
+        </style>
+        <img src="${logo}"><h1>${title}</h1><p>عندك 7 ثواني</p>${bombModule.exports.markup}`,
+      }),
+    )
+      .jpeg({ quality: 86, chromaSubsampling: "4:4:4", mozjpeg: true })
       .toBuffer(),
   );
 
