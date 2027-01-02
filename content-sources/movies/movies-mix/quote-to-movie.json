@@ -1,0 +1,403 @@
+[
+  {
+    "key": "bq-mx-titanic-king",
+    "variant": "name-the-movie",
+    "difficulty": "easy",
+    "brief": "جملة «I'm the king of the world» من فيلم «Titanic».",
+    "subject": [
+      "Titanic"
+    ],
+    "prompt": "«I'm the king of the world» من أي فيلم؟",
+    "options": [
+      "Titanic",
+      "The Wolf of Wall Street",
+      "Catch Me If You Can",
+      "Inception"
+    ],
+    "reasons": [
+      "نفس البطل ويصرخ بحماس",
+      "نفس البطل وثقته عالية",
+      "نفس البطل وفيلم مشهور"
+    ],
+    "readings": [
+      {
+        "source": "Wikiquote",
+        "url": "https://en.wikiquote.org/wiki/Titanic_(1997_film)",
+        "quote": "I'm the king of the world!"
+      },
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Titanic_(1997_film)",
+        "quote": "\"I'm the king of the world!\" As everyone knew, that was the most famous line in Titanic"
+      }
+    ]
+  },
+  {
+    "key": "bq-mx-gladiator-entertained",
+    "variant": "name-the-movie",
+    "difficulty": "easy",
+    "brief": "جملة «Are you not entertained?» من فيلم «Gladiator».",
+    "subject": [
+      "Gladiator",
+      "المصارع"
+    ],
+    "prompt": "«Are you not entertained?» من أي فيلم؟",
+    "options": [
+      "Gladiator",
+      "300",
+      "Dune",
+      "The Hunger Games"
+    ],
+    "reasons": [
+      "قتال قديم وصراخ",
+      "قتال قدام جمهور",
+      "قتال للتسلية قدام الناس"
+    ],
+    "readings": [
+      {
+        "source": "Wikiquote",
+        "url": "https://en.wikiquote.org/wiki/Gladiator_(2000_film)",
+        "quote": "Are you not entertained?"
+      },
+      {
+        "source": "filmsite.org",
+        "url": "https://www.filmsite.org/gladiator.html",
+        "quote": "Are you not entertained? Are you not entertained?"
+      }
+    ]
+  },
+  {
+    "key": "bq-mx-forrest-chocolates",
+    "variant": "name-the-movie",
+    "difficulty": "easy",
+    "brief": "جملة «Life was like a box of chocolates» من فيلم «Forrest Gump».",
+    "subject": [
+      "Forrest Gump"
+    ],
+    "prompt": "«Life was like a box of chocolates» من أي فيلم؟",
+    "options": [
+      "Forrest Gump",
+      "The Terminal",
+      "The Shawshank Redemption",
+      "Cast Away"
+    ],
+    "reasons": [
+      "بطله بسيط وطيب",
+      "حكم عن الحياة والأمل",
+      "نفس البطل لحاله يتأمل"
+    ],
+    "readings": [
+      {
+        "source": "Wikiquote",
+        "url": "https://en.wikiquote.org/wiki/Forrest_Gump",
+        "quote": "life was like a box of chocolates"
+      },
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Forrest_Gump",
+        "quote": "Mama always said life was like a box of chocolates."
+      }
+    ]
+  },
+  {
+    "key": "bq-mx-taken-find-you",
+    "variant": "name-the-movie",
+    "difficulty": "easy",
+    "brief": "جملة «I will find you, and I will kill you» من فيلم «Taken».",
+    "subject": [
+      "Taken"
+    ],
+    "prompt": "«I will find you, and I will kill you» من أي فيلم؟",
+    "options": [
+      "Taken",
+      "John Wick",
+      "Léon: The Professional",
+      "Rambo"
+    ],
+    "reasons": [
+      "انتقام وتهديد هادي",
+      "قاتل محترف ما يرحم",
+      "جندي يطارد خصومه"
+    ],
+    "readings": [
+      {
+        "source": "Wikiquote",
+        "url": "https://en.wikiquote.org/wiki/Taken_(film)",
+        "quote": "I will find you... and I will kill you."
+      },
+      {
+        "source": "Fandom",
+        "url": "https://taken.fandom.com/wiki/Bryan_Mills",
+        "quote": "I will find you, and I will kill you."
+      }
+    ]
+  },
+  {
+    "key": "bq-mx-taxi-talking",
+    "variant": "name-the-movie",
+    "difficulty": "medium",
+    "brief": "جملة «You talkin' to me?» من فيلم «Taxi Driver».",
+    "subject": [
+      "Taxi Driver",
+      "سائق التاكسي"
+    ],
+    "prompt": "«You talkin' to me?» من أي فيلم؟",
+    "options": [
+      "Taxi Driver",
+      "Goodfellas",
+      "Scarface",
+      "The Departed"
+    ],
+    "reasons": [
+      "نفس الممثل وعصابات",
+      "بطل متهور وكلامه عصبي",
+      "كلام شوارع وتوتر"
+    ],
+    "readings": [
+      {
+        "source": "Wikiquote",
+        "url": "https://en.wikiquote.org/wiki/Taxi_Driver",
+        "quote": "You talkin' to me?"
+      },
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Taxi_Driver",
+        "quote": "\"You talkin' to me?\""
+      }
+    ]
+  },
+  {
+    "key": "bq-mx-topgun-speed",
+    "variant": "name-the-movie",
+    "difficulty": "easy",
+    "brief": "جملة «I feel the need, the need for speed» من فيلم «Top Gun».",
+    "subject": [
+      "Top Gun",
+      "توب قن"
+    ],
+    "prompt": "«I feel the need, the need for speed» من أي فيلم؟",
+    "options": [
+      "Top Gun",
+      "The Fast and the Furious",
+      "Transformers",
+      "Mission: Impossible"
+    ],
+    "reasons": [
+      "سباقات وسرعة",
+      "سيارات ومطاردات",
+      "مغامرات خطيرة وسريعة"
+    ],
+    "readings": [
+      {
+        "source": "Wikiquote",
+        "url": "https://en.wikiquote.org/wiki/Top_Gun",
+        "quote": "I feel the need. The need for speed."
+      },
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Top_Gun",
+        "quote": "I feel the need—the need for speed"
+      }
+    ]
+  },
+  {
+    "key": "bq-mx-jurassic-life",
+    "variant": "name-the-movie",
+    "difficulty": "medium",
+    "brief": "جملة «Life finds a way» من فيلم «Jurassic Park».",
+    "subject": [
+      "Jurassic Park"
+    ],
+    "prompt": "«Life finds a way» من أي فيلم؟",
+    "options": [
+      "Jurassic Park",
+      "The Martian",
+      "Interstellar",
+      "A Quiet Place"
+    ],
+    "reasons": [
+      "عالِم يصارع عشان يعيش",
+      "بقاء البشر والعلم",
+      "عايلة تحاول تنجو"
+    ],
+    "readings": [
+      {
+        "source": "Wikiquote",
+        "url": "https://en.wikiquote.org/wiki/Jurassic_Park_(film)",
+        "quote": "Life finds a way."
+      },
+      {
+        "source": "Fandom",
+        "url": "https://jurassicpark.fandom.com/wiki/Ian_Malcolm",
+        "quote": "Life, uh, finds a way."
+      }
+    ]
+  },
+  {
+    "key": "bq-mx-starwars-force",
+    "variant": "name-the-movie",
+    "difficulty": "easy",
+    "brief": "جملة «May the Force be with you» من فيلم «Star Wars».",
+    "subject": [
+      "Star Wars"
+    ],
+    "prompt": "«May the Force be with you» من أي فيلم؟",
+    "options": [
+      "Star Wars",
+      "Dune",
+      "The Matrix",
+      "Avatar"
+    ],
+    "reasons": [
+      "فضاء وقوى خارقة",
+      "قتال وقدرات خفية",
+      "عالم غريب وطاقة"
+    ],
+    "readings": [
+      {
+        "source": "Wikiquote",
+        "url": "https://en.wikiquote.org/wiki/Star_Wars_(film)",
+        "quote": "May the Force be with you."
+      },
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Star_Wars_(film)",
+        "quote": "\"May the Force be with you.\""
+      }
+    ]
+  },
+  {
+    "key": "bq-mx-prestige-watching",
+    "variant": "name-the-movie",
+    "difficulty": "hard",
+    "brief": "جملة «Are you watching closely?» من فيلم «The Prestige».",
+    "subject": [
+      "The Prestige",
+      "العظمة"
+    ],
+    "prompt": "«Are you watching closely?» من أي فيلم؟",
+    "options": [
+      "The Prestige",
+      "Inception",
+      "Saw",
+      "Catch Me If You Can"
+    ],
+    "reasons": [
+      "نفس المخرج والخداع",
+      "ألعاب نفسية وتحذير",
+      "خدع ونصب على الناس"
+    ],
+    "readings": [
+      {
+        "source": "Wikiquote",
+        "url": "https://en.wikiquote.org/wiki/The_Prestige",
+        "quote": "Are you watching closely?"
+      },
+      {
+        "source": "imsdb.com",
+        "url": "https://imsdb.com/scripts/Prestige,-The.html",
+        "quote": "Are you watching closely?"
+      }
+    ]
+  },
+  {
+    "key": "bq-mx-pulp-what",
+    "variant": "name-the-movie",
+    "difficulty": "medium",
+    "brief": "جملة «Say what again, I dare you» من فيلم «Pulp Fiction».",
+    "subject": [
+      "Pulp Fiction"
+    ],
+    "prompt": "«Say what again, I dare you» من أي فيلم؟",
+    "options": [
+      "Pulp Fiction",
+      "Django Unchained",
+      "Kill Bill",
+      "Goodfellas"
+    ],
+    "reasons": [
+      "نفس الممثل والمخرج",
+      "نفس المخرج وتهديدات",
+      "عصابات ومسدسات"
+    ],
+    "readings": [
+      {
+        "source": "Wikiquote",
+        "url": "https://en.wikiquote.org/wiki/Pulp_Fiction",
+        "quote": "SAY \"WHAT\" AGAIN! I DARE YOU!"
+      },
+      {
+        "source": "imsdb.com",
+        "url": "https://imsdb.com/scripts/Pulp-Fiction.html",
+        "quote": "again! I dare ya"
+      }
+    ]
+  },
+  {
+    "key": "bq-mx-hunger-odds",
+    "variant": "name-the-movie",
+    "difficulty": "easy",
+    "brief": "جملة «May the odds be ever in your favor» من فيلم «The Hunger Games».",
+    "subject": [
+      "The Hunger Games"
+    ],
+    "prompt": "«May the odds be ever in your favor» من أي فيلم؟",
+    "options": [
+      "The Hunger Games",
+      "Gladiator",
+      "300",
+      "Dune"
+    ],
+    "reasons": [
+      "قتال للبقاء قدام جمهور",
+      "جيوش وخطابات تشجيع",
+      "صراع على الحكم"
+    ],
+    "readings": [
+      {
+        "source": "Wikiquote",
+        "url": "https://en.wikiquote.org/wiki/The_Hunger_Games_(film)",
+        "quote": "may the odds be ever in your favour."
+      },
+      {
+        "source": "Fandom",
+        "url": "https://thehungergames.fandom.com/wiki/Effie_Trinket",
+        "quote": "May the odds be ever in your favor!"
+      }
+    ]
+  },
+  {
+    "key": "bq-mx-fast-family",
+    "variant": "name-the-movie",
+    "difficulty": "medium",
+    "brief": "جملة «I don't have friends. I got family» من فيلم «Fast & Furious».",
+    "subject": [
+      "Fast & Furious",
+      "فاست اند فيوريوس"
+    ],
+    "prompt": "«I don't have friends. I got family» من أي فيلم؟",
+    "options": [
+      "Fast & Furious",
+      "The Godfather",
+      "Goodfellas",
+      "John Wick"
+    ],
+    "reasons": [
+      "كلام كبير عن العايلة",
+      "أصحاب وعصابة وولاء",
+      "انتقام وعالم عصابات"
+    ],
+    "readings": [
+      {
+        "source": "Wikiquote",
+        "url": "https://en.wikiquote.org/wiki/Furious_7",
+        "quote": "I don't have friends. I got family."
+      },
+      {
+        "source": "Fandom",
+        "url": "https://fastandfurious.fandom.com/wiki/Family",
+        "quote": "I don't have friends. I got family."
+      }
+    ]
+  }
+]

@@ -41,7 +41,7 @@
 | 12 | `character-face` | مين هذي الشخصية؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
 | 13 | `iconic-prop` | وش اسم هالغرض؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
 | 14 | `quote-missing-word` | الكلمة الناقصة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
-| 15 | `quote-to-movie` | من أي فيلم؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
+| 15 | `quote-to-movie` | من أي فيلم؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 16 | `mix-why` | ليش سواها؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 17 | `mix-moments` | وش صار بعدها؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 18 | `mix-rules` | قانون الفيلم | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
@@ -53,3 +53,5 @@
 | 24 | `film-length` | كم مدته؟ (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
 | 25 | `film-in-drawings` | الفيلم بالرسمات (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
 | 26 | `whose-shadow` | ظل مين؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
+| 27 | `who-did` | مين سوّاها؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 28 | `not-there` | مين ما كان موجود؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |

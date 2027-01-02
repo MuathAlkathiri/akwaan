@@ -1,0 +1,504 @@
+[
+  {
+    "key": "mix-did-jp-security",
+    "variant": "who-did",
+    "difficulty": "easy",
+    "brief": "Dennis Nedry shuts down the park's security system to steal embryos.",
+    "subject": [
+      "Jurassic Park"
+    ],
+    "prompt": "مين طفّى حماية الحديقة في «Jurassic Park»؟",
+    "options": [
+      "Dennis Nedry",
+      "John Hammond",
+      "Donald Gennaro",
+      "Ian Malcolm"
+    ],
+    "reasons": [
+      "صاحب الحديقة ويتحكم بكل شي",
+      "محامي يهتم بالفلوس",
+      "دايم ينتقد نظام الحديقة"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Jurassic_Park_(film)",
+        "quote": "Nedry deactivates the park's security system"
+      },
+      {
+        "source": "Fandom",
+        "url": "https://jurassicpark.fandom.com/wiki/Jurassic_Park_(film)",
+        "quote": "He deactivates the park’s security system"
+      }
+    ]
+  },
+  {
+    "key": "mix-did-titanic-necklace",
+    "variant": "who-did",
+    "difficulty": "hard",
+    "brief": "Lovejoy slips the diamond necklace into Jack's coat pocket.",
+    "subject": [
+      "Titanic"
+    ],
+    "prompt": "مين دسّ العقد بجيب Jack في «Titanic»؟",
+    "options": [
+      "Lovejoy",
+      "Cal",
+      "Ruth",
+      "Fabrizio"
+    ],
+    "reasons": [
+      "هو صاحب الخطة والغيرة",
+      "أم Rose وما تبي Jack",
+      "صاحبه ودايم جنبه"
+    ],
+    "readings": [
+      {
+        "source": "imsdb.com",
+        "url": "https://imsdb.com/scripts/Titanic.html",
+        "quote": "diamond necklace into the pocket of his overcoat"
+      },
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Titanic_(1997_film)",
+        "quote": "he has Lovejoy plant the necklace on Jack"
+      }
+    ]
+  },
+  {
+    "key": "mix-did-home-shovel",
+    "variant": "who-did",
+    "difficulty": "easy",
+    "brief": "Old Man Marley knocks the burglars out with his snow shovel.",
+    "subject": [
+      "Home Alone"
+    ],
+    "prompt": "مين ضرب الحرامية بالمجرفة في «Home Alone»؟",
+    "options": [
+      "Marley",
+      "Kevin",
+      "Buzz",
+      "Gus Polinski"
+    ],
+    "reasons": [
+      "هو اللي يحارب الحرامية",
+      "أخوه الكبير العنيف",
+      "يساعد أمه في الرجوع"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Home_Alone",
+        "quote": "but Marley intervenes and knocks them unconscious with his snow shovel"
+      },
+      {
+        "source": "Fandom",
+        "url": "https://homealone.fandom.com/wiki/Marley",
+        "quote": "kindly neighbor who was rumored to be a serial killer called the South Bend Shovel Slayer"
+      }
+    ]
+  },
+  {
+    "key": "mix-did-sw-hand",
+    "variant": "who-did",
+    "difficulty": "easy",
+    "brief": "Darth Vader cuts off Luke's right hand in their duel.",
+    "subject": [
+      "The Empire Strikes Back"
+    ],
+    "prompt": "مين قطع يد Luke في «The Empire Strikes Back»؟",
+    "options": [
+      "Darth Vader",
+      "Boba Fett",
+      "Emperor",
+      "Lando"
+    ],
+    "reasons": [
+      "صياد مكافآت يطاردهم",
+      "كبير الأشرار",
+      "خان المجموعة بالمدينة"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/The_Empire_Strikes_Back",
+        "quote": "Vader defeats Luke, severing his right hand"
+      },
+      {
+        "source": "Fandom",
+        "url": "https://starwars.fandom.com/wiki/Duel_in_Cloud_City",
+        "quote": "Darth Vader cuts off Luke Skywalker's right hand"
+      }
+    ]
+  },
+  {
+    "key": "mix-did-sw-lando",
+    "variant": "who-did",
+    "difficulty": "medium",
+    "brief": "Lando, forced by Vader, hands Han's group over to the Empire.",
+    "subject": [
+      "The Empire Strikes Back"
+    ],
+    "prompt": "مين سلّم Han للإمبراطورية في «The Empire Strikes Back»؟",
+    "options": [
+      "Lando",
+      "Boba Fett",
+      "C-3PO",
+      "Chewbacca"
+    ],
+    "reasons": [
+      "صياد مكافآت يطارده",
+      "دايم يتكلم ويخرب الخطط",
+      "رفيقه اللي ما يفارقه"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/The_Empire_Strikes_Back",
+        "quote": "Vader forces Lando to surrender the group to the Empire"
+      },
+      {
+        "source": "Fandom",
+        "url": "https://starwars.fandom.com/wiki/Lando_Calrissian",
+        "quote": "disgusted with the evil he has been forced to collaborate with"
+      }
+    ]
+  },
+  {
+    "key": "mix-did-matrix-pill",
+    "variant": "who-did",
+    "difficulty": "easy",
+    "brief": "Morpheus offers Neo the red pill and the blue pill.",
+    "subject": [
+      "The Matrix"
+    ],
+    "prompt": "مين خيّر Neo بين الحبتين في «The Matrix»؟",
+    "options": [
+      "Morpheus",
+      "Trinity",
+      "Oracle",
+      "Cypher"
+    ],
+    "reasons": [
+      "هي اللي وصلته أول",
+      "تعطي نصايح للمختارين",
+      "من طاقم السفينة ويعرف الحبوب"
+    ],
+    "readings": [
+      {
+        "source": "Fandom",
+        "url": "https://matrix.fandom.com/wiki/Morpheus",
+        "quote": "Morpheus offers Neo a choice between the red pill and the blue pill"
+      },
+      {
+        "source": "Wikiquote",
+        "url": "https://en.wikiquote.org/wiki/The_Matrix_(film)",
+        "quote": "You take the red pill, you stay in Wonderland, and I show you how deep the rabbit hole goes."
+      }
+    ]
+  },
+  {
+    "key": "mix-did-godfather-restaurant",
+    "variant": "who-did",
+    "difficulty": "medium",
+    "brief": "Michael shoots Sollozzo and McCluskey at the restaurant with a planted gun.",
+    "subject": [
+      "The Godfather",
+      "العرّاب"
+    ],
+    "prompt": "مين طلّع مسدس من الحمام في «The Godfather»؟",
+    "options": [
+      "Michael",
+      "Sonny",
+      "Fredo",
+      "Tom Hagen"
+    ],
+    "reasons": [
+      "عصبي ويحب المواجهة",
+      "أخوهم في العايلة",
+      "محامي العايلة"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/The_Godfather",
+        "quote": "At the meeting, Michael shoots Sollozzo and McCluskey dead"
+      },
+      {
+        "source": "Fandom",
+        "url": "https://godfather.fandom.com/wiki/Michael_Corleone",
+        "quote": "Michael volunteered to murder the men responsible, Virgil Sollozzo and McCluskey"
+      }
+    ]
+  },
+  {
+    "key": "mix-did-gladiator-marcus",
+    "variant": "who-did",
+    "difficulty": "easy",
+    "brief": "Commodus kills his father Marcus Aurelius.",
+    "subject": [
+      "Gladiator",
+      "المصارع"
+    ],
+    "prompt": "مين قتل الإمبراطور العجوز في «Gladiator»؟",
+    "options": [
+      "Commodus",
+      "Maximus",
+      "Lucilla",
+      "Gracchus"
+    ],
+    "reasons": [
+      "القائد اللي قرّبه الإمبراطور",
+      "بنت الإمبراطور",
+      "عضو مجلس يعارض الحكم"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Gladiator_(2000_film)",
+        "quote": "Commodus, the ambitious son of Emperor Marcus Aurelius, murders his father"
+      },
+      {
+        "source": "Fandom",
+        "url": "https://gladiator.fandom.com/wiki/Commodus",
+        "quote": "He later killed his father after he announced that General Maximus Meridius would be his successor."
+      }
+    ]
+  },
+  {
+    "key": "mix-did-pulp-twist",
+    "variant": "who-did",
+    "difficulty": "easy",
+    "brief": "Vincent Vega dances the twist with Mia at the restaurant contest.",
+    "subject": [
+      "Pulp Fiction"
+    ],
+    "prompt": "مين رقص مع Mia بالمسابقة في «Pulp Fiction»؟",
+    "options": [
+      "Vincent",
+      "Jules",
+      "Butch",
+      "Marsellus"
+    ],
+    "reasons": [
+      "شريكه بالشغل",
+      "ملاكم له علاقة بالعصابة",
+      "زوجها"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Pulp_Fiction",
+        "quote": "participate in a twist contest"
+      },
+      {
+        "source": "Fandom",
+        "url": "https://pulpfiction.fandom.com/wiki/Vincent_Vega",
+        "quote": "Mia and Vincent then enter a dance contest."
+      }
+    ]
+  },
+  {
+    "key": "mix-did-inception-corridor",
+    "variant": "who-did",
+    "difficulty": "medium",
+    "brief": "Arthur fights Fischer's projections in the rotating hotel corridor.",
+    "subject": [
+      "Inception"
+    ],
+    "prompt": "مين قاتل بالممر اللي يدور في «Inception»؟",
+    "options": [
+      "Arthur",
+      "Cobb",
+      "Eames",
+      "Saito"
+    ],
+    "reasons": [
+      "قائد الفريق",
+      "يقاتل وكثير الحركة",
+      "صاحب المهمة ومعهم بالحلم"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Inception",
+        "quote": "who plays Arthur, spent several weeks learning to fight in a corridor that spun"
+      },
+      {
+        "source": "Fandom",
+        "url": "https://inception.fandom.com/wiki/Arthur",
+        "quote": "Arthur struggles to fight off the projections"
+      }
+    ]
+  },
+  {
+    "key": "mix-did-bttf-punch",
+    "variant": "who-did",
+    "difficulty": "easy",
+    "brief": "George McFly knocks Biff out with one punch.",
+    "subject": [
+      "Back to the Future"
+    ],
+    "prompt": "مين طيّح Biff ببوكس في «Back to the Future»؟",
+    "options": [
+      "George",
+      "Marty",
+      "Doc",
+      "Strickland"
+    ],
+    "reasons": [
+      "دايم يتهاوش مع Biff",
+      "يدافع عن Marty",
+      "مدير المدرسة الصارم"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Back_to_the_Future",
+        "quote": "an enraged George knocks him unconscious"
+      },
+      {
+        "source": "Fandom",
+        "url": "https://backtothefuture.fandom.com/wiki/George_McFly",
+        "quote": "George would come to the"
+      }
+    ]
+  },
+  {
+    "key": "mix-did-mi-vault",
+    "variant": "who-did",
+    "difficulty": "easy",
+    "brief": "Ethan hangs from a cable in the CIA vault heist.",
+    "subject": [
+      "Mission: Impossible"
+    ],
+    "prompt": "مين تعلّق بالحبل داخل الخزنة في «Mission: Impossible»؟",
+    "options": [
+      "Ethan Hunt",
+      "Krieger",
+      "Luther",
+      "Claire"
+    ],
+    "reasons": [
+      "هو اللي يمسك الحبل فوق",
+      "خبير الكمبيوتر بالمهمة",
+      "من الفريق بالعملية"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Mission:_Impossible_(film)",
+        "quote": "the scene in the vault heist where Cruise is suspended by a cable"
+      },
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Mission:_Impossible_(film)",
+        "quote": "steal the authentic list in an elaborate heist"
+      },
+      {
+        "source": "Fandom",
+        "url": "https://missionimpossible.fandom.com/wiki/Mission:_Impossible_(film)",
+        "quote": "he must break into a high-profile security building to retrieve an important file"
+      }
+    ]
+  },
+  {
+    "key": "mix-did-hunger-bread",
+    "variant": "who-did",
+    "difficulty": "medium",
+    "brief": "Peeta once gave bread to a hungry Katniss.",
+    "subject": [
+      "The Hunger Games"
+    ],
+    "prompt": "مين رمى الخبز لـKatniss وهي جوعانة في «The Hunger Games»؟",
+    "options": [
+      "Peeta",
+      "Gale",
+      "Haymitch",
+      "Prim"
+    ],
+    "reasons": [
+      "صاحبها اللي يصيد معها",
+      "مدربها",
+      "أختها الصغيرة"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Peeta_Mellark",
+        "quote": "he had burned bread to give to a hungry Katniss"
+      },
+      {
+        "source": "Fandom",
+        "url": "https://thehungergames.fandom.com/wiki/Peeta_Mellark",
+        "quote": "Boy with the bread (by Katniss Everdeen)"
+      }
+    ]
+  },
+  {
+    "key": "mix-did-300-kick",
+    "variant": "who-did",
+    "difficulty": "easy",
+    "brief": "Leonidas kicks the Persian messenger into the well.",
+    "subject": [
+      "300"
+    ],
+    "prompt": "مين رفس رسول الفرس بالبير في «300»؟",
+    "options": [
+      "Leonidas",
+      "Dilios",
+      "Gorgo",
+      "Captain Artemis"
+    ],
+    "reasons": [
+      "جندي يحكي القصة",
+      "الملكة اللي عطت الإشارة",
+      "قائد كبير بالجيش"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/300_(film)",
+        "quote": "before Leonidas kicks him into a deep well"
+      },
+      {
+        "source": "Fandom",
+        "url": "https://300.fandom.com/wiki/Leonidas",
+        "quote": "Leonidas kicked him into a pit"
+      }
+    ]
+  },
+  {
+    "key": "mix-did-museum-keys",
+    "variant": "who-did",
+    "difficulty": "medium",
+    "brief": "Dexter the capuchin monkey steals Larry's keys.",
+    "subject": [
+      "Night at the Museum"
+    ],
+    "prompt": "مين سرق مفاتيح Larry في «Night at the Museum»؟",
+    "options": [
+      "Dexter",
+      "Rexy",
+      "Attila",
+      "Jedediah"
+    ],
+    "reasons": [
+      "يلاحق Larry طول الليل",
+      "زعيم يحب السرقة والهجوم",
+      "صغير ويحب المقالب"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Night_at_the_Museum",
+        "quote": "Dexter steals his keys again"
+      },
+      {
+        "source": "Fandom",
+        "url": "https://natm.fandom.com/wiki/Dexter",
+        "quote": "even steals his keys"
+      }
+    ]
+  }
+]
