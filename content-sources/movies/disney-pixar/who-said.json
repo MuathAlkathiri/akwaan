@@ -8,7 +8,7 @@
       "Olaf",
       "أولاف"
     ],
-    "prompt": "مين قال «Some people are worth melting for»؟",
+    "prompt": "مين قال «Some people are worth melting for» في «Frozen»؟",
     "options": [
       "Olaf",
       "Anna",
@@ -32,23 +32,23 @@
     "key": "dp-said-the-claw",
     "variant": "who-said",
     "difficulty": "medium",
-    "brief": "Aliens الخضر قال «The claw is our master» في «Toy Story».",
+    "brief": "Aliens قال «The claw is our master» في «Toy Story».",
     "subject": [
       "Aliens الخضر",
       "Aliens",
       "الفضائيين الخضر"
     ],
-    "prompt": "مين قال «The claw is our master»؟",
+    "prompt": "مين قال «The claw is our master» في «Toy Story»؟",
     "options": [
-      "Aliens الخضر",
+      "Aliens",
       "Buzz Lightyear",
-      "Rex",
-      "Emperor Zurg"
+      "Woody",
+      "Rex"
     ],
     "reasons": [
-      "كان معهم داخل اللعبة",
-      "ديناصور وعنده مخالب",
-      "فضائي وعنده جيش"
+      "رائد فضاء وانحبس معهم",
+      "كان واقف قدام المخلب",
+      "ديناصور يخاف من كل شي"
     ],
     "readings": [
       {
@@ -67,17 +67,17 @@
       "Woody",
       "وودي"
     ],
-    "prompt": "مين قال «So long, partner»؟",
+    "prompt": "مين قال «So long, partner» في «Toy Story 3»؟",
     "options": [
       "Woody",
+      "Andy",
       "Jessie",
-      "Stinky Pete",
       "Buzz Lightyear"
     ],
     "reasons": [
-      "راعية بقر مثله",
-      "من نفس مسلسل رعاة البقر",
-      "أعز أصحابه"
+      "يودّع ألعابه آخر مرة",
+      "راعية بقر وتتكلم مثله",
+      "أعز أصحاب Woody"
     ],
     "readings": [
       {
@@ -96,7 +96,7 @@
       "Edna Mode",
       "إيدنا"
     ],
-    "prompt": "مين قال «No capes»؟",
+    "prompt": "مين قال «No capes» في «The Incredibles»؟",
     "options": [
       "Edna Mode",
       "Mr. Incredible",
@@ -125,7 +125,7 @@
       "Frozone",
       "Lucius Best"
     ],
-    "prompt": "مين قال «Where is my super suit»؟",
+    "prompt": "مين قال «Where is my super suit» في «The Incredibles»؟",
     "options": [
       "Frozone",
       "Mr. Incredible",
@@ -154,16 +154,16 @@
       "Dug",
       "دَغ"
     ],
-    "prompt": "مين قال «Squirrel»؟",
+    "prompt": "مين قال «Squirrel» في «Up»؟",
     "options": [
       "Dug",
       "Russell",
-      "Kevin الطائر",
+      "Kevin",
       "Carl"
     ],
     "reasons": [
-      "طفل يلاحق الحيوانات",
-      "حيوان يطارد كل شي",
+      "طفل متحمس للحيوانات",
+      "الطير اللي يطارد الأكل",
       "كان واقف معهم"
     ],
     "readings": [
@@ -183,22 +183,22 @@
     "key": "dp-said-mine",
     "variant": "who-said",
     "difficulty": "easy",
-    "brief": "طيور النورس قال «Mine, mine, mine» في «Finding Nemo».",
+    "brief": "Seagulls قال «Mine, mine, mine» في «Finding Nemo».",
     "subject": [
       "طيور النورس",
       "Seagulls"
     ],
-    "prompt": "مين قال «Mine, mine, mine»؟",
+    "prompt": "مين قال «Mine, mine, mine» في «Finding Nemo»؟",
     "options": [
-      "طيور النورس",
-      "أسماك القرش",
-      "السلاحف",
-      "سمك الأنقليس"
+      "Seagulls",
+      "Nigel",
+      "Crush",
+      "Bruce"
     ],
     "reasons": [
-      "جوعانين ويطاردون السمك",
-      "مجموعة كبيرة تتكلم سوا",
-      "يخوفون السمك الصغير"
+      "طير مثلهم على الميناء",
+      "سلحفاة تتكلم بطريقة مضحكة",
+      "قرش جوعان ويطارد السمك"
     ],
     "readings": [
       {
@@ -217,7 +217,7 @@
       "Bruce",
       "القرش بروس"
     ],
-    "prompt": "مين قال «Fish are friends, not food»؟",
+    "prompt": "مين قال «Fish are friends, not food» في «Finding Nemo»؟",
     "options": [
       "Bruce",
       "Crush",
@@ -233,7 +233,7 @@
       {
         "source": "Pixar Fandom",
         "url": "https://pixar.fandom.com/wiki/Bruce",
-        "quote": "Fish are friends, not food.”—Bruce reciting the \"Fish Are Friends, Not Food\" support group slogan"
+        "quote": "Fish are friends, not food."
       }
     ]
   },
@@ -246,7 +246,7 @@
       "Guido",
       "غيدو"
     ],
-    "prompt": "مين قال «Pit stop»؟",
+    "prompt": "مين قال «Pit stop» في «Cars»؟",
     "options": [
       "Guido",
       "Luigi",
@@ -275,7 +275,7 @@
       "Roz",
       "روز"
     ],
-    "prompt": "مين قال «I'm watching you, Wazowski»؟",
+    "prompt": "مين قال «I'm watching you, Wazowski» في «Monsters, Inc.»؟",
     "options": [
       "Roz",
       "Randall",
@@ -304,7 +304,7 @@
       "Boo",
       "بو"
     ],
-    "prompt": "مين قال «Kitty»؟",
+    "prompt": "مين قال «Kitty» في «Monsters, Inc.»؟",
     "options": [
       "Boo",
       "Mike Wazowski",
@@ -333,7 +333,7 @@
       "Mushu",
       "موشو"
     ],
-    "prompt": "مين قال «Dishonor on your cow»؟",
+    "prompt": "مين قال «Dishonor on your cow» في «Mulan»؟",
     "options": [
       "Mushu",
       "Li Shang",
@@ -362,7 +362,7 @@
       "Mufasa",
       "موفاسا"
     ],
-    "prompt": "مين قال «Remember who you are»؟",
+    "prompt": "مين قال «Remember who you are» في «The Lion King»؟",
     "options": [
       "Mufasa",
       "Rafiki",
@@ -391,17 +391,17 @@
       "Pumbaa",
       "بومبا"
     ],
-    "prompt": "مين قال «They call me Mr. Pig»؟",
+    "prompt": "مين قال «They call me Mr. Pig» في «The Lion King»؟",
     "options": [
       "Pumbaa",
       "Timon",
-      "Hamm",
+      "Simba",
       "Zazu"
     ],
     "reasons": [
-      "صاحبه وكان معه بالمعركة",
-      "خنزير بس من Toy Story",
-      "يعصب إذا أحد أهانه"
+      "صاحبه ويتكلم عنه دايم",
+      "تربى معه وقلّد كلامه",
+      "طير يحب الألقاب الرسمية"
     ],
     "readings": [
       {
@@ -425,17 +425,17 @@
       "Genie",
       "الجني"
     ],
-    "prompt": "مين قال «Phenomenal cosmic powers»؟",
+    "prompt": "مين قال «Phenomenal cosmic powers» في «Aladdin»؟",
     "options": [
       "Genie",
       "Jafar",
       "Aladdin",
-      "الساحرة Ursula"
+      "Iago"
     ],
     "reasons": [
-      "صار جني في آخر الفيلم",
-      "كان واقف قدامه بالمشهد",
-      "عندها قوى سحرية"
+      "طمع بقوة الجني",
+      "قدامه المصباح ويتمنى",
+      "ببغاء يعيد كلام غيره"
     ],
     "readings": [
       {
@@ -454,81 +454,23 @@
       "Baymax",
       "بايماكس"
     ],
-    "prompt": "مين قال «I am not fast»؟",
+    "prompt": "مين قال «I am not fast» في «Big Hero 6»؟",
     "options": [
       "Baymax",
-      "Flash السلوث",
-      "Sulley",
-      "Pumbaa"
+      "Fred",
+      "Wasabi",
+      "Hiro"
     ],
     "reasons": [
-      "أبطأ شخصية في Zootopia",
-      "ضخم وحركته ثقيلة",
-      "ثقيل ويلهث إذا ركض"
+      "دايم يعلّق وهو يركض",
+      "يخاف ويتأخر عن الباقين",
+      "صغير ورجلينه قصيرة"
     ],
     "readings": [
       {
         "source": "Wikiquote",
         "url": "https://en.wikiquote.org/wiki/Big_Hero_6_(film)",
         "quote": "I cannot deactivate until you say you are satisfied with your care. [Repeated line] Oh, no. I am not fast."
-      }
-    ]
-  },
-  {
-    "key": "dp-said-wreck-it",
-    "variant": "who-said",
-    "difficulty": "easy",
-    "brief": "Ralph قال «I'm gonna wreck it» في «Wreck-It Ralph».",
-    "subject": [
-      "Ralph",
-      "رالف"
-    ],
-    "prompt": "مين قال «I'm gonna wreck it»؟",
-    "options": [
-      "Ralph",
-      "Fix-It Felix",
-      "Vanellope",
-      "King Candy"
-    ],
-    "reasons": [
-      "معه بنفس اللعبة بس يصلّح",
-      "تخرب السباقات بخللها",
-      "الشرير في الفيلم"
-    ],
-    "readings": [
-      {
-        "source": "Disney Fandom",
-        "url": "https://disney.fandom.com/wiki/Wreck-It_Ralph_(character)",
-        "quote": "“I'm gonna wreck it!” ―Ralph's catchphrase"
-      }
-    ]
-  },
-  {
-    "key": "dp-said-mother-knows-best",
-    "variant": "who-said",
-    "difficulty": "medium",
-    "brief": "Mother Gothel قال «Mother knows best» في «Tangled».",
-    "subject": [
-      "Mother Gothel",
-      "الأم جوثل"
-    ],
-    "prompt": "مين قال «Mother knows best»؟",
-    "options": [
-      "Mother Gothel",
-      "Lady Tremaine",
-      "Evil Queen",
-      "Ursula"
-    ],
-    "reasons": [
-      "زوجة أب Cinderella القاسية",
-      "زوجة أب Snow White",
-      "شريرة تخدع بنت صغيرة"
-    ],
-    "readings": [
-      {
-        "source": "Wikiquote",
-        "url": "https://en.wikiquote.org/wiki/Tangled",
-        "quote": "Mother Gothel: I love you most. [singing] Don't forget it. You'll regret it. Mother knows best."
       }
     ]
   }

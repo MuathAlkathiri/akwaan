@@ -1,34 +1,5 @@
 [
   {
-    "key": "mix-said-hasta-la-vista",
-    "variant": "who-said",
-    "difficulty": "easy",
-    "brief": "The Terminator قال «Hasta la vista, baby» في «Terminator 2».",
-    "subject": [
-      "The Terminator",
-      "المدمر"
-    ],
-    "prompt": "مين قال «Hasta la vista, baby»؟",
-    "options": [
-      "The Terminator",
-      "RoboCop",
-      "Rambo",
-      "Predator"
-    ],
-    "reasons": [
-      "روبوت أكشن من نفس الجيل",
-      "بطل أكشن من نفس الجيل",
-      "خصم Arnold في فيلم ثاني"
-    ],
-    "readings": [
-      {
-        "source": "Wikiquote",
-        "url": "https://en.wikiquote.org/wiki/Terminator_2:_Judgment_Day",
-        "quote": "And if you want to shine them on, it's \"Hasta la vista, baby\". Terminator: Hasta la vista, baby?"
-      }
-    ]
-  },
-  {
     "key": "mix-said-there-is-no-try",
     "variant": "who-said",
     "difficulty": "medium",
@@ -37,17 +8,17 @@
       "Yoda",
       "يودا"
     ],
-    "prompt": "مين قال «Do or do not. There is no try»؟",
+    "prompt": "مين قال «Do or do not. There is no try» في «The Empire Strikes Back»؟",
     "options": [
       "Yoda",
       "Obi-Wan Kenobi",
       "Darth Vader",
-      "Qui-Gon Jinn"
+      "Emperor"
     ],
     "reasons": [
-      "حكيم ومعلم Luke الأول",
+      "معلم Luke الأول",
       "كلامه جاد ومختصر",
-      "معلم Jedi حكيم"
+      "كبير الأشرار وكلامه حكم"
     ],
     "readings": [
       {
@@ -61,21 +32,21 @@
     "key": "mix-said-thirsty-for-more",
     "variant": "who-said",
     "difficulty": "medium",
-    "brief": "Kevin McCallister قال «Are you thirsty for more» في «Home Alone».",
+    "brief": "Kevin قال «Are you thirsty for more» في «Home Alone».",
     "subject": [
       "Kevin McCallister",
       "كيفن"
     ],
-    "prompt": "مين قال «Are you thirsty for more»؟",
+    "prompt": "مين قال «Are you thirsty for more» في «Home Alone»؟",
     "options": [
-      "Kevin McCallister",
+      "Kevin",
       "Harry",
       "Marv",
-      "Buzz McCallister"
+      "Buzz"
     ],
     "reasons": [
-      "الحرامي في نفس المشهد",
-      "الحرامي الثاني في نفس المشهد",
+      "الحرامي في المطاردة",
+      "الحرامي الثاني ويستفز",
       "أخوه المستفز"
     ],
     "readings": [
@@ -94,23 +65,23 @@
     "subject": [
       "Tyler Durden"
     ],
-    "prompt": "مين قال «You do not talk about Fight Club»؟",
+    "prompt": "مين قال «You do not talk about Fight Club» في «Fight Club»؟",
     "options": [
       "Tyler Durden",
-      "John Wick",
-      "Jordan Belfort",
-      "Tony Montana"
+      "Marla Singer",
+      "Angel Face",
+      "Robert Paulson"
     ],
     "reasons": [
-      "نادي سري وضرب يشبهان عالمه",
-      "زعيم يخطب في جماعته",
-      "شخصية قوية وكلامها مشهور"
+      "قريبة من أصحاب النادي",
+      "من أعضاء النادي الأوفياء",
+      "يعرف النادي ويتكلم عنه"
     ],
     "readings": [
       {
         "source": "Wikiquote",
         "url": "https://en.wikiquote.org/wiki/Fight_Club_(film)",
-        "quote": "The first rule of Fight Club is:You do not talk about Fight Club."
+        "quote": "You do not talk about Fight Club."
       }
     ]
   },
@@ -123,17 +94,17 @@
       "Neo",
       "نيو"
     ],
-    "prompt": "مين قال «I know kung fu»؟",
+    "prompt": "مين قال «I know kung fu» في «The Matrix»؟",
     "options": [
       "Neo",
       "Morpheus",
-      "Mr. Miyagi",
-      "John Wick"
+      "Trinity",
+      "Tank"
     ],
     "reasons": [
-      "كان واقف قدامه بالمشهد",
-      "معلم قتال مشهور",
-      "نفس الممثل وفيلم ثاني"
+      "المعلم اللي تدرب معه",
+      "تقاتل مثل المحترفين",
+      "هو اللي يحمّل البرامج"
     ],
     "readings": [
       {
@@ -152,17 +123,17 @@
       "Agent Smith",
       "العميل سميث"
     ],
-    "prompt": "مين قال «Goodbye, Mr. Anderson»؟",
+    "prompt": "مين قال «Goodbye, Mr. Anderson» في «The Matrix»؟",
     "options": [
       "Agent Smith",
       "Morpheus",
       "Cypher",
-      "The Architect"
+      "Trinity"
     ],
     "reasons": [
-      "يعرف الاسم الحقيقي لـNeo",
+      "ودّع Neo أكثر من موقف",
       "خان المجموعة",
-      "كلامه رسمي وبارد"
+      "قريبة من Neo"
     ],
     "readings": [
       {
@@ -181,17 +152,17 @@
       "Jenny",
       "جيني"
     ],
-    "prompt": "مين قال «Run, Forrest, run»؟",
+    "prompt": "مين قال «Run, Forrest, run» في «Forrest Gump»؟",
     "options": [
       "Jenny",
       "Bubba",
       "Lieutenant Dan",
-      "أم Forrest"
+      "Mrs. Gump"
     ],
     "reasons": [
       "صاحبه في الجيش",
       "ضابطه في الجيش",
-      "أقرب الناس له وهو صغير"
+      "أمه وتخاف عليه"
     ],
     "readings": [
       {
@@ -210,17 +181,17 @@
       "Rose",
       "روز"
     ],
-    "prompt": "مين قال «I'm flying, Jack»؟",
+    "prompt": "مين قال «I'm flying, Jack» في «Titanic»؟",
     "options": [
       "Rose",
+      "Fabrizio",
       "Molly Brown",
-      "Allie",
-      "Elizabeth Swann"
+      "Ruth"
     ],
     "reasons": [
-      "كانت صديقة Jack على السفينة",
-      "بطلة The Notebook الرومانسية",
-      "بطلة على سفينة وتعرف Jack ثاني"
+      "صاحب Jack المقرب",
+      "تساعد Jack في السفينة",
+      "أم Rose"
     ],
     "readings": [
       {
@@ -239,7 +210,7 @@
       "John Hammond",
       "جون هاموند"
     ],
-    "prompt": "مين قال «Welcome to Jurassic Park»؟",
+    "prompt": "مين قال «Welcome to Jurassic Park» في «Jurassic Park»؟",
     "options": [
       "John Hammond",
       "Alan Grant",
@@ -247,15 +218,15 @@
       "Dennis Nedry"
     ],
     "reasons": [
-      "عالم الديناصورات بطل الفيلم",
-      "كلامه أشهر كلام بالفيلم",
+      "عالم الديناصورات في الجولة",
+      "كلامه ساخر ومشهور",
       "يشتغل في الحديقة"
     ],
     "readings": [
       {
-        "source": "Jurassicpark Fandom",
+        "source": "Fandom",
         "url": "https://jurassicpark.fandom.com/wiki/John_Hammond",
-        "quote": "\"There it is.\"\"Welcome to Jurassic Park\" - John Hammond"
+        "quote": "\"Welcome to Jurassic Park\" - John Hammond"
       }
     ]
   },
@@ -268,17 +239,17 @@
       "Chief Brody",
       "Martin Brody"
     ],
-    "prompt": "مين قال «You're gonna need a bigger boat»؟",
+    "prompt": "مين قال «You're gonna need a bigger boat» في «Jaws»؟",
     "options": [
       "Chief Brody",
       "Quint",
       "Matt Hooper",
-      "Jack Sparrow"
+      "Mayor Vaughn"
     ],
     "reasons": [
-      "الصياد صاحب القارب",
-      "خبير القروش معهم",
-      "قبطان مشهور"
+      "صاحب القارب",
+      "خبير القروش",
+      "دايم يتكلم عن البحر"
     ],
     "readings": [
       {
@@ -297,17 +268,17 @@
       "Doc Brown",
       "Emmett Brown"
     ],
-    "prompt": "مين قال «Where we're going, we don't need roads»؟",
+    "prompt": "مين قال «Where we're going, we don't need roads» في «Back to the Future»؟",
     "options": [
       "Doc Brown",
       "Marty McFly",
-      "Dominic Toretto",
-      "Han Solo"
+      "Biff",
+      "George McFly"
     ],
     "reasons": [
-      "راكب معه في نفس السيارة",
-      "ملك السيارات",
-      "يسوق مركبة طايرة"
+      "سافر بالسيارة معه",
+      "يتكلم بثقة ويتفاخر",
+      "صار واثق في الأخير"
     ],
     "readings": [
       {
@@ -326,17 +297,17 @@
       "Optimus Prime",
       "أوبتيموس برايم"
     ],
-    "prompt": "مين قال «Autobots, roll out»؟",
+    "prompt": "مين قال «Autobots, roll out» في «Transformers»؟",
     "options": [
       "Optimus Prime",
-      "Bumblebee",
       "Megatron",
-      "Ironhide"
+      "Ironhide",
+      "Jazz"
     ],
     "reasons": [
-      "أشهر واحد من Autobots",
-      "قائد بس للطرف الثاني",
-      "من Autobots ومقاتل قوي"
+      "زعيم الطرف الثاني",
+      "محارب وأوامره قوية",
+      "من فريق Autobots"
     ],
     "readings": [
       {
@@ -355,81 +326,23 @@
       "Princess Leia",
       "ليا"
     ],
-    "prompt": "مين قال «Help me, Obi-Wan Kenobi»؟",
+    "prompt": "مين قال «Help me, Obi-Wan Kenobi» في «Star Wars»؟",
     "options": [
       "Princess Leia",
       "Luke Skywalker",
-      "Padmé Amidala",
+      "C-3PO",
       "Han Solo"
     ],
     "reasons": [
-      "كان يتعلم عند Obi-Wan",
-      "تعرف Obi-Wan من زمان",
-      "كان معهم في نفس الفيلم"
+      "دوّر على Obi-Wan",
+      "دايم يطلب النجدة",
+      "يحتاج مساعدة كثير"
     ],
     "readings": [
       {
         "source": "Wikiquote",
         "url": "https://en.wikiquote.org/wiki/Star_Wars_(film)",
         "quote": "This is our most desperate hour. Help me, Obi-Wan Kenobi. You're my only hope."
-      }
-    ]
-  },
-  {
-    "key": "mix-said-thinkin-im-back",
-    "variant": "who-said",
-    "difficulty": "easy",
-    "brief": "John Wick قال «Yeah, I'm thinkin' I'm back» في «John Wick».",
-    "subject": [
-      "John Wick",
-      "جون ويك"
-    ],
-    "prompt": "مين قال «Yeah, I'm thinkin' I'm back»؟",
-    "options": [
-      "John Wick",
-      "Ethan Hunt",
-      "Rocky Balboa",
-      "Jason Bourne"
-    ],
-    "reasons": [
-      "بطل أكشن يرجع كل مرة",
-      "رجع للحلبة أكثر من مرة",
-      "قاتل محترف انسحب ورجع"
-    ],
-    "readings": [
-      {
-        "source": "Johnwick Fandom",
-        "url": "https://johnwick.fandom.com/wiki/John_Wick",
-        "quote": "And I haven't really had an answer. But now, yeah, I'm thinkin' I'm back!"
-      }
-    ]
-  },
-  {
-    "key": "mix-said-good-night",
-    "variant": "who-said",
-    "difficulty": "medium",
-    "brief": "Truman Burbank قال «Good afternoon, good evening, and good night» في «The Truman Show».",
-    "subject": [
-      "Truman Burbank",
-      "ترومان"
-    ],
-    "prompt": "مين قال «Good afternoon, good evening, and good night»؟",
-    "options": [
-      "Truman Burbank",
-      "Forrest Gump",
-      "The Mask",
-      "Willy Wonka"
-    ],
-    "reasons": [
-      "طيب ويسلم على الكل",
-      "نفس الممثل Jim Carrey",
-      "مبتسم ويرحب بضيوفه"
-    ],
-    "readings": [
-      {
-        "source": "Wikiquote",
-        "url": "https://en.wikiquote.org/wiki/The_Truman_Show",
-        "quote": "Good morning, and in case I don't see ya: Good afternoon, good evening, and good night!"
       }
     ]
   },
@@ -442,17 +355,17 @@
       "Jigsaw",
       "جيغسو"
     ],
-    "prompt": "مين قال «I want to play a game»؟",
+    "prompt": "مين قال «I want to play a game» في «Saw»؟",
     "options": [
       "Jigsaw",
-      "Pennywise",
-      "Ghostface",
-      "The Joker"
+      "Amanda",
+      "Dr. Gordon",
+      "Adam"
     ],
     "reasons": [
-      "يلعب بضحاياه ويضحك",
-      "يسأل ضحاياه بالتلفون",
-      "يحب الألعاب والاختبارات"
+      "ناجية من لعبته",
+      "دكتور محبوس وعقله بارد",
+      "محبوس معه في الحمام"
     ],
     "readings": [
       {
@@ -466,22 +379,22 @@
     "key": "mix-said-captain-now",
     "variant": "who-said",
     "difficulty": "easy",
-    "brief": "القرصان Muse قال «I'm the captain now» في «Captain Phillips».",
+    "brief": "Muse قال «I'm the captain now» في «Captain Phillips».",
     "subject": [
       "القرصان Muse",
       "Abduwali Muse"
     ],
-    "prompt": "مين قال «I'm the captain now»؟",
+    "prompt": "مين قال «I'm the captain now» في «Captain Phillips»؟",
     "options": [
-      "القرصان Muse",
-      "Jack Sparrow",
+      "Muse",
       "Captain Phillips",
-      "Davy Jones"
+      "Bilal",
+      "Najee"
     ],
     "reasons": [
-      "أشهر قرصان بالأفلام",
-      "هو الكابتن الأصلي للسفينة",
-      "قبطان مرعب"
+      "هو قبطان السفينة",
+      "قرصان من نفس المجموعة",
+      "قرصان عصبي ومتسلط"
     ],
     "readings": [
       {
@@ -500,17 +413,17 @@
       "Ivan Drago",
       "إيفان دراغو"
     ],
-    "prompt": "مين قال «If he dies, he dies»؟",
+    "prompt": "مين قال «If he dies, he dies» في «Rocky IV»؟",
     "options": [
       "Ivan Drago",
-      "Apollo Creed",
-      "Clubber Lang",
-      "John Wick"
+      "Rocky",
+      "Ludmilla",
+      "Paulie"
     ],
     "reasons": [
-      "كان طرف في نفس النزال",
-      "خصم Rocky الشرس قبله",
-      "قاتل بارد وقليل كلام"
+      "خصم Drago بالنزال",
+      "زوجة Drago وتتكلم عنه",
+      "لسانه طويل"
     ],
     "readings": [
       {

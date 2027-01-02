@@ -247,6 +247,34 @@ const allFamiliesPaused = (details?: Record<string, unknown>) =>
     `كل العوائل المناسبة لهذه الآلية في هذا السكوب موقوفة بقرار منتج، فما يمكن توليد أسئلة لها الحين: ${describeUnavailableFamilies(details, 'pausedFamilies', 'pausedFamilyKeys')}. اختر آلية أو سكوب ثاني، أو افتح الإيقاف من قرار المنتج.`,
   );
 
+/**
+ * Why none of the families a person chose can be drawn: each is full or paused
+ * (`null` when neither). The planner lists every paused family of the Scope,
+ * so only the chosen ones are named.
+ */
+function chosenFamiliesUnavailable(
+  details: Record<string, unknown> | undefined,
+  chosen: readonly string[],
+): AllFamiliesUnavailableError | null {
+  const among = (rich: 'fullFamilies' | 'pausedFamilies') =>
+    (
+      (details?.[rich] ?? []) as Array<{ familyKey: string; name?: string }>
+    ).filter((family) => chosen.includes(family.familyKey));
+  const full = among('fullFamilies');
+  if (full.length)
+    return new AllFamiliesUnavailableError(
+      ALL_FAMILIES_FULL,
+      `العائلة اللي اخترتها ممتلئة، فكل أسئلتها معتمدة من قبل وما بقى لها مكان: ${describeUnavailableFamilies({ fullFamilies: full }, 'fullFamilies', 'fullFamilyKeys')}. أضف لها أسئلة أو اختر عائلة ثانية.`,
+    );
+  const paused = among('pausedFamilies');
+  if (paused.length)
+    return new AllFamiliesUnavailableError(
+      ALL_FAMILIES_PAUSED,
+      `العائلة اللي اخترتها موقوفة بقرار منتج، فما يمكن توليد أسئلة لها الحين: ${describeUnavailableFamilies({ pausedFamilies: paused }, 'pausedFamilies', 'pausedFamilyKeys')}. اختر عائلة ثانية، أو افتح الإيقاف من قرار المنتج.`,
+    );
+  return null;
+}
+
 /** Why an automatic batch has no family to draw from, read from the planner's error. */
 function noFamilyForAutomaticBatch(details?: Record<string, unknown>) {
   const some = (key: string) =>
@@ -733,12 +761,18 @@ export class EngineJobAdminService {
       }
       // A named family the Scope does not carry is a mistake worth naming.
       // Left to the fallback it becomes an empty plan or a 500, and the owner
-      // is told nothing about which of their choices was wrong.
+      // is told nothing about which of their choices was wrong. One that is
+      // there but full or paused is no mistake, and is not called missing.
       if (
         generationSpec.familyKeys?.length &&
         error instanceof CreativePlannerError &&
         error.code === 'NO_COMPATIBLE_FAMILIES_FOR_MECHANIC'
       ) {
+        const unavailable = chosenFamiliesUnavailable(
+          error.details,
+          generationSpec.familyKeys,
+        );
+        if (unavailable) throw unavailable;
         throw new BadRequestException({
           code: 'FAMILY_KEYS_NOT_IN_SCOPE',
           message: `none of the chosen families are available for ${generationSpec.mechanicKey} in ${generationSpec.scopeKey}: ${generationSpec.familyKeys.join(', ')}`,

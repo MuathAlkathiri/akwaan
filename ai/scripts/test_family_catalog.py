@@ -101,6 +101,11 @@ class ScopeTable(unittest.TestCase):
         self.assertEqual(put_row(after, NEW), after)
         self.assertIn("| 1 | `one` | الأولى (موقوفة) | Image | `match` |", pause_row(after, "one"))
 
+    def test_writing_a_paused_family_again_keeps_its_mark(self):
+        marked = pause_row(put_row(self.TABLE, NEW), "three")
+        self.assertEqual(put_row(marked, {**NEW, "status": "paused"}), marked)
+        self.assertNotIn("موقوفة", put_row(marked, {**NEW, "status": "active"}))
+
     def test_leaves_a_file_with_no_table_alone(self):
         self.assertEqual(put_row("# نطاق\n", NEW), "# نطاق\n")
 
@@ -120,6 +125,13 @@ class Banks(unittest.TestCase):
         self.assertEqual(built["mechanicFit"], {family.challenge: "EXCELLENT", "bomb": "DO_NOT_FORCE"})
         with self.assertRaises(ValueError):
             catalog_family(family, "s", [{"key": "k", "variant": "غيره"}], [family.challenge])
+
+    def test_a_family_that_changed_challenge_counts_its_approvals_apart(self):
+        moved = next(one for one in FAMILIES if one.moved_from)
+        key = moved.templates[0].key
+        built = catalog_family(moved, "s", [{"key": "k", "variant": key}], [moved.challenge, moved.moved_from])
+        self.assertEqual(built["variants"][0]["pausedFor"], [moved.moved_from])
+        self.assertEqual(built["mechanicFit"], {moved.challenge: "EXCELLENT", moved.moved_from: "DO_NOT_FORCE"})
 
     def test_the_real_catalogs_all_parse(self):
         for path in WORLDS.glob("*/scopes/*/KNOWLEDGE.md"):

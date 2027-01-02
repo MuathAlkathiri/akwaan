@@ -208,6 +208,8 @@ unstable claim. Arabic fandom spellings must match established usage.
 | كم سنة لبيتر الكبير سبايدرمان في «Spider-Man: Into the Spider-Verse»؟ | 22 سنة | 0 إلى 40 |
 | كم سنة لسوبرمان على الأرض في «Superman (2025)»؟ | 30 سنة | 0 إلى 40 |
 | كم سنة دوّر زود قبل يلقى الأرض في «Man of Steel»؟ | 33 سنة | 0 إلى 40 |
+| كم سنة ظل Banner عالق بشكل Hulk في «Ragnarok»؟ | 2 سنة | 0 إلى 40 |
+| كم سنة ما انولد متحوّل جديد في «Logan»؟ | 25 سنة | 0 إلى 40 |
 
 ### أرقام من الشاشة › رقم صغير (`hero-numbers` › `small-count`)
 
@@ -219,6 +221,11 @@ unstable claim. Arabic fandom spellings must match established usage.
 | كم دقيقة ظل لوكي يطيح في «Thor: Ragnarok»؟ | 30 دقيقة | 0 إلى 70 |
 | كم بلوك قطع بيتر يوصّل البيتزا في «Spider-Man 2»؟ | 42 بلوك | 0 إلى 70 |
 | كم دقيقة مهلة الجوكر قبل تفجير المستشفى في «The Dark Knight»؟ | 60 دقيقة | 0 إلى 70 |
+| كم حاملة طيارة طايرة جهّزوا في «The Winter Soldier»؟ | 3 حاملة | 0 إلى 70 |
+| كم دقيقة لازم يصمد Peter قدام Bonesaw بـ«Spider-Man»؟ | 3 دقيقة | 0 إلى 70 |
+| كم قبيلة تحاربت زمان في «Black Panther»؟ | 5 قبيلة | 0 إلى 70 |
+| كم «Mother Box» على الأرض في «Justice League»؟ | 3 صندوق | 0 إلى 70 |
+| كم مملكة كانت لـAtlantis في «Aquaman»؟ | 7 مملكة | 0 إلى 70 |
 
 ### أرقام من الشاشة › رقم كبير (`hero-numbers` › `big-count`)
 
@@ -228,6 +235,7 @@ unstable claim. Arabic fandom spellings must match established usage.
 | كم دولة وافقت على اتفاقية سوكوفيا في «Captain America: Civil War»؟ | 117 دولة | 0 إلى 700 |
 | كم أسير حرّر ستيف من هايدرا في «Captain America: The First Avenger»؟ | 400 أسير | 0 إلى 700 |
 | كم طريقة لإطلاق الشبكة في بدلة «Spider-Man: Homecoming»؟ | 576 طريقة | 0 إلى 700 |
+| كم سنة رجع Wolverine للماضي في «Days of Future Past»؟ | 50 سنة | 0 إلى 700 |
 
 ## Family matrix
 
@@ -238,9 +246,9 @@ unstable claim. Arabic fandom spellings must match established usage.
 | 1 | `five-clue-movie-ladder` | خمسة أدلة على الفيلم | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | `laqatha` |
 | 2 | `iconic-scene-decision` | وش صار في المشهد؟ (موقوفة) | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 3 | `prop-power-rule` | الأداة والقوة والقاعدة (موقوفة) | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
-| 4 | `actor-or-voice` | مين الممثل أو الصوت؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 4 | `actor-or-voice` | مين الممثل أو الصوت؟ (موقوفة) | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 5 | `secret-identity-alias` | الهوية الحقيقية واللقب (موقوفة) | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
-| 6 | `odd-movie-out` | الفيلم الدخيل | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 6 | `odd-movie-out` | الفيلم الدخيل (موقوفة) | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 7 | `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
 | 8 | `movie-timeline` | وين يقع على الخط؟ (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
 | 9 | `voice-mimic` | تقليد الصوت | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
@@ -248,7 +256,7 @@ unstable claim. Arabic fandom spellings must match established usage.
 | 11 | `character-face` | مين هذي الشخصية؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
 | 12 | `iconic-prop` | وش اسم هالغرض؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
 | 13 | `quote-missing-word` | الكلمة الناقصة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
-| 14 | `quote-to-movie` | من أي فيلم؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
+| 14 | `quote-to-movie` | من أي فيلم؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 15 | `hero-why` | ليش سواها؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 16 | `hero-moments` | وش صار بعدها؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 17 | `hero-rules` | قانون الفيلم | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
@@ -257,13 +265,15 @@ unstable claim. Arabic fandom spellings must match established usage.
 | 20 | `which-part` | في أي جزء؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 21 | `character-age` | كم عمره في الفيلم؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
 | 22 | `series-count` | كم جزء نزل؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
-| 23 | `film-length` | كم مدته؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
-| 24 | `film-in-drawings` | الفيلم بالرسمات | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
+| 23 | `film-length` | كم مدته؟ (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
+| 24 | `film-in-drawings` | الفيلم بالرسمات (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
 | 25 | `whose-shadow` | ظل مين؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
+| 26 | `who-did` | مين سوّاها؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 27 | `not-there` | مين ما كان موجود؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 
 ## Machine-Readable Family Catalog
 
-عوائل سكوب **أبطال خارقين (`movies.superheroes`)** على لوح عالم الأفلام: القطها (التوقيع) واقرأ خصمك ومين أقرب والقنبلة. اختيارات المالك 2026-12-14: القنبلة خمس عوائل (صورة «وش اسم الفيلم؟» من قرار 2026-12-11، والوجه، والغرض، وبطاقتين نصيتين)، واقرأ خصمك خمس عوائل. البطاقتين النصيتين موقوفتين لين يجي بنكهم المتحقق. مقاطع تقليد الصوت من يوتيوب (`audioSource: game-youtube`): المراجع يختار المقطع وثانية البداية.
+عوائل سكوب **أبطال خارقين (`movies.superheroes`)** على لوح عالم الأفلام: القطها (التوقيع) واقرأ خصمك ومين أقرب والقنبلة. اختيارات المالك 2026-12-14: القنبلة خمس عوائل (صورة «وش اسم الفيلم؟» من قرار 2026-12-11، والوجه، والغرض، وبطاقتين نصيتين)، واقرأ خصمك خمس عوائل. البطاقتين النصيتين موقوفتين لين يجي بنكهم المتحقق. مراجعة المالك 2027-01-02: توقفت «الفيلم بالرسمات» و«مين الممثل أو الصوت؟» و«كم مدته؟» و«الفيلم الدخيل»، وانتقلت «من أي فيلم؟» من القنبلة إلى اقرأ خصمك باختيارات، وانضافت «مين سوّاها؟» و«مين ما كان موجود؟». مقاطع تقليد الصوت من يوتيوب (`audioSource: game-youtube`): المراجع يختار المقطع وثانية البداية.
 
 ```akwaan-families
 {
@@ -381,7 +391,8 @@ unstable claim. Arabic fandom spellings must match established usage.
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review of every family, 2027-01-02: who played it is trivia about actors, not about the film. «مين سوّاها؟» (who-did) asks about the characters instead.",
       "variants": [
         {
           "key": "who-plays",
@@ -441,7 +452,8 @@ unstable claim. Arabic fandom spellings must match established usage.
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review of every family, 2027-01-02: the shared trait is trivia about directors, actors and studios. «مين ما كان موجود؟» (not-there) asks about the scene instead.",
       "variants": [
         {
           "key": "odd-one-out",
@@ -808,8 +820,14 @@ unstable claim. Arabic fandom spellings must match established usage.
         {
           "key": "vehicle",
           "name": "مركبة",
-          "brief": "مركبة أو سيارة أيقونية",
+          "brief": "مركبة أو سيارة أيقونية، مو سفينة",
           "prompt": "وش اسم هالمركبة؟"
+        },
+        {
+          "key": "ship",
+          "name": "سفينة",
+          "brief": "سفينة أيقونية، في البحر أو في الفضاء",
+          "prompt": "وش اسم هالسفينة؟"
         },
         {
           "key": "artifact",
@@ -981,160 +999,398 @@ unstable claim. Arabic fandom spellings must match established usage.
     {
       "familyKey": "quote-to-movie",
       "name": "من أي فيلم؟",
-      "description": "بطاقة نصية يرسمها المحرك (D-140): 4 كلمات أو أقل من جملة مشهورة، واللاعب يكتب اسم الفيلم. جمل الأفلام الأصلية بالإنجليزي كما يعرفها الجمهور. السؤال «من أي فيلم هالمقولة؟» والجملة في `cardText`، والجملة ما فيها اسم الفيلم ولا اسم شخصية يكشفه (D-141).",
-      "playerSolve": "اعرف الفيلم من جملته.",
+      "description": "جملة قصيرة مشهورة داخل السؤال، واللاعب يختار فيلمها من أربعة أفلام تشبه بعض. الجملة ما فيها اسم الفيلم ولا اسم شخصية يكشفه. السؤال وجوابه من bank بالحرف (content-sources/movies/superheroes/quote-to-movie.json).",
+      "playerSolve": "اسمع الجملة، وتذكّر وين انقالت.",
       "modality": "text",
       "evidenceType": "none",
-      "scalability": "HIGH",
+      "scalability": "MEDIUM",
       "mechanicFit": {
         "laqatha": "DO_NOT_FORCE",
-        "read-your-opponent": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
         "closest": "DO_NOT_FORCE",
-        "bomb": "EXCELLENT"
+        "bomb": "DO_NOT_FORCE"
       },
       "answerModes": [
-        "match"
+        "multiple_choice"
       ],
       "status": "active",
       "variants": [
         {
           "key": "name-the-movie",
-          "name": "اسم الفيلم",
-          "brief": "جملة مشهورة والجواب اسم فيلمها",
-          "prompt": "من أي فيلم هالمقولة؟"
+          "name": "من أي فيلم؟",
+          "brief": "Which of four films a line everybody repeats is from.",
+          "evidenceType": "none",
+          "pausedFor": [
+            "bomb"
+          ],
+          "capacity": 11
         }
       ],
-      "capacity": 80,
+      "capacity": 11,
       "bank": [
         {
           "key": "bq-sh-joker-serious",
           "variant": "name-the-movie",
-          "cardText": "Why so serious?",
-          "brief": "«The Dark Knight». نص البطاقة (cardText) حرفيًا: «Why so serious?». والجواب «The Dark Knight». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "difficulty": "easy",
+          "brief": "«Why so serious?» من «The Dark Knight».",
           "subject": [
+            "The Dark Knight"
+          ],
+          "prompt": "«Why so serious?» من أي فيلم؟",
+          "options": [
             "The Dark Knight",
-            "فارس الظلام"
+            "Joker",
+            "Suicide Squad",
+            "Batman Begins"
+          ],
+          "reasons": [
+            "فيلم Joker لحاله",
+            "فيه Joker ثاني",
+            "بداية ثلاثية Batman"
           ],
           "readings": [
             {
-              "source": "imdb.com",
-              "quote": "Joker: Why so serious? — The Dark Knight (2008)."
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/The_Dark_Knight",
+              "quote": "He turns to me, and he says, \"Why so serious?\""
             },
             {
-              "source": "en.wikipedia.org",
-              "quote": "Why so serious? is the Joker's iconic line in The Dark Knight."
+              "source": "batman Fandom",
+              "url": "https://batman.fandom.com/wiki/The_Joker_(Nolanverse)",
+              "quote": "\"Why so serious?\""
             }
-          ],
-          "accepted": [
-            "The Dark Knight",
-            "فارس الظلام",
-            "دارك نايت"
-          ],
-          "difficulty": "easy"
+          ]
         },
         {
           "key": "bq-sh-strange-bargain",
           "variant": "name-the-movie",
-          "cardText": "Come to bargain",
-          "brief": "«Doctor Strange». نص البطاقة (cardText) حرفيًا: «Come to bargain». والجواب «Doctor Strange». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "difficulty": "easy",
+          "brief": "«I've come to bargain» من «Doctor Strange».",
           "subject": [
+            "Doctor Strange"
+          ],
+          "prompt": "«I've come to bargain» من أي فيلم؟",
+          "options": [
             "Doctor Strange",
-            "دكتور سترينج"
+            "Avengers: Infinity War",
+            "Thor: Ragnarok",
+            "Guardians of the Galaxy"
+          ],
+          "reasons": [
+            "فيه مساومة على حجر",
+            "فيه سحر وعوالم ثانية",
+            "فيه مفاوضة مع أشرار"
           ],
           "readings": [
             {
-              "source": "imdb.com",
-              "quote": "Dormammu, I've come to bargain — Doctor Strange (2016)."
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Doctor_Strange_(film)",
+              "quote": "Strange: Dormammu, I've come to bargain!"
             },
             {
-              "source": "marvel.com",
-              "quote": "Doctor Strange traps Dormammu with 'Dormammu, I've come to bargain'."
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Doctor_Strange/Quote",
+              "quote": "Dormammu, I've come to bargain."
             }
-          ],
-          "accepted": [
-            "Doctor Strange",
-            "دكتور سترينج"
-          ],
-          "difficulty": "easy"
-        },
-        {
-          "key": "bq-sh-endgame-on-your-left",
-          "variant": "name-the-movie",
-          "cardText": "On your left",
-          "brief": "«Avengers: Endgame». نص البطاقة (cardText) حرفيًا: «On your left». والجواب «Avengers: Endgame». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
-          "subject": [
-            "Avengers: Endgame",
-            "إند قيم"
-          ],
-          "readings": [
-            {
-              "source": "imdb.com",
-              "quote": "Sam Wilson: On your left — Avengers: Endgame (2019)."
-            },
-            {
-              "source": "marvel.com",
-              "quote": "On your left marks the portals scene in Avengers: Endgame."
-            }
-          ],
-          "accepted": [
-            "Avengers: Endgame",
-            "Endgame",
-            "إند قيم",
-            "أفنجرز إند قيم"
-          ],
-          "difficulty": "easy"
+          ]
         },
         {
           "key": "bq-sh-infinity-mr-stark",
           "variant": "name-the-movie",
-          "cardText": "I don't feel good",
-          "brief": "«Avengers: Infinity War». نص البطاقة (cardText) حرفيًا: «I don't feel good». والجواب «Avengers: Infinity War». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "difficulty": "easy",
+          "brief": "«I don't feel so good» من «Avengers: Infinity War».",
           "subject": [
+            "Avengers: Infinity War"
+          ],
+          "prompt": "«I don't feel so good» من أي فيلم؟",
+          "options": [
             "Avengers: Infinity War",
-            "حرب اللانهاية"
+            "Spider-Man: Homecoming",
+            "Captain America: Civil War",
+            "Avengers: Endgame"
+          ],
+          "reasons": [
+            "Peter مع Stark كثير",
+            "أول مشاركة Peter مع Stark",
+            "فيه غبار ورجعة"
           ],
           "readings": [
             {
-              "source": "imdb.com",
-              "quote": "Peter Parker: Mr. Stark, I don't feel so good — Avengers: Infinity War (2018)."
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Avengers:_Infinity_War",
+              "quote": "Mr. Stark, I don't feel so good."
             },
             {
-              "source": "en.wikipedia.org",
-              "quote": "I don't feel so good became an iconic line from Avengers: Infinity War."
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Spider-Man/Quote",
+              "quote": "I don't feel so good."
             }
-          ],
-          "accepted": [
-            "Avengers: Infinity War",
-            "Infinity War",
-            "حرب اللانهاية",
-            "إنفينيتي وور"
-          ],
-          "difficulty": "easy"
+          ]
         },
         {
-          "key": "bq-sh-guardians-groot",
+          "key": "bq-sh-avengers-angry",
           "variant": "name-the-movie",
-          "cardText": "We are Groot",
-          "brief": "«Guardians of the Galaxy». نص البطاقة (cardText) حرفيًا: «We are Groot». والجواب «Guardians of the Galaxy». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "difficulty": "easy",
+          "brief": "«I'm always angry» من «The Avengers».",
           "subject": [
-            "Guardians of the Galaxy",
-            "حراس المجرة"
+            "The Avengers",
+            "المنتقمون"
+          ],
+          "prompt": "«I'm always angry» من أي فيلم؟",
+          "options": [
+            "The Avengers",
+            "The Incredible Hulk",
+            "Thor: Ragnarok",
+            "Captain America: The Winter Soldier"
+          ],
+          "reasons": [
+            "فيلم Hulk لحاله",
+            "Hulk مصارع غاضب فيه",
+            "الجملة انقالت لـCap"
           ],
           "readings": [
             {
-              "source": "imdb.com",
-              "quote": "Groot: We are Groot — Guardians of the Galaxy (2014)."
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/The_Avengers_(2012_film)",
+              "quote": "That's my secret, Cap. I'm always angry."
             },
             {
-              "source": "marvel.com",
-              "quote": "We are Groot — Guardians of the Galaxy."
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Hulk/Quote",
+              "quote": "I'm always angry."
             }
+          ]
+        },
+        {
+          "key": "bq-sh-ragnarok-get-help",
+          "variant": "name-the-movie",
+          "difficulty": "medium",
+          "brief": "«Get Help» من «Thor: Ragnarok».",
+          "subject": [
+            "Thor: Ragnarok"
           ],
-          "accepted": [
+          "prompt": "«Get Help» من أي فيلم؟",
+          "options": [
+            "Thor: Ragnarok",
+            "Thor: The Dark World",
+            "Avengers: Age of Ultron",
+            "Avengers: Infinity War"
+          ],
+          "reasons": [
+            "فيه الأخوين سوا",
+            "فيه مزح بين الأبطال",
+            "Thor ينكّت فيه كثير"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Thor:_Ragnarok",
+              "quote": "Hey, let's do \"Get Help\"."
+            },
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Loki/Quote",
+              "quote": "Hey, let's do 'Get Help'."
+            }
+          ]
+        },
+        {
+          "key": "bq-sh-dark-knight-die-hero",
+          "variant": "name-the-movie",
+          "difficulty": "medium",
+          "brief": "«You either die a hero» من «The Dark Knight».",
+          "subject": [
+            "The Dark Knight"
+          ],
+          "prompt": "«You either die a hero» من أي فيلم؟",
+          "options": [
+            "The Dark Knight",
+            "Batman Begins",
+            "Joker",
+            "Man of Steel"
+          ],
+          "reasons": [
+            "فيه كلام عن الأبطال",
+            "بطله صار شرير",
+            "فيه دروس عن البطل"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/The_Dark_Knight",
+              "quote": "You either die a hero, or you live long enough to see yourself become the villain."
+            },
+            {
+              "source": "batman Fandom",
+              "url": "https://batman.fandom.com/wiki/Two-Face_(Nolanverse)",
+              "quote": "\"You either die a hero, or you live long enough to see yourself become the villain.\""
+            }
+          ]
+        },
+        {
+          "key": "bq-sh-guardians-dance-off",
+          "variant": "name-the-movie",
+          "difficulty": "medium",
+          "brief": "«Dance-off, bro!» من «Guardians of the Galaxy».",
+          "subject": [
+            "Guardians of the Galaxy"
+          ],
+          "prompt": "«Dance-off, bro!» من أي فيلم؟",
+          "options": [
             "Guardians of the Galaxy",
-            "حراس المجرة"
+            "Deadpool",
+            "Thor: Ragnarok",
+            "Spider-Man: Into the Spider-Verse"
           ],
-          "difficulty": "easy"
+          "reasons": [
+            "بطله يحب يستهبل",
+            "كوميديا وأغاني قديمة",
+            "موسيقى وحركة شبابية"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Guardians_of_the_Galaxy_(film)",
+              "quote": "Quill: Dance-off, bro! You and me."
+            },
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Peter_Quill",
+              "quote": "Quill challenges Ronan to a dance off"
+            }
+          ]
+        },
+        {
+          "key": "bq-sh-league-rich",
+          "variant": "name-the-movie",
+          "difficulty": "medium",
+          "brief": "«What are your superpowers again?» من «Justice League».",
+          "subject": [
+            "Justice League"
+          ],
+          "prompt": "«What are your superpowers again?» من أي فيلم؟",
+          "options": [
+            "Justice League",
+            "The Avengers",
+            "Spider-Man: Homecoming",
+            "Shazam!"
+          ],
+          "reasons": [
+            "أبطال يتجمعون أول مرة",
+            "ولد متحمس يسأل كثير",
+            "فيه أسئلة عن القوى"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Justice_League_(film)",
+              "quote": "What are your superpowers again? Bruce: I'm rich."
+            },
+            {
+              "source": "dcextendeduniverse Fandom",
+              "url": "https://dcextendeduniverse.fandom.com/wiki/Batman",
+              "quote": "\"What are your superpowers again?\""
+            }
+          ]
+        },
+        {
+          "key": "bq-sh-spider-verse-leap",
+          "variant": "name-the-movie",
+          "difficulty": "hard",
+          "brief": "«It's a leap of faith» من «Spider-Man: Into the Spider-Verse».",
+          "subject": [
+            "Spider-Man: Into the Spider-Verse"
+          ],
+          "prompt": "«It's a leap of faith» من أي فيلم؟",
+          "options": [
+            "Spider-Man: Into the Spider-Verse",
+            "Spider-Man: Homecoming",
+            "Spider-Man: No Way Home",
+            "Spider-Man 2"
+          ],
+          "reasons": [
+            "مراهق يتعلم يصير بطل",
+            "أكثر من Spider-Man سوا",
+            "Peter يتعب من دوره"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Spider-Man:_Into_the_Spider-Verse",
+              "quote": "It's a leap of faith. That's all it is, Miles. A leap of faith."
+            },
+            {
+              "source": "intothespiderverse.fandom.com",
+              "url": "https://intothespiderverse.fandom.com/wiki/Peter_B._Parker",
+              "quote": "becoming Spider-Man simply took a \"leap of faith\""
+            }
+          ]
+        },
+        {
+          "key": "bq-sh-joker-tragedy",
+          "variant": "name-the-movie",
+          "difficulty": "hard",
+          "brief": "«I used to think that my life was a tragedy» من «Joker».",
+          "subject": [
+            "Joker"
+          ],
+          "prompt": "«I used to think that my life was a tragedy» من أي فيلم؟",
+          "options": [
+            "Joker",
+            "The Dark Knight",
+            "The Batman",
+            "Logan"
+          ],
+          "reasons": [
+            "فيه Joker وقصصه",
+            "جوّه كئيب ومظلم",
+            "بطل حزين ومكسور"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Joker_(2019_film)",
+              "quote": "I used to think that my life was a tragedy"
+            },
+            {
+              "source": "joker.fandom.com",
+              "url": "https://joker.fandom.com/wiki/Arthur_Fleck",
+              "quote": "I used to think that my life was a tragedy"
+            }
+          ]
+        },
+        {
+          "key": "bq-sh-thor-another",
+          "variant": "name-the-movie",
+          "difficulty": "medium",
+          "brief": "«This drink, I like it. Another!» من «Thor».",
+          "subject": [
+            "Thor"
+          ],
+          "prompt": "«This drink, I like it. Another!» من أي فيلم؟",
+          "options": [
+            "Thor",
+            "The Avengers",
+            "Guardians of the Galaxy",
+            "Captain America: The First Avenger"
+          ],
+          "reasons": [
+            "Thor جديد على الفريق",
+            "غريب على كوكب غير كوكبه",
+            "بطل من زمن ثاني"
+          ],
+          "readings": [
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Thor/Quote",
+              "quote": "This drink, I like it. Another!"
+            },
+            {
+              "source": "imsdb.com",
+              "url": "https://imsdb.com/scripts/Thor.html",
+              "quote": "Another!"
+            }
+          ]
         }
       ]
     },
@@ -2904,7 +3160,7 @@ unstable claim. Arabic fandom spellings must match established usage.
           "brief": "مدة بالسنين من قصة الفيلم؛ السؤال من bank بالحرف.",
           "closestSliderMode": "numeric-range",
           "evidenceType": "none",
-          "capacity": 5
+          "capacity": 7
         },
         {
           "key": "small-count",
@@ -2912,7 +3168,7 @@ unstable claim. Arabic fandom spellings must match established usage.
           "brief": "رقم صغير انقال أو انشاف في مشهد؛ السؤال من bank بالحرف.",
           "closestSliderMode": "numeric-range",
           "evidenceType": "none",
-          "capacity": 6
+          "capacity": 11
         },
         {
           "key": "big-count",
@@ -2920,7 +3176,7 @@ unstable claim. Arabic fandom spellings must match established usage.
           "brief": "رقم كبير انقال في مشهد؛ السؤال من bank بالحرف.",
           "closestSliderMode": "numeric-range",
           "evidenceType": "none",
-          "capacity": 4
+          "capacity": 5
         }
       ],
       "bank": [
@@ -3187,6 +3443,64 @@ unstable claim. Arabic fandom spellings must match established usage.
           }
         },
         {
+          "key": "banner-stuck-as-hulk",
+          "variant": "years",
+          "difficulty": "medium",
+          "brief": "Banner has been Hulk for two years when Thor finds him. (sources in content-sources/movies/superheroes/hero-numbers.json). Text question, no picture.",
+          "subject": [
+            "Thor: Ragnarok"
+          ],
+          "readings": [
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Hulk",
+              "quote": "I've been Hulk for two years?"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Thor:_Ragnarok",
+              "quote": "In the two years since the film Avengers: Age of Ultron (2015), he has become a successful and popular gla"
+            }
+          ],
+          "prompt": "كم سنة ظل Banner عالق بشكل Hulk في «Ragnarok»؟",
+          "correctValue": 2,
+          "slider": {
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "سنة"
+          }
+        },
+        {
+          "key": "logan-no-mutants-years",
+          "variant": "years",
+          "difficulty": "hard",
+          "brief": "No mutant has been born in twenty-five years. (sources in content-sources/movies/superheroes/hero-numbers.json). Text question, no picture.",
+          "subject": [
+            "Logan"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Logan_(film)",
+              "quote": "no mutants have been born in 25 years"
+            },
+            {
+              "source": "imsdb.com",
+              "url": "https://imsdb.com/scripts/Logan.html",
+              "quote": "new one born in twenty-five years."
+            }
+          ],
+          "prompt": "كم سنة ما انولد متحوّل جديد في «Logan»؟",
+          "correctValue": 25,
+          "slider": {
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "سنة"
+          }
+        },
+        {
           "key": "strange-pins-in-hands",
           "variant": "small-count",
           "difficulty": "hard",
@@ -3361,6 +3675,152 @@ unstable claim. Arabic fandom spellings must match established usage.
           }
         },
         {
+          "key": "insight-helicarriers",
+          "variant": "small-count",
+          "difficulty": "medium",
+          "brief": "Project Insight launches three Helicarriers. (sources in content-sources/movies/superheroes/hero-numbers.json). Text question, no picture.",
+          "subject": [
+            "Captain America: The Winter Soldier"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Captain_America:_The_Winter_Soldier",
+              "quote": "three Helicarriers linked to spy satellites"
+            },
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Project_Insight",
+              "quote": "The project involved three linked Helicarriers"
+            }
+          ],
+          "prompt": "كم حاملة طيارة طايرة جهّزوا في «The Winter Soldier»؟",
+          "correctValue": 3,
+          "slider": {
+            "min": 0,
+            "max": 70,
+            "step": 1,
+            "unit": "حاملة"
+          }
+        },
+        {
+          "key": "bonesaw-minutes",
+          "variant": "small-count",
+          "difficulty": "medium",
+          "brief": "Peter has to last three minutes against Bone Saw. (sources in content-sources/movies/superheroes/hero-numbers.json). Text question, no picture.",
+          "subject": [
+            "Spider-Man (2002)",
+            "Spider-Man"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Spider-Man_(2002_film)",
+              "quote": "stay in the ring for three minutes"
+            },
+            {
+              "source": "spiderman-films.fandom.com",
+              "url": "https://spiderman-films.fandom.com/wiki/Bone_Saw_McGraw",
+              "quote": "last three minutes in a cage match with Bonesaw McGraw"
+            }
+          ],
+          "prompt": "كم دقيقة لازم يصمد Peter قدام Bonesaw بـ«Spider-Man»؟",
+          "correctValue": 3,
+          "slider": {
+            "min": 0,
+            "max": 70,
+            "step": 1,
+            "unit": "دقيقة"
+          }
+        },
+        {
+          "key": "wakanda-tribes",
+          "variant": "small-count",
+          "difficulty": "medium",
+          "brief": "Wakanda began with five tribes. (sources in content-sources/movies/superheroes/hero-numbers.json). Text question, no picture.",
+          "subject": [
+            "Black Panther"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Black_Panther_(film)",
+              "quote": "five African tribes warred over a meteorite containing the metal vibranium"
+            },
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Black_Panther_(film)",
+              "quote": "five African tribes war over a meteorite made up of the alien metal vibranium"
+            }
+          ],
+          "prompt": "كم قبيلة تحاربت زمان في «Black Panther»؟",
+          "correctValue": 5,
+          "slider": {
+            "min": 0,
+            "max": 70,
+            "step": 1,
+            "unit": "قبيلة"
+          }
+        },
+        {
+          "key": "mother-boxes",
+          "variant": "small-count",
+          "difficulty": "medium",
+          "brief": "There are three Mother Boxes on Earth. (sources in content-sources/movies/superheroes/hero-numbers.json). Text question, no picture.",
+          "subject": [
+            "Justice League"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Justice_League_(film)",
+              "quote": "the combined energies of the three Mother Boxes"
+            },
+            {
+              "source": "dcextendeduniverse Fandom",
+              "url": "https://dcextendeduniverse.fandom.com/wiki/Mother_Box",
+              "quote": "The three Mother Boxes present on Earth"
+            }
+          ],
+          "prompt": "كم «Mother Box» على الأرض في «Justice League»؟",
+          "correctValue": 3,
+          "slider": {
+            "min": 0,
+            "max": 70,
+            "step": 1,
+            "unit": "صندوق"
+          }
+        },
+        {
+          "key": "atlantis-kingdoms",
+          "variant": "small-count",
+          "difficulty": "hard",
+          "brief": "Orm wants to unite the seven underwater kingdoms. (sources in content-sources/movies/superheroes/hero-numbers.json). Text question, no picture.",
+          "subject": [
+            "Aquaman"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Aquaman_(film)",
+              "quote": "uniting the seven underwater kingdoms"
+            },
+            {
+              "source": "dcextendeduniverse Fandom",
+              "url": "https://dcextendeduniverse.fandom.com/wiki/Atlantis",
+              "quote": "the seven Kingdoms would eventually undergo significant changes"
+            }
+          ],
+          "prompt": "كم مملكة كانت لـAtlantis في «Aquaman»؟",
+          "correctValue": 7,
+          "slider": {
+            "min": 0,
+            "max": 70,
+            "step": 1,
+            "unit": "مملكة"
+          }
+        },
+        {
           "key": "wrestling-pay-dollars",
           "variant": "big-count",
           "difficulty": "medium",
@@ -3476,14 +3936,43 @@ unstable claim. Arabic fandom spellings must match established usage.
             "step": 1,
             "unit": "طريقة"
           }
+        },
+        {
+          "key": "wolverine-years-back",
+          "variant": "big-count",
+          "difficulty": "medium",
+          "brief": "Wolverine is sent back fifty years. (sources in content-sources/movies/superheroes/hero-numbers.json). Text question, no picture.",
+          "subject": [
+            "X-Men: Days of Future Past"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/X-Men:_Days_of_Future_Past",
+              "quote": "It'll be like the last fifty years never happened."
+            },
+            {
+              "source": "xmenmovies Fandom",
+              "url": "https://xmenmovies.fandom.com/wiki/X-Men:_Days_of_Future_Past",
+              "quote": "information regarding the last fifty years"
+            }
+          ],
+          "prompt": "كم سنة رجع Wolverine للماضي في «Days of Future Past»؟",
+          "correctValue": 50,
+          "slider": {
+            "min": 0,
+            "max": 700,
+            "step": 1,
+            "unit": "سنة"
+          }
         }
       ],
-      "capacity": 19
+      "capacity": 27
     },
     {
       "familyKey": "who-said",
       "name": "مين قالها؟",
-      "description": "جملة مشهورة من فيلم، واللاعب يختار الشخصية اللي قالتها. الاختيارات من نفس الفيلم أو من أفلام تشبهه. السؤال وجوابه من bank بالحرف (content-sources/movies/superheroes/who-said.json).",
+      "description": "جملة مشهورة من فيلم، واللاعب يختار الشخصية اللي قالتها. السؤال يسمّي الفيلم، والاختيارات كلها شخصيات من نفس الفيلم. السؤال وجوابه من bank بالحرف (content-sources/movies/superheroes/who-said.json).",
       "playerSolve": "اسمع الجملة بصوت صاحبها.",
       "modality": "text",
       "evidenceType": "none",
@@ -3504,10 +3993,10 @@ unstable claim. Arabic fandom spellings must match established usage.
           "name": "مين قالها؟",
           "brief": "Which character said a line everybody repeats.",
           "evidenceType": "none",
-          "capacity": 18
+          "capacity": 17
         }
       ],
-      "capacity": 18,
+      "capacity": 17,
       "bank": [
         {
           "key": "hero-said-assemble",
@@ -3519,17 +4008,17 @@ unstable claim. Arabic fandom spellings must match established usage.
             "Steve Rogers",
             "كابتن أمريكا"
           ],
-          "prompt": "مين قال «Avengers... assemble»؟",
+          "prompt": "مين قال «Avengers... assemble» في «Avengers: Endgame»؟",
           "options": [
             "Captain America",
             "Iron Man",
-            "Nick Fury",
-            "Thor"
+            "Thor",
+            "Black Panther"
           ],
           "reasons": [
             "قائد ثاني في الفريق",
-            "هو اللي أسّس الفريق",
-            "واقف جنبه في نفس المعركة"
+            "يحب يشجّع قبل القتال",
+            "ملك يقود جيشه للمعركة"
           ],
           "readings": [
             {
@@ -3549,7 +4038,7 @@ unstable claim. Arabic fandom spellings must match established usage.
             "Steve Rogers",
             "كابتن أمريكا"
           ],
-          "prompt": "مين أمر Hulk وقال له «Smash»؟",
+          "prompt": "مين قال لـHulk «Smash» في «The Avengers»؟",
           "options": [
             "Captain America",
             "Iron Man",
@@ -3559,7 +4048,7 @@ unstable claim. Arabic fandom spellings must match established usage.
           "reasons": [
             "دايم يستفز Hulk",
             "هي اللي تعرف تهدّيه",
-            "كان معهم في نفس اللقطة"
+            "يوزّع المهام من فوق"
           ],
           "readings": [
             {
@@ -3578,17 +4067,17 @@ unstable claim. Arabic fandom spellings must match established usage.
             "Loki",
             "لوكي"
           ],
-          "prompt": "مين قال «I have an army»؟",
+          "prompt": "مين قال «I have an army» في «The Avengers»؟",
           "options": [
             "Loki",
-            "Thanos",
-            "Ultron",
-            "Hela"
+            "Thor",
+            "Nick Fury",
+            "Captain America"
           ],
           "reasons": [
-            "صاحب الجيش الأكبر",
-            "عنده جيش روبوتات",
-            "رجعت بجيش في Asgard"
+            "أمير من Asgard",
+            "قائد S.H.I.E.L.D",
+            "جندي وقائد ميداني"
           ],
           "readings": [
             {
@@ -3613,17 +4102,17 @@ unstable claim. Arabic fandom spellings must match established usage.
             "هالك",
             "Bruce Banner"
           ],
-          "prompt": "مين قال «Puny god»؟",
+          "prompt": "مين قال «Puny god» في «The Avengers»؟",
           "options": [
             "Hulk",
-            "Thanos",
-            "Drax",
-            "Iron Man"
+            "Thor",
+            "Iron Man",
+            "Captain America"
           ],
           "reasons": [
-            "يستهين بالآلهة دايم",
-            "يتكلم بكلمات قليلة",
-            "مشهور بالتعليقات الساخرة"
+            "يتخانق مع أخوه",
+            "مشهور بالتعليقات الساخرة",
+            "وقف ضد Loki طول الفيلم"
           ],
           "readings": [
             {
@@ -3637,22 +4126,22 @@ unstable claim. Arabic fandom spellings must match established usage.
           "key": "hero-said-friend-from-work",
           "variant": "who-said",
           "difficulty": "easy",
-          "brief": "Thor قال «He's a friend from work» في «Thor: Ragnarok».",
+          "brief": "Thor قال «He's a friend from work» في «Ragnarok».",
           "subject": [
             "Thor",
             "ثور"
           ],
-          "prompt": "مين قال «He's a friend from work»؟",
+          "prompt": "مين قال «He's a friend from work» في «Ragnarok»؟",
           "options": [
             "Thor",
             "Loki",
-            "Hulk",
-            "Star-Lord"
+            "Valkyrie",
+            "Grandmaster"
           ],
           "reasons": [
-            "كان حاضر في نفس المشهد",
-            "هو الصديق المقصود",
-            "مشهور بالنكت وقت القتال"
+            "كان واقف يتفرج",
+            "تعرف Hulk من قبل",
+            "صاحب الحلبة والأبطال"
           ],
           "readings": [
             {
@@ -3672,17 +4161,17 @@ unstable claim. Arabic fandom spellings must match established usage.
             "دراكس",
             "Drax the Destroyer"
           ],
-          "prompt": "مين قال «Nothing goes over my head»؟",
+          "prompt": "مين قال «Nothing goes over my head» في «Guardians of the Galaxy»؟",
           "options": [
             "Drax",
             "Rocket",
             "Star-Lord",
-            "Groot"
+            "Gamora"
           ],
           "reasons": [
-            "هو اللي كان يتكلم عنه",
             "يحب يستعرض بنفسه",
-            "من نفس الفريق"
+            "دايم واثق من نفسه",
+            "مقاتلة سريعة مرة"
           ],
           "readings": [
             {
@@ -3701,17 +4190,17 @@ unstable claim. Arabic fandom spellings must match established usage.
             "Thanos",
             "ثانوس"
           ],
-          "prompt": "مين قال «Perfectly balanced, as all things should be»؟",
+          "prompt": "مين قال «Perfectly balanced, as all things should be» في «Avengers: Infinity War»؟",
           "options": [
             "Thanos",
             "Doctor Strange",
-            "Ultron",
-            "Vision"
+            "Vision",
+            "Ebony Maw"
           ],
           "reasons": [
-            "يتكلم دايم عن التوازن",
-            "يبي يصلح العالم بطريقته",
-            "كلامه فلسفي وهادي"
+            "ساحر يتكلم بحكمة",
+            "كلامه فلسفي وهادي",
+            "يتكلم بفخامة عن Thanos"
           ],
           "readings": [
             {
@@ -3730,17 +4219,17 @@ unstable claim. Arabic fandom spellings must match established usage.
             "Doctor Strange",
             "دكتور سترينج"
           ],
-          "prompt": "مين قال «We're in the endgame now»؟",
+          "prompt": "مين قال «We're in the endgame now» في «Avengers: Infinity War»؟",
           "options": [
             "Doctor Strange",
             "Iron Man",
             "Thanos",
-            "Nick Fury"
+            "Bruce Banner"
           ],
           "reasons": [
             "هو اللي سأله قبلها",
             "كان كاسب المعركة",
-            "يحب الجمل الغامضة"
+            "عارف وش جاي عليهم"
           ],
           "readings": [
             {
@@ -3764,17 +4253,17 @@ unstable claim. Arabic fandom spellings must match established usage.
             "Shuri",
             "شوري"
           ],
-          "prompt": "مين قال «What are those?»؟",
+          "prompt": "مين قال «What are those?» في «Black Panther»؟",
           "options": [
             "Shuri",
             "Okoye",
             "Nakia",
-            "Killmonger"
+            "M'Baku"
           ],
           "reasons": [
-            "دايم قريبة من الملك",
             "كانت معه في المهمة",
-            "أسلوبه أمريكي"
+            "تعرف الملك من زمان",
+            "يحب يتمسخر على الملك"
           ],
           "readings": [
             {
@@ -3788,13 +4277,13 @@ unstable claim. Arabic fandom spellings must match established usage.
           "key": "hero-said-mary-poppins",
           "variant": "who-said",
           "difficulty": "medium",
-          "brief": "Yondu قال «I'm Mary Poppins, y'all!» في «Guardians of the Galaxy Vol. 2».",
+          "brief": "Yondu قال «I'm Mary Poppins, y'all» في «Guardians of the Galaxy Vol. 2».",
           "subject": [
             "Yondu",
             "يوندو",
             "Yondu Udonta"
           ],
-          "prompt": "مين قال «I'm Mary Poppins, y'all»؟",
+          "prompt": "مين قال «I'm Mary Poppins, y'all» في «Guardians of the Galaxy Vol. 2»؟",
           "options": [
             "Yondu",
             "Star-Lord",
@@ -3824,17 +4313,17 @@ unstable claim. Arabic fandom spellings must match established usage.
             "توني ستارك",
             "Iron Man"
           ],
-          "prompt": "مين قال «If you're nothing without this suit»؟",
+          "prompt": "مين قال «If you're nothing without this suit» في «Spider-Man: Homecoming»؟",
           "options": [
             "Tony Stark",
             "Happy Hogan",
-            "Captain America",
-            "Nick Fury"
+            "Aunt May",
+            "Adrian Toomes"
           ],
           "reasons": [
             "كان مسؤول عن Peter",
-            "يحب النصايح",
-            "يعامل الأبطال بحزم"
+            "تخاف عليه وتنصحه",
+            "يبي يبعده عن طريقه"
           ],
           "readings": [
             {
@@ -3854,17 +4343,17 @@ unstable claim. Arabic fandom spellings must match established usage.
             "ألفرد",
             "Alfred Pennyworth"
           ],
-          "prompt": "مين قال «Some men just want to watch the world burn»؟",
+          "prompt": "مين قال «Some men just want to watch the world burn» في «The Dark Knight»؟",
           "options": [
             "Alfred",
             "Joker",
-            "Two-Face",
-            "Batman"
+            "Harvey Dent",
+            "James Gordon"
           ],
           "reasons": [
             "الجملة تنوصف فيه",
-            "صار يحب الفوضى",
-            "هو اللي سمعها"
+            "محامي يحب الخطب",
+            "شرطي شاف الكثير"
           ],
           "readings": [
             {
@@ -3883,17 +4372,17 @@ unstable claim. Arabic fandom spellings must match established usage.
             "Bane",
             "بين"
           ],
-          "prompt": "مين قال «You merely adopted the dark»؟",
+          "prompt": "مين قال «You merely adopted the dark» في «The Dark Knight Rises»؟",
           "options": [
             "Bane",
-            "Joker",
-            "Ra's al Ghul",
-            "Batman"
+            "Batman",
+            "Catwoman",
+            "Scarecrow"
           ],
           "reasons": [
-            "أشهر خصوم Batman",
-            "درّب Batman في الظلام",
-            "الظلام أسلوبه هو"
+            "الظلام أسلوبه هو",
+            "تشتغل وتسرق بالليل",
+            "يحب الخوف والظلام"
           ],
           "readings": [
             {
@@ -3912,17 +4401,17 @@ unstable claim. Arabic fandom spellings must match established usage.
             "Joker",
             "الجوكر"
           ],
-          "prompt": "مين قال «You complete me»؟",
+          "prompt": "مين قال «You complete me» في «The Dark Knight»؟",
           "options": [
             "Joker",
             "Batman",
-            "Catwoman",
-            "Harvey Dent"
+            "Harvey Dent",
+            "Rachel"
           ],
           "reasons": [
-            "كان قدامه في نفس المشهد",
-            "بينها وبينه إعجاب",
-            "من نفس الفيلم"
+            "كان قدامه في التحقيق",
+            "كان يحب Rachel",
+            "بينها وبين Bruce مشاعر"
           ],
           "readings": [
             {
@@ -3936,13 +4425,13 @@ unstable claim. Arabic fandom spellings must match established usage.
           "key": "hero-said-that-name",
           "variant": "who-said",
           "difficulty": "medium",
-          "brief": "Batman قال «Why did you say that name?» في «Batman v Superman: Dawn of Justice».",
+          "brief": "Batman قال «Why did you say that name?» في «Dawn of Justice».",
           "subject": [
             "Batman",
             "باتمان",
             "Bruce Wayne"
           ],
-          "prompt": "مين قال «Why did you say that name?»؟",
+          "prompt": "مين قال «Why did you say that name?» في «Dawn of Justice»؟",
           "options": [
             "Batman",
             "Superman",
@@ -3952,7 +4441,7 @@ unstable claim. Arabic fandom spellings must match established usage.
           "reasons": [
             "هو اللي نطق الاسم",
             "خطف صاحبة الاسم",
-            "ظهرت في نفس الفيلم"
+            "دخلت المعركة بعدها"
           ],
           "readings": [
             {
@@ -3972,17 +4461,17 @@ unstable claim. Arabic fandom spellings must match established usage.
             "نورمان أوزبورن",
             "Green Goblin"
           ],
-          "prompt": "مين قال «I'm something of a scientist myself»؟",
+          "prompt": "مين قال «I'm something of a scientist myself» في «Spider-Man (2002)»؟",
           "options": [
             "Norman Osborn",
-            "Otto Octavius",
-            "Tony Stark",
-            "Bruce Banner"
+            "Peter Parker",
+            "Harry Osborn",
+            "J. Jonah Jameson"
           ],
           "reasons": [
-            "عالم وخصم Spider-Man",
-            "مخترع مشهور",
-            "عالم معروف"
+            "شاطر في العلوم",
+            "أبوه عالم ومخترع",
+            "يدّعي إنه يفهم بكل شي"
           ],
           "readings": [
             {
@@ -3993,56 +4482,26 @@ unstable claim. Arabic fandom spellings must match established usage.
           ]
         },
         {
-          "key": "hero-said-tiger",
-          "variant": "who-said",
-          "difficulty": "medium",
-          "brief": "Mary Jane قال «Go get 'em, tiger» في «Spider-Man 2».",
-          "subject": [
-            "Mary Jane",
-            "ماري جين",
-            "MJ"
-          ],
-          "prompt": "مين قال «Go get 'em, tiger»؟",
-          "options": [
-            "Mary Jane",
-            "Gwen Stacy",
-            "Aunt May",
-            "Harry Osborn"
-          ],
-          "reasons": [
-            "حبيبة Peter في سلسلة ثانية",
-            "تشجعه دايم",
-            "أقرب أصحابه"
-          ],
-          "readings": [
-            {
-              "source": "hero Fandom",
-              "url": "https://hero.fandom.com/wiki/Mary_Jane_Watson_(Spider-Man_Films)",
-              "quote": "Go get 'em, tiger. „ ~ Mary Jane's famous line"
-            }
-          ]
-        },
-        {
           "key": "hero-said-pizza-time",
           "variant": "who-said",
           "difficulty": "easy",
-          "brief": "Peter Parker قال «Pizza time!» في «Spider-Man 2».",
+          "brief": "Peter Parker قال «Pizza time» في «Spider-Man 2».",
           "subject": [
             "Peter Parker",
             "بيتر باركر",
             "Spider-Man"
           ],
-          "prompt": "مين قال «Pizza time»؟",
+          "prompt": "مين قال «Pizza time» في «Spider-Man 2»؟",
           "options": [
             "Peter Parker",
             "Harry Osborn",
             "J. Jonah Jameson",
-            "Ned Leeds"
+            "Otto Octavius"
           ],
           "reasons": [
             "صاحبه في نفس الأفلام",
-            "كان مديره في الجريدة",
-            "صاحب Peter في أفلام ثانية"
+            "يطلب ويستعجل دايم",
+            "ياكل وهو يشتغل"
           ],
           "readings": [
             {
@@ -5199,7 +5658,8 @@ unstable claim. Arabic fandom spellings must match established usage.
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review of every family, 2027-01-02: nobody remembers how long a film is. The numbers people remember are inside the story, in the Scope's own «أرقام من الشاشة».",
       "variants": [
         {
           "key": "film-length",
@@ -5411,7 +5871,8 @@ unstable claim. Arabic fandom spellings must match established usage.
       "answerModes": [
         "match"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review of every family, 2027-01-02: the drawings do not say the film.",
       "variants": [
         {
           "key": "drawings",
@@ -5528,6 +5989,1047 @@ unstable claim. Arabic fandom spellings must match established usage.
             "غروت"
           ],
           "search": "Groot black silhouette"
+        }
+      ]
+    },
+    {
+      "familyKey": "who-did",
+      "name": "مين سوّاها؟",
+      "description": "شي مشهور صار قدامنا على الشاشة، واللاعب يختار مين سوّاه. الاختيارات كلها شخصيات من نفس الفيلم، وما ينكشف فيها حرق نهاية. السؤال وجوابه من bank بالحرف (content-sources/movies/superheroes/who-did.json).",
+      "playerSolve": "رجّع المشهد في راسك، وشوف مين كان فيه.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "laqatha": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "who-did",
+          "name": "مين سوّاها؟",
+          "brief": "Which character of the film did a famous thing on screen.",
+          "evidenceType": "none",
+          "capacity": 13
+        }
+      ],
+      "capacity": 13,
+      "bank": [
+        {
+          "key": "hero-did-shield-broken",
+          "variant": "who-did",
+          "difficulty": "easy",
+          "brief": "Thanos breaks Captain America's shield with his blade.",
+          "subject": [
+            "Avengers: Endgame"
+          ],
+          "prompt": "مين كسر درع Captain America في «Endgame»؟",
+          "options": [
+            "Thanos",
+            "Nebula",
+            "Thor",
+            "Iron Man"
+          ],
+          "reasons": [
+            "بنت Thanos وسلاحها حاد",
+            "ضرباته قوية مرة",
+            "بينه وبين Steve خلاف قديم"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Captain_America%27s_shield",
+              "quote": "the shield is fractured by Thanos' double-sided blade"
+            },
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers:_Endgame",
+              "quote": "Thanos severely injures him and nearly destroys his shield with his sword."
+            }
+          ]
+        },
+        {
+          "key": "hero-did-snap-back",
+          "variant": "who-did",
+          "difficulty": "easy",
+          "brief": "Hulk snaps with the stones and brings back the vanished.",
+          "subject": [
+            "Avengers: Endgame"
+          ],
+          "prompt": "مين طقطق ورجّع المختفين في «Endgame»؟",
+          "options": [
+            "Hulk",
+            "Iron Man",
+            "Thor",
+            "Rocket"
+          ],
+          "reasons": [
+            "عبقري وصاحب أفكار الرجعة",
+            "يبي يصلّح غلطته",
+            "ساعد يصنع القفاز"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Avengers:_Endgame",
+              "quote": "Banner, who has the most resistance to radiation, uses the gauntlet to undo Thanos's disintegrations."
+            },
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers:_Endgame",
+              "quote": "he successfully snaps his fingers and brings the victims of the Snap back to life"
+            }
+          ]
+        },
+        {
+          "key": "hero-did-gave-time-stone",
+          "variant": "who-did",
+          "difficulty": "medium",
+          "brief": "Doctor Strange hands the Time Stone to Thanos to save Tony.",
+          "subject": [
+            "Avengers: Infinity War"
+          ],
+          "prompt": "مين عطى Thanos حجر الزمن في «Infinity War»؟",
+          "options": [
+            "Doctor Strange",
+            "Iron Man",
+            "Vision",
+            "Star-Lord"
+          ],
+          "reasons": [
+            "كان تحت رحمة Thanos",
+            "عنده حجر في راسه",
+            "خطته خربت قدام Thanos"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Avengers:_Infinity_War",
+              "quote": "Strange offers the Time Stone in exchange for sparing Stark's life."
+            },
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers:_Infinity_War",
+              "quote": "agreeing to hand over the Time Stone to Thanos"
+            }
+          ]
+        },
+        {
+          "key": "hero-did-ruined-glove-plan",
+          "variant": "who-did",
+          "difficulty": "easy",
+          "brief": "Star-Lord loses his temper and attacks Thanos while they are pulling off the gauntlet.",
+          "subject": [
+            "Avengers: Infinity War"
+          ],
+          "prompt": "مين خرّب سحب قفاز Thanos في «Infinity War»؟",
+          "options": [
+            "Star-Lord",
+            "Drax",
+            "Iron Man",
+            "Mantis"
+          ],
+          "reasons": [
+            "عنده ثأر قديم",
+            "كان يسحب القفاز",
+            "هي اللي منوّمة Thanos"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Avengers:_Infinity_War",
+              "quote": "Enraged, Quill attacks Thanos, allowing him to break the group's hold"
+            },
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers:_Infinity_War",
+              "quote": "Quill becomes enraged and attacks the Mad Titan, breaking Mantis' hold on him"
+            }
+          ]
+        },
+        {
+          "key": "hero-did-nuke-through-portal",
+          "variant": "who-did",
+          "difficulty": "easy",
+          "brief": "Iron Man carries the nuclear missile through the portal.",
+          "subject": [
+            "The Avengers",
+            "المنتقمون"
+          ],
+          "prompt": "مين شال الصاروخ داخل البوابة في «The Avengers»؟",
+          "options": [
+            "Iron Man",
+            "Thor",
+            "Captain America",
+            "Hawkeye"
+          ],
+          "reasons": [
+            "يقدر يطير بمطرقته",
+            "هو قائد المعركة",
+            "سهامه توصل بعيد"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/The_Avengers_(2012_film)",
+              "quote": "Stark intercepts the missile and flies it toward the Chitauri fleet through the wormhole."
+            },
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/The_Avengers",
+              "quote": "Iron Man intercepts the missile and takes it through the portal"
+            }
+          ]
+        },
+        {
+          "key": "hero-did-closed-portal",
+          "variant": "who-did",
+          "difficulty": "medium",
+          "brief": "Black Widow closes the portal with Loki's scepter.",
+          "subject": [
+            "The Avengers",
+            "المنتقمون"
+          ],
+          "prompt": "مين سكّر البوابة في «The Avengers»؟",
+          "options": [
+            "Black Widow",
+            "Iron Man",
+            "Thor",
+            "Captain America"
+          ],
+          "reasons": [
+            "دخل البوابة بنفسه",
+            "مطرقته تقدر تدمّرها",
+            "هو اللي يعطي الأوامر"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/The_Avengers_(2012_film)",
+              "quote": "Romanoff uses Loki's scepter to close the wormhole."
+            },
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/The_Avengers",
+              "quote": "Romanoff then closes the portal"
+            }
+          ]
+        },
+        {
+          "key": "hero-did-grew-giant",
+          "variant": "who-did",
+          "difficulty": "easy",
+          "brief": "Ant-Man grows into a giant during the airport fight.",
+          "subject": [
+            "Captain America: Civil War"
+          ],
+          "prompt": "مين كبر وصار عملاق في مطار «Civil War»؟",
+          "options": [
+            "Ant-Man",
+            "Vision",
+            "War Machine",
+            "Spider-Man"
+          ],
+          "reasons": [
+            "يقدر يغيّر كثافة جسمه",
+            "عنده بدلة كلها أجهزة",
+            "بدلته جديدة ومفاجآت"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Captain_America:_Civil_War",
+              "quote": "Lang grow in size to become Giant-Man in the airport battle"
+            },
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Captain_America:_Civil_War",
+              "quote": "Ant-Man uses his suit to grow gargantuan"
+            }
+          ]
+        },
+        {
+          "key": "hero-did-waterfall-throw",
+          "variant": "who-did",
+          "difficulty": "easy",
+          "brief": "Killmonger throws T'Challa over a waterfall.",
+          "subject": [
+            "Black Panther"
+          ],
+          "prompt": "مين رمى T'Challa من الشلال في «Black Panther»؟",
+          "options": [
+            "Killmonger",
+            "M'Baku",
+            "Klaue",
+            "W'Kabi"
+          ],
+          "reasons": [
+            "قاتل الملك عند الشلال",
+            "عدو قديم لواكاندا",
+            "انقلب على صاحبه"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Black_Panther_(film)",
+              "quote": "T'Challa is presumed dead after Killmonger throws him over a waterfall."
+            },
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Black_Panther_(film)",
+              "quote": "Killmonger defeats T'Challa and hurls him over a waterfall"
+            }
+          ]
+        },
+        {
+          "key": "hero-did-ferry",
+          "variant": "who-did",
+          "difficulty": "medium",
+          "brief": "Iron Man arrives and saves the split ferry.",
+          "subject": [
+            "Spider-Man: Homecoming"
+          ],
+          "prompt": "مين رجّع نصّين العبّارة لبعض في «Homecoming»؟",
+          "options": [
+            "Iron Man",
+            "Spider-Man",
+            "Vulture",
+            "Happy Hogan"
+          ],
+          "reasons": [
+            "حاول يمسكها بشبكته",
+            "كان طاير فوق السفينة",
+            "مسؤول عن مراقبة Peter"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Spider-Man:_Homecoming",
+              "quote": "Stark arrives and helps Peter save the passengers"
+            },
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Spider-Man:_Homecoming",
+              "quote": "[Iron Man has a heart-to-heart with Spider-Man after saving the Staten Island Ferry]"
+            }
+          ]
+        },
+        {
+          "key": "hero-did-sold-thor",
+          "variant": "who-did",
+          "difficulty": "medium",
+          "brief": "Valkyrie captures Thor and sells him to the Grandmaster.",
+          "subject": [
+            "Thor: Ragnarok"
+          ],
+          "prompt": "مين قبض على Thor وباعه في «Ragnarok»؟",
+          "options": [
+            "Valkyrie",
+            "Loki",
+            "Korg",
+            "Hela"
+          ],
+          "reasons": [
+            "سبق غدر بأخوه",
+            "مقاتل في سجن الحلبة",
+            "تبي تتخلّص منه"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Thor:_Ragnarok",
+              "quote": "A slave trader designated Scrapper 142 subdues him with an obedience disk and sells him as a gladiator"
+            },
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Valkyrie",
+              "quote": "found the Asgardian prince Thor and sold him to the Grandmaster"
+            }
+          ]
+        },
+        {
+          "key": "hero-did-lifted-stadium",
+          "variant": "who-did",
+          "difficulty": "easy",
+          "brief": "Magneto lifts a whole stadium and drops it around the White House.",
+          "subject": [
+            "X-Men: Days of Future Past"
+          ],
+          "prompt": "مين رفع الملعب كله في «Days of Future Past»؟",
+          "options": [
+            "Magneto",
+            "Professor X",
+            "Mystique",
+            "Beast"
+          ],
+          "reasons": [
+            "عقله أقوى سلاح",
+            "تحب تسوي المفاجآت",
+            "قوي وضخم ووحشي"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/X-Men:_Days_of_Future_Past",
+              "quote": "barricades the White House by lifting RFK Stadium over it."
+            },
+            {
+              "source": "xmenmovies Fandom",
+              "url": "https://xmenmovies.fandom.com/wiki/X-Men:_Days_of_Future_Past",
+              "quote": "Magneto activates the Sentinels and drops a baseball stadium around the White House"
+            }
+          ]
+        },
+        {
+          "key": "hero-did-cave-partner",
+          "variant": "who-did",
+          "difficulty": "medium",
+          "brief": "Yinsen secretly builds the first arc reactor and suit with Tony in the cave.",
+          "subject": [
+            "Iron Man"
+          ],
+          "prompt": "مين ساعد Tony يبني البدلة بالكهف في «Iron Man»؟",
+          "options": [
+            "Yinsen",
+            "Rhodey",
+            "Obadiah Stane",
+            "Pepper Potts"
+          ],
+          "reasons": [
+            "صاحبه العسكري المقرب",
+            "شريكه في الشركة",
+            "تساعده في كل شي"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Iron_Man_(2008_film)",
+              "quote": "Stark and Yinsen secretly build a small, powerful electric generator called an arc reactor"
+            },
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Iron_Man_(film)",
+              "quote": "Stark and Yinsen secretly build a powerful electric generator called an Arc Reactor"
+            }
+          ]
+        },
+        {
+          "key": "hero-did-vision-lifts-hammer",
+          "variant": "who-did",
+          "difficulty": "easy",
+          "brief": "Vision lifts Thor's hammer and hands it over.",
+          "subject": [
+            "Avengers: Age of Ultron"
+          ],
+          "prompt": "مين شال مطرقة Thor بكل سهولة في «Age of Ultron»؟",
+          "options": [
+            "Vision",
+            "Captain America",
+            "Iron Man",
+            "Hawkeye"
+          ],
+          "reasons": [
+            "حرّكها شوي في الحفلة",
+            "جرّب بقفاز بدلته",
+            "هو اللي قال أي أحد يقدر"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Avengers:_Age_of_Ultron",
+              "quote": "being worthy of lifting Thor's hammer"
+            },
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Vision",
+              "quote": "casually lifted Mjølnir and offered it back to Thor"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "not-there",
+      "name": "مين ما كان موجود؟",
+      "description": "مشهد أو فريق أو معركة مشهورة، واللاعب يختار الشخصية اللي ما كانت فيها. الثلاثة الباقين مؤكد إنهم كانوا موجودين. السؤال وجوابه من bank بالحرف (content-sources/movies/superheroes/not-there.json).",
+      "playerSolve": "عدّ اللي كانوا في المشهد، واللي يبقى هو الجواب.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "laqatha": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "not-there",
+          "name": "مين ما كان موجود؟",
+          "brief": "Which of four characters was not in a famous scene, team or fight.",
+          "evidenceType": "none",
+          "capacity": 14
+        }
+      ],
+      "capacity": 14,
+      "bank": [
+        {
+          "key": "hero-absent-airport-thor",
+          "variant": "not-there",
+          "difficulty": "easy",
+          "brief": "Thor was not in the airport fight.",
+          "subject": [
+            "Captain America: Civil War"
+          ],
+          "prompt": "مين ما حارب في مطار «Civil War»؟",
+          "options": [
+            "Thor",
+            "Vision",
+            "Black Widow",
+            "Ant-Man"
+          ],
+          "reasons": [
+            "أقوى واحد في الفريق",
+            "ما تعرف مع أي طرف",
+            "ضيف جديد على الفريق"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Captain_America:_Civil_War",
+              "quote": "Stark assembles a team composed of Romanoff, T'Challa, Rhodes, Vision, and Peter Parker"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Captain_America:_Civil_War",
+              "quote": "recruit Maximoff, Clint Barton, and Scott Lang to their cause"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Thor:_Ragnarok",
+              "quote": "two years after the events of Age of Ultron, and around the same time as the events of the films"
+            },
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Captain_America:_Civil_War",
+              "quote": "Paul Bettany as Vision, Elizabeth Olsen as Wanda Maximoff, Paul Rudd as Scott Lang/Ant-Man"
+            }
+          ]
+        },
+        {
+          "key": "hero-absent-titan-rocket",
+          "variant": "not-there",
+          "difficulty": "medium",
+          "brief": "Rocket was not on Titan.",
+          "subject": [
+            "Avengers: Infinity War"
+          ],
+          "prompt": "مين ما قاتل Thanos على Titan في «Infinity War»؟",
+          "options": [
+            "Rocket",
+            "Drax",
+            "Spider-Man",
+            "Mantis"
+          ],
+          "reasons": [
+            "مقاتل من Guardians",
+            "تسلّل لسفينة الأشرار",
+            "ما تبان إنها مقاتلة"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Avengers:_Infinity_War",
+              "quote": "He travels with Rocket and Groot to Nidavellir"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Avengers:_Infinity_War",
+              "quote": "The trio crash-lands on Titan, where they meet Quill, Drax, and Mantis."
+            },
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers:_Infinity_War",
+              "quote": "Thor leaves with Rocket and Groot while Star-Lord, Gamora, Drax the Destroyer and Mantis depart"
+            }
+          ]
+        },
+        {
+          "key": "hero-absent-wakanda-ironman",
+          "variant": "not-there",
+          "difficulty": "medium",
+          "brief": "Iron Man was not at Wakanda.",
+          "subject": [
+            "Avengers: Infinity War"
+          ],
+          "prompt": "مين ما كان في معركة Wakanda بـ«Infinity War»؟",
+          "options": [
+            "Iron Man",
+            "Captain America",
+            "Black Widow",
+            "Black Panther"
+          ],
+          "reasons": [
+            "قائد الفريق",
+            "تتنقّل مع Steve دايم",
+            "ملك البلد نفسه"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Avengers:_Infinity_War",
+              "quote": "Stark and Nebula remain stranded on Titan while Banner, M'Baku, Okoye, Rhodes, Rocket, Rogers, Romanoff, and Thor are left on the Wakandan battlefield"
+            },
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers:_Infinity_War",
+              "quote": "Stark, Strange and Parker crash-land the Q-Ship on Titan's surface"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Avengers:_Infinity_War",
+              "quote": "mount a defense while Shuri works to extract the Mind Stone from Vision"
+            }
+          ]
+        },
+        {
+          "key": "hero-absent-ny-warmachine",
+          "variant": "not-there",
+          "difficulty": "medium",
+          "brief": "War Machine did not fight in New York.",
+          "subject": [
+            "The Avengers",
+            "المنتقمون"
+          ],
+          "prompt": "مين ما حارب في نيويورك بـ«The Avengers»؟",
+          "options": [
+            "War Machine",
+            "Hawkeye",
+            "Black Widow",
+            "Thor"
+          ],
+          "reasons": [
+            "كان تحت سيطرة Loki",
+            "ما عندها قوى خارقة",
+            "العدو أخوه"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/The_Avengers_(2012_film)",
+              "quote": "Don Cheadle was reported to reprise his Iron Man 2 role of War Machine for The Avengers, he later stated that he did not think the character would appear in the film."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/The_Avengers_(2012_film)",
+              "quote": "to form a team capable of stopping Thor's brother Loki"
+            },
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/The_Avengers",
+              "quote": "Barton, Romanoff, Rogers, and Thor join Stark to destroy many Chitauri"
+            }
+          ]
+        },
+        {
+          "key": "hero-absent-sokovia-falcon",
+          "variant": "not-there",
+          "difficulty": "hard",
+          "brief": "Falcon did not fight in Sokovia.",
+          "subject": [
+            "Avengers: Age of Ultron"
+          ],
+          "prompt": "مين ما حارب في Sokovia بـ«Age of Ultron»؟",
+          "options": [
+            "Falcon",
+            "War Machine",
+            "Vision",
+            "Quicksilver"
+          ],
+          "reasons": [
+            "وصل متأخر مع Fury",
+            "توّه مولود قبل المعركة",
+            "كان ضد الفريق أول"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Avengers:_Age_of_Ultron",
+              "quote": "Vision and the Maximoffs go with the Avengers to Sokovia"
+            },
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/War_Machine",
+              "quote": "assisting the Avengers in the Battle of Sokovia"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Avengers:_Age_of_Ultron",
+              "quote": "Rogers and Romanoff prepare to train new Avengers: Rhodes, Vision, Sam Wilson, and Wanda"
+            }
+          ]
+        },
+        {
+          "key": "hero-absent-hammer-widow",
+          "variant": "not-there",
+          "difficulty": "medium",
+          "brief": "Black Widow did not try to lift the hammer.",
+          "subject": [
+            "Avengers: Age of Ultron"
+          ],
+          "prompt": "مين ما جرّب يرفع مطرقة Thor في «Age of Ultron»؟",
+          "options": [
+            "Black Widow",
+            "Hawkeye",
+            "Iron Man",
+            "War Machine"
+          ],
+          "reasons": [
+            "هو أول واحد تحدّى Thor",
+            "جرّب بقفاز بدلته",
+            "كان يسحب مع Tony"
+          ],
+          "readings": [
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Natasha_Romanoff",
+              "quote": "Romanoff chooses not to lift Mjølnir"
+            },
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Thor",
+              "quote": "The others then also attempted to lift Mjølnir, including Tony Stark with the help of James Rhodes"
+            },
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Avengers:_Age_of_Ultron",
+              "quote": "Rhodes: Are you even pulling?"
+            },
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Thor",
+              "quote": "Thor then invited Barton to try and lift it"
+            }
+          ]
+        },
+        {
+          "key": "hero-absent-first-guardians-mantis",
+          "variant": "not-there",
+          "difficulty": "easy",
+          "brief": "Mantis was not in the first film.",
+          "subject": [
+            "Guardians of the Galaxy"
+          ],
+          "prompt": "مين ما كان مع الحراس في أول «Guardians»؟",
+          "options": [
+            "Mantis",
+            "Rocket",
+            "Drax",
+            "Gamora"
+          ],
+          "reasons": [
+            "حيوان صغير يحب السلاح",
+            "مقاتل يدوّر ثأره",
+            "كانت مع الأشرار أول"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Guardians_of_the_Galaxy_(film)",
+              "quote": "Quill, Rocket, Groot, and Drax work with her to escape the Kyln"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Guardians_of_the_Galaxy_Vol._2",
+              "quote": "he introduces Mantis"
+            },
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Peter_Quill",
+              "quote": "Quill challenges Ronan to a dance off"
+            }
+          ]
+        },
+        {
+          "key": "hero-absent-league-shazam",
+          "variant": "not-there",
+          "difficulty": "easy",
+          "brief": "Shazam was not in the league.",
+          "subject": [
+            "Justice League"
+          ],
+          "prompt": "مين ما كان مع الفريق في «Justice League»؟",
+          "options": [
+            "Shazam",
+            "Flash",
+            "Cyborg",
+            "Aquaman"
+          ],
+          "reasons": [
+            "ولد سريع ينكّت",
+            "نصه آلي ونصه بشري",
+            "ملك البحر الغاضب"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Justice_League_(film)",
+              "quote": "Batman and Wonder Woman recruit the Flash, Aquaman, and Cyborg"
+            },
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Justice_League_(film)",
+              "quote": "What are your superpowers again? Bruce: I'm rich."
+            }
+          ]
+        },
+        {
+          "key": "hero-absent-dark-knight-bane",
+          "variant": "not-there",
+          "difficulty": "medium",
+          "brief": "Bane is not in The Dark Knight.",
+          "subject": [
+            "The Dark Knight"
+          ],
+          "prompt": "مين ما طلع في «The Dark Knight»؟",
+          "options": [
+            "Bane",
+            "Scarecrow",
+            "Two-Face",
+            "Joker"
+          ],
+          "reasons": [
+            "عدو من «Batman Begins»",
+            "يطلع بشكله متأخر مرة",
+            "العدو اللي يضحك دايم"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/The_Dark_Knight",
+              "quote": "several cameo appearances from Cillian Murphy, who reprises his role as Jonathan Crane / Scarecrow"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/The_Dark_Knight",
+              "quote": "Harvey Dent / Two-Face: Gotham's noble district attorney-turned-violent vigilante."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/The_Dark_Knight",
+              "quote": "Their efforts are derailed by the Joker"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/The_Dark_Knight",
+              "quote": "take on Bane, a physically imposing revolutionary"
+            },
+            {
+              "source": "batman Fandom",
+              "url": "https://batman.fandom.com/wiki/The_Dark_Knight_Rises",
+              "quote": "Bane stages an attack on the Gotham Stock Exchange"
+            }
+          ]
+        },
+        {
+          "key": "hero-absent-begins-twoface",
+          "variant": "not-there",
+          "difficulty": "medium",
+          "brief": "Two-Face is not in Batman Begins.",
+          "subject": [
+            "Batman Begins"
+          ],
+          "prompt": "مين ما طلع في «Batman Begins»؟",
+          "options": [
+            "Two-Face",
+            "Scarecrow",
+            "Carmine Falcone",
+            "Joe Chill"
+          ],
+          "reasons": [
+            "دكتور يخوّف ضحاياه",
+            "زعيم المافيا في المدينة",
+            "الحرامي اللي قتل أهل Bruce"
+          ],
+          "readings": [
+            {
+              "source": "batman Fandom",
+              "url": "https://batman.fandom.com/wiki/Batman_Begins",
+              "quote": "Dr. Jonathan Crane (\"The Scarecrow\")"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Batman_Begins",
+              "quote": "Chill is paroled after testifying against mafia crime boss Carmine Falcone."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/The_Dark_Knight",
+              "quote": "Harvey Dent / Two-Face: Gotham's noble district attorney"
+            }
+          ]
+        },
+        {
+          "key": "hero-absent-the-batman-scarecrow",
+          "variant": "not-there",
+          "difficulty": "hard",
+          "brief": "Scarecrow is not in The Batman.",
+          "subject": [
+            "The Batman"
+          ],
+          "prompt": "مين ما كان من الأشرار في «The Batman»؟",
+          "options": [
+            "Scarecrow",
+            "Penguin",
+            "Riddler",
+            "Carmine Falcone"
+          ],
+          "reasons": [
+            "صاحب النادي الليلي",
+            "قاتل يترك ألغاز",
+            "زعيم العصابة الكبير"
+          ],
+          "readings": [
+            {
+              "source": "batman Fandom",
+              "url": "https://batman.fandom.com/wiki/The_Batman_(film)",
+              "quote": "Paul Dano as the Riddler, Jeffrey Wright as Jim Gordon, John Turturro as Carmine Falcone, Andy Serkis as Alfred, and Colin Farrell as the Penguin"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/The_Batman_(film)",
+              "quote": "pursuing the Riddler"
+            },
+            {
+              "source": "batman Fandom",
+              "url": "https://batman.fandom.com/wiki/Batman_Begins",
+              "quote": "Dr. Jonathan Crane (\"The Scarecrow\")"
+            }
+          ]
+        },
+        {
+          "key": "hero-absent-void-cable",
+          "variant": "not-there",
+          "difficulty": "medium",
+          "brief": "Cable did not fight in this film.",
+          "subject": [
+            "Deadpool & Wolverine"
+          ],
+          "prompt": "مين ما قاتل مع Deadpool في «Deadpool & Wolverine»؟",
+          "options": [
+            "Cable",
+            "Blade",
+            "Elektra",
+            "Gambit"
+          ],
+          "reasons": [
+            "صائد مصاصي الدماء",
+            "مقاتلة بسكاكين",
+            "يرمي ورق ينفجر"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Deadpool_&_Wolverine",
+              "quote": "They are found by the resistance group, consisting of Laura, Elektra, Blade, and Gambit."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Deadpool_&_Wolverine",
+              "quote": "The writers also considered bringing back Brolin as Cable, but decided against it"
+            },
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Deadpool_%26_Wolverine",
+              "quote": "they meet Elektra, Blade, and Gambit Variants, led by X-23"
+            }
+          ]
+        },
+        {
+          "key": "hero-absent-nwh-vulture",
+          "variant": "not-there",
+          "difficulty": "medium",
+          "brief": "Vulture is not among the villains.",
+          "subject": [
+            "Spider-Man: No Way Home"
+          ],
+          "prompt": "مين ما كان من أشرار «No Way Home»؟",
+          "options": [
+            "Vulture",
+            "Sandman",
+            "Lizard",
+            "Electro"
+          ],
+          "reasons": [
+            "جاي من أفلام Tobey",
+            "جاي من أفلام Andrew",
+            "شكله تغيّر عن أول"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Spider-Man:_No_Way_Home",
+              "quote": "they locate and retrieve Max Dillon and Flint Marko"
+            },
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Spider-Man:_No_Way_Home",
+              "quote": "Green Goblin, whom Doctor Octopus recognizes, arrives and attempts to attack Spider-Man, but he and Doctor Octopus are transported into the Sanctum"
+            }
+          ]
+        },
+        {
+          "key": "hero-absent-brotherhood-juggernaut",
+          "variant": "not-there",
+          "difficulty": "hard",
+          "brief": "Juggernaut was not in the first Brotherhood.",
+          "subject": [
+            "X-Men"
+          ],
+          "prompt": "مين ما كان مع Magneto في أول «X-Men»؟",
+          "options": [
+            "Juggernaut",
+            "Sabretooth",
+            "Toad",
+            "Mystique"
+          ],
+          "reasons": [
+            "وحش شعره كثيف",
+            "لسانه طويل ويقفز",
+            "تغيّر شكلها"
+          ],
+          "readings": [
+            {
+              "source": "xmenmovies Fandom",
+              "url": "https://xmenmovies.fandom.com/wiki/Brotherhood_of_Mutants",
+              "quote": "Decades later, the Brotherhood consisted of Magneto, Mystique, Toad, and Sabretooth."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/X-Men_(film)",
+              "quote": "Brotherhood members Toad and Mystique abduct Senator Kelly"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/X-Men_(film)",
+              "quote": "Sabretooth, a member of Magneto's Brotherhood of Mutants"
+            },
+            {
+              "source": "xmenmovies Fandom",
+              "url": "https://xmenmovies.fandom.com/wiki/Juggernaut",
+              "quote": "X-Men: The Last Stand"
+            }
+          ]
         }
       ]
     }

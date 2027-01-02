@@ -1,0 +1,425 @@
+[
+  {
+    "key": "mix-absent-jp-trex",
+    "variant": "not-there",
+    "difficulty": "medium",
+    "brief": "Ellie Sattler was not in the tour cars when the T. rex attacked.",
+    "subject": [
+      "Jurassic Park"
+    ],
+    "prompt": "مين ما حضر هجوم الديناصور عالسيارات في «Jurassic Park»؟",
+    "options": [
+      "Ellie Sattler",
+      "Alan Grant",
+      "Ian Malcolm",
+      "Gennaro"
+    ],
+    "reasons": [
+      "عالم يحاول ينقذ العيال",
+      "راكب يتكلم كثير",
+      "المحامي اللي بالجولة"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Jurassic_Park_(film)",
+        "quote": "Sattler stays behind to study a sick Triceratops"
+      },
+      {
+        "source": "Fandom",
+        "url": "https://jurassicpark.fandom.com/wiki/Ellie_Sattler",
+        "quote": "Because she stayed in the Triceratops Enclosure, she was not attacked by Rexy like the rest of the group."
+      },
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Jurassic_Park_(film)",
+        "quote": "The Tyrannosaurus devours Gennar"
+      }
+    ]
+  },
+  {
+    "key": "mix-absent-sw-falcon",
+    "variant": "not-there",
+    "difficulty": "easy",
+    "brief": "Leia was not on the Falcon when it left Tatooine.",
+    "subject": [
+      "Star Wars"
+    ],
+    "prompt": "مين ما ركب مع Han من Tatooine في «Star Wars»؟",
+    "options": [
+      "Leia",
+      "Luke",
+      "Obi-Wan",
+      "Chewbacca"
+    ],
+    "reasons": [
+      "شاب طلب التوصيلة",
+      "الشيخ اللي دفع لـHan",
+      "مساعد Han بالطيارة"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Star_Wars_(film)",
+        "quote": "Luke and Obi-Wan travel with the droids to Mos Eisley and hire the smuggler Han Solo and his Wookiee partner Chewbacca"
+      },
+      {
+        "source": "Fandom",
+        "url": "https://starwars.fandom.com/wiki/Star_Wars:_Episode_IV_A_New_Hope",
+        "quote": "Vader, however, had sensed his presence through the Force, and, while Obi-Wan makes his way to the Millennium Falcon"
+      },
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Star_Wars_(film)",
+        "quote": "Han and Chewbacca unexpectedly return in the Falcon"
+      }
+    ]
+  },
+  {
+    "key": "mix-absent-esb-cloud",
+    "variant": "not-there",
+    "difficulty": "medium",
+    "brief": "Luke did not travel with Han to Cloud City.",
+    "subject": [
+      "The Empire Strikes Back"
+    ],
+    "prompt": "مين ما سافر مع Han Solo لمدينة السحاب؟",
+    "options": [
+      "Luke",
+      "Leia",
+      "Chewbacca",
+      "C-3PO"
+    ],
+    "reasons": [
+      "رفيقة Han بالرحلة",
+      "مساعده بالطيارة",
+      "الروبوت اللي دايم معهم"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/The_Empire_Strikes_Back",
+        "quote": "Han's group travels to the floating Cloud City on the gas planet Bespin"
+      },
+      {
+        "source": "Fandom",
+        "url": "https://starwars.fandom.com/wiki/Lando_Calrissian",
+        "quote": "Organa and Chewbacca could never leave Cloud City"
+      },
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/The_Empire_Strikes_Back",
+        "quote": "Meanwhile, Luke travels with R2-D2 in his X-wing fighter to Dagobah"
+      }
+    ]
+  },
+  {
+    "key": "mix-absent-jaws-orca",
+    "variant": "not-there",
+    "difficulty": "easy",
+    "brief": "The mayor did not board the Orca.",
+    "subject": [
+      "Jaws"
+    ],
+    "prompt": "مين ما طلع على قارب صيد القرش في «Jaws»؟",
+    "options": [
+      "Mayor Vaughn",
+      "Brody",
+      "Hooper",
+      "Quint"
+    ],
+    "reasons": [
+      "رئيس الشرطة يخاف البحر",
+      "خبير القروش",
+      "صاحب القارب"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Jaws_(film)",
+        "quote": "the three head out to sea on Quint's boat, the Orca"
+      },
+      {
+        "source": "Fandom",
+        "url": "https://jaws.fandom.com/wiki/Larry_Vaughn",
+        "quote": "Lawrence \"Larry\" Vaughn was the mayor of Amity Island."
+      }
+    ]
+  },
+  {
+    "key": "mix-absent-inception-snow",
+    "variant": "not-there",
+    "difficulty": "hard",
+    "brief": "Arthur did not enter the snow level.",
+    "subject": [
+      "Inception"
+    ],
+    "prompt": "مين ما كان بمستوى الثلج في «Inception»؟",
+    "options": [
+      "Arthur",
+      "Eames",
+      "Ariadne",
+      "Saito"
+    ],
+    "reasons": [
+      "صاحب حلم القلعة",
+      "المصممة اللي دخلت معهم",
+      "مصاب بس كمّل معهم"
+    ],
+    "readings": [
+      {
+        "source": "Fandom",
+        "url": "https://inception.fandom.com/wiki/Arthur",
+        "quote": "Arthur remains behind to protect them from Fischer's projections"
+      },
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Inception",
+        "quote": "an alpine fortress dreamt by Eames"
+      }
+    ]
+  },
+  {
+    "key": "mix-absent-godfather-dinner",
+    "variant": "not-there",
+    "difficulty": "medium",
+    "brief": "Sonny was not at the restaurant meeting.",
+    "subject": [
+      "The Godfather",
+      "العرّاب"
+    ],
+    "prompt": "مين ما كان على عشاء المطعم في «The Godfather»؟",
+    "options": [
+      "Sonny",
+      "Michael",
+      "Sollozzo",
+      "McCluskey"
+    ],
+    "reasons": [
+      "أخوهم المتحمس للقتال",
+      "الابن اللي وافق يروح",
+      "رئيس الشرطة"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/The_Godfather",
+        "quote": "a meeting between himself, McCluskey, and Michael"
+      },
+      {
+        "source": "Fandom",
+        "url": "https://godfather.fandom.com/wiki/Michael_Corleone",
+        "quote": "Michael volunteered to murder the men responsible, Virgil Sollozzo and McCluskey"
+      }
+    ]
+  },
+  {
+    "key": "mix-absent-bttf-mall",
+    "variant": "not-there",
+    "difficulty": "medium",
+    "brief": "Jennifer was not at the Twin Pines mall that night.",
+    "subject": [
+      "Back to the Future"
+    ],
+    "prompt": "مين ما كان بمواقف المول أول مرة في «Back to the Future»؟",
+    "options": [
+      "Jennifer",
+      "Marty",
+      "Doc",
+      "Einstein"
+    ],
+    "reasons": [
+      "حبيبة Marty وتطلع معه كثير",
+      "الولد اللي سافر بالزمن",
+      "صاحب الآلة"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Back_to_the_Future",
+        "quote": "Marty meets his eccentric scientist friend, Emmett \"Doc\" Brown, in the Twin Pines mall parking lot"
+      },
+      {
+        "source": "Fandom",
+        "url": "https://backtothefuture.fandom.com/wiki/Jennifer_Parker",
+        "quote": "Jennifer to Marty after he returned from 1955"
+      }
+    ]
+  },
+  {
+    "key": "mix-absent-titanic-dinner",
+    "variant": "not-there",
+    "difficulty": "easy",
+    "brief": "Fabrizio did not attend the first-class dinner.",
+    "subject": [
+      "Titanic"
+    ],
+    "prompt": "مين ما حضر عشاء الدرجة الأولى في «Titanic»؟",
+    "options": [
+      "Fabrizio",
+      "Rose",
+      "Cal",
+      "Molly Brown"
+    ],
+    "reasons": [
+      "البنت اللي دعت Jack",
+      "خطيب Rose",
+      "اللي سلّفت Jack البدلة"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Titanic_(1997_film)",
+        "quote": "Her fiancé's invitation to dine with them the next evening"
+      },
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Titanic_(1997_film)",
+        "quote": "lends him a suit of evening clothes (bought for her son) when he is invited to dinner in the first-class dining saloon"
+      },
+      {
+        "source": "imsdb.com",
+        "url": "https://imsdb.com/scripts/Titanic.html",
+        "quote": "JACK DAWSON and FABRIZIO DE ROSSI"
+      }
+    ]
+  },
+  {
+    "key": "mix-absent-hunger-careers",
+    "variant": "not-there",
+    "difficulty": "hard",
+    "brief": "Thresh was not in the Career alliance.",
+    "subject": [
+      "The Hunger Games"
+    ],
+    "prompt": "مين ما كان بتحالف المحترفين في «The Hunger Games»؟",
+    "options": [
+      "Thresh",
+      "Cato",
+      "Clove",
+      "Glimmer"
+    ],
+    "reasons": [
+      "قائد التحالف",
+      "رامية السكاكين بالتحالف",
+      "البنت اللي ماتت بالدبابير"
+    ],
+    "readings": [
+      {
+        "source": "Fandom",
+        "url": "https://thehungergames.fandom.com/wiki/Careers",
+        "quote": "Cato and Clove from 2"
+      },
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/The_Hunger_Games_(film)",
+        "quote": "killing Glimmer and forcing the rest to flee"
+      },
+      {
+        "source": "Fandom",
+        "url": "https://thehungergames.fandom.com/wiki/Thresh",
+        "quote": "the Careers attempt to recruit him for their alliance, but he refuses"
+      }
+    ]
+  },
+  {
+    "key": "mix-absent-pulp-apartment",
+    "variant": "not-there",
+    "difficulty": "medium",
+    "brief": "Butch was not in the apartment.",
+    "subject": [
+      "Pulp Fiction"
+    ],
+    "prompt": "مين ما كان بالشقة وقت أخذ الشنطة في «Pulp Fiction»؟",
+    "options": [
+      "Butch",
+      "Jules",
+      "Vincent",
+      "Brett"
+    ],
+    "reasons": [
+      "صاحب الجملة المشهورة",
+      "شريكه بالمهمة",
+      "صاحب الشقة"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Pulp_Fiction",
+        "quote": "Jules Winnfield and Vincent Vega, drive to an apartment to retrieve a briefcase from Brett"
+      },
+      {
+        "source": "imsdb.com",
+        "url": "https://imsdb.com/scripts/Pulp-Fiction.html",
+        "quote": "As Jules and Brett talk, Vincent moves behind the young Guys."
+      }
+    ]
+  },
+  {
+    "key": "mix-absent-tpm-town",
+    "variant": "not-there",
+    "difficulty": "hard",
+    "brief": "Obi-Wan stayed on the ship.",
+    "subject": [
+      "The Phantom Menace",
+      "تهديد الشبح"
+    ],
+    "prompt": "مين ما نزل يدور قطعة الغيار في «The Phantom Menace»؟",
+    "options": [
+      "Obi-Wan",
+      "Qui-Gon",
+      "Padmé",
+      "Jar Jar"
+    ],
+    "reasons": [
+      "معلم Jedi اللي قاد المجموعة",
+      "البنت المتنكرة كخادمة",
+      "المخلوق المزعج معهم"
+    ],
+    "readings": [
+      {
+        "source": "Fandom",
+        "url": "https://starwars.fandom.com/wiki/Obi-Wan_Kenobi",
+        "quote": "Kenobi remained on the ship, while Jinn, Binks, the droid R2-D2, and Amidala"
+      },
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Star_Wars:_Episode_I_–_The_Phantom_Menace",
+        "quote": "Qui-Gon, Jar Jar, R2, and Padmé visit the settlement"
+      }
+    ]
+  },
+  {
+    "key": "mix-absent-interstellar-water",
+    "variant": "not-there",
+    "difficulty": "medium",
+    "brief": "Romilly did not land on Miller's planet.",
+    "subject": [
+      "Interstellar"
+    ],
+    "prompt": "مين ما نزل على كوكب الموج في «Interstellar»؟",
+    "options": [
+      "Romilly",
+      "Cooper",
+      "Brand",
+      "Doyle"
+    ],
+    "reasons": [
+      "قائد الرحلة",
+      "بنت البروفيسور",
+      "عالم من الطاقم"
+    ],
+    "readings": [
+      {
+        "source": "Fandom",
+        "url": "https://interstellarfilm.fandom.com/wiki/Romilly",
+        "quote": "Romilly opts to remain onboard Endurance with TARS"
+      },
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Interstellar_(film)",
+        "quote": "Cooper, Doyle, and Brand use a lander craft to investigate Miller's planet"
+      }
+    ]
+  }
+]

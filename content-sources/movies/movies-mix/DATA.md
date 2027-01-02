@@ -1,6 +1,6 @@
 # «أفلام عالمية» (`movies/movies-mix`): researched text banks
 
-Read 2026-12-20. **69 questions: 19 مين أقرب, 50 اقرأ خصمك.** Every row is in its family's `bank` in `ai/.opencode/skills/worlds/movies/scopes/movies-mix/KNOWLEDGE.md`, word for word, and the engine adds nothing to it.
+Read 2026-12-20. **72 questions: 23 مين أقرب, 49 اقرأ خصمك.** Every row is in its family's `bank` in `ai/.opencode/skills/worlds/movies/scopes/movies-mix/KNOWLEDGE.md`, word for word, and the engine adds nothing to it.
 
 ## What is here
 
@@ -12,10 +12,10 @@ Read 2026-12-20. **69 questions: 19 مين أقرب, 50 اقرأ خصمك.** Eve
 | `mix-moments.json` «وش صار بعدها؟» | اقرأ خصمك | `odd-detail` «التفصيلة الغريبة» | 7 |  |  |
 | `mix-rules.json` «قانون الفيلم» | اقرأ خصمك | `world-rule` «وش القانون؟» | 7 |  |  |
 | `mix-rules.json` «قانون الفيلم» | اقرأ خصمك | `object-secret` «وش سر الغرض؟» | 4 |  |  |
-| `mix-numbers.json` «أرقام من الشاشة» | مين أقرب | `how-many` «كم العدد؟» | 4 | 0 to 40, step 1 |  |
-| `mix-numbers.json` «أرقام من الشاشة» | مين أقرب | `how-old-long` «كم سنة؟» | 5 | 0 to 90, step 1 |  |
-| `mix-numbers.json` «أرقام من الشاشة» | مين أقرب | `how-days-hours` «كم الوقت؟» | 6 | 0 to 160, step 1 |  |
-| `mix-numbers.json` «أرقام من الشاشة» | مين أقرب | `how-far-much` «كم بالضبط؟» | 4 | 0 to 100, step 1 |  |
+| `mix-numbers.json` «أرقام من الشاشة» | مين أقرب | `how-many` «كم العدد؟» | 5 | 0 to 40, step 1 |  |
+| `mix-numbers.json` «أرقام من الشاشة» | مين أقرب | `how-old-long` «كم سنة؟» | 7 | 0 to 90, step 1 |  |
+| `mix-numbers.json` «أرقام من الشاشة» | مين أقرب | `how-days-hours` «كم الوقت؟» | 3 | 0 to 160, step 1 |  |
+| `mix-numbers.json` «أرقام من الشاشة» | مين أقرب | `how-far-much` «كم بالضبط؟» | 8 | 0 to 100, step 1 |  |
 
 ## Rules the rows follow
 
@@ -54,3 +54,18 @@ Read 2026-12-20. **69 questions: 19 مين أقرب, 50 اقرأ خصمك.** Eve
 | Men in Black: where the galaxy is hidden | Late reveal that the plot turns on. |
 | في «Dune»، كم سنة كان الهاركونن ماسكين كوكب الصحراء قبل ما ياخذه الدوق؟ | انحذف في المراجعة: True (80), but a background number from one line; nobody who saw the film would remember or argue it. |
 | في «Catch Me If You Can»، كم يوم ذاكر فرانك لاختبار المحاماة ونجح فيه؟ | انحذف في المراجعة: SPOILER: how he passed the bar exam is the running mystery answered in the closing scene; the prompt gives it away. |
+
+## Changed 2027-01-02 (owner's review of every family)
+
+| File (= family) | Challenge | Rows |
+|---|---|---|
+| `who-said.json` «مين قالها؟» | اقرأ خصمك | 15 |
+| `quote-to-movie.json` «من أي فيلم؟» | اقرأ خصمك | 12 |
+| `who-did.json` «مين سوّاها؟» | اقرأ خصمك | 15 |
+| `not-there.json` «مين ما كان موجود؟» | اقرأ خصمك | 12 |
+
+- `ai/scripts/build_family_banks.py` writes these four into the catalog. Edit the file, never the bank.
+- «مين قالها؟» names the film, and its four options are characters of that film. One page is enough for a line's speaker, because the page is a transcript or the character's own.
+- «من أي فيلم؟» moved from القنبلة to اقرأ خصمك. Its English lines are in two pages each.
+- «مين سوّاها؟» and «مين ما كان موجود؟» are new, with two sites for each answer. In the second, the pages name the three who were there. That the fourth was absent is often read from a full list of names, not from a sentence that says so.
+- «أرقام من الشاشة» got new rows: numbers inside the story only. «كم مدته؟», «الفيلم بالرسمات» and «مين الممثل أو الصوت؟» stopped. «الفيلم الدخيل» stopped too.

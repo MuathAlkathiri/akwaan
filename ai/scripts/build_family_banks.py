@@ -60,6 +60,9 @@ class BankedFamily:
     evidence: str = "none"
     #: Why no more of it is made. Its questions stay in the file.
     paused: str = ""
+    #: The challenge it was asked in before. What was approved there is not
+    #: counted here, or the family would open full.
+    moved_from: str = ""
 
 
 FAMILIES: tuple[BankedFamily, ...] = (
@@ -95,9 +98,28 @@ FAMILIES: tuple[BankedFamily, ...] = (
     ),
     BankedFamily(
         "movies", "who-said", "who-said", "مين قالها؟", CHOICE,
-        "جملة مشهورة من فيلم، واللاعب يختار الشخصية اللي قالتها. الاختيارات من نفس الفيلم أو من أفلام تشبهه.",
+        "جملة مشهورة من فيلم، واللاعب يختار الشخصية اللي قالتها. السؤال يسمّي الفيلم، والاختيارات كلها شخصيات من نفس الفيلم.",
         "اسمع الجملة بصوت صاحبها.",
         (Template("who-said", "مين قالها؟", "Which character said a line everybody repeats."),),
+    ),
+    BankedFamily(
+        "movies", "quote-to-movie", "quote-to-movie", "من أي فيلم؟", CHOICE,
+        "جملة قصيرة مشهورة داخل السؤال، واللاعب يختار فيلمها من أربعة أفلام تشبه بعض. الجملة ما فيها اسم الفيلم ولا اسم شخصية يكشفه.",
+        "اسمع الجملة، وتذكّر وين انقالت.",
+        (Template("name-the-movie", "من أي فيلم؟", "Which of four films a line everybody repeats is from."),),
+        moved_from="bomb",
+    ),
+    BankedFamily(
+        "movies", "who-did", "who-did", "مين سوّاها؟", CHOICE,
+        "شي مشهور صار قدامنا على الشاشة، واللاعب يختار مين سوّاه. الاختيارات كلها شخصيات من نفس الفيلم، وما ينكشف فيها حرق نهاية.",
+        "رجّع المشهد في راسك، وشوف مين كان فيه.",
+        (Template("who-did", "مين سوّاها؟", "Which character of the film did a famous thing on screen."),),
+    ),
+    BankedFamily(
+        "movies", "not-there", "not-there", "مين ما كان موجود؟", CHOICE,
+        "مشهد أو فريق أو معركة مشهورة، واللاعب يختار الشخصية اللي ما كانت فيها. الثلاثة الباقين مؤكد إنهم كانوا موجودين.",
+        "عدّ اللي كانوا في المشهد، واللي يبقى هو الجواب.",
+        (Template("not-there", "مين ما كان موجود؟", "Which of four characters was not in a famous scene, team or fight."),),
     ),
     BankedFamily(
         "movies", "which-part", "which-part", "في أي جزء؟", CHOICE,
@@ -123,6 +145,7 @@ FAMILIES: tuple[BankedFamily, ...] = (
         "مدة فيلم مشهور بالدقايق.",
         "تذكّر جلستك في السينما، قصيرة أو طوّلت.",
         (Template("film-length", "كم دقيقة؟", "The running time of a famous film."),),
+        paused="Owner review of every family, 2027-01-02: nobody remembers how long a film is. The numbers people remember are inside the story, in the Scope's own «أرقام من الشاشة».",
     ),
     BankedFamily(
         "animals", "weight-line", "weight-line", "وين يجي بالوزن؟", SLIDER,
@@ -222,7 +245,9 @@ def catalog_family(
         if count:
             variants.append({
                 "key": template.key, "name": template.name, "brief": template.brief,
-                **slider, "evidenceType": evidence, "capacity": count,
+                **slider, "evidenceType": evidence,
+                **({"pausedFor": [family.moved_from]} if family.moved_from else {}),
+                "capacity": count,
             })
     return {
         "familyKey": family.key,

@@ -1,0 +1,550 @@
+[
+  {
+    "key": "hero-absent-airport-thor",
+    "variant": "not-there",
+    "difficulty": "easy",
+    "brief": "Thor was not in the airport fight.",
+    "subject": [
+      "Captain America: Civil War"
+    ],
+    "prompt": "مين ما حارب في مطار «Civil War»؟",
+    "options": [
+      "Thor",
+      "Vision",
+      "Black Widow",
+      "Ant-Man"
+    ],
+    "reasons": [
+      "أقوى واحد في الفريق",
+      "ما تعرف مع أي طرف",
+      "ضيف جديد على الفريق"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Captain_America:_Civil_War",
+        "quote": "Stark assembles a team composed of Romanoff, T'Challa, Rhodes, Vision, and Peter Parker"
+      },
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Captain_America:_Civil_War",
+        "quote": "recruit Maximoff, Clint Barton, and Scott Lang to their cause"
+      },
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Thor:_Ragnarok",
+        "quote": "two years after the events of Age of Ultron, and around the same time as the events of the films"
+      },
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/Captain_America:_Civil_War",
+        "quote": "Paul Bettany as Vision, Elizabeth Olsen as Wanda Maximoff, Paul Rudd as Scott Lang/Ant-Man"
+      }
+    ]
+  },
+  {
+    "key": "hero-absent-titan-rocket",
+    "variant": "not-there",
+    "difficulty": "medium",
+    "brief": "Rocket was not on Titan.",
+    "subject": [
+      "Avengers: Infinity War"
+    ],
+    "prompt": "مين ما قاتل Thanos على Titan في «Infinity War»؟",
+    "options": [
+      "Rocket",
+      "Drax",
+      "Spider-Man",
+      "Mantis"
+    ],
+    "reasons": [
+      "مقاتل من Guardians",
+      "تسلّل لسفينة الأشرار",
+      "ما تبان إنها مقاتلة"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Avengers:_Infinity_War",
+        "quote": "He travels with Rocket and Groot to Nidavellir"
+      },
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Avengers:_Infinity_War",
+        "quote": "The trio crash-lands on Titan, where they meet Quill, Drax, and Mantis."
+      },
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers:_Infinity_War",
+        "quote": "Thor leaves with Rocket and Groot while Star-Lord, Gamora, Drax the Destroyer and Mantis depart"
+      }
+    ]
+  },
+  {
+    "key": "hero-absent-wakanda-ironman",
+    "variant": "not-there",
+    "difficulty": "medium",
+    "brief": "Iron Man was not at Wakanda.",
+    "subject": [
+      "Avengers: Infinity War"
+    ],
+    "prompt": "مين ما كان في معركة Wakanda بـ«Infinity War»؟",
+    "options": [
+      "Iron Man",
+      "Captain America",
+      "Black Widow",
+      "Black Panther"
+    ],
+    "reasons": [
+      "قائد الفريق",
+      "تتنقّل مع Steve دايم",
+      "ملك البلد نفسه"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Avengers:_Infinity_War",
+        "quote": "Stark and Nebula remain stranded on Titan while Banner, M'Baku, Okoye, Rhodes, Rocket, Rogers, Romanoff, and Thor are left on the Wakandan battlefield"
+      },
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers:_Infinity_War",
+        "quote": "Stark, Strange and Parker crash-land the Q-Ship on Titan's surface"
+      },
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Avengers:_Infinity_War",
+        "quote": "mount a defense while Shuri works to extract the Mind Stone from Vision"
+      }
+    ]
+  },
+  {
+    "key": "hero-absent-ny-warmachine",
+    "variant": "not-there",
+    "difficulty": "medium",
+    "brief": "War Machine did not fight in New York.",
+    "subject": [
+      "The Avengers",
+      "المنتقمون"
+    ],
+    "prompt": "مين ما حارب في نيويورك بـ«The Avengers»؟",
+    "options": [
+      "War Machine",
+      "Hawkeye",
+      "Black Widow",
+      "Thor"
+    ],
+    "reasons": [
+      "كان تحت سيطرة Loki",
+      "ما عندها قوى خارقة",
+      "العدو أخوه"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/The_Avengers_(2012_film)",
+        "quote": "Don Cheadle was reported to reprise his Iron Man 2 role of War Machine for The Avengers, he later stated that he did not think the character would appear in the film."
+      },
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/The_Avengers_(2012_film)",
+        "quote": "to form a team capable of stopping Thor's brother Loki"
+      },
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/The_Avengers",
+        "quote": "Barton, Romanoff, Rogers, and Thor join Stark to destroy many Chitauri"
+      }
+    ]
+  },
+  {
+    "key": "hero-absent-sokovia-falcon",
+    "variant": "not-there",
+    "difficulty": "hard",
+    "brief": "Falcon did not fight in Sokovia.",
+    "subject": [
+      "Avengers: Age of Ultron"
+    ],
+    "prompt": "مين ما حارب في Sokovia بـ«Age of Ultron»؟",
+    "options": [
+      "Falcon",
+      "War Machine",
+      "Vision",
+      "Quicksilver"
+    ],
+    "reasons": [
+      "وصل متأخر مع Fury",
+      "توّه مولود قبل المعركة",
+      "كان ضد الفريق أول"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Avengers:_Age_of_Ultron",
+        "quote": "Vision and the Maximoffs go with the Avengers to Sokovia"
+      },
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/War_Machine",
+        "quote": "assisting the Avengers in the Battle of Sokovia"
+      },
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Avengers:_Age_of_Ultron",
+        "quote": "Rogers and Romanoff prepare to train new Avengers: Rhodes, Vision, Sam Wilson, and Wanda"
+      }
+    ]
+  },
+  {
+    "key": "hero-absent-hammer-widow",
+    "variant": "not-there",
+    "difficulty": "medium",
+    "brief": "Black Widow did not try to lift the hammer.",
+    "subject": [
+      "Avengers: Age of Ultron"
+    ],
+    "prompt": "مين ما جرّب يرفع مطرقة Thor في «Age of Ultron»؟",
+    "options": [
+      "Black Widow",
+      "Hawkeye",
+      "Iron Man",
+      "War Machine"
+    ],
+    "reasons": [
+      "هو أول واحد تحدّى Thor",
+      "جرّب بقفاز بدلته",
+      "كان يسحب مع Tony"
+    ],
+    "readings": [
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/Natasha_Romanoff",
+        "quote": "Romanoff chooses not to lift Mjølnir"
+      },
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/Thor",
+        "quote": "The others then also attempted to lift Mjølnir, including Tony Stark with the help of James Rhodes"
+      },
+      {
+        "source": "Wikiquote",
+        "url": "https://en.wikiquote.org/wiki/Avengers:_Age_of_Ultron",
+        "quote": "Rhodes: Are you even pulling?"
+      },
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/Thor",
+        "quote": "Thor then invited Barton to try and lift it"
+      }
+    ]
+  },
+  {
+    "key": "hero-absent-first-guardians-mantis",
+    "variant": "not-there",
+    "difficulty": "easy",
+    "brief": "Mantis was not in the first film.",
+    "subject": [
+      "Guardians of the Galaxy"
+    ],
+    "prompt": "مين ما كان مع الحراس في أول «Guardians»؟",
+    "options": [
+      "Mantis",
+      "Rocket",
+      "Drax",
+      "Gamora"
+    ],
+    "reasons": [
+      "حيوان صغير يحب السلاح",
+      "مقاتل يدوّر ثأره",
+      "كانت مع الأشرار أول"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Guardians_of_the_Galaxy_(film)",
+        "quote": "Quill, Rocket, Groot, and Drax work with her to escape the Kyln"
+      },
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Guardians_of_the_Galaxy_Vol._2",
+        "quote": "he introduces Mantis"
+      },
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/Peter_Quill",
+        "quote": "Quill challenges Ronan to a dance off"
+      }
+    ]
+  },
+  {
+    "key": "hero-absent-league-shazam",
+    "variant": "not-there",
+    "difficulty": "easy",
+    "brief": "Shazam was not in the league.",
+    "subject": [
+      "Justice League"
+    ],
+    "prompt": "مين ما كان مع الفريق في «Justice League»؟",
+    "options": [
+      "Shazam",
+      "Flash",
+      "Cyborg",
+      "Aquaman"
+    ],
+    "reasons": [
+      "ولد سريع ينكّت",
+      "نصه آلي ونصه بشري",
+      "ملك البحر الغاضب"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Justice_League_(film)",
+        "quote": "Batman and Wonder Woman recruit the Flash, Aquaman, and Cyborg"
+      },
+      {
+        "source": "Wikiquote",
+        "url": "https://en.wikiquote.org/wiki/Justice_League_(film)",
+        "quote": "What are your superpowers again? Bruce: I'm rich."
+      }
+    ]
+  },
+  {
+    "key": "hero-absent-dark-knight-bane",
+    "variant": "not-there",
+    "difficulty": "medium",
+    "brief": "Bane is not in The Dark Knight.",
+    "subject": [
+      "The Dark Knight"
+    ],
+    "prompt": "مين ما طلع في «The Dark Knight»؟",
+    "options": [
+      "Bane",
+      "Scarecrow",
+      "Two-Face",
+      "Joker"
+    ],
+    "reasons": [
+      "عدو من «Batman Begins»",
+      "يطلع بشكله متأخر مرة",
+      "العدو اللي يضحك دايم"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/The_Dark_Knight",
+        "quote": "several cameo appearances from Cillian Murphy, who reprises his role as Jonathan Crane / Scarecrow"
+      },
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/The_Dark_Knight",
+        "quote": "Harvey Dent / Two-Face: Gotham's noble district attorney-turned-violent vigilante."
+      },
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/The_Dark_Knight",
+        "quote": "Their efforts are derailed by the Joker"
+      },
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/The_Dark_Knight",
+        "quote": "take on Bane, a physically imposing revolutionary"
+      },
+      {
+        "source": "batman Fandom",
+        "url": "https://batman.fandom.com/wiki/The_Dark_Knight_Rises",
+        "quote": "Bane stages an attack on the Gotham Stock Exchange"
+      }
+    ]
+  },
+  {
+    "key": "hero-absent-begins-twoface",
+    "variant": "not-there",
+    "difficulty": "medium",
+    "brief": "Two-Face is not in Batman Begins.",
+    "subject": [
+      "Batman Begins"
+    ],
+    "prompt": "مين ما طلع في «Batman Begins»؟",
+    "options": [
+      "Two-Face",
+      "Scarecrow",
+      "Carmine Falcone",
+      "Joe Chill"
+    ],
+    "reasons": [
+      "دكتور يخوّف ضحاياه",
+      "زعيم المافيا في المدينة",
+      "الحرامي اللي قتل أهل Bruce"
+    ],
+    "readings": [
+      {
+        "source": "batman Fandom",
+        "url": "https://batman.fandom.com/wiki/Batman_Begins",
+        "quote": "Dr. Jonathan Crane (\"The Scarecrow\")"
+      },
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Batman_Begins",
+        "quote": "Chill is paroled after testifying against mafia crime boss Carmine Falcone."
+      },
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/The_Dark_Knight",
+        "quote": "Harvey Dent / Two-Face: Gotham's noble district attorney"
+      }
+    ]
+  },
+  {
+    "key": "hero-absent-the-batman-scarecrow",
+    "variant": "not-there",
+    "difficulty": "hard",
+    "brief": "Scarecrow is not in The Batman.",
+    "subject": [
+      "The Batman"
+    ],
+    "prompt": "مين ما كان من الأشرار في «The Batman»؟",
+    "options": [
+      "Scarecrow",
+      "Penguin",
+      "Riddler",
+      "Carmine Falcone"
+    ],
+    "reasons": [
+      "صاحب النادي الليلي",
+      "قاتل يترك ألغاز",
+      "زعيم العصابة الكبير"
+    ],
+    "readings": [
+      {
+        "source": "batman Fandom",
+        "url": "https://batman.fandom.com/wiki/The_Batman_(film)",
+        "quote": "Paul Dano as the Riddler, Jeffrey Wright as Jim Gordon, John Turturro as Carmine Falcone, Andy Serkis as Alfred, and Colin Farrell as the Penguin"
+      },
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/The_Batman_(film)",
+        "quote": "pursuing the Riddler"
+      },
+      {
+        "source": "batman Fandom",
+        "url": "https://batman.fandom.com/wiki/Batman_Begins",
+        "quote": "Dr. Jonathan Crane (\"The Scarecrow\")"
+      }
+    ]
+  },
+  {
+    "key": "hero-absent-void-cable",
+    "variant": "not-there",
+    "difficulty": "medium",
+    "brief": "Cable did not fight in this film.",
+    "subject": [
+      "Deadpool & Wolverine"
+    ],
+    "prompt": "مين ما قاتل مع Deadpool في «Deadpool & Wolverine»؟",
+    "options": [
+      "Cable",
+      "Blade",
+      "Elektra",
+      "Gambit"
+    ],
+    "reasons": [
+      "صائد مصاصي الدماء",
+      "مقاتلة بسكاكين",
+      "يرمي ورق ينفجر"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Deadpool_&_Wolverine",
+        "quote": "They are found by the resistance group, consisting of Laura, Elektra, Blade, and Gambit."
+      },
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Deadpool_&_Wolverine",
+        "quote": "The writers also considered bringing back Brolin as Cable, but decided against it"
+      },
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/Deadpool_%26_Wolverine",
+        "quote": "they meet Elektra, Blade, and Gambit Variants, led by X-23"
+      }
+    ]
+  },
+  {
+    "key": "hero-absent-nwh-vulture",
+    "variant": "not-there",
+    "difficulty": "medium",
+    "brief": "Vulture is not among the villains.",
+    "subject": [
+      "Spider-Man: No Way Home"
+    ],
+    "prompt": "مين ما كان من أشرار «No Way Home»؟",
+    "options": [
+      "Vulture",
+      "Sandman",
+      "Lizard",
+      "Electro"
+    ],
+    "reasons": [
+      "جاي من أفلام Tobey",
+      "جاي من أفلام Andrew",
+      "شكله تغيّر عن أول"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Spider-Man:_No_Way_Home",
+        "quote": "they locate and retrieve Max Dillon and Flint Marko"
+      },
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/Spider-Man:_No_Way_Home",
+        "quote": "Green Goblin, whom Doctor Octopus recognizes, arrives and attempts to attack Spider-Man, but he and Doctor Octopus are transported into the Sanctum"
+      }
+    ]
+  },
+  {
+    "key": "hero-absent-brotherhood-juggernaut",
+    "variant": "not-there",
+    "difficulty": "hard",
+    "brief": "Juggernaut was not in the first Brotherhood.",
+    "subject": [
+      "X-Men"
+    ],
+    "prompt": "مين ما كان مع Magneto في أول «X-Men»؟",
+    "options": [
+      "Juggernaut",
+      "Sabretooth",
+      "Toad",
+      "Mystique"
+    ],
+    "reasons": [
+      "وحش شعره كثيف",
+      "لسانه طويل ويقفز",
+      "تغيّر شكلها"
+    ],
+    "readings": [
+      {
+        "source": "xmenmovies Fandom",
+        "url": "https://xmenmovies.fandom.com/wiki/Brotherhood_of_Mutants",
+        "quote": "Decades later, the Brotherhood consisted of Magneto, Mystique, Toad, and Sabretooth."
+      },
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/X-Men_(film)",
+        "quote": "Brotherhood members Toad and Mystique abduct Senator Kelly"
+      },
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/X-Men_(film)",
+        "quote": "Sabretooth, a member of Magneto's Brotherhood of Mutants"
+      },
+      {
+        "source": "xmenmovies Fandom",
+        "url": "https://xmenmovies.fandom.com/wiki/Juggernaut",
+        "quote": "X-Men: The Last Stand"
+      }
+    ]
+  }
+]

@@ -1,6 +1,6 @@
 # «ديزني وبيكسار» (`movies/disney-pixar`): researched text banks
 
-Read 2026-12-20. **65 questions: 23 مين أقرب, 42 اقرأ خصمك.** Every row is in its family's `bank` in `ai/.opencode/skills/worlds/movies/scopes/disney-pixar/KNOWLEDGE.md`, word for word, and the engine adds nothing to it.
+Read 2026-12-20. **68 questions: 26 مين أقرب, 42 اقرأ خصمك.** Every row is in its family's `bank` in `ai/.opencode/skills/worlds/movies/scopes/disney-pixar/KNOWLEDGE.md`, word for word, and the engine adds nothing to it.
 
 ## What is here
 
@@ -13,9 +13,9 @@ Read 2026-12-20. **65 questions: 23 مين أقرب, 42 اقرأ خصمك.** Eve
 | `dp-rules.json` «قانون الفيلم» | اقرأ خصمك | `world-rule` «وش القانون؟» | 7 |  |  |
 | `dp-rules.json` «قانون الفيلم» | اقرأ خصمك | `object-secret` «وش سر الغرض؟» | 4 |  |  |
 | `dp-numbers.json` «أرقام من الشاشة» | مين أقرب | `how-big` «أرقام كبيرة» | 7 | 0 to 1100, step 5 |  |
-| `dp-numbers.json` «أرقام من الشاشة» | مين أقرب | `how-years` «كم سنة؟» | 6 | 0 to 90, step 1 |  |
+| `dp-numbers.json` «أرقام من الشاشة» | مين أقرب | `how-years` «كم سنة؟» | 11 | 0 to 90, step 1 |  |
 | `dp-numbers.json` «أرقام من الشاشة» | مين أقرب | `how-many` «كم العدد؟» | 6 | 0 to 20, step 1 |  |
-| `dp-numbers.json` «أرقام من الشاشة» | مين أقرب | `how-hours` «كم ساعة؟» | 4 | 0 to 72, step 1 |  |
+| `dp-numbers.json` «أرقام من الشاشة» | مين أقرب | `how-hours` «كم ساعة؟» | 2 | 0 to 72, step 1 |  |
 
 ## Rules the rows follow
 
@@ -51,3 +51,18 @@ Read 2026-12-20. **65 questions: 23 مين أقرب, 42 اقرأ خصمك.** Eve
 | لينجويني يخدم الطاولات بزلاجات | المشهد من نهاية الفيلم. |
 | كم كأس فاز فيها دوك | الجواب يكشف سر شخصيته. |
 | في «فوق»، وش يسوي الطوق اللي برقبة الكلب دوغ؟ | انحذف في المراجعة: سؤال واضح لكل من شاف الفيلم |
+
+## Changed 2027-01-02 (owner's review of every family)
+
+| File (= family) | Challenge | Rows |
+|---|---|---|
+| `who-said.json` «مين قالها؟» | اقرأ خصمك | 16 |
+| `quote-to-movie.json` «من أي فيلم؟» | اقرأ خصمك | 10 |
+| `who-did.json` «مين سوّاها؟» | اقرأ خصمك | 17 |
+| `not-there.json` «مين ما كان موجود؟» | اقرأ خصمك | 12 |
+
+- `ai/scripts/build_family_banks.py` writes these four into the catalog. Edit the file, never the bank.
+- «مين قالها؟» names the film, and its four options are characters of that film. One page is enough for a line's speaker, because the page is a transcript or the character's own.
+- «من أي فيلم؟» moved from القنبلة to اقرأ خصمك. Its English lines are in two pages each.
+- «مين سوّاها؟» and «مين ما كان موجود؟» are new, with two sites for each answer. In the second, the pages name the three who were there. That the fourth was absent is often read from a full list of names, not from a sentence that says so.
+- «أرقام من الشاشة» got new rows: numbers inside the story only. «كم مدته؟», «الفيلم بالرسمات» and «مين الممثل أو الصوت؟» stopped. «الفيلم الدخيل» stays for the studio alone: Pixar or not.

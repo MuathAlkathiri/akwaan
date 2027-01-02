@@ -1262,6 +1262,21 @@ whole file into a prompt.
 
 ---
 
+### D-146 · عالم الأفلام: نسأل عن المشهد والشخصية، مو عن الممثل والمدة
+
+- date: 2027-01-02
+- provenance: owner, مراجعة سؤال من كل عائلة (منقولة من جلسة المراجعة)
+- applies: world=movies; scope=*; mechanic=read-your-opponent,closest,bomb; family=who-said,quote-to-movie,who-did,not-there,odd-movie-out,actor-or-voice,film-length,film-in-drawings,iconic-prop
+- type: rule
+- status: active
+- supersedes: none؛ يوقف `film-length` اللي انفتحت في 2026-12-26
+- enforced: `movies-family-catalog.spec.ts`؛ `movies-bomb-quote-banks.spec.ts`؛ `test_family_catalog.py`؛ human (صحة الأسئلة)
+- decision: (1) «مين قالها؟» تسمّي الفيلم، وخياراتها كلها شخصيات من نفس الفيلم. (2) «من أي فيلم؟» تنتقل من القنبلة إلى اقرأ خصمك بأربعة أفلام. (3) توقفت «الفيلم بالرسمات» و«مين الممثل أو الصوت؟» و«كم مدته؟»، و«الفيلم الدخيل» إلا في ديزني وبيكسار بصفة وحدة: بيكسار أو لا. (4) عائلتين جديدة في اقرأ خصمك: «مين سوّاها؟» و«مين ما كان موجود؟». (5) الأرقام من داخل القصة بس، في «أرقام من الشاشة». (6) السفينة سؤالها «وش اسم هالسفينة؟».
+- limit: في «مين ما كان موجود؟» جواب واحد بس صحيح، والأربعة كلهم متحقق منهم.
+- note: «الأغنية بالرسمات» و«كلمات مين؟» في عالم الموسيقى ما تغيّرت.
+
+---
+
 ## Open questions for the owner
 
 Collected by `python3 decisions.py --status open,conflict`. As of v2 (2026-12-03): none open. Decisions whose enforcement lags the repo are listed in `ai/content-skills/FOLLOW_UPS.md`.
