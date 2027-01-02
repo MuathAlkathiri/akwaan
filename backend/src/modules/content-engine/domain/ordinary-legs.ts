@@ -95,14 +95,14 @@ export function splitOrdinaryLegs(
   const payload = (
     draft as { mechanicPayload?: Partial<QassaAtharAnimalPayload> } | null
   )?.mechanicPayload;
+  const web = [...claims];
+  // Another challenge's claims are not even read.
+  if (payload?.variant !== QASSA_ATHAR_PAYLOAD_VARIANT || !payload.values)
+    return { web, settled: [] };
   const legs = claims.filter(isLegsClaim);
-  if (
-    payload?.variant !== QASSA_ATHAR_PAYLOAD_VARIANT ||
-    !payload.values ||
-    // The name stands in the claim itself, in both languages.
-    !legsFollowFromClass(payload.values, [payload.animalId ?? '', ...legs])
-  )
-    return { web: [...claims], settled: [] };
+  // The name stands in the claim itself, in both languages.
+  if (!legsFollowFromClass(payload.values, [payload.animalId ?? '', ...legs]))
+    return { web, settled: [] };
   return { web: claims.filter((claim) => !isLegsClaim(claim)), settled: legs };
 }
 
