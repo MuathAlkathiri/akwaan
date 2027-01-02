@@ -1,4 +1,6 @@
 import type { SongSoundIntent } from '../domain/song-sound';
+import { runPool } from '../domain/run-pool';
+import { StepClock } from '../domain/step-clock';
 import {
   SONG_SOUND_PROVIDER,
   SongSoundClipService,
@@ -150,6 +152,9 @@ export function auditionMimeOf(
 const WEB_SUGGESTION_LIMIT = 6;
 /** Between download attempts, so a batch is never a burst at one host. */
 const DEFAULT_PAUSE_MS = 1_000;
+
+/** Pictures of one question looked at together. */
+export const LOOKS_TOGETHER = 4;
 /** Provenance name for a picture the owner pinned to a record. */
 export const PINNED_MEDIA_PROVIDER = 'owner-pinned';
 /** Who chose a clip the engine picked itself because it clearly led. */
@@ -238,6 +243,14 @@ export interface MediaEnrichmentInput {
    */
   excludeSourceUrls?: readonly string[];
   /**
+   * Takes these addresses for this question before its file is fetched, or
+   * says another question of the batch has them. Questions look for pictures
+   * together, so `excludeSourceUrls` alone is known too early.
+   */
+  claimSources?: (urls: readonly string[]) => boolean;
+  /** Gives back what was claimed and then not attached. */
+  releaseSources?: (urls: readonly string[]) => void;
+  /**
    * The second and last try for a slot the first one left empty: everything
    * the first try looked at (its `tried`). The search asks for twice as many
    * results and skips those, so the next ones down get their look.
@@ -295,6 +308,9 @@ export class CandidateMediaEnrichmentService {
 
   /** Bounded per-job counter enforcing `ENGINE_GEMINI_IMAGE_CLEAN_MAX_PER_JOB`. */
   private readonly geminiCleanCountsByJob = new Map<string, number>();
+
+  /** When the next picture may be fetched: see `downloadTurn`. */
+  private nextDownloadAt = 0;
 
   /** Library entries a running batch has taken: job → entry → question. */
   private readonly libraryClaims = new Map<string, Map<string, string>>();
@@ -390,6 +406,18 @@ export class CandidateMediaEnrichmentService {
     }
   }
 
+  /**
+   * Picture downloads leave a second apart across every question and batch,
+   * not only within one question: most are Wikimedia's, which answers 429 to
+   * a burst.
+   */
+  private async downloadTurn(): Promise<void> {
+    const now = Date.now();
+    const turn = Math.max(now, this.nextDownloadAt);
+    this.nextDownloadAt = turn + DEFAULT_PAUSE_MS;
+    if (turn > now) await this.pause(turn - now);
+  }
+
   private claimEntry(
     check: MediaEnrichmentInput['check'],
     entryId: string,
@@ -430,13 +458,26 @@ export class CandidateMediaEnrichmentService {
 
   async enrich(input: MediaEnrichmentInput): Promise<MediaEnrichmentOutcome> {
     const tried = new Set<string>();
-    const outcome = await this.enrichSlots(input, tried);
+    const clock = new StepClock();
+    const outcome = await this.enrichSlots(input, tried, clock);
+    // A question whose picture was found, or looked for and missed. Searches,
+    // looks and downloads overlap, so the steps can add up to more than `ms`.
+    if (clock.used)
+      this.logger.log({
+        event: 'engine_picture_timing',
+        jobId: input.check?.jobId,
+        candidateId: input.check?.candidateId,
+        ...(input.retryAfter ? { secondTry: true } : {}),
+        found: outcome.resolved.length > 0,
+        ...clock.summary(),
+      });
     return { ...outcome, tried: [...tried] };
   }
 
   private async enrichSlots(
     input: MediaEnrichmentInput,
     tried: Set<string>,
+    clock: StepClock,
   ): Promise<Omit<MediaEnrichmentOutcome, 'tried'>> {
     // A second try reaches further down the same lists.
     const reach = input.retryAfter ? 2 : 1;
@@ -592,6 +633,8 @@ export class CandidateMediaEnrichmentService {
       // What a model saw written in each image it was shown. Empty when the
       // check is off; a missing entry always means "nobody looked".
       const looks = new Map<string, MediaVisualCheck>();
+      // Looks on their way: a picture is paid for once, however many ask.
+      const looking = new Map<string, Promise<MediaVisualCheck>>();
       const listedPhoto = Boolean(intent.photographOnly && intent.mustShow);
       // A place's photo is always looked at for its own question's words,
       // whoever approved it before and for whatever question.
@@ -605,83 +648,94 @@ export class CandidateMediaEnrichmentService {
         sourceTitle?: string,
       ): Promise<MediaVisualCheck | undefined> => {
         if (!input.check || !this.visual?.isAvailable()) return undefined;
-        const known = looks.get(imageUrl);
+        const known = looks.get(imageUrl) ?? looking.get(imageUrl);
         if (known) return known;
-        const verdict = await this.visual.check({
-          jobId: input.check.jobId,
-          reservationKey: `${input.check.candidateId}:${requirement.slotKey}:${createHash(
-            'sha256',
-          )
-            .update(imageUrl)
-            .digest('hex')
-            .slice(0, 16)}`,
-          imageUrl,
-          question: input.check.question,
-          acceptedAnswers: input.check.acceptedAnswers,
-          mustNotShow: intent.mustNotShow,
-          // The owner's own picture is asked only whether it gives the answer
-          // away, in a game Scope as elsewhere: prod job 6b247189 (Resident
-          // Evil, 2026-12-18) lost the pinned Lightning Hawk to an in-game
-          // subject check that judged it off-subject.
-          ...(inGame && !ownerChosen
-            ? {
-                inGameSubject: {
-                  realm: inGame.realm,
-                  name: intent.subject,
-                  ...(intent.subjectAr ? { nameAr: intent.subjectAr } : {}),
-                  title: inGame.title,
-                  // A listed subject says itself what its picture shows.
-                  ...(intent.webPhrase && intent.mustShow
-                    ? { description: intent.mustShow, listedKind: intent.kind }
-                    : intent.altText
-                      ? { description: intent.altText }
-                      : {}),
-                },
-              }
-            : ownerChosen
-              ? {}
-              : {
-                  subject: {
+        const visual = this.visual;
+        const check = input.check;
+        const asked = clock.time('look', () =>
+          visual.check({
+            jobId: check.jobId,
+            reservationKey: `${check.candidateId}:${requirement.slotKey}:${createHash(
+              'sha256',
+            )
+              .update(imageUrl)
+              .digest('hex')
+              .slice(0, 16)}`,
+            imageUrl,
+            question: check.question,
+            acceptedAnswers: check.acceptedAnswers,
+            mustNotShow: intent.mustNotShow,
+            // The owner's own picture is asked only whether it gives the answer
+            // away, in a game Scope as elsewhere: prod job 6b247189 (Resident
+            // Evil, 2026-12-18) lost the pinned Lightning Hawk to an in-game
+            // subject check that judged it off-subject.
+            ...(inGame && !ownerChosen
+              ? {
+                  inGameSubject: {
+                    realm: inGame.realm,
                     name: intent.subject,
                     ...(intent.subjectAr ? { nameAr: intent.subjectAr } : {}),
-                    ...((intent.mustShow ?? intent.altText)
-                      ? { description: intent.mustShow ?? intent.altText }
-                      : {}),
-                    // The animal rules refuse every building, so a photo its
-                    // list describes (عالم الدول) is asked what a place's
-                    // photo is, and its list says which writing gives it away.
-                    ...(listedPhoto
-                      ? { realPhoto: true, writingByList: true }
-                      : intent.photographOnly
-                        ? { photographOnly: true }
+                    title: inGame.title,
+                    // A listed subject says itself what its picture shows.
+                    ...(intent.webPhrase && intent.mustShow
+                      ? {
+                          description: intent.mustShow,
+                          listedKind: intent.kind,
+                        }
+                      : intent.altText
+                        ? { description: intent.altText }
                         : {}),
-                    ...(intent.realPicture ? { realPicture: true } : {}),
-                    ...(intent.pictureRule
-                      ? { pictureRule: intent.pictureRule }
-                      : {}),
-                    ...(intent.placePhoto ? { realPhoto: true } : {}),
-                    ...(intent.partFillsFrame ? { partFillsFrame: true } : {}),
-                    ...(intent.closeUp ? { closeUp: true } : {}),
-                    ...((intent.partFillsFrame || intent.closeUp) &&
-                    intent.requiredPart
-                      ? { requiredPart: intent.requiredPart }
-                      : {}),
-                    ...(intent.photographOnly && intent.species
-                      ? { species: intent.species }
-                      : {}),
-                    ...(intent.distinctiveOf
-                      ? { distinctiveOf: intent.distinctiveOf }
-                      : {}),
                   },
-                }),
-          ...(!inGame &&
-          !ownerChosen &&
-          (intent.species || intent.realPicture) &&
-          sourceTitle
-            ? { sourceTitle }
-            : {}),
-          ...(colourTargetPart ? { colourTargetPart } : {}),
-        });
+                }
+              : ownerChosen
+                ? {}
+                : {
+                    subject: {
+                      name: intent.subject,
+                      ...(intent.subjectAr ? { nameAr: intent.subjectAr } : {}),
+                      ...((intent.mustShow ?? intent.altText)
+                        ? { description: intent.mustShow ?? intent.altText }
+                        : {}),
+                      // The animal rules refuse every building, so a photo its
+                      // list describes (عالم الدول) is asked what a place's
+                      // photo is, and its list says which writing gives it away.
+                      ...(listedPhoto
+                        ? { realPhoto: true, writingByList: true }
+                        : intent.photographOnly
+                          ? { photographOnly: true }
+                          : {}),
+                      ...(intent.realPicture ? { realPicture: true } : {}),
+                      ...(intent.pictureRule
+                        ? { pictureRule: intent.pictureRule }
+                        : {}),
+                      ...(intent.placePhoto ? { realPhoto: true } : {}),
+                      ...(intent.partFillsFrame
+                        ? { partFillsFrame: true }
+                        : {}),
+                      ...(intent.closeUp ? { closeUp: true } : {}),
+                      ...((intent.partFillsFrame || intent.closeUp) &&
+                      intent.requiredPart
+                        ? { requiredPart: intent.requiredPart }
+                        : {}),
+                      ...(intent.photographOnly && intent.species
+                        ? { species: intent.species }
+                        : {}),
+                      ...(intent.distinctiveOf
+                        ? { distinctiveOf: intent.distinctiveOf }
+                        : {}),
+                    },
+                  }),
+            ...(!inGame &&
+            !ownerChosen &&
+            (intent.species || intent.realPicture) &&
+            sourceTitle
+              ? { sourceTitle }
+              : {}),
+            ...(colourTargetPart ? { colourTargetPart } : {}),
+          }),
+        );
+        looking.set(imageUrl, asked);
+        const verdict = await asked;
         looks.set(imageUrl, verdict);
         return verdict;
       };
@@ -699,12 +753,18 @@ export class CandidateMediaEnrichmentService {
           titleOf(media),
         );
       };
+      /** Looks at each, in this order, a few at a time. */
+      const lookAtAll = (offered: readonly DiscoveredMedia[]) =>
+        runPool(
+          offered.map((media) => async () => {
+            await look(media);
+          }),
+          LOOKS_TOGETHER,
+        );
       const suggest = async (
         offered: DiscoveredMedia[],
       ): Promise<CandidateMediaSuggestion[]> => {
-        // One at a time: each look is a budget reservation on the same job,
-        // and concurrent reservations contend for the same ledger row.
-        for (const media of offered) await look(media);
+        await lookAtAll(offered);
         // A picture a model judged to be something else — a real-world photo
         // offered for a game Scope — is not a choice worth showing.
         return offered
@@ -743,20 +803,24 @@ export class CandidateMediaEnrichmentService {
       // A question about one exact picture takes no other of the same name.
       const held = intent.exactPicture
         ? []
-        : ((await this.library?.findAll(
-            [
-              ...(intent.libraryNames ?? []),
-              intent.subject,
-              intent.subjectAr,
-              ...(intent.libraryAliases ?? []),
-            ],
-            intent.kind,
-            {
-              scopeKey: input.scopeKey,
-              mechanicKey: input.mechanicKey,
-              context: asked,
-              ...(input.check ? { candidateId: input.check.candidateId } : {}),
-            },
+        : ((await clock.time('library', async () =>
+            this.library?.findAll(
+              [
+                ...(intent.libraryNames ?? []),
+                intent.subject,
+                intent.subjectAr,
+                ...(intent.libraryAliases ?? []),
+              ],
+              intent.kind,
+              {
+                scopeKey: input.scopeKey,
+                mechanicKey: input.mechanicKey,
+                context: asked,
+                ...(input.check
+                  ? { candidateId: input.check.candidateId }
+                  : {}),
+              },
+            ),
           )) ?? []);
       let fromLibrary = false;
       for (const owned of held) {
@@ -781,6 +845,11 @@ export class CandidateMediaEnrichmentService {
         // Questions of one batch look for pictures together: the first to
         // reach an entry holds it.
         if (!this.claimEntry(input.check, owned.id)) continue;
+        const addresses = source ? [source, url] : [url];
+        if (input.claimSources?.(addresses) === false) {
+          this.releaseEntry(input.check, owned.id);
+          continue;
+        }
         tried.add(url);
         // The owner's own upload is the owner's word that it is the real one.
         // A picture kept from another question was never asked.
@@ -819,6 +888,7 @@ export class CandidateMediaEnrichmentService {
         // It shows the answer for this particular question: try the next.
         if (!usableOwned) {
           this.releaseEntry(input.check, owned.id);
+          input.releaseSources?.(addresses);
           continue;
         }
         const next = replaceMediaSlotAsset(
@@ -901,7 +971,9 @@ export class CandidateMediaEnrichmentService {
         // cloud datacenter IPs (staging jobs `6b148136`, `6b15437f`, and
         // `6b156238`), so offering Fandom URLs as suggestions produces
         // unselectable 403 thumbnails in the Admin review UI.
-        const rawWebFound = await this.webSearch(intent, reach);
+        const rawWebFound = await clock.time('search', () =>
+          this.webSearch(intent, reach),
+        );
         const isWikiaHost = (item: DiscoveredMedia): boolean => {
           try {
             return /(?:^|\.)wikia\.nocookie\.net$/i.test(
@@ -926,36 +998,38 @@ export class CandidateMediaEnrichmentService {
         }
       } else {
         try {
-          const result = await this.discovery.discover({
-            subject: intent.subject,
-            // A descriptive subject finds nothing in the catalogues, which
-            // match every word; its plain name and the catalog's search name
-            // are asked after it (animals/wild round 2).
-            alternatives: [
-              ...plainSubjectPhrases(intent.subject),
-              ...(intent.subjectAr ? [intent.subjectAr] : []),
-              ...(intent.searchPhrases ?? []),
-            ],
-            // A crest with the club's name written on it is refused by the leak
-            // screen, so searching the plain club name first spends the whole
-            // limit on pictures that cannot be used. Leading with phrasings
-            // that favour the mark alone costs nothing extra — the same limit,
-            // the same vision checks — and changes what is offered first.
-            ...(intent.kind === 'club-or-brand-mark' &&
-            intent.mustNotShow.length
-              ? { leadPhrases: markPhrasesWithoutText(intent.subject) }
-              : {}),
-            kind: intent.kind,
-            ...(intent.placeArticle ? { article: intent.placeArticle } : {}),
-            // A real-photo family looks at more pictures, none under TV size
-            // (animals prod-1: a 600×400 dolphin, a 500 px Pexels page).
-            ...(strict
-              ? {
-                  limit: PHOTO_DISCOVERY_LIMIT * reach,
-                  minShortSide: PHOTO_DISCOVERY_MIN_SHORT_SIDE,
-                }
-              : { limit: ENRICHMENT_DISCOVERY_LIMIT * reach }),
-          });
+          const result = await clock.time('search', () =>
+            this.discovery.discover({
+              subject: intent.subject,
+              // A descriptive subject finds nothing in the catalogues, which
+              // match every word; its plain name and the catalog's search name
+              // are asked after it (animals/wild round 2).
+              alternatives: [
+                ...plainSubjectPhrases(intent.subject),
+                ...(intent.subjectAr ? [intent.subjectAr] : []),
+                ...(intent.searchPhrases ?? []),
+              ],
+              // A crest with the club's name written on it is refused by the leak
+              // screen, so searching the plain club name first spends the whole
+              // limit on pictures that cannot be used. Leading with phrasings
+              // that favour the mark alone costs nothing extra — the same limit,
+              // the same vision checks — and changes what is offered first.
+              ...(intent.kind === 'club-or-brand-mark' &&
+              intent.mustNotShow.length
+                ? { leadPhrases: markPhrasesWithoutText(intent.subject) }
+                : {}),
+              kind: intent.kind,
+              ...(intent.placeArticle ? { article: intent.placeArticle } : {}),
+              // A real-photo family looks at more pictures, none under TV size
+              // (animals prod-1: a 600×400 dolphin, a 500 px Pexels page).
+              ...(strict
+                ? {
+                    limit: PHOTO_DISCOVERY_LIMIT * reach,
+                    minShortSide: PHOTO_DISCOVERY_MIN_SHORT_SIDE,
+                  }
+                : { limit: ENRICHMENT_DISCOVERY_LIMIT * reach }),
+            }),
+          );
           found = result.candidates.filter(usable);
           if (intent.placePhoto && found.length > 0) {
             found = found.filter(statesUsableLicence);
@@ -965,9 +1039,9 @@ export class CandidateMediaEnrichmentService {
             }
           }
           if (found.length === 0) {
-            const fromWeb = (await this.webSearch(intent, reach)).filter(
-              usable,
-            );
+            const fromWeb = (
+              await clock.time('search', () => this.webSearch(intent, reach))
+            ).filter(usable);
             webAsked = true;
             found = fromWeb;
             // "Nobody could be asked" and "nothing exists" need different
@@ -1027,7 +1101,9 @@ export class CandidateMediaEnrichmentService {
       let webFound: DiscoveredMedia[] | null = webAsked ? [] : null;
       const askWeb = async (): Promise<DiscoveredMedia[]> => {
         if (webFound === null)
-          webFound = (await this.webSearch(intent, reach)).filter(usable);
+          webFound = (
+            await clock.time('search', () => this.webSearch(intent, reach))
+          ).filter(usable);
         return webFound;
       };
       const pool = guessed ? [...found, ...(await askWeb())] : confident;
@@ -1037,10 +1113,26 @@ export class CandidateMediaEnrichmentService {
 
       let attached: DiscoveredMedia | null = null;
       let lastFailure = 'MEDIA_RETRIEVAL_FAILED';
-      let downloads = 0;
       let storageFailed = false;
       /** Tries each in turn; true once one is attached. */
       const tryAttach = async (
+        candidates: readonly DiscoveredMedia[],
+        mustBeClear: boolean,
+        offeredAfter: () => DiscoveredMedia[],
+      ): Promise<boolean> => {
+        // Every one of these is looked at whatever happens: the first good one
+        // is attached and the rest are offered beside it, or none is good. So
+        // they are looked at together, and still taken in this order.
+        const ahead = lookAtAll(candidates);
+        // A look that throws is met by the loop below.
+        ahead.catch(() => undefined);
+        try {
+          return await takeFirst(candidates, mustBeClear, offeredAfter);
+        } finally {
+          await ahead.catch(() => undefined);
+        }
+      };
+      const takeFirst = async (
         candidates: readonly DiscoveredMedia[],
         mustBeClear: boolean,
         offeredAfter: () => DiscoveredMedia[],
@@ -1077,16 +1169,24 @@ export class CandidateMediaEnrichmentService {
             lastFailure = 'MEDIA_DISCOVERY_NO_CONFIDENT_MATCH';
             continue;
           }
-          if (downloads > 0) await this.pause(DEFAULT_PAUSE_MS);
-          downloads += 1;
-          const ingested = await this.ingestion.ingestRemote({
-            url: media.downloadUrl,
-            provenance: {
-              provider: media.provider,
-              licenceNote: licenceNoteOf(media),
-            },
-          });
+          // Another question of the batch took this file meanwhile.
+          const addresses = [media.downloadUrl, media.originalUrl];
+          if (input.claimSources?.(addresses) === false) {
+            lastFailure = 'MEDIA_DISCOVERY_NO_CONFIDENT_MATCH';
+            continue;
+          }
+          await this.downloadTurn();
+          const ingested = await clock.time('download', () =>
+            this.ingestion.ingestRemote({
+              url: media.downloadUrl,
+              provenance: {
+                provider: media.provider,
+                licenceNote: licenceNoteOf(media),
+              },
+            }),
+          );
           if (ingested.status !== 'resolved') {
+            input.releaseSources?.(addresses);
             lastFailure = `MEDIA_RETRIEVAL_FAILED:${ingested.failureReason}`;
             // Storage is ours, not the image's: another image will not fix it.
             if (
@@ -1107,6 +1207,7 @@ export class CandidateMediaEnrichmentService {
               ingested.asset.height,
             )
           ) {
+            input.releaseSources?.(addresses);
             lastFailure = 'MEDIA_IMAGE_TOO_SMALL';
             continue;
           }
@@ -1263,15 +1364,24 @@ export class CandidateMediaEnrichmentService {
             if (edited.includes(editId)) {
               throw new Error('this question has had its one paid edit');
             }
-            if (downloads > 0) await this.pause(DEFAULT_PAUSE_MS);
-            downloads += 1;
-            const originalIngested = await this.ingestion.ingestRemote({
-              url: leakingMedia.downloadUrl,
-              provenance: {
-                provider: leakingMedia.provider,
-                licenceNote: licenceNoteOf(leakingMedia),
-              },
-            });
+            if (
+              input.claimSources?.([
+                leakingMedia.downloadUrl,
+                leakingMedia.originalUrl,
+              ]) === false
+            ) {
+              throw new Error('another question of the batch has this picture');
+            }
+            await this.downloadTurn();
+            const originalIngested = await clock.time('download', () =>
+              this.ingestion.ingestRemote({
+                url: leakingMedia.downloadUrl,
+                provenance: {
+                  provider: leakingMedia.provider,
+                  licenceNote: licenceNoteOf(leakingMedia),
+                },
+              }),
+            );
             const originalSizeOk =
               originalIngested.status === 'resolved' &&
               (!strict ||
@@ -1286,10 +1396,8 @@ export class CandidateMediaEnrichmentService {
               );
               if (originalStored && originalStored.bytes.length > 0) {
                 const cleaner = this.imageTextCleaner;
-                const cleaned = await this.budgetedGeminiClean(
-                  cleanJobId,
-                  editId,
-                  () =>
+                const cleaned = await clock.time('edit', () =>
+                  this.budgetedGeminiClean(cleanJobId, editId, () =>
                     cleaner.cleanLeakedText({
                       imageBytes: originalStored.bytes,
                       mimetype: originalStored.mimetype,
@@ -1303,6 +1411,7 @@ export class CandidateMediaEnrichmentService {
                       leakedEvidence: leakingSeen?.evidence,
                       ...(intent.realPicture ? { nameOnly: true } : {}),
                     }),
+                  ),
                 );
                 const cleanedIngested = await this.ingestion.ingestBytes({
                   bytes: cleaned.imageBytes,

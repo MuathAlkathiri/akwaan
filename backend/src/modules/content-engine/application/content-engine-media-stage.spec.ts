@@ -88,7 +88,8 @@ const build = (
     {
       createSession: () => undefined,
       loadHistoricalScope: async () => ({ status: 'COMPLETE' }),
-      beginBatch: jest.fn(), seedBatch: jest.fn(),
+      beginBatch: jest.fn(),
+      seedBatch: jest.fn(),
       screen: jest.fn(),
     } as never,
     { verify: jest.fn() } as never,
@@ -715,21 +716,25 @@ describe('a real-photo animal picture at the end of the media stage', () => {
     expect(sets.get('turtle-full')).not.toHaveProperty('status');
   });
 
-  it('tells enrichment which files the batch already holds, and parks a file attached twice', async () => {
+  it('lets no two questions take one file, and parks a file attached twice', async () => {
+    const address = 'https://img.example/peacock.jpg';
+    type Given = { claimSources: (urls: string[]) => boolean };
+    const claimed: boolean[] = [];
     const enrich = jest
       .fn()
-      .mockResolvedValueOnce(resolvedPlan('peacock'))
-      .mockResolvedValueOnce(
-        resolvedPlan('peacock', 'https://img.example/other-address.jpg'),
-      );
+      .mockImplementationOnce(async (given: Given) => {
+        claimed.push(given.claimSources([address]));
+        return resolvedPlan('peacock');
+      })
+      .mockImplementationOnce(async (given: Given) => {
+        claimed.push(given.claimSources([address]));
+        return resolvedPlan('peacock', 'https://img.example/other-address.jpg');
+      });
     const sets = await stage(
       [animal('peacock', 'الطاووس'), animal('hoopoe', 'الهدهد')],
       enrich,
     );
-    const second = enrich.mock.calls[1][0] as { excludeSourceUrls?: string[] };
-    expect(second.excludeSourceUrls).toEqual([
-      'https://img.example/peacock.jpg',
-    ]);
+    expect(claimed).toEqual([true, false]);
     expect(sets.get('hoopoe')).toMatchObject({
       status: 'screened_reject',
       failureReason: expect.stringContaining('PICTURE_FILE_REPEATED_IN_BATCH'),

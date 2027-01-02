@@ -10,6 +10,7 @@ import { MediaLibraryService, libraryKey } from './media-library.service';
 import {
   CandidateMediaEnrichmentService,
   inGamePhrase,
+  LOOKS_TOGETHER,
 } from './candidate-media-enrichment.service';
 
 const media = (name: string, title?: string): DiscoveredMedia => ({
@@ -154,6 +155,13 @@ const build = (options: {
   return { service, discover, ingestRemote, pause, check, find };
 };
 
+const lookFor = {
+  jobId: 'job-1',
+  candidateId: 'cand-1',
+  question: 'من هذا المدرب؟',
+  acceptedAnswers: ['أرسين فينغر'],
+};
+
 const input = (over: Record<string, unknown> = {}) => ({
   mechanicKey: 'bomb',
   scopeKey: 'premier-league',
@@ -164,6 +172,82 @@ const input = (over: Record<string, unknown> = {}) => ({
 });
 
 describe('CandidateMediaEnrichmentService', () => {
+  describe('looks at several pictures together', () => {
+    const names = ['a', 'b', 'c', 'd', 'e', 'f'];
+    const slowLooks = (verdicts: Record<string, string>) => {
+      const built = build({
+        found: names.map((name) => media(name)),
+        looks: {},
+      });
+      const seen = { most: 0, asked: [] as string[] };
+      let now = 0;
+      built.check.mockImplementation((async (request: { imageUrl: string }) => {
+        const name = request.imageUrl.split('/').pop()!.split('.')[0];
+        seen.asked.push(name);
+        seen.most = Math.max(seen.most, ++now);
+        // The later picture answers first.
+        await new Promise((done) =>
+          setTimeout(done, 14 - 2 * names.indexOf(name)),
+        );
+        now -= 1;
+        return { status: verdicts[name] ?? 'clear' };
+      }) as never);
+      return { ...built, seen };
+    };
+
+    it('and still attaches the first good one in the order found', async () => {
+      const { service, ingestRemote, seen } = slowLooks({ a: 'leaks' });
+      const outcome = await service.enrich(input({ check: lookFor }));
+      expect(seen.most).toBe(LOOKS_TOGETHER);
+      expect(ingestRemote.mock.calls.map(([given]) => given.url)).toEqual([
+        media('b').downloadUrl,
+      ]);
+      const plan = outcome.set.mediaPlan as CandidateMediaSlot[];
+      expect(plan[0].suggestions?.map((row) => row.downloadUrl)).toEqual(
+        names.filter((n) => n !== 'b').map((n) => media(n).downloadUrl),
+      );
+    });
+
+    it('and pays for each picture once', async () => {
+      const { service, seen } = slowLooks({});
+      await service.enrich(input({ check: lookFor }));
+      expect([...seen.asked].sort()).toEqual(names);
+    });
+
+    it('and passes over a file another question of the batch took', async () => {
+      const { service, ingestRemote } = slowLooks({});
+      const taken = media('a').downloadUrl;
+      const outcome = await service.enrich(
+        input({
+          check: lookFor,
+          claimSources: (urls: string[]) => !urls.includes(taken),
+          releaseSources: () => undefined,
+        }),
+      );
+      expect(ingestRemote.mock.calls.map(([given]) => given.url)).toEqual([
+        media('b').downloadUrl,
+      ]);
+      expect(outcome.resolved).toEqual(['item-image']);
+    });
+
+    it('and gives a file back when it could not be fetched', async () => {
+      const built = build({
+        found: [media('a'), media('b')],
+        ingest: (url) =>
+          url === media('a').downloadUrl
+            ? { status: 'failed', failureReason: 'FETCH_FAILED', detail: '' }
+            : stored('b'),
+      });
+      const releaseSources = jest.fn();
+      await built.service.enrich(
+        input({ claimSources: () => true, releaseSources }),
+      );
+      expect(releaseSources.mock.calls).toEqual([
+        [[media('a').downloadUrl, media('a').originalUrl]],
+      ]);
+    });
+  });
+
   it('leaves an upload-only family image for the reviewer without searching', async () => {
     const { service, discover, ingestRemote, find } = build({});
     const outcome = await service.enrich(
@@ -653,7 +737,7 @@ describe('CandidateMediaEnrichmentService', () => {
       expect(outcome.resolved).toEqual(['item-image']);
     });
 
-    it("never searches in place of a pinned picture that shows its name", async () => {
+    it('never searches in place of a pinned picture that shows its name', async () => {
       const { service, discover, ingestRemote } = build({
         web: [webShot('m1911')],
         looks: { 'lightning-hawk': 'leaks' },
@@ -1045,7 +1129,8 @@ describe('CandidateMediaEnrichmentService', () => {
   });
 
   describe('a picture pinned to the record', () => {
-    const PIN = 'https://upload.wikimedia.org/wikipedia/commons/a/ab/pinned.jpg';
+    const PIN =
+      'https://upload.wikimedia.org/wikipedia/commons/a/ab/pinned.jpg';
     const pinnedInput = () =>
       input({
         authoring: {
@@ -1072,9 +1157,11 @@ describe('CandidateMediaEnrichmentService', () => {
         provenance: { provider: 'owner-pinned' },
       });
       expect(
-        (ingestRemote.mock.calls[0][0] as unknown as {
-          provenance: { licenceNote: string };
-        }).provenance.licenceNote,
+        (
+          ingestRemote.mock.calls[0][0] as unknown as {
+            provenance: { licenceNote: string };
+          }
+        ).provenance.licenceNote,
       ).toContain('CC BY-SA 4.0');
       expect(outcome.resolved).toEqual(['item-image']);
     });

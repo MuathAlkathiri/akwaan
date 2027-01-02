@@ -16,6 +16,7 @@ import {
   questionStatesNumberOf,
   writerDoubts,
 } from '../domain/fact-question';
+import { StepClock } from '../domain/step-clock';
 import { FactEvidenceAssessorService } from './fact-evidence-assessor.service';
 
 /** Which candidate a verification is for: names its paid reads. */
@@ -24,6 +25,12 @@ export interface FactVerificationContext {
   candidateId: string;
   /** What is asked and answered, so a side detail blocks nothing. */
   question?: FactQuestion;
+  /** Claims a run that stopped had already checked: not paid for again. */
+  checked?: readonly ClaimVerificationResult[];
+  /** Told each claim's result as it is known. What it throws ends the check. */
+  onChecked?: (results: ClaimVerificationResult[]) => Promise<void>;
+  /** Paid reads an earlier run started, whose outcome was never stored. */
+  startedReads?: ReadonlySet<string>;
 }
 
 /** Factual verification is retrieval-backed and independent from quality. */
@@ -56,11 +63,24 @@ export class FactVerificationService {
       return { state: 'UNRESOLVED', claims: [], automaticAdvance: false };
     }
     const results: ClaimVerificationResult[] = [];
+    const clock = new StepClock();
     for (const [index, claim] of normalized
       .slice(0, this.maxClaims())
       .entries()) {
-      results.push(await this.verifyClaim(claim, context, index));
+      const known = context?.checked?.find((result) => result.claim === claim);
+      results.push(
+        known ?? (await this.verifyClaim(claim, context, index, clock)),
+      );
+      if (!known) await context?.onChecked?.([...results]);
     }
+    if (context && clock.used)
+      this.logger.log({
+        event: 'engine_fact_timing',
+        jobId: context.jobId,
+        candidateId: context.candidateId,
+        claims: results.length,
+        ...clock.summary(),
+      });
     if (normalized.length > this.maxClaims()) {
       results.push({
         claim: `[${normalized.length - this.maxClaims()} additional claims]`,
@@ -100,10 +120,11 @@ export class FactVerificationService {
 
   private async verifyClaim(
     claim: string,
-    context?: FactVerificationContext,
-    claimIndex = 0,
+    context: FactVerificationContext | undefined,
+    claimIndex: number,
+    clock: StepClock,
   ): Promise<ClaimVerificationResult> {
-    const result = await this.searchClaim(claim, context, claimIndex);
+    const result = await this.searchClaim(claim, context, claimIndex, clock);
     return context?.question && this.isSide(result, context.question)
       ? { ...result, critical: false }
       : result;
@@ -120,6 +141,7 @@ export class FactVerificationService {
     question: FactQuestion,
   ): boolean {
     return (
+      !question.everyClaimShown &&
       result.evidence.length > 0 &&
       result.evidence.every((row) => row.claimIsSide === true) &&
       !questionStatesNumberOf(result.claim, question) &&
@@ -131,8 +153,10 @@ export class FactVerificationService {
     claim: string,
     context: FactVerificationContext | undefined,
     claimIndex: number,
+    clock: StepClock,
   ): Promise<ClaimVerificationResult> {
-    if (!this.retriever) {
+    const { retriever, assessor } = this;
+    if (!retriever) {
       return {
         claim,
         state: 'UNRESOLVED',
@@ -168,12 +192,14 @@ export class FactVerificationService {
     for (let attempt = 1; attempt <= this.maxAttempts(); attempt += 1) {
       attempts = attempt;
       try {
-        const rows = await this.retriever.retrieve({
-          claim,
-          attempt,
-          maxResults: this.maxResults(),
-          ...(changes() ? { current: true } : {}),
-        });
+        const rows = await clock.time('search', () =>
+          retriever.retrieve({
+            claim,
+            attempt,
+            maxResults: this.maxResults(),
+            ...(changes() ? { current: true } : {}),
+          }),
+        );
         // Each attempt may add up to maxResults sources it has not seen: a
         // second search in other words is only worth making if what it finds
         // can count (a first search of "X in <wrong game>" fills the cap with
@@ -183,14 +209,19 @@ export class FactVerificationService {
           .filter((row) => this.isRetrievedEvidence(row) && !seen.has(row.url))
           .slice(0, this.maxResults());
         evidence.push(
-          ...(context && this.assessor?.isAvailable() && fresh.length
-            ? await this.assessor.assess({
-                jobId: context.jobId,
-                reservationKey: `${context.candidateId}:${claimIndex}:${attempt}`,
-                claim,
-                evidence: fresh,
-                ...(context.question ? { question: context.question } : {}),
-              })
+          ...(context && assessor?.isAvailable() && fresh.length
+            ? await clock.time('read', () =>
+                assessor.assess({
+                  jobId: context.jobId,
+                  reservationKey: `${context.candidateId}:${claimIndex}:${attempt}`,
+                  claim,
+                  evidence: fresh,
+                  ...(context.question ? { question: context.question } : {}),
+                  ...(context.startedReads
+                    ? { startedReads: context.startedReads }
+                    : {}),
+                }),
+              )
             : fresh),
         );
         if (settled()) break;

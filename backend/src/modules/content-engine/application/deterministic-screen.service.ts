@@ -244,6 +244,12 @@ export interface ScreenOptions {
   mechanicKey?: string;
   session?: DeterministicScreenSession;
   historicalRecords?: HistoricalContentRecord[];
+  /**
+   * A batch is being written, and nobody has seen this candidate yet. An
+   * animal already waiting for the owner is then not written again. Once both
+   * wait, neither blocks the other: the first one accepted wins.
+   */
+  beingWritten?: boolean;
 }
 
 /** Words that ask about the present moment, which no stored item can answer for long. */
@@ -2755,11 +2761,26 @@ export class DeterministicScreenService {
         origin: 'published' as const,
       })),
       ...session.historicalRecords.flatMap((record) => {
+        // The inventory holds the candidate's own stored row: on 2027-01-02
+        // ten animals were refused on production for meeting themselves.
+        if (options.candidateId && record.id === options.candidateId) return [];
+        // Dropped before anybody saw it, so it holds no place.
+        if (record.engineDropped) return [];
         const animal = qassaAtharAnimalOfDraft(
           record.draft,
           record.scopeKey ?? '',
         );
-        return animal ? [{ animal, origin: 'library' as const }] : [];
+        return animal
+          ? [
+              {
+                animal,
+                origin: 'library' as const,
+                undecided:
+                  !options.beingWritten &&
+                  record.sourceType === 'SETTLED_CANDIDATE',
+              },
+            ]
+          : [];
       }),
       ...(session.qassaAtharBatch ?? []).map((animal) => ({
         animal,
@@ -2773,7 +2794,11 @@ export class DeterministicScreenService {
       )?.qassaAthar?.scopeKey as string | undefined,
       jobScopeKey: options.scopeKey ?? session.scopeKey,
       neighbours,
-    }).map((problem) => blocking(problem.code, problem.message));
+    }).map((problem) =>
+      problem.undecided
+        ? warning('REPEAT_OF_UNAPPROVED_CANDIDATE', problem.message)
+        : blocking(problem.code, problem.message),
+    );
     if (!session.qassaAtharWorld) {
       findings.push(
         warning(
