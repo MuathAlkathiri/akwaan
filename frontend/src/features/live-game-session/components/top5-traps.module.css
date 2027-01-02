@@ -401,6 +401,9 @@ button.name:active:not(:disabled) {
   line-height: 1.5;
   text-align: start;
 }
+.trapList svg {
+  width: 46px;
+}
 .trapList b {
   display: block;
   font-weight: 800;

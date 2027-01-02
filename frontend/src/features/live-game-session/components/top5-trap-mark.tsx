@@ -3,6 +3,10 @@ import type { TeamSlot } from "@/lib/team-identity";
 /**
  * The trap, drawn: grey jaws with two eyes on a base in the colour of the team
  * that planted it (the game's red where the team is not said).
+ *
+ * The width is a default any stylesheet rule replaces; the height follows it.
+ * Without one, an iPhone draws the trap as wide as its row, over the names
+ * (playtest, 2027-01-02).
  */
 export function Top5TrapMark({
   slot,
@@ -17,6 +21,7 @@ export function Top5TrapMark({
   return (
     <svg
       viewBox="0 0 200 150"
+      width={46}
       data-testid="top5-trap"
       {...(slot ? { "data-slot": slot } : {})}
       {...(label

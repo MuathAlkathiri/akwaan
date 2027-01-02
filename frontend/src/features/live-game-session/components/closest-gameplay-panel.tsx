@@ -66,6 +66,8 @@ import {
   closestPlaceOf,
   closestNextLabelTv,
   closestTieOf,
+  closestVoiceNextChip,
+  closestVoicePersonTitle,
   closestVoiceTurnTitle,
   closestVoiceWinnerTitle,
   navigatorName,
@@ -88,6 +90,7 @@ import {
 import {
   readVoiceRevealSteps,
   useVoiceRevealPlayback,
+  warnVoiceReveal,
   VOICE_REVEAL_PHONE_LAG_MS,
   voiceRevealAt,
 } from "./closest-voice-reveal";
@@ -115,6 +118,7 @@ import {
   QuestionAfter,
   QuestionPlain,
 } from "../match/components/stage/question-moments";
+import { PlayerAvatar } from "../match/components/stage/player-badge";
 import { QuestionNumberLine } from "../match/components/stage/question-pointer";
 import { usePhoneSounds } from "../match/components/stage/phone-sound";
 import { useRyoTvSounds } from "./use-ryo-tv-sounds";
@@ -393,6 +397,11 @@ function VoiceMimicReferenceAudio({
   );
 }
 
+/** The waits before a take that did not load is asked for again. */
+const CLIP_RETRY_MS = [500, 1_500];
+/** A way on the server never answered gives its button back after this. */
+const ADVANCE_RELEASE_MS = 4_000;
+
 /**
  * Fetches ephemeral reveal voice-mimic clips via Bearer auth and revokes every
  * created ObjectURL cleanly on unmount or when clips change.
@@ -437,8 +446,8 @@ function useVoiceMimicRevealClips({
     setUrls({});
     setFailed({});
 
-    // Each by itself: one that hangs must not hold the other team's take.
-    for (const [teamId, clipId] of entries) {
+    const retries = new Set<ReturnType<typeof setTimeout>>();
+    const load = (teamId: string, clipId: string, attempt: number) => {
       fetchVoiceMimicClipBlobUrl(sessionId, clipId, authToken).then(
         (objectUrl) => {
           if (cancelled) {
@@ -448,14 +457,30 @@ function useVoiceMimicRevealClips({
           createdUrls.push(objectUrl);
           setUrls((known) => ({ ...known, [teamId]: objectUrl }));
         },
-        () => {
-          if (!cancelled) setFailed((known) => ({ ...known, [teamId]: true }));
+        (error: { response?: { status?: number } } | undefined) => {
+          if (cancelled) return;
+          const status = error?.response?.status;
+          const wait = CLIP_RETRY_MS[attempt];
+          // The server no longer holds it: asking again changes nothing.
+          if (status !== 404 && wait !== undefined) {
+            const timer = setTimeout(() => {
+              retries.delete(timer);
+              load(teamId, clipId, attempt + 1);
+            }, wait);
+            retries.add(timer);
+            return;
+          }
+          warnVoiceReveal("take", `fetch ${status ?? "failed"}`);
+          setFailed((known) => ({ ...known, [teamId]: true }));
         },
       );
-    }
+    };
+    // Each by itself: one that hangs must not hold the other team's take.
+    for (const [teamId, clipId] of entries) load(teamId, clipId, 0);
 
     return () => {
       cancelled = true;
+      retries.forEach(clearTimeout);
       for (const objectUrl of createdUrls) {
         try {
           URL.revokeObjectURL(objectUrl);
@@ -931,16 +956,26 @@ export function ClosestGameplayPanel({
         : undefined,
   });
   // The way on after a reveal: the navigator's phone (or the host) may press;
-  // a second tap waits for the room to move.
+  // a second tap waits for the room to move. A voice reveal has no way on
+  // before its winner, and the server refuses one.
   const canAdvance =
     runtime.availableActions.includes("mode:advance-closest-item") &&
-    state.phase === "revealed";
+    state.phase === "revealed" &&
+    !voiceStaging;
   const [advancing, setAdvancing] = useState(false);
   const advancingRef = useRef(false);
   useEffect(() => {
     advancingRef.current = false;
     setAdvancing(false);
   }, [runtime.revision]);
+  useEffect(() => {
+    if (!advancing) return;
+    const timer = setTimeout(() => {
+      advancingRef.current = false;
+      setAdvancing(false);
+    }, ADVANCE_RELEASE_MS);
+    return () => clearTimeout(timer);
+  }, [advancing]);
   const advance = useCallback(() => {
     if (advancingRef.current) return;
     advancingRef.current = true;
@@ -1072,10 +1107,7 @@ export function ClosestGameplayPanel({
           const heardNow = step?.stage === "take" && step.teamId === team.id;
           return {
             team,
-            scored:
-              !voiceStaging ||
-              voiceMoment.scored.has(team.id) ||
-              (heardNow && voicePlayback.over),
+            scored: !voiceStaging || voiceMoment.scored.has(team.id),
             score: typeof result.answers[team.id] === "number" ? result.answers[team.id]! : null,
             ...(result.voiceComments?.[team.id] ? { comment: result.voiceComments[team.id]! } : {}),
             winner: !voiceStaging && winnerId === team.id,
@@ -1116,7 +1148,7 @@ export function ClosestGameplayPanel({
                 }
               : {})}
             takes={[take(stageTeams[0]!), take(stageTeams[1]!)]}
-            nav={nav}
+            {...(voiceStaging ? {} : { nav })}
             rayColor={rayColor}
             audio={
               <audio
@@ -1126,7 +1158,7 @@ export function ClosestGameplayPanel({
                   handleRevealAudioEnded();
                 }}
                 onError={() => {
-                  voicePlayback.onEnded();
+                  voicePlayback.onError();
                   revealQueueRef.current = [];
                   setPlayingRevealTeamId(null);
                 }}
@@ -1212,10 +1244,10 @@ export function ClosestGameplayPanel({
             ...(navigatorPerson?.avatarKey ? { avatarKey: navigatorPerson.avatarKey } : {}),
           }
         : { kind: "none" as const };
-    // The room's screen is still telling it; this phone only offers the way on.
+    // The room's screen is still telling it, and there is no way on yet.
     if (voiceStaging) {
       return (
-        <QuestionPlain testId="closest-phone-voice-reveal" nav={phoneNav}>
+        <QuestionPlain testId="closest-phone-voice-reveal">
           {eyesUp}
         </QuestionPlain>
       );
@@ -1347,6 +1379,18 @@ export function ClosestGameplayPanel({
     ) : null;
   }
 
+  // «تقليد الصوت» is one player's take, so every screen names that player,
+  // from the moment the clip plays. The server already tells each screen who.
+  const recorderOf = (teamId: string) => {
+    const person = snapshot?.participants.find(
+      (entry) => entry.id === assigned[teamId],
+    );
+    return person
+      ? { name: person.displayName, avatarKey: person.avatarKey }
+      : undefined;
+  };
+  const recorderPhrase = voiceListening ? "turn" : "recording";
+
   // ── The question, on the room's screen ───────────────────────────────────
   const colourShowing = form === "hue" && !pictureGrey;
   /** The picture is up and will be taken away: everybody only looks. */
@@ -1369,13 +1413,14 @@ export function ClosestGameplayPanel({
     const deciders: Decider[] = stageTeams.flatMap((team) => {
       const doing = doingOf(team.id);
       const person =
-        doing === "moving" || (doing === "recording" && !voiceJudging)
+        doing === "moving" ||
+        ((doing === "recording" || doing === "first") && !voiceJudging)
           ? snapshot?.participants.find((entry) => entry.id === assigned[team.id])
           : undefined;
       return person
         ? [
             {
-              kind: doing === "moving" ? ("pointer" as const) : ("recording" as const),
+              kind: doing === "moving" ? ("pointer" as const) : recorderPhrase,
               name: person.displayName,
               slot: team.slot,
               avatarKey: person.avatarKey,
@@ -1383,6 +1428,8 @@ export function ClosestGameplayPanel({
           ]
         : [];
     });
+    const turnPerson = recorderOf(turnTeam.id);
+    const nextPerson = nextTeam ? recorderOf(nextTeam.id) : undefined;
     const title =
       form === "hue" && colourShowing
         ? CLOSEST_COPY.showColour
@@ -1391,7 +1438,9 @@ export function ClosestGameplayPanel({
             ? CLOSEST_COPY.voiceJudging
             : voiceListening
               ? CLOSEST_COPY.hear
-              : closestVoiceTurnTitle(turnTeam.name)
+              : turnPerson
+                ? closestVoicePersonTitle(turnPerson.name)
+                : closestVoiceTurnTitle(turnTeam.name)
           : prompt;
     return (
       <>
@@ -1455,8 +1504,18 @@ export function ClosestGameplayPanel({
           {...(form === "voice" && !voiceVerdictPending
             ? {
                 voiceTurn: {
-                  now: turnTeam,
-                  ...(nextTeam ? { next: nextTeam } : {}),
+                  now: {
+                    ...turnTeam,
+                    ...(turnPerson ? { person: turnPerson } : {}),
+                  },
+                  ...(nextTeam
+                    ? {
+                        next: {
+                          ...nextTeam,
+                          ...(nextPerson ? { person: nextPerson } : {}),
+                        },
+                      }
+                    : {}),
                   hearing: voiceListening,
                 },
               }
@@ -1515,11 +1574,30 @@ export function ClosestGameplayPanel({
       ) : (
         <bdi>{formatValue(ownSubmittedValue)}</bdi>
       );
+    const recorder =
+      form === "voice" && otherTeamId ? recorderOf(otherTeamId) : undefined;
     const waitingFor =
       otherTeam && otherTeamId && !submitted[otherTeamId]
         ? {
             slot: otherTeam.slot,
-            title: alone ? eyesUp : `${otherTeam.name} ${otherTeam.verb}`,
+            title: alone
+              ? eyesUp
+              : recorder
+                ? personPhrase(recorderPhrase, recorder.name)
+                : `${otherTeam.name} ${otherTeam.verb}`,
+            ...(recorder
+              ? {
+                  character: (
+                    <PlayerAvatar
+                      avatarKey={recorder.avatarKey}
+                      slot={otherTeam.slot}
+                      size={96}
+                      className="mx-auto"
+                      ring={5}
+                    />
+                  ),
+                }
+              : {}),
           }
         : undefined;
     return (
@@ -1547,12 +1625,21 @@ export function ClosestGameplayPanel({
     );
   }
   if (form === "voice") {
-    if (canAnswer || watching) {
+    const own = recorderOf(actorTeamId);
+    if (canAnswer) {
       return (
         <QuestionFrame testId="closest-phone-voice">
           <VoiceMimicRecorder
             key={`${runtime.runtimeId}:${round?.id ?? "round"}:${item?.id ?? itemIndex}`}
             title={CLOSEST_COPY.yourTurn}
+            player={
+              <PlayerAvatar
+                avatarKey={own?.avatarKey}
+                slot={teamIdentityOf(actorTeamId, allTeams).slot}
+                size={72}
+                ring={4}
+              />
+            }
             {...(timer ? { timer } : {})}
             clipKind={item?.slider?.clipKind ?? "speech"}
             maxRecordSeconds={item?.slider?.maxRecordSeconds}
@@ -1571,6 +1658,13 @@ export function ClosestGameplayPanel({
         </QuestionFrame>
       );
     }
+    const turnTeamId = voiceTurnTeamId ?? teams[0] ?? "";
+    const turnSlot = teamIdentityOf(turnTeamId, allTeams).slot;
+    const recorder = recorderOf(turnTeamId);
+    const nextTeamId = teams.find(
+      (teamId) => teamId !== turnTeamId && !submitted[teamId],
+    );
+    const nextPerson = nextTeamId ? recorderOf(nextTeamId) : undefined;
     return (
       <QuestionFrame testId="closest-voice-wait-turn">
         <QuestionStage>
@@ -1578,19 +1672,42 @@ export function ClosestGameplayPanel({
         </QuestionStage>
         <QuestionSheet
           tone="theirs"
-          {...(otherTeam ? { slot: otherTeam.slot } : {})}
+          slot={turnSlot}
           {...(timer
             ? { timer: <SeamRing seconds={timer.seconds} fraction={timer.fraction} /> }
             : {})}
         >
           <QuestionWaiting
-            slot={otherTeam?.slot ?? navSlot}
+            slot={turnSlot}
+            {...(recorder && !voiceJudgingTeamId
+              ? {
+                  character: (
+                    <PlayerAvatar
+                      avatarKey={recorder.avatarKey}
+                      slot={turnSlot}
+                      size={96}
+                      className="mx-auto"
+                      ring={5}
+                    />
+                  ),
+                }
+              : {})}
             title={
               voiceJudgingTeamId
                 ? `جاري تحكيم تقليد ${teamName(voiceJudgingTeamId)}…`
-                : `${teamName(voiceTurnTeamId ?? "")} يسجّلون الحين`
+                : recorder
+                  ? personPhrase(recorderPhrase, recorder.name)
+                  : `${teamName(turnTeamId)} يسجّلون الحين`
             }
-          />
+          >
+            {nextTeamId && nextPerson && !voiceJudgingTeamId && (
+              <QuestionLine>
+                {assigned[nextTeamId] === participantId
+                  ? CLOSEST_COPY.yourTurnNext
+                  : closestVoiceNextChip(nextPerson.name)}
+              </QuestionLine>
+            )}
+          </QuestionWaiting>
         </QuestionSheet>
       </QuestionFrame>
     );

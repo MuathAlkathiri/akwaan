@@ -1257,6 +1257,22 @@ describe('Closest gameplay', () => {
       }
     });
 
+    it('tells every screen who records, and who is next, through both turns', () => {
+      const first = voiceRuntime();
+      const second = take(first, 18, 'a1', 'clip-a').runtimeState;
+      for (const [state, turn] of [
+        [first, 'a'],
+        [second, 'b'],
+      ] as const) {
+        for (const view of views(state)) {
+          expect(view.voiceTurnTeamId).toBe(turn);
+          expect(
+            JSON.parse(String(view.assignedParticipantIdsJson)),
+          ).toMatchObject(turn === 'a' ? { a: 'a1', b: 'b1' } : { b: 'b1' });
+        }
+      }
+    });
+
     it('hides a failed first verdict too', () => {
       const received = take(voiceRuntime(), 18, 'a1', 'clip-a');
       const failed = failedVerdict(received.runtimeState, 22, 'a', 'clip-a');
@@ -1394,13 +1410,62 @@ describe('Closest gameplay', () => {
         expect(stagesOf(paused, 95)).toEqual(stagesOf(state, 35));
       });
 
-      it('can be cut short at any stage, and leaves nothing behind', () => {
+      it('refuses the way on until the winner is up, and leaves nothing behind', () => {
         const state = bothJudged();
-        const moved = run(state, 'advance-closest-item', 36);
+        // One second before each stage, and the moment before the winner.
+        for (const second of [36, 39, 43, 48, 52, 57]) {
+          expect(() => run(state, 'advance-closest-item', second)).toThrow(
+            'The voice reveal is not over',
+          );
+        }
+        const moved = run(state, 'advance-closest-item', 57.5);
         expect(moved.runtimeState.phase).toBe('collecting');
         const left = JSON.stringify(moved.runtimeState);
         expect(left).not.toContain('voiceReveal');
         expect(left).not.toContain('voiceTakeSeconds');
+      });
+
+      it('moves the refusal with a pause', () => {
+        const state = bothJudged();
+        const paused = {
+          ...state,
+          deadlineAt: new Date(
+            Date.parse(String(state.deadlineAt)) + 60_000,
+          ).toISOString(),
+        };
+        expect(() => run(paused, 'advance-closest-item', 100)).toThrow(
+          'The voice reveal is not over',
+        );
+        expect(() => run(paused, 'advance-closest-item', 117.5)).not.toThrow();
+      });
+
+      it('never holds the room past its deadline, whatever was sent', () => {
+        // One take and a skipped turn.
+        let one = skip(voiceRuntime(), 10, 'a1').runtimeState;
+        one = takeOf(one, 30, 'b', 3);
+        one = verdict(one, 35, 'b', 'clip-b', 90).runtimeState;
+        expect(() => run(one, 'advance-closest-item', 50)).toThrow(
+          'The voice reveal is not over',
+        );
+        // Takes the judge could not score.
+        let unjudged = takeOf(voiceRuntime(), 10, 'a', 2);
+        unjudged = takeOf(unjudged, 30, 'b', 3);
+        unjudged = failedVerdict(unjudged, 35, 'a', 'clip-a').runtimeState;
+        for (const state of [one, unjudged, bothJudged()]) {
+          const deadline =
+            (Date.parse(String(state.deadlineAt)) - at(0).getTime()) / 1000;
+          expect(
+            run(state, 'advance-closest-item', deadline).runtimeState.phase,
+          ).toBe('collecting');
+        }
+      });
+
+      it('lets the room move on at once when there is nothing to hear', () => {
+        let state = skip(voiceRuntime(), 10, 'a1').runtimeState;
+        state = skip(state, 30, 'b1').runtimeState;
+        expect(run(state, 'advance-closest-item', 31).runtimeState.phase).toBe(
+          'collecting',
+        );
       });
 
       it('stages the last question too, and its results wait for the way on', () => {
@@ -1424,9 +1489,12 @@ describe('Closest gameplay', () => {
           'score:b',
           'winner',
         ]);
-        const done = run(state, 'advance-closest-item', 36).runtimeState;
+        expect(() => run(state, 'advance-closest-item', 40)).toThrow(
+          'The voice reveal is not over',
+        );
+        const done = run(state, 'advance-closest-item', 57).runtimeState;
         expect(done.phase).toBe('completed');
-        expect(stagesOf(done, 36)).toEqual([]);
+        expect(stagesOf(done, 57)).toEqual([]);
       });
 
       it('leaves the other kinds with their own reveal and hold', () => {

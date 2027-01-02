@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import {
   afterEach,
   beforeEach,
@@ -62,6 +62,7 @@ vi.mock("@/features/live-game-session/match/components/stage/play-sound", () => 
 }));
 
 import { LiveSessionClockContext } from "@/features/live-game-session/hooks/live-session-clock-context";
+import { voiceStandHeight } from "@/features/live-game-session/components/closest-tv-screen";
 import { ClosestGameplayPanel } from "@/features/live-game-session/components/closest-gameplay-panel";
 
 const COMMENT_1 = "النبرة مضبوطة!";
@@ -217,34 +218,131 @@ describe("«قلّد الصوت»: the staged reveal", () => {
       expect(started).toHaveLength(3);
     });
 
-    it("shows a team's words the moment its take ends", async () => {
+    it("keeps a score for its own stage, though its take ended early", async () => {
       const view = await open(0.2);
       await view.go(5.1);
       await act(async () => void fireEvent.ended(view.audio()));
+      await view.go(7.9);
+      expect(seen()).toEqual(NOTHING);
+      await view.go(8.1);
       expect(seen()).toEqual({ ...NOTHING, one: true });
     });
 
-    it.each([
-      ["was lost", () => mocks.fetchClip.mockImplementation(async (_s: string, id: string) => {
-        if (id === "clip-1") throw new Error("404");
-        return `blob:${id}`;
-      })],
-      ["is blocked by the browser", () => play.mockRejectedValue(new Error("NotAllowedError"))],
-    ])("goes straight on when a take %s", async (_what, breakIt) => {
-      breakIt();
-      const view = await open(0.2);
-      await view.go(5.1);
-      expect(seen()).toEqual({ ...NOTHING, one: true });
-      // Its own stage only: the second team still waits for its turn.
-      await view.go(12);
-      expect(seen()).toEqual({ ...NOTHING, one: true });
+    describe("when a take is not heard", () => {
+      let warn: MockInstance;
+      beforeEach(() => {
+        warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+      });
+      afterEach(() => warn.mockRestore());
+
+      it.each([
+        ["was lost", "fetch 404", () => mocks.fetchClip.mockImplementation(async (_s: string, id: string) => {
+          if (id === "clip-1") throw { response: { status: 404 } };
+          return `blob:${id}`;
+        })],
+        ["is blocked by the browser", "NotAllowedError", () =>
+          play.mockRejectedValue(Object.assign(new Error("no"), { name: "NotAllowedError" }))],
+        ["breaks while loading", "media error", () => {}],
+      ])("holds its score for its stage and says why: it %s", async (_what, reason, breakIt) => {
+        breakIt();
+        const view = await open(0.2);
+        await view.go(5.1);
+        if (reason === "media error") {
+          await act(async () => void fireEvent.error(view.audio()));
+        }
+        await view.go(7.9);
+        expect(seen()).toEqual(NOTHING);
+        await view.go(8.1);
+        expect(seen()).toEqual({ ...NOTHING, one: true });
+        await view.go(16.9);
+        expect(seen()).toEqual({ ...NOTHING, one: true });
+        await view.go(22.1);
+        expect(seen()).toEqual({ one: true, two: true, winner: true });
+
+        const said = warn.mock.calls.flat().join("\n");
+        expect(said).toContain(`[voice-reveal] take not played: ${reason}`);
+        // Nobody's name, clip or address.
+        expect(said).not.toMatch(/clip-|blob:|team-|player-|session-|معاذ|سارة|الصقور|النجوم/);
+      });
+
+      it("asks again for a take the network dropped", async () => {
+        vi.useFakeTimers();
+        try {
+          let asked = 0;
+          mocks.fetchClip.mockImplementation(async (_s: string, id: string) => {
+            if (id === "clip-1" && (asked += 1) < 3) throw new Error("network");
+            return `blob:${id}`;
+          });
+          const view = await open(0.2);
+          await act(async () => void (await vi.advanceTimersByTimeAsync(2_100)));
+          await view.go(5.1);
+          expect(asked).toBe(3);
+          expect(started).toEqual([REFERENCE, "blob:clip-1"]);
+          expect(warn).not.toHaveBeenCalled();
+        } finally {
+          vi.useRealTimers();
+        }
+      });
+
+      it("starts the take at the first touch after the browser blocked it", async () => {
+        play.mockRejectedValueOnce(Object.assign(new Error("no"), { name: "NotAllowedError" }));
+        await open(5.1);
+        expect(started).toEqual([]);
+        await act(async () => void fireEvent.pointerDown(document.body));
+        expect(started).toEqual(["blob:clip-1"]);
+        // Once: the next touch is the room's own.
+        await act(async () => void fireEvent.pointerDown(document.body));
+        expect(started).toHaveLength(1);
+      });
     });
 
-    it("goes straight on when a take breaks while loading", async () => {
-      const view = await open(0.2);
-      await view.go(5.1);
-      await act(async () => void fireEvent.error(view.audio()));
-      expect(seen()).toEqual({ ...NOTHING, one: true });
+    describe("the stands", () => {
+      const heightOf = (team: string) =>
+        parseInt(screen.getByTestId(`closest-voice-play-${team}`).style.height, 10);
+
+      it("start low and level, and rise each to its own score at its own stage", async () => {
+        const view = await open(0.2);
+        const low = heightOf("team-1");
+        expect(heightOf("team-2")).toBe(low);
+        await view.go(5.1);
+        expect(heightOf("team-1")).toBe(low);
+        await view.go(8.1);
+        expect(heightOf("team-1")).toBe(voiceStandHeight(71));
+        expect(heightOf("team-2")).toBe(low);
+        await view.go(17.1);
+        expect(heightOf("team-2")).toBe(voiceStandHeight(84));
+        // The winner changes its colour, not its height.
+        await view.go(22.1);
+        expect(heightOf("team-2")).toBe(voiceStandHeight(84));
+      });
+
+      it("are in proportion, and hold every score", () => {
+        const low = voiceStandHeight(0);
+        expect(voiceStandHeight(null)).toBe(low);
+        expect(voiceStandHeight(40) - low).toBe((voiceStandHeight(100) - low) * 0.4);
+        expect(voiceStandHeight(140)).toBe(voiceStandHeight(100));
+        expect(voiceStandHeight(-5)).toBe(low);
+      });
+
+      it("count up with the number where motion is welcome, and land on it", async () => {
+        vi.stubGlobal("matchMedia", () => ({ matches: true }));
+        const view = await open(0.2);
+        await view.go(8.1);
+        expect(heightOf("team-1")).toBeLessThan(voiceStandHeight(71));
+        expect(text()).not.toContain("71%");
+        await waitFor(
+          () => expect(heightOf("team-1")).toBe(voiceStandHeight(71)),
+          { timeout: 3_000 },
+        );
+        expect(text()).toContain("71%");
+      });
+
+      it("are already up on a page opened after their moment", async () => {
+        vi.stubGlobal("matchMedia", () => ({ matches: true }));
+        await open(12);
+        expect(text()).toContain("71%");
+        expect(heightOf("team-1")).toBe(voiceStandHeight(71));
+      });
     });
 
     it("never waits for a take that stalls or never arrives", async () => {
@@ -303,15 +401,32 @@ describe("«قلّد الصوت»: the staged reveal", () => {
       expect(started.at(-1)).toBe("blob:clip-1");
     });
 
-    it("keeps the way on through every stage", async () => {
+    it("offers no way on before the winner", async () => {
       const view = await open(0.2, runtimeOf({}, {}, ["mode:advance-closest-item"]));
-      for (const second of [0.3, 5.1, 8.1, 13.1, 17.1, 22.1]) {
+      for (const second of [0.3, 5.1, 8.1, 13.1, 17.1, 21.9]) {
         await view.go(second);
-        fireEvent.click(screen.getByRole("button", { name: /السؤال 3/ }));
-        expect(mocks.gameplayCommand).toHaveBeenCalledWith(
-          "gameplay-command",
-          expect.objectContaining({ commandType: "advance-closest-item" }),
-        );
+        expect(screen.queryByTestId("navigator-cta")).toBeNull();
+      }
+      await view.go(22.1);
+      fireEvent.click(screen.getByRole("button", { name: /السؤال 3/ }));
+      expect(mocks.gameplayCommand).toHaveBeenCalledWith(
+        "gameplay-command",
+        expect.objectContaining({ commandType: "advance-closest-item" }),
+      );
+    });
+
+    it("gives the button back when the server never moves", async () => {
+      const view = await open(0.2, runtimeOf({}, {}, ["mode:advance-closest-item"]));
+      await view.go(22.1);
+      vi.useFakeTimers();
+      try {
+        const next = () => screen.getByTestId("navigator-next");
+        fireEvent.click(next());
+        expect(next()).toBeDisabled();
+        await act(async () => void (await vi.advanceTimersByTimeAsync(4_100)));
+        expect(next()).toBeEnabled();
+      } finally {
+        vi.useRealTimers();
       }
     });
 
@@ -370,14 +485,110 @@ describe("«قلّد الصوت»: the staged reveal", () => {
       expect(started).toEqual([]);
     });
 
-    it("keeps the navigator's button through every stage", async () => {
+    it("gives the navigator no button before the winner", async () => {
       const view = await open(0.2, runtimeOf({}, {}, ["mode:advance-closest-item"]));
-      for (const second of [0.3, 5.1, 8.1, 13.1, 17.1, 23]) {
+      for (const second of [0.3, 5.1, 8.1, 13.1, 17.1, 22.1]) {
         await view.go(second);
-        expect(screen.getByTestId("ryo-phone-next")).toBeEnabled();
+        expect(screen.queryByTestId("ryo-phone-next")).toBeNull();
       }
+      await view.go(22.6);
       fireEvent.click(screen.getByTestId("ryo-phone-next"));
       expect(mocks.gameplayCommand).toHaveBeenCalled();
     });
+  });
+});
+
+describe("«قلّد الصوت»: who records", () => {
+  const turnOf = (
+    turn: "team-1" | "team-2",
+    hearing: boolean,
+    state: Record<string, unknown> = {},
+  ) =>
+    runtimeOf(
+      {},
+      {
+        phase: "collecting",
+        revealedResultJson: null,
+        voiceRevealJson: null,
+        voiceTurnTeamId: turn,
+        submissionStatusJson: JSON.stringify({
+          "team-1": turn === "team-2",
+          "team-2": false,
+        }),
+        assignedParticipantIdsJson: JSON.stringify({
+          "team-1": "player-1",
+          "team-2": "player-2",
+        }),
+        recordOpensAt: iso(hearing ? 5 : -5),
+        deadlineAt: iso(20),
+        ...state,
+      },
+      ["mode:submit-voice-mimic"],
+    );
+  beforeEach(() => {
+    mocks.phone = false;
+    vi.spyOn(HTMLMediaElement.prototype, "play").mockResolvedValue();
+    vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(() => {});
+  });
+  afterEach(() => {
+    cleanup();
+    vi.restoreAllMocks();
+  });
+
+  it("names the player and the next one on the room's screen, from the clip on", async () => {
+    for (const hearing of [true, false]) {
+      await open(0.2, turnOf("team-1", hearing));
+      expect(screen.getByTestId("closest-voice-now")).toHaveTextContent("الحين معاذ");
+      expect(screen.getByTestId("closest-voice-next")).toHaveTextContent("بعدهم سارة");
+      cleanup();
+    }
+    await open(0.2, turnOf("team-2", false));
+    expect(text()).toContain("دور سارة");
+    expect(screen.getByTestId("closest-voice-now")).toHaveTextContent("الحين سارة");
+    expect(screen.queryByTestId("closest-voice-next")).toBeNull();
+  });
+
+  it("follows the server when the turn is another player's", async () => {
+    const view = await open(0.2, turnOf("team-1", false));
+    const moved = turnOf("team-1", false, {
+      assignedParticipantIdsJson: JSON.stringify({ "team-1": "player-2" }),
+    });
+    await act(async () => view.rerender(at(0.3, moved)));
+    expect(screen.getByTestId("closest-voice-now")).toHaveTextContent("سارة");
+  });
+
+  it("falls back to the team when nobody is named", async () => {
+    await open(0.2, turnOf("team-1", false, { assignedParticipantIdsJson: "{}" }));
+    expect(text()).toContain("دور الصقور يقلّدون!");
+    expect(screen.getByTestId("closest-voice-now")).toHaveTextContent("الحين الصقور");
+  });
+
+  it("tells the recorder's phone it is theirs before the clip has played", async () => {
+    mocks.phone = true;
+    await open(0.2, turnOf("team-1", true, { isAssignedActor: true }));
+    expect(screen.getByTestId("closest-phone-voice")).toHaveTextContent(
+      "دورك، التسجيل عندك!",
+    );
+  });
+
+  it.each([
+    [true, "الدور على معاذ"],
+    [false, "التسجيل عند معاذ"],
+  ])("names the recorder to a teammate and to the other team (clip playing: %s)", async (hearing, line) => {
+    mocks.phone = true;
+    for (const actorTeamId of ["team-1", "team-2"]) {
+      await open(0.2, turnOf("team-1", hearing, { actorTeamId, isAssignedActor: false }));
+      const wait = screen.getByTestId("closest-voice-wait-turn");
+      expect(wait).toHaveTextContent(line);
+      expect(wait).toHaveTextContent("بعدهم سارة");
+      expect(screen.queryByTestId("voice-mimic-recorder")).toBeNull();
+      cleanup();
+    }
+  });
+
+  it("names the second recorder to the team that is done", async () => {
+    mocks.phone = true;
+    await open(0.2, turnOf("team-2", false, { actorTeamId: "team-1", isAssignedActor: true }));
+    expect(screen.getByTestId("closest-phone-locked")).toHaveTextContent("التسجيل عند سارة");
   });
 });
