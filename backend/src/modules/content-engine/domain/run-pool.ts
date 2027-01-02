@@ -40,3 +40,23 @@ export async function runPool(
   );
   if (failures.length) throw failures[0];
 }
+
+/** At most `limit` calls run together, whoever makes them; the rest queue. */
+export function runTogether(
+  limit: number,
+): <T>(call: () => Promise<T>) => Promise<T> {
+  let running = 0;
+  const waiting: Array<() => void> = [];
+  return async (call) => {
+    // A caller let in by one that left takes its place: `running` stays.
+    if (running >= limit) await new Promise<void>((go) => waiting.push(go));
+    else running += 1;
+    try {
+      return await call();
+    } finally {
+      const next = waiting.shift();
+      if (next) next();
+      else running -= 1;
+    }
+  };
+}

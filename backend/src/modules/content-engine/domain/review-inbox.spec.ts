@@ -92,6 +92,14 @@ describe('review inbox', () => {
     ['COMPATIBLE_CHALLENGE_TYPE_ARCHIVED', true],
     ['CONTENT_SCOPE_ARCHIVED', true],
     ['CONTENT_WORLD_ARCHIVED', true],
+    // خمّن المخفي: the other animal can be rejected or taken down.
+    ['QASSA_ATHAR_ALREADY_IN_WORLD', true],
+    ['QASSA_ATHAR_DUPLICATE_IN_BATCH', true],
+    ['QASSA_ATHAR_TWIN', true],
+    ['QASSA_ATHAR_CONFLICT', true],
+    ['QASSA_ATHAR_WORLD_CONFLICT', true],
+    ['QASSA_ATHAR_PAYLOAD_INVALID', false],
+    ['QASSA_ATHAR_SOURCE_MISSING', false],
     // Needs the owner's «مو مكرر» on the question's page.
     ['POTENTIAL_OVERLAP_HISTORICAL_CONTENT', false],
     ['OVERLAP_ACKNOWLEDGMENT_REQUIRED', false],

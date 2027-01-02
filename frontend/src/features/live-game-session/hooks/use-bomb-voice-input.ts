@@ -240,6 +240,7 @@ export function useBombVoiceInput({
   connection,
   lifecycleKey,
   holding = false,
+  listenOnTapFor,
   onAnswer,
   onSkip,
   onReading,
@@ -250,6 +251,8 @@ export function useBombVoiceInput({
   lifecycleKey: string;
   /** The old question's answer is on screen: see `useVoiceInput`. */
   holding?: boolean;
+  /** The mic waits for a tap in each turn: see `useVoiceInput`. */
+  listenOnTapFor?: string;
   onAnswer: (answer: string, alternatives: string[]) => void;
   /**
    * The player asked to skip. `heard` is the whole reading: the caller asks the
@@ -397,6 +400,7 @@ export function useBombVoiceInput({
     // phone that is not holding the bomb is never enabled, so the room cannot
     // answer for the player holding it.
     autoListen: true,
+    ...(listenOnTapFor !== undefined ? { listenOnTapFor } : {}),
     onFinalTranscript,
   });
   const refused = voice.state === "permission-denied";

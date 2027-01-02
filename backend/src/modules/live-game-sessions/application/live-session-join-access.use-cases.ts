@@ -22,6 +22,7 @@ import {
 import { PHONES_TEAM_NAMES } from '../domain/phones-session-limits';
 import { PlayerAvatarKey } from '../domain/player-avatars';
 import { LIVE_SESSION_CLOCK, LiveSessionClock } from './live-session-clock';
+import { RoomVoiceService } from './room-voice.service';
 import {
   LIVE_SESSION_TRANSITION_PUBLISHER,
   LiveSessionTransitionPublisher,
@@ -243,6 +244,7 @@ export class ResolveJoinCode {
     @Inject(LIVE_GAME_SESSION_REPOSITORY)
     private readonly sessions: LiveGameSessionRepository,
     @Inject(LIVE_SESSION_CLOCK) private readonly clock: LiveSessionClock,
+    private readonly voice: RoomVoiceService,
   ) {}
 
   async execute(joinCode: string) {
@@ -350,6 +352,9 @@ export class ResolveJoinCode {
       teamCapacity: policy.teamCapacity,
       maximumParticipantCount: policy.maximumParticipantCount,
       playerCount: players.length,
+      // There is a call in this room: the phone asks for its microphone from
+      // the tap that joins, and not at all when this is missing.
+      ...(session.onPhonesOnly && this.voice.enabled ? { voice: true } : {}),
       expiresAt: policy.expiresAt.toISOString(),
       displayName: { required: true, maximumLength: 40 },
     };

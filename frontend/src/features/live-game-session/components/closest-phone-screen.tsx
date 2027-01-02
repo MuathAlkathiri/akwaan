@@ -322,7 +322,7 @@ export function ClosestPhoneLocked({
   picture?: ReactNode;
   timer?: { seconds: number; fraction: number };
   /** The other side, still choosing. */
-  waitingFor?: { slot: TeamSlot; title: string };
+  waitingFor?: { slot: TeamSlot; title: string; character?: ReactNode };
 }) {
   const ownSlot = useOwnSlot();
   const ring = timer && (
@@ -353,6 +353,7 @@ export function ClosestPhoneLocked({
           main={!prompt && (!waitingFor || title === waitingFor.title)}
           slot={waitingFor?.slot ?? ownSlot}
           title={waitingFor?.title ?? title}
+          {...(waitingFor?.character ? { character: waitingFor.character } : {})}
         >
           {pick !== undefined && (
             <div className={own.pick}>

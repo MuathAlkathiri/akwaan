@@ -234,6 +234,7 @@ export function useVoiceInput({
   holding = false,
   lang = DEFAULT_VOICE_LANG,
   autoListen = false,
+  listenOnTapFor,
   onFinalTranscript,
   onInterimTranscript,
   onSentenceProgress,
@@ -259,6 +260,12 @@ export function useVoiceInput({
    * second the team does not have.
    */
   autoListen?: boolean;
+  /**
+   * With `autoListen`: the turn this is. The mic is off at the start of each
+   * one, a tap (`toggleMute`) turns it on for the rest of it, and another tap
+   * off. Absent, the mic opens by itself.
+   */
+  listenOnTapFor?: string;
   /**
    * Called once per listening session, with the finalised text and whatever
    * else the engine ranked below it.
@@ -298,7 +305,8 @@ export function useVoiceInput({
 } {
   const [state, setState] = useState<VoiceInputState>("idle");
   const [transcript, setTranscript] = useState("");
-  const [muted, setMuted] = useState(false);
+  const onTap = listenOnTapFor !== undefined;
+  const [muted, setMuted] = useState(onTap);
   const [stalled, setStalled] = useState(false);
   // Counts returns to the page, so each one asks again for a listen.
   const [pageReturns, setPageReturns] = useState(0);
@@ -1092,8 +1100,13 @@ export function useVoiceInput({
       startRef.current();
       return;
     }
+    // From the tap itself, for the same reason.
+    if (onTap && mutedRef.current) {
+      mutedRef.current = false;
+      startRef.current();
+    }
     setMuted((current) => !current);
-  }, [forgetFailures, stop]);
+  }, [forgetFailures, onTap, stop]);
 
   /**
    * Listening again by itself, for as long as it is this player's turn.
@@ -1120,10 +1133,12 @@ export function useVoiceInput({
   }, [autoListen, connection, enabled, muted, pageReturns, state]);
 
   // A new turn, item or question unmutes: silence is for the moment a player
-  // asked for it, not for the rest of the challenge.
+  // asked for it, not for the rest of the challenge. A mic that waits for a tap
+  // goes back to waiting for one when the turn is over, not before.
+  const mutedFor = listenOnTapFor ?? lifecycleKey;
   useEffect(() => {
-    setMuted(false);
-  }, [lifecycleKey]);
+    setMuted(onTap);
+  }, [mutedFor, onTap]);
 
   const meta = useCallback(() => metaRef.current, []);
   const micStatus = useCallback(

@@ -25,14 +25,15 @@ import {
 } from "./stage/stage-context";
 import { QuestionVerdict } from "../../components/question-verdict";
 import { useLiveSession } from "../../hooks/live-session-context";
-import { isOnePlayerASide } from "../../hooks/one-player-a-side";
+import { isOnePlayerASide, seated } from "../../hooks/one-player-a-side";
+import { RoomVoiceProvider, useVoiceCall } from "../../voice/use-voice-call";
 import { useLiveSessionClock } from "../../hooks/live-session-clock-context";
 import type { LiveSessionSnapshot } from "../../model";
 import type { MatchStageKey } from "../types";
 import { phoneCanAct } from "../phone-turn";
 import { canStartHere, readPicker } from "../next-pick";
 import { OnePlayerProvider } from "../../components/button-lines";
-import { ChatSheet, ChatStrip } from "../../chat/chat-strip";
+import { ChatSheet, RoomStrip } from "../../chat/chat-strip";
 import { useRoomChat } from "../../chat/use-room-chat";
 import { FarPhoneButton } from "../../far/far-phone";
 import { useFarView } from "../../far/far-view";
@@ -299,7 +300,15 @@ export function MobileGameplayShell({
   const screenButton = turnAlert && <FarPhoneButton />;
   const bell = turnAlert && !endOnStage && <TurnAlertSwitch compact />;
   const chat = useRoomChat(sounds ? participant : undefined);
-  const strip = chat && <ChatStrip chat={chat} />;
+  const voice = useVoiceCall(sounds ? participant : undefined);
+  const inRoom = snapshot && (chat || voice) ? seated(snapshot) : [];
+  // Alone in the room there is nobody to write or speak to.
+  const strip = snapshot && inRoom.length > 1 && (
+    <RoomStrip
+      room={{ players: inRoom, teams: snapshot.teams }}
+      {...(chat ? { chat } : {})}
+    />
+  );
   const questionHeader: QuestionHeader | undefined =
     framed && !copyUp && team && identity && snapshot
       ? {
@@ -323,6 +332,7 @@ export function MobileGameplayShell({
   return (
     <MobileSurfaceContext.Provider value={true}>
       <PhoneSoundProvider value={sounds}>
+      <RoomVoiceProvider value={voice}>
       <MobileParticipantContext.Provider value={participantId}>
         <ChallengeTeamSlotContext.Provider value={identity?.slot}>
         <ChallengeWorldNameContext.Provider value={challengeName?.worldName}>
@@ -495,6 +505,7 @@ export function MobileGameplayShell({
       </ChallengeWorldNameContext.Provider>
         </ChallengeTeamSlotContext.Provider>
       </MobileParticipantContext.Provider>
+      </RoomVoiceProvider>
       </PhoneSoundProvider>
     </MobileSurfaceContext.Provider>
   );

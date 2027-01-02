@@ -26,6 +26,15 @@
 .faces > .face + .face {
   margin-inline-start: -11px;
 }
+/* Eight of them, beside the call's own buttons. */
+.faces[data-many] > .face + .face {
+  margin-inline-start: -23px;
+}
+.face.talking {
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 0 0 3px var(--look-gold);
+}
 .latest {
   display: flex;
   min-width: 0;
@@ -119,7 +128,12 @@
   margin: 0;
   font: 400 26px/1.35 var(--look-title-font);
 }
-.top button {
+/* On the cream sheet, in its ink. */
+.top .mute {
+  --look-on: var(--look-ink);
+  margin-inline: auto 14px;
+}
+.top button:not(.mute) {
   min-height: 44px;
   text-decoration: underline;
   text-underline-offset: 4px;

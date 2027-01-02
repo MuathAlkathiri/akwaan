@@ -27,6 +27,12 @@ export interface LiveGameModeRules {
 /** Product-owned Bomb budget, reused by standalone and Unified Match launch. */
 export const BOMB_TEAM_CLOCK_MS = 45_000;
 
+/**
+ * The same budget in «أكوان مصغّر», where the answer is typed. Its own number,
+ * so it can be raised there alone.
+ */
+export const MINI_BOMB_TEAM_CLOCK_MS = 45_000;
+
 export const CORE_TIMED_TURNS_MODE: LiveGameModeRules = {
   key: 'core-timed-turns',
   version: 1,

@@ -21,6 +21,7 @@ describe('MiniMatchController limits', () => {
     drawScopes: jest.fn(),
     create: jest.fn(),
   };
+  const voice = { enabled: false };
   const carrier = { ip: '203.0.113.7' } as Request;
 
   /** How many of these requests are let in; `phone(n)` names who sends each. */
@@ -48,9 +49,21 @@ describe('MiniMatchController limits', () => {
     controller = new MiniMatchController(
       mini as never,
       new PublicJoinRateLimiter(),
+      voice as never,
     );
   });
   afterEach(() => jest.restoreAllMocks());
+
+  it('names the call only while both the game and the call are on', () => {
+    const status = () => controller.status() as { voice?: true };
+    expect(status()).not.toHaveProperty('voice');
+    voice.enabled = true;
+    expect(status().voice).toBe(true);
+    mini.enabled = false;
+    expect(status()).not.toHaveProperty('voice');
+    voice.enabled = false;
+    mini.enabled = true;
+  });
 
   // One mobile network puts very many phones behind one address.
   it('lets fifty phones behind one address open a room in one minute', () => {

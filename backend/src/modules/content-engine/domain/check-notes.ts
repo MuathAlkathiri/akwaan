@@ -1,5 +1,6 @@
 import { asksWhichNever, factQuestionOf } from './fact-question';
 import { SETTLED_BY_PICTURE_CHECK } from './picture-identity-claims';
+import { isTypicalWeightClaim, statesNearWeight } from './typical-weight';
 
 /** One thing the checks could not settle, in the owner's words. */
 export interface CheckNote {
@@ -53,11 +54,34 @@ export function checkNotesOf(candidate: {
       state?: string;
       reason?: string;
       critical?: boolean;
+      evidence?: Array<{ relation?: string; excerpt?: string }>;
     }>;
   } | null;
   const claims = Array.isArray(fact?.claims) ? fact.claims : [];
+  const { everyClaimShown, typicalWeightKg } = factQuestionOf(candidate.draft);
   for (const claim of claims) {
     if (claim.critical === false && claim.state === 'CONTRADICTED') {
+      // Checked before 2027-01-02, when the clues of «خمّن المخفي» still counted
+      // as side details and a weight inside a source's range as a wrong one.
+      if (everyClaimShown) {
+        const against = (claim.evidence ?? []).filter(
+          (row) => row.relation === 'contradicts',
+        );
+        if (
+          typicalWeightKg !== undefined &&
+          isTypicalWeightClaim(claim.claim ?? '') &&
+          against.length > 0 &&
+          against.every((row) =>
+            statesNearWeight(row.excerpt ?? '', typicalWeightKg),
+          )
+        )
+          continue;
+        notes.push({
+          text: `معلومة تظهر للاعبين، والبحث يخالفها: ${claim.claim ?? ''}`,
+          alone: true,
+        });
+        continue;
+      }
       notes.push({
         text: `معلومة جانبية ما يعتمد عليها الجواب، والبحث يخالفها: ${claim.claim ?? ''}`,
         alone: false,

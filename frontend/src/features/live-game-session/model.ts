@@ -340,6 +340,8 @@ export interface LiveSessionJoinMetadata {
   maximumParticipantCount?: number;
   /** Players in the room now. */
   playerCount?: number;
+  /** There is a call in this room: the tap that joins asks for the microphone. */
+  voice?: true;
   expiresAt: string;
 }
 

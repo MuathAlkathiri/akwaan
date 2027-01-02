@@ -6,9 +6,16 @@ import { LiveSessionTransitionPublisher } from '../application/live-session-tran
 @Injectable()
 export class SocketLiveSessionPublisher implements LiveSessionTransitionPublisher {
   private namespace?: Namespace;
+  private readonly watchers: ((event: string, sessionId: string) => void)[] =
+    [];
 
   attach(namespace: Namespace): void {
     this.namespace = namespace;
+  }
+
+  /** Told of every change of a session, after its phones are. */
+  watch(watcher: (event: string, sessionId: string) => void): void {
+    this.watchers.push(watcher);
   }
 
   publish(event: string, snapshot: LiveGameSessionSnapshot): void {
@@ -17,6 +24,7 @@ export class SocketLiveSessionPublisher implements LiveSessionTransitionPublishe
       sessionId: snapshot.sessionId,
       revision: snapshot.revision,
     });
+    for (const watcher of this.watchers) watcher(event, snapshot.sessionId);
   }
 
   publishEvent(

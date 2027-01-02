@@ -9,6 +9,10 @@ import type {
   FactQuestion,
   RetrievedFactEvidence,
 } from '../domain/fact-verification.types';
+import {
+  isTypicalWeightClaim,
+  statesNearWeight,
+} from '../domain/typical-weight';
 import type { TokenUsage } from '../domain/engine-pricing.service';
 import { EngineBudgetService } from './engine-budget.service';
 
@@ -44,6 +48,10 @@ const ASSESSMENT_RULES = [
 ].join('\n');
 /** Its tokens, rounded up, for the reservation. */
 export const ASSESSMENT_RULES_TOKENS = 1_400;
+
+/** Said after the claim, for the one claim whose value is approximate. */
+const TYPICAL_WEIGHT_RULE =
+  'The CLAIM gives ONE rounded, typical adult weight of an animal whose weight varies. A source whose adult range includes it, or whose average is within about a quarter of it, "supports" it. "contradicts" only when the adult weight the source gives is clearly far from it. The weight of a newborn, a record, or a subspecies is "mentions".';
 
 const ASSESSMENT_SCHEMA = {
   type: 'object',
@@ -81,6 +89,8 @@ export interface FactAssessmentInput {
   evidence: RetrievedFactEvidence[];
   /** Without it no claim can be called a side detail. */
   question?: FactQuestion;
+  /** Ledger ids of reads an earlier run of this job already sent. */
+  startedReads?: ReadonlySet<string>;
 }
 
 /**
@@ -134,6 +144,10 @@ export class FactEvidenceAssessorService {
       return input.evidence;
     }
     const reservationId = `${input.jobId}:fact-assessment:${input.reservationKey}`;
+    // Sent by a run that stopped before its answer was stored: it may have
+    // been paid for, so it is not sent again. The sources stay unread, and
+    // the claim's next search has a read of its own.
+    if (input.startedReads?.has(reservationId)) return input.evidence;
     try {
       await this.budget.reserve({
         reservationId,
@@ -190,7 +204,12 @@ export class FactEvidenceAssessorService {
     }
     // Cut off at the ceiling: a fragment is no reading, even where it parses.
     if (response.diagnostics?.finishReason === 'length') return input.evidence;
-    return this.apply(input.evidence, response.text, input.claim);
+    return this.apply(
+      input.evidence,
+      response.text,
+      input.claim,
+      typicalWeightOf(input),
+    );
   }
 
   /** The model's verdicts, kept only where its quote is in the excerpt. */
@@ -198,6 +217,7 @@ export class FactEvidenceAssessorService {
     evidence: RetrievedFactEvidence[],
     raw: string,
     claim?: string,
+    typicalWeightKg?: number,
   ): RetrievedFactEvidence[] {
     let verdicts: Array<{
       index?: unknown;
@@ -238,6 +258,13 @@ export class FactEvidenceAssessorService {
       }
       const quote = typeof verdict?.quote === 'string' ? verdict.quote : '';
       if (!grounded(quote, row)) return { ...row, relation: 'mentions' };
+      // Called a contradiction on words that agree with the weight.
+      if (
+        relation === 'contradicts' &&
+        typicalWeightKg !== undefined &&
+        statesNearWeight(quote, typicalWeightKg)
+      )
+        return { ...row, relation: 'mentions' };
       // A title the model named but that is not in the claim is no reading
       // of the claim: nothing it called support stands.
       if (
@@ -261,6 +288,7 @@ export class FactEvidenceAssessorService {
     return [
       ASSESSMENT_RULES,
       `CLAIM: ${input.claim}`,
+      ...(typicalWeightOf(input) === undefined ? [] : [TYPICAL_WEIGHT_RULE]),
       ...(input.question
         ? [
             `QUESTION: ${input.question.prompt}`,
@@ -272,6 +300,13 @@ export class FactEvidenceAssessorService {
     ].join('\n');
   }
 }
+
+const typicalWeightOf = (
+  input: Pick<FactAssessmentInput, 'claim' | 'question'>,
+): number | undefined =>
+  isTypicalWeightClaim(input.claim)
+    ? input.question?.typicalWeightKg
+    : undefined;
 
 const normalize = (value: string) =>
   value

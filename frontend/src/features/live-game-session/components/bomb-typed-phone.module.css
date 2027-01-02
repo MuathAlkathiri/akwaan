@@ -1,0 +1,226 @@
+/* «القنبلة» typed: the question's frame with one large field, and a shape of
+   its own while the keyboard is open. */
+.words {
+  display: grid;
+  gap: 2px;
+}
+.theirs {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+.row {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+.box {
+  display: block;
+  min-width: 0;
+  flex: 1 1 0;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: inset 0 0 0 3px var(--look-ink);
+}
+.box:focus-within {
+  box-shadow: inset 0 0 0 3px var(--q-own);
+}
+.box input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 66px;
+  padding: 0 16px;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--look-ink);
+  font-size: 22px;
+  font-weight: 700;
+}
+.box input::placeholder {
+  color: #5d5977;
+  opacity: 1;
+}
+.row button {
+  min-width: 92px;
+  flex: none;
+  padding: 4px 10px 0;
+  border: 0;
+  border-radius: 20px;
+  background: #ff7a66;
+  color: var(--look-ink);
+  font: 400 18px/1.15 var(--look-title-font);
+  touch-action: manipulation;
+}
+.row button[data-mic="listening"] {
+  background: var(--look-gold);
+}
+.row button[data-mic="blocked"] {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px rgb(27 23 59 / 0.2);
+  color: #4a4668;
+}
+.row[data-wrong] .box {
+  box-shadow: inset 0 0 0 3px var(--look-wrong);
+}
+.row[data-answer] button {
+  display: none;
+}
+.row[data-answer="right"] .box {
+  background: var(--look-right);
+  box-shadow: none;
+}
+.row[data-answer="right"] input {
+  color: #fff;
+}
+.row[data-answer="skipped"] .box {
+  background: var(--look-lavender-soft);
+  box-shadow: none;
+}
+/* Over the edge of the sheet, so nothing moves when it comes and goes. */
+.notice {
+  position: absolute;
+  z-index: 1;
+  bottom: calc(100% + 4px);
+  inset-inline: 0;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 5px 14px;
+  border-radius: 12px;
+  background: var(--look-lavender-soft);
+  color: var(--look-ink);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.row[data-wrong] .notice {
+  background: var(--look-wrong);
+  color: #fff;
+}
+/* In the page and focused, and nothing to see: a phone keeps its keyboard. */
+.away {
+  position: absolute;
+  top: 8px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+.frame [aria-disabled="true"] {
+  background: rgb(255 255 255 / 0.07);
+  box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.22);
+  color: var(--look-lavender);
+}
+
+.mute {
+  display: none;
+}
+
+/* ── the keyboard is open ──────────────────────────────────────────────────
+   Half the phone is left. The names, the score and the chat wait; the picture
+   has one side of the stage to itself, the words and the clock the other. */
+@media (max-width: 499px) {
+  .frame.frame.frame[data-keyboard] [data-testid="question-header"],
+  .frame.frame.frame[data-keyboard] [data-testid="chat-strip"],
+  .frame.frame.frame[data-keyboard] .words,
+  .frame.frame.frame[data-keyboard] .waitLine,
+  .frame.frame.frame[data-keyboard] .theirs > [aria-hidden] {
+    display: none;
+  }
+  .frame.frame.frame[data-keyboard] [data-testid="question-stage"] > :last-child {
+    padding: 8px 12px 84px;
+  }
+  .frame.frame.frame[data-keyboard] [data-testid="question-stage"][data-picture="true"] {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .frame.frame.frame[data-keyboard] [data-testid="question-picture"] {
+    padding: 6px;
+  }
+  .frame.frame.frame[data-keyboard]
+    [data-testid="question-stage"][data-picture="true"]
+    > :last-child {
+    padding: 8px 4px 84px 8px;
+  }
+  .frame.frame.frame[data-keyboard] [data-testid="question-sheet"] {
+    margin-top: 0;
+    border-radius: 18px 18px 0 0;
+  }
+  /* The seam: over the sheet, under the words. */
+  .frame.frame.frame[data-keyboard]
+    [data-testid="question-sheet"]
+    > :first-child:has([data-seam="bomb"]) {
+    top: -78px;
+  }
+  .frame.frame.frame[data-keyboard]:has([data-testid="question-picture"])
+    [data-testid="question-sheet"]
+    > :first-child:has([data-seam="bomb"]) {
+    left: 20%;
+  }
+  .frame.frame.frame[data-keyboard] [data-testid="question-sheet"] > :nth-child(2) {
+    padding: 8px 10px;
+  }
+  .frame.frame.frame[data-keyboard] [data-testid="question-tray"] {
+    padding: 6px 10px 8px;
+    border-radius: 16px 16px 0 0;
+  }
+  .frame.frame.frame[data-keyboard] [data-testid="question-tray"] > div {
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 8px;
+  }
+  .frame.frame.frame[data-keyboard]
+    [data-testid="question-tray"]
+    > div:has(.mute) {
+    grid-template-columns: 62px 84px minmax(0, 1fr);
+  }
+  /* The tray and the other side's sheet are both dark. */
+  .frame[data-keyboard] .mute {
+    --look-on: #fff;
+    display: inline-flex;
+    align-self: center;
+  }
+  /* Beside the waiting words, over the other side's colour. */
+  .frame[data-keyboard] .theirs + .mute,
+  .frame[data-keyboard] .words + .mute {
+    position: absolute;
+    inset-block-end: 8px;
+    inset-inline-start: 10px;
+  }
+  .frame[data-keyboard] .box input {
+    height: 50px;
+    padding: 0 12px;
+    font-size: 20px;
+  }
+  .frame[data-keyboard] .row button {
+    min-width: 84px;
+    border-radius: 16px;
+    font-size: 16px;
+  }
+  .frame[data-keyboard] .box {
+    border-radius: 16px;
+  }
+  .frame[data-keyboard] .notice {
+    bottom: calc(100% + 14px);
+    margin-inline: 0 auto;
+    max-width: 56%;
+  }
+  .frame.frame.frame[data-keyboard] .theirs {
+    grid-auto-flow: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+  }
+  .frame.frame.frame[data-keyboard] .theirs h1,
+  .frame.frame.frame[data-keyboard] .theirs h2,
+  .frame.frame.frame[data-keyboard] .theirs [data-testid="bomb-phone-wait-title"] {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+    font-size: 21px;
+  }
+}

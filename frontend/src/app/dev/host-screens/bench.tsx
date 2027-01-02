@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useSearchParams } from "next/navigation";
 import { LiveSessionContext } from "@/features/live-game-session/hooks/live-session-context";
@@ -60,6 +60,8 @@ import type { MechanicBenchFixture } from "./fixtures/types";
  *   (`none` = nobody connected); `as` is whose phone is drawn. The picker's
  *   own phone gets the pick (or, at a preflight, the start) action.
  * `&surface=copy` — any of these as a far friend's copy of the TV draws it
+ * `&live=1` — the clock runs on from the variant's instant, so a staged reveal
+ *   plays through (a script serves its sounds)
  * A `count` or `beat` variant stops this page's clock at the bench's instant,
  *   so the moment stays for a screenshot.
  * `?screen=waiting[&room=empty|one|four|full][&long=20]` — the room on the TV
@@ -833,6 +835,17 @@ function MatchBench({ screen }: { screen: string }) {
   // The bench's clock stands still at the snapshot's own instant, so a
   // countdown reads the same in every screenshot.
   const receivedAt = useMemo(() => Date.parse(NOW), []);
+  const live = params.get("live") === "1";
+  const [clock, setClock] = useState(receivedAt);
+  useEffect(() => {
+    if (!live) return;
+    const from = Date.now();
+    const timer = setInterval(
+      () => setClock(receivedAt + Date.now() - from),
+      250,
+    );
+    return () => clearInterval(timer);
+  }, [live, receivedAt]);
   const [drawing] = useState(benchDrawing);
   const copy = params.get("surface") === "copy";
   const value = {
@@ -869,7 +882,7 @@ function MatchBench({ screen }: { screen: string }) {
   } as never;
   return (
     <LiveSessionContext.Provider value={value}>
-      <LiveSessionClockContext.Provider value={receivedAt}>
+      <LiveSessionClockContext.Provider value={clock}>
         {offline && asParam ? (
           <MobileGameplayShell participantId={asParam}>
             <PhoneOffline />

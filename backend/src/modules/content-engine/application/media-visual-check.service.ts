@@ -1,3 +1,4 @@
+import { runTogether } from '../domain/run-pool';
 import { mentionsIsrael } from '../../world-content/domain/banned-mentions.policy';
 import { Inject, Injectable, Optional } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
@@ -751,8 +752,17 @@ function listedAnimeRules(
   ];
 }
 
+/**
+ * Looks at one time in this process, whatever asks for them: several
+ * questions each look at several pictures, and some hosts' pictures are held
+ * in memory (up to `INLINE_VISION_MAX_BYTES`) while they are looked at.
+ */
+export const LOOKS_AT_ONE_TIME = 8;
+
 @Injectable()
 export class MediaVisualCheckService {
+  private readonly inTurn = runTogether(LOOKS_AT_ONE_TIME);
+
   constructor(
     private readonly budget: EngineBudgetService,
     private readonly config: ConfigService,
@@ -817,7 +827,13 @@ export class MediaVisualCheckService {
     }
   }
 
-  async check(input: MediaVisualCheckInput): Promise<MediaVisualCheck> {
+  check(input: MediaVisualCheckInput): Promise<MediaVisualCheck> {
+    return this.inTurn(() => this.checkNow(input));
+  }
+
+  private async checkNow(
+    input: MediaVisualCheckInput,
+  ): Promise<MediaVisualCheck> {
     if (!this.provider || !this.isAvailable()) return { status: 'unchecked' };
     const model =
       this.config.get<string>(ENGINE_MEDIA_VISION_MODEL)?.trim() ||

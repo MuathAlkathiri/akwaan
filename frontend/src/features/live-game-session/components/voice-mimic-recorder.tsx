@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import {
   CLOSEST_VOICE_MIMIC_DEFAULT_MAX_RECORD_SECONDS,
   CLOSEST_VOICE_MIMIC_MAX_ATTEMPTS,
@@ -51,7 +51,9 @@ export interface VoiceMimicRecorderProps {
    * pushes the record button below the fold.
    */
   briefShown?: boolean;
-  /** «دوركم، قلّدوه!», over what is mimicked. */
+  /** This player's own character, over the title. */
+  player?: ReactNode;
+  /** «دورك، التسجيل عندك!», over what is mimicked. */
   title?: string;
   /** The turn's own clock, on the seam. */
   timer?: { seconds: number; fraction: number };
@@ -148,6 +150,7 @@ export function VoiceMimicRecorder({
   errorMessage,
   onSubmit,
   briefShown = false,
+  player,
   title,
   timer,
 }: VoiceMimicRecorderProps) {
@@ -687,6 +690,7 @@ export function VoiceMimicRecorder({
       className="contents"
     >
       <QuestionStage>
+        {player}
         {title && <QuestionTitle main={!targetTranscript || briefShown}>{title}</QuestionTitle>}
         {/* The words to say, for a clip that has them. */}
         {targetTranscript && !briefShown && (

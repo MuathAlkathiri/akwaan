@@ -32,6 +32,13 @@ export interface FactQuestion {
   answers: string[];
   /** Every option of a multiple-choice question, the right one included. */
   options?: string[];
+  /**
+   * «خمّن المخفي»: every claim is a clue the players are shown, so none is a
+   * side detail, whatever the animal's name.
+   */
+  everyClaimShown?: boolean;
+  /** «خمّن المخفي»: the typical adult weight the game shows, approximate. */
+  typicalWeightKg?: number;
 }
 
 /**

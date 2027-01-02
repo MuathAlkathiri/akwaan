@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { BidiText } from "@/components/akwaan/bidi-text";
 import { LookStage } from "@/components/look/look-stage";
 import look from "@/components/look/look.module.css";
@@ -19,6 +19,7 @@ import {
   TeamDot,
   type FieldTeam,
 } from "../match/components/stage/play-field";
+import { PlayerAvatar } from "../match/components/stage/player-badge";
 import { RingTimer } from "../match/components/stage/ring-timer";
 import { useStageGlow } from "../match/components/stage/stage-context";
 import { TeamMascot } from "../match/components/stage/team-mascot";
@@ -95,6 +96,11 @@ export interface ClosestTvTeam {
 export interface ClosestTimer {
   seconds: number;
   fraction: number;
+}
+
+/** Whose take a voice turn is: the player, when this screen knows them. */
+export interface ClosestVoiceTurnTeam extends ClosestTvTeam {
+  person?: { name: string; avatarKey: string | undefined };
 }
 
 /** What each team is doing while the question is open. */
@@ -192,7 +198,11 @@ export function ClosestTvQuestion({
   anchors?: { left: string; right: string };
   transcript?: string;
   /** Voice: who records now, and who after. Absent while both are judged. */
-  voiceTurn?: { now: ClosestTvTeam; next?: ClosestTvTeam; hearing: boolean };
+  voiceTurn?: {
+    now: ClosestVoiceTurnTeam;
+    next?: ClosestVoiceTurnTeam;
+    hearing: boolean;
+  };
   rayColor: string;
 }) {
   const glow = useStageGlow(rayColor);
@@ -315,29 +325,21 @@ export function ClosestTvQuestion({
           )}
         </div>
         {voiceTurn &&
-          (voiceTurn.hearing ? (
-            voiceTurn.now && (
-              <span className="font-play text-[20px] font-medium text-[color:var(--look-on-soft)]">
-                {closestVoiceStartsLine(voiceTurn.now.name)}
-              </span>
-            )
+          (voiceTurn.hearing && !voiceTurn.now.person ? (
+            <span className="font-play text-[20px] font-medium text-[color:var(--look-on-soft)]">
+              {closestVoiceStartsLine(voiceTurn.now.name)}
+            </span>
           ) : (
-            <div className="flex flex-col items-center gap-3">
-              <div className="flex flex-wrap items-center justify-center gap-3">
-                <span className="flex items-center gap-2 rounded-full bg-[var(--look-gold)] px-4 font-play text-[19px] font-bold leading-10 text-[color:var(--look-ink)]">
-                  <TeamDot slot={voiceTurn.now.slot} size={14} />
-                  <bdi>{closestVoiceNowChip(voiceTurn.now.name)}</bdi>
-                </span>
-                {voiceTurn.next && (
-                  <span className="flex items-center gap-2 rounded-full bg-[var(--look-surface-3)] px-4 font-play text-[19px] font-medium leading-10 text-white">
-                    <TeamDot slot={voiceTurn.next.slot} size={14} />
-                    <bdi>{closestVoiceNextChip(voiceTurn.next.name)}</bdi>
-                  </span>
-                )}
+            <div className="flex max-w-full flex-col items-center gap-3">
+              <div className="flex max-w-full flex-wrap items-center justify-center gap-3">
+                <VoiceTurnChip team={voiceTurn.now} now />
+                {voiceTurn.next && <VoiceTurnChip team={voiceTurn.next} />}
               </div>
-              <span className="font-play text-[18px] font-medium text-[color:var(--look-on-soft)]">
-                {CLOSEST_COPY.bothCount}
-              </span>
+              {!voiceTurn.hearing && (
+                <span className="font-play text-[18px] font-medium text-[color:var(--look-on-soft)]">
+                  {CLOSEST_COPY.bothCount}
+                </span>
+              )}
             </div>
           ))}
       </div>
@@ -372,6 +374,43 @@ export function ClosestTvQuestion({
       />
       <PlayField teams={fieldTeams} rayColor={rayColor} center={center} />
     </LookStage>
+  );
+}
+
+/** «الحين سارة», large and gold with her character; «بعدهم معاذ» beside it. */
+function VoiceTurnChip({
+  team,
+  now = false,
+}: {
+  team: ClosestVoiceTurnTeam;
+  now?: boolean;
+}) {
+  const name = team.person?.name ?? team.name;
+  return (
+    <span
+      data-testid={now ? "closest-voice-now" : "closest-voice-next"}
+      className={cn(
+        "box-border flex min-w-0 max-w-full items-center gap-3 rounded-full font-play",
+        now
+          ? "bg-[var(--look-gold)] text-[32px] font-bold leading-[72px] text-[color:var(--look-ink)]"
+          : "bg-[var(--look-surface-3)] text-[22px] font-medium leading-[52px] text-white",
+        team.person ? "pe-7 ps-1.5" : "px-5",
+      )}
+    >
+      {team.person ? (
+        <PlayerAvatar
+          avatarKey={team.person.avatarKey}
+          slot={team.slot}
+          size={now ? 62 : 42}
+          ring={now ? 5 : 3}
+        />
+      ) : (
+        <TeamDot slot={team.slot} size={now ? 20 : 14} />
+      )}
+      <bdi className="min-w-0 truncate">
+        {now ? closestVoiceNowChip(name) : closestVoiceNextChip(name)}
+      </bdi>
+    </span>
   );
 }
 
@@ -683,11 +722,69 @@ export interface ClosestVoiceTake {
   playing?: boolean;
 }
 
+/** A stand at 0%, tall enough for its number and the take's bars. */
+const STAND_LOW_PX = 120;
+/** What 100% adds to it. */
+const STAND_RISE_PX = 185;
+const STAND_RISE_MS = 1_400;
+
+/** How tall a stand is for a score; no score stays as low as 0%. */
+export function voiceStandHeight(score: number | null): number {
+  const share = Math.min(100, Math.max(0, score ?? 0)) / 100;
+  return Math.round(STAND_LOW_PX + STAND_RISE_PX * share);
+}
+
 /**
- * The voice reveal: two podium columns, the closer team's gold and taller
- * with its «+1», each with the judge's comment in a bubble beside it. Staged,
- * it opens on the clip over two bare stands; each fills in after its take, and
- * they stay level until the winner.
+ * A score counting up from 0 once it is out, so its stand rises with it. At
+ * once where the page was opened after that moment, or motion is not wanted.
+ */
+function useRisingScore(score: number | null, out: boolean): number | null {
+  const [value, setValue] = useState(out ? score : 0);
+  const risen = useRef(out);
+  useEffect(() => {
+    if (!out) {
+      risen.current = false;
+      setValue(0);
+      return;
+    }
+    const moves =
+      !risen.current &&
+      score !== null &&
+      window.matchMedia?.("(prefers-reduced-motion: no-preference)").matches;
+    if (!moves) {
+      risen.current = true;
+      setValue(score);
+      return;
+    }
+    const startedAt = performance.now();
+    let frame = 0;
+    const settle = () => {
+      cancelAnimationFrame(frame);
+      risen.current = true;
+      setValue(score);
+    };
+    const tick = () => {
+      const share = Math.min(1, (performance.now() - startedAt) / STAND_RISE_MS);
+      if (share >= 1) return settle();
+      setValue(score * (1 - (1 - share) ** 3));
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    // A hidden page gets no frames; the number must still be right.
+    const last = setTimeout(settle, STAND_RISE_MS + 200);
+    return () => {
+      cancelAnimationFrame(frame);
+      clearTimeout(last);
+    };
+  }, [out, score]);
+  return value;
+}
+
+/**
+ * The voice reveal: two podium columns, each as tall as its score, with
+ * the judge's comment in a bubble beside it. Staged, it opens on the clip over
+ * two low stands; after a team's take its own rises to its percentage, and only
+ * at the end is the closer one gold with its «+1».
  */
 export function ClosestTvVoiceReveal({
   scope,
@@ -763,93 +860,104 @@ export function ClosestTvVoiceReveal({
           </div>
         )}
         {takes.map((take, index) => (
-          <div
-            key={take.team.id}
-            data-testid={`closest-voice-take-${take.team.id}`}
-            data-winner={take.winner}
-            className={cn(
-              "flex items-end gap-5",
-              index === 1 && "flex-row-reverse",
-            )}
-          >
-            {/* Its room is kept from the start, so nothing jumps when it comes. */}
-            {take.comment && !take.scored && (
-              <span aria-hidden className="block w-[320px]" />
-            )}
-            {take.comment && take.scored && (
-              <p className="mb-24 w-[320px] rounded-[22px] bg-[var(--look-cream)] px-6 py-4 text-center text-[20px] font-bold leading-[31px] text-[color:var(--look-ink)] [text-wrap:balance]">
-                <BidiText>{take.comment}</BidiText>
-              </p>
-            )}
-            <div className="flex flex-col items-center">
-              <span className="mb-2 flex items-center gap-2">
-                <TeamPlate team={take.team} />
-                {take.winner && <PointChip />}
-              </span>
-              <span
-                className={cn(
-                  "relative block h-[116px] w-[112px]",
-                  take.winner && styles.hop,
-                )}
-              >
-                <TeamMascot
-                  slot={take.team.slot}
-                  {...(take.winner ? { pose: "cheer" as const } : {})}
-                  className="size-full"
-                />
-              </span>
-              <button
-                type="button"
-                disabled={!take.onPlay}
-                onClick={take.onPlay}
-                aria-pressed={take.playing}
-                {...(take.scored ? {} : { "aria-label": take.team.name })}
-                data-testid={`closest-voice-play-${take.team.id}`}
-                className={cn(
-                  "box-border flex w-[230px] flex-col items-center justify-start rounded-t-[26px] pt-4 transition-[height] duration-500 disabled:cursor-default motion-reduce:transition-none",
-                  take.winner
-                    ? "h-[210px] bg-[var(--look-gold)] text-[color:var(--look-ink)]"
-                    : cn(
-                        "h-[158px]",
-                        take.team.slot === "1"
-                          ? "bg-team-1-fill text-team-1-fill-foreground"
-                          : "bg-team-2-fill text-team-2-fill-foreground",
-                      ),
-                )}
-              >
-                {take.scored ? (
-                  <strong className="akwaan-numeral text-[56px] font-extrabold leading-none [font-family:var(--look-number-font)]">
-                    {take.score === null ? (
-                      "—"
-                    ) : (
-                      <bdi dir="ltr">{`${Math.round(take.score)}%`}</bdi>
-                    )}
-                  </strong>
-                ) : (
-                  take.playing && (
-                    <SoundBars
-                      heights={[28, 48, 66, 38, 56, 26]}
-                      tone="light"
-                      height={76}
-                      width={10}
-                      className="mt-4"
-                    />
-                  )
-                )}
-                {take.onPlay && (
-                  <SoundBars
-                    heights={[12, 20, 28, 16, 24, 10]}
-                    tone={take.playing ? "live" : "dim"}
-                    height={34}
-                    width={7}
-                    className="mt-3"
-                  />
-                )}
-              </button>
-            </div>
-          </div>
+          <VoiceStand key={take.team.id} take={take} mirrored={index === 1} />
         ))}
       </section>
     </LookStage>
+  );
+}
+
+/** One team's stand: its character on top, its number in it. */
+function VoiceStand({
+  take,
+  mirrored,
+}: {
+  take: ClosestVoiceTake;
+  mirrored: boolean;
+}) {
+  const rising = useRisingScore(take.score, take.scored);
+  return (
+    <div
+      data-testid={`closest-voice-take-${take.team.id}`}
+      data-winner={take.winner}
+      className={cn(
+        "flex items-end gap-5",
+        mirrored && "flex-row-reverse",
+      )}
+    >
+      {/* Its room is kept from the start, so nothing jumps when it comes. */}
+      {take.comment && !take.scored && (
+        <span aria-hidden className="block w-[320px]" />
+      )}
+      {take.comment && take.scored && (
+        <p className="mb-24 w-[320px] rounded-[22px] bg-[var(--look-cream)] px-6 py-4 text-center text-[20px] font-bold leading-[31px] text-[color:var(--look-ink)] [text-wrap:balance]">
+          <BidiText>{take.comment}</BidiText>
+        </p>
+      )}
+      <div className="flex flex-col items-center">
+        <span className="mb-2 flex items-center gap-2">
+          <TeamPlate team={take.team} />
+          {take.winner && <PointChip />}
+        </span>
+        <span
+          className={cn(
+            "relative block h-[116px] w-[112px]",
+            take.winner && styles.hop,
+          )}
+        >
+          <TeamMascot
+            slot={take.team.slot}
+            {...(take.winner ? { pose: "cheer" as const } : {})}
+            className="size-full"
+          />
+        </span>
+        <button
+          type="button"
+          disabled={!take.onPlay}
+          onClick={take.onPlay}
+          aria-pressed={take.playing}
+          {...(take.scored ? {} : { "aria-label": take.team.name })}
+          data-testid={`closest-voice-play-${take.team.id}`}
+          style={{ height: voiceStandHeight(rising) }}
+          className={cn(
+            "box-border flex w-[230px] flex-col items-center justify-start rounded-t-[26px] pt-4 transition-colors duration-500 disabled:cursor-default motion-reduce:transition-none",
+            take.winner
+              ? "bg-[var(--look-gold)] text-[color:var(--look-ink)]"
+              : take.team.slot === "1"
+                ? "bg-team-1-fill text-team-1-fill-foreground"
+                : "bg-team-2-fill text-team-2-fill-foreground",
+          )}
+        >
+          {take.scored ? (
+            <strong className="akwaan-numeral text-[56px] font-extrabold leading-none [font-family:var(--look-number-font)]">
+              {take.score === null ? (
+                "—"
+              ) : (
+                <bdi dir="ltr">{`${Math.round(rising ?? 0)}%`}</bdi>
+              )}
+            </strong>
+          ) : (
+            take.playing && (
+              <SoundBars
+                heights={[28, 48, 66, 38, 56, 26]}
+                tone="light"
+                height={76}
+                width={10}
+                className="mt-4"
+              />
+            )
+          )}
+          {take.onPlay && (
+            <SoundBars
+              heights={[12, 20, 28, 16, 24, 10]}
+              tone={take.playing ? "live" : "dim"}
+              height={34}
+              width={7}
+              className="mt-3"
+            />
+          )}
+        </button>
+      </div>
+    </div>
   );
 }

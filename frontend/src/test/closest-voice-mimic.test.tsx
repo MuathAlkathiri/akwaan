@@ -663,7 +663,7 @@ describe("مين أقرب — تقليد الصوت (voice-mimic)", () => {
       expect(screen.queryByTestId("voice-mimic-recorder")).toBeNull();
       expect(
         screen.getByTestId("closest-voice-wait-turn").textContent,
-      ).toContain("الفريق الأول يسجّلون الحين");
+      ).toContain("التسجيل عند معاذ");
     });
 
     it("shows whose turn it is and stops the clock while a take is judged", () => {
@@ -680,8 +680,8 @@ describe("مين أقرب — تقليد الصوت (voice-mimic)", () => {
           })}
         />,
       );
-      expect(screen.getByText("الحين الفريق الأول")).toBeTruthy();
-      expect(screen.getByText("بعدهم الفريق الثاني")).toBeTruthy();
+      expect(screen.getByText("الحين معاذ")).toBeTruthy();
+      expect(screen.getByText("بعدهم سارة")).toBeTruthy();
       expect(screen.getByRole("timer")).toBeTruthy();
 
       rerender(
@@ -748,8 +748,7 @@ describe("مين أقرب — تقليد الصوت (voice-mimic)", () => {
         await sendTake({ received: true });
         const locked = screen.getByTestId("closest-phone-locked");
         expect(locked.textContent).toContain("وصل صوتك");
-        expect(locked.textContent).toContain("الفريق الثاني");
-        expect(locked.textContent).toContain("دورهم الحين");
+        expect(locked.textContent).toContain("التسجيل عند سارة");
       });
 
       it("never shows a score a server still on the old release sends back", async () => {

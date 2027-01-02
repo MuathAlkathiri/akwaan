@@ -21,6 +21,7 @@ import { AdminOverviewModule } from './modules/admin-overview/admin-overview.mod
 import { AdminAuditModule } from './modules/admin-audit/admin-audit.module';
 import { TrialCounterModule } from './modules/trial-counter/trial-counter.module';
 import { AkwaanBombModule } from './modules/akwaan-bomb/akwaan-bomb.module';
+import { VoiceTestModule } from './modules/voice-test/voice-test.module';
 
 @Module({
   imports: [
@@ -47,6 +48,7 @@ import { AkwaanBombModule } from './modules/akwaan-bomb/akwaan-bomb.module';
     AdminAuditModule,
     TrialCounterModule,
     AkwaanBombModule,
+    VoiceTestModule,
   ],
   controllers: [HealthController, ProxyDiagnosticsController],
 })

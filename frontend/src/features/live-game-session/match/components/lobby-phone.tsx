@@ -249,7 +249,9 @@ export function JoinWait({ participantId }: { participantId?: string }) {
             </>
           )}
         </div>
-        <MicAsk explainBlocked className="mt-2 mb-[min(1.797cqh,14px)] flex-none" />
+        {!phonesOnly && (
+          <MicAsk explainBlocked className="mt-2 mb-[min(1.797cqh,14px)] flex-none" />
+        )}
         {joinCode && canInvite && (
           <button
             type="button"

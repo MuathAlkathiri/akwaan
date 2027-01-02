@@ -78,25 +78,41 @@ const KEYBOARD_SHARE = 0.8;
  * `100dvh` for its keyboard, so the frame takes the visible part itself and the
  * question stays in sight while its answer is typed.
  */
-export function useKeyboardView() {
+export function useKeyboardView({
+  shrinks = false,
+}: {
+  /**
+   * Measure against the tallest this page has been: some browsers (Firefox on
+   * Android) shrink the page itself for the keyboard, and it then looks closed.
+   */
+  shrinks?: boolean;
+} = {}) {
+  const tallest = useRef({ width: 0, height: 0 });
   const [view, setView] = useState<{ top: number; height: number }>();
   const typing = useRef(false);
   const read = useCallback(() => {
     const visible = window.visualViewport;
+    const page = tallest.current;
+    if (page.width !== window.innerWidth) page.height = 0;
+    page.width = window.innerWidth;
+    page.height = Math.max(page.height, window.innerHeight);
+    const full = shrinks ? page.height : window.innerHeight;
     setView((previous) => {
       const open =
         typing.current &&
         visible &&
         // Zoomed in by the player: a small view, and no keyboard.
         visible.scale < 1.05 &&
-        visible.height < window.innerHeight * KEYBOARD_SHARE;
+        visible.height < full * KEYBOARD_SHARE;
       if (!open) return undefined;
       const next = { top: visible.offsetTop, height: visible.height };
       return previous?.top === next.top && previous.height === next.height
         ? previous
         : next;
     });
-  }, []);
+  }, [shrinks]);
+  // The page as it is before any keyboard.
+  useEffect(read, [read]);
   useEffect(() => {
     const visible = window.visualViewport;
     visible?.addEventListener("resize", read);
@@ -126,11 +142,14 @@ export function QuestionFrame({
   testId,
   children,
   className,
+  keyboardShrinks = false,
   ...marks
 }: {
   testId?: string;
   children: ReactNode;
   className?: string;
+  /** See `useKeyboardView`. */
+  keyboardShrinks?: boolean;
   [mark: `data-${string}`]: string | number | undefined;
 }) {
   const own = useOwnSlot();
@@ -138,7 +157,9 @@ export function QuestionFrame({
   const claim = header?.claim;
   // Before the paint, so the two headers are never seen together.
   useLayoutEffect(() => claim?.(), [claim]);
-  const { view, onFocus, onBlur } = useKeyboardView();
+  const { view, onFocus, onBlur } = useKeyboardView({
+    shrinks: keyboardShrinks,
+  });
   return (
     <main
       {...marks}

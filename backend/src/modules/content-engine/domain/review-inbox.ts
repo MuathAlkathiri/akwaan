@@ -69,6 +69,13 @@ const LIFTED_ELSEWHERE: readonly string[] = [
   'COMPATIBLE_CHALLENGE_TYPE_ARCHIVED',
   'CONTENT_SCOPE_ARCHIVED',
   'CONTENT_WORLD_ARCHIVED',
+  // «خمّن المخفي»: a clash with another animal. Taking that one out lifts it.
+  // A question refused before 2027-01-02 may have met only itself.
+  'QASSA_ATHAR_ALREADY_IN_WORLD',
+  'QASSA_ATHAR_DUPLICATE_IN_BATCH',
+  'QASSA_ATHAR_TWIN',
+  'QASSA_ATHAR_CONFLICT',
+  'QASSA_ATHAR_WORLD_CONFLICT',
 ];
 
 /**
