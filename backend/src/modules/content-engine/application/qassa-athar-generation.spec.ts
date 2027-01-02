@@ -325,6 +325,62 @@ describe('خمّن المخفي screen', () => {
     );
   });
 
+  describe('an animal that already waits in the inbox', () => {
+    const meet = async (
+      record: Record<string, unknown>,
+      options: Record<string, unknown>,
+    ) => {
+      const { service, session } = await setup();
+      const [candidate] = parse([authored()]);
+      session.historicalRecords.push({
+        id: 'other',
+        scopeKey: 'wild',
+        draft: candidate.draft,
+        ...record,
+      } as never);
+      return service.screen(candidate.draft, candidate.authoring as never, {
+        mechanicKey: 'qassa-athar',
+        scopeKey: 'wild',
+        worldKey: 'animals',
+        session,
+        ...options,
+      });
+    };
+    const waiting = { sourceType: 'SETTLED_CANDIDATE' };
+
+    it('is not written a second time', async () => {
+      const result = await meet(waiting, { beingWritten: true });
+      expect(blocking(result)).toContain('QASSA_ATHAR_ALREADY_IN_WORLD');
+    });
+
+    it('only warns when the owner decides, so two never block each other', async () => {
+      const result = await meet(waiting, { candidateId: 'mine' });
+      expect(blocking(result)).toEqual([]);
+      expect(result.findings.map((f) => f.code)).toContain(
+        'REPEAT_OF_UNAPPROVED_CANDIDATE',
+      );
+    });
+
+    it('blocks once one of the two was accepted', async () => {
+      const result = await meet(
+        { sourceType: 'APPROVED_CANDIDATE' },
+        { candidateId: 'mine' },
+      );
+      expect(blocking(result)).toContain('QASSA_ATHAR_ALREADY_IN_WORLD');
+    });
+
+    it('never meets its own stored row', async () => {
+      const result = await meet(
+        { id: 'mine', sourceType: 'APPROVED_CANDIDATE' },
+        { candidateId: 'mine' },
+      );
+      expect(blocking(result)).toEqual([]);
+      expect(result.findings.map((f) => f.code)).not.toContain(
+        'REPEAT_OF_UNAPPROVED_CANDIDATE',
+      );
+    });
+  });
+
   it("warns when the World's animals could not be read", async () => {
     const service = new DeterministicScreenService({
       get: () => undefined,

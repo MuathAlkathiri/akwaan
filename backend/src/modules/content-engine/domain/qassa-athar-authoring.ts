@@ -295,6 +295,8 @@ export interface QassaAtharNeighbour {
   animal: QassaAtharAnimal;
   /** Where it came from, for the finding a reviewer reads. */
   origin: 'published' | 'library' | 'batch';
+  /** Stored and not approved: told to the reviewer, and blocks nothing. */
+  undecided?: boolean;
 }
 
 /**
@@ -326,6 +328,8 @@ export function qassaAtharAnimalOfDraft(
 export interface QassaAtharScreenProblem {
   code: string;
   message: string;
+  /** Against a stored animal nobody approved. */
+  undecided?: boolean;
 }
 
 const ORIGIN_AR: Record<QassaAtharNeighbour['origin'], string> = {
@@ -336,8 +340,8 @@ const ORIGIN_AR: Record<QassaAtharNeighbour['origin'], string> = {
 
 /**
  * Every reason a proposed animal cannot become an item, or an empty array.
- * All of them block: the review queue is for judging true animals, not for
- * repairing records.
+ * All of them block, except one against an `undecided` neighbour: the review
+ * queue is for judging true animals, not for repairing records.
  */
 export function qassaAtharScreenProblems(input: {
   draft: Record<string, unknown>;
@@ -418,6 +422,7 @@ export function qassaAtharScreenProblems(input: {
   const own = names(animal);
   const reasons = new Set<string>();
   for (const neighbour of input.neighbours) {
+    const standing = neighbour.undecided ? { undecided: true } : {};
     const shared = [...names(neighbour.animal)].find((name) => own.has(name));
     if (shared) {
       problems.push({
@@ -426,12 +431,13 @@ export function qassaAtharScreenProblems(input: {
             ? 'QASSA_ATHAR_DUPLICATE_IN_BATCH'
             : 'QASSA_ATHAR_ALREADY_IN_WORLD',
         message: `«${animal.nameAr}» answers to a name of «${neighbour.animal.nameAr}» (${ORIGIN_AR[neighbour.origin]})`,
+        ...standing,
       });
     }
     for (const reason of qassaAtharConflicts(animal, [neighbour.animal])) {
       // A shared name is reported above, folded the way grading folds it.
       if (reason.startsWith('The name')) continue;
-      const key = `${neighbour.origin}:${reason}`;
+      const key = `${neighbour.origin}:${Boolean(neighbour.undecided)}:${reason}`;
       if (reasons.has(key)) continue;
       reasons.add(key);
       problems.push({
@@ -439,6 +445,7 @@ export function qassaAtharScreenProblems(input: {
           ? 'QASSA_ATHAR_TWIN'
           : 'QASSA_ATHAR_CONFLICT',
         message: `${reason} (${ORIGIN_AR[neighbour.origin]})`,
+        ...standing,
       });
     }
   }

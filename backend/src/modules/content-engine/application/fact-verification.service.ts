@@ -120,6 +120,7 @@ export class FactVerificationService {
     question: FactQuestion,
   ): boolean {
     return (
+      !question.everyClaimShown &&
       result.evidence.length > 0 &&
       result.evidence.every((row) => row.claimIsSide === true) &&
       !questionStatesNumberOf(result.claim, question) &&

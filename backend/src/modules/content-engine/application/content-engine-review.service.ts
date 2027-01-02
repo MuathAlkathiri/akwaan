@@ -35,6 +35,7 @@ import {
 import {
   ContentItemStatus,
   ODD_PIECE_SLUG,
+  QASSA_ATHAR_SLUG,
 } from '../../world-content/domain/world-content.constants';
 import { CreateContentItemDto } from '../../world-content/dto/content-item.dto';
 import { ChallengeTypeRepository } from '../../world-content/persistence/challenge-type.repository';
@@ -76,6 +77,7 @@ import {
 import { CandidateCompatibilityService } from './candidate-compatibility.service';
 import {
   DeterministicScreenService,
+  type DeterministicScreenSession,
   hasIncompleteHistoricalVerification,
   withOverlapEvidence,
 } from './deterministic-screen.service';
@@ -821,6 +823,7 @@ export class ContentEngineReviewService {
         editSession,
       );
     }
+    await this.readPublishedAnimals(references.job, editSession);
     this.screen.beginBatch?.(
       corpus.exemplars,
       corpus.mechanicProfile,
@@ -1619,6 +1622,7 @@ export class ContentEngineReviewService {
             { worldKey: job.worldKey, scopeKey: job.scopeKey, mongoSession },
             screeningSession,
           );
+          await this.readPublishedAnimals(job, screeningSession);
           if (inventory.status !== 'COMPLETE')
             throw new ConflictException({
               code: 'HISTORICAL_VERIFICATION_INCOMPLETE',
@@ -1892,6 +1896,7 @@ export class ContentEngineReviewService {
         session,
       );
     }
+    await this.readPublishedAnimals(references.job, session);
 
     const screened = this.screen.screen(
       sanitizedDraft,
@@ -2084,6 +2089,7 @@ export class ContentEngineReviewService {
             { worldKey: job.worldKey, scopeKey: job.scopeKey, mongoSession },
             screeningSession,
           );
+          await this.readPublishedAnimals(job, screeningSession);
           const draft = this.storedDraft(fresh.draft ?? {});
           const assignedFamilyKey = (
             fresh.authoring as
@@ -2452,6 +2458,7 @@ export class ContentEngineReviewService {
             },
             screeningSession,
           );
+          await this.readPublishedAnimals(job, screeningSession);
           if (inventory.status !== 'COMPLETE')
             throw new ConflictException({
               code: 'HISTORICAL_VERIFICATION_INCOMPLETE',
@@ -3941,6 +3948,24 @@ export class ContentEngineReviewService {
   }
 
   /** Refuses blocking findings, and names the one that blocks. */
+  /**
+   * «خمّن المخفي»: an animal is judged beside its whole World, which no Scope
+   * inventory holds. Without this a repeat from another Scope was refused only
+   * after its draft was made, and could then be neither published nor
+   * rejected. `publishReady` does not need it: the item is checked against the
+   * World as it turns READY.
+   */
+  private async readPublishedAnimals(
+    job: Pick<EngineJobDocument, 'mechanicKey' | 'worldKey' | 'scopeKey'>,
+    session?: DeterministicScreenSession,
+  ): Promise<void> {
+    if (job.mechanicKey !== QASSA_ATHAR_SLUG) return;
+    await this.screen.loadQassaAtharWorld?.(
+      { worldKey: job.worldKey, scopeKey: job.scopeKey },
+      session,
+    );
+  }
+
   private assertFreshScreening(screened: {
     passed: boolean;
     findings: readonly ScreenFinding[];

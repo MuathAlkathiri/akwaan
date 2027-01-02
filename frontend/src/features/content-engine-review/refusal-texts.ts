@@ -26,6 +26,14 @@ const SENTENCES: ReadonlyArray<readonly [codes: RegExp, sentence: string]> = [
     "فيه سؤال ثاني مثله.",
   ],
   [/^DUPLICATE_IN_BATCH$/, "فيه سؤال ثاني مثله في نفس الدفعة."],
+  // «خمّن المخفي»: one animal is one question.
+  [/^QASSA_ATHAR_ALREADY_IN_WORLD$/, "هذا الحيوان موجود عندنا من قبل."],
+  [/^QASSA_ATHAR_DUPLICATE_IN_BATCH$/, "هذا الحيوان مكرر في نفس الدفعة."],
+  [/^QASSA_ATHAR_TWIN$/, "فيه حيوان ثاني يطابقه في كل المعلومات."],
+  [/^QASSA_ATHAR_(WORLD_)?CONFLICT$/, "معلوماته تتعارض مع حيوان ثاني عندنا."],
+  [/^QASSA_ATHAR_SOURCE_MISSING$/, "فيه معلومة عن الحيوان بدون مصدر."],
+  [/^QASSA_ATHAR_SCOPE_MISMATCH$/, "هذا الحيوان يتبع نطاق ثاني."],
+  [/^QASSA_ATHAR_/, "معلومات الحيوان ناقصة أو فيها خطأ."],
   // Before the EVIDENCE line: OVERLAP_EVIDENCE_UNVERIFIABLE is about a repeat.
   [/^(POTENTIAL_)?OVERLAP_/, "يشبه سؤال ثاني."],
   [/^CONTRADICTED_CANNOT_BE_MARKED_SUPPORTED$/, "البحث يخالف الجواب. اختر «متناقض» وحط رابط المصدر."],

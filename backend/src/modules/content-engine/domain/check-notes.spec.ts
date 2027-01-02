@@ -91,6 +91,41 @@ describe('checkNotesOf', () => {
     ]);
   });
 
+  describe('a clue of «خمّن المخفي» the old check called a side detail', () => {
+    const animal = (claim: string, excerpt: string) => ({
+      draft: {
+        prompt: { ar: 'الموظ' },
+        mechanicPayload: {
+          variant: 'qassa-athar-animal',
+          values: { weightKg: 500 },
+        },
+      },
+      factVerification: facts({
+        claim,
+        state: 'CONTRADICTED',
+        critical: false,
+        evidence: [{ relation: 'contradicts', excerpt }],
+      }),
+    });
+    const WEIGHT = 'وزن الموظ (Moose) البالغ النموذجي حوالي 500 كجم';
+
+    it('is told as one the players see, and accepted alone', () => {
+      for (const candidate of [
+        animal(WEIGHT, 'Adults weigh 50 to 60 kg.'),
+        animal('الموظ حيوان ياكل لحم (carnivore)', 'Moose eat plants.'),
+      ])
+        expect(checkNotesOf(candidate)).toEqual([
+          { text: expect.stringContaining('تظهر للاعبين'), alone: true },
+        ]);
+    });
+
+    it('is not told when the weight is inside what the source says', () => {
+      expect(
+        checkNotesOf(animal(WEIGHT, 'Adults weigh 380 to 720 kg.')),
+      ).toEqual([]);
+    });
+  });
+
   it('says nothing of a proven question, one the picture settles, or one not checked yet', () => {
     expect(
       checkNotesOf({

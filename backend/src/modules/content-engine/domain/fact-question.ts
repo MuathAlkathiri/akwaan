@@ -1,3 +1,4 @@
+import { QASSA_ATHAR_PAYLOAD_VARIANT } from '../../live-game-sessions/domain/qassa-athar-content';
 import type {
   FactQuestion,
   RetrievedFactEvidence,
@@ -86,7 +87,11 @@ export function isCurrentSource(row: RetrievedFactEvidence): boolean {
 
 /** The question a draft asks, for whoever reads its claims. */
 export function factQuestionOf(draft: unknown): FactQuestion {
-  const { prompt, answerPayload } = (draft ?? {}) as {
+  const { prompt, answerPayload, mechanicPayload } = (draft ?? {}) as {
+    mechanicPayload?: {
+      variant?: unknown;
+      values?: { weightKg?: unknown } | null;
+    } | null;
     prompt?: { ar?: unknown } | null;
     answerPayload?: {
       acceptedAnswers?: unknown;
@@ -108,7 +113,13 @@ export function factQuestionOf(draft: unknown): FactQuestion {
         (answer): answer is string => typeof answer === 'string',
       )
     : [];
+  const animal = mechanicPayload?.variant === QASSA_ATHAR_PAYLOAD_VARIANT;
+  const weight = mechanicPayload?.values?.weightKg;
   return {
+    ...(animal ? { everyClaimShown: true } : {}),
+    ...(animal && typeof weight === 'number'
+      ? { typicalWeightKg: weight }
+      : {}),
     prompt: typeof prompt?.ar === 'string' ? prompt.ar : '',
     answers: [
       ...accepted,

@@ -79,6 +79,66 @@ describe('FactEvidenceAssessorService', () => {
       evidence: [WIKI, REDDIT],
     });
 
+  describe('a typical weight (production 2027-01-02, job 6b3845db)', () => {
+    const MOOSE = 'وزن الموظ (Moose) البالغ النموذجي حوالي 500 كجم';
+    const question = {
+      prompt: 'الموظ',
+      answers: ['الموظ'],
+      everyClaimShown: true,
+      typicalWeightKg: 500,
+    };
+    const read = async (excerpt: string, relation: string) => {
+      const { service, provider } = build({
+        claimTitle: '',
+        claimChanges: false,
+        claimIsSide: true,
+        sources: [{ index: 1, relation, official: false, quote: excerpt }],
+      });
+      const [row] = await service.assess({
+        jobId: 'job-1',
+        reservationKey: 'moose:3:1',
+        claim: MOOSE,
+        evidence: [source(excerpt, { sourceName: 'Moose' })],
+        question,
+      });
+      return {
+        relation: row.relation,
+        prompt: (provider!.generateText.mock.calls as never[][])[0][0] as {
+          prompt: string;
+        },
+      };
+    };
+
+    it('inside the range of a source is not contradicted by it', async () => {
+      expect(
+        (await read('Adult moose weigh 380 to 720 kg.', 'contradicts'))
+          .relation,
+      ).toBe('mentions');
+    });
+
+    it('far from what a source gives is still contradicted', async () => {
+      expect(
+        (await read('Adult moose weigh 50 to 60 kg.', 'contradicts')).relation,
+      ).toBe('contradicts');
+    });
+
+    it('is read as an approximate value, and no other claim is', async () => {
+      expect(
+        (await read('Adult moose weigh 380 to 720 kg.', 'supports')).prompt
+          .prompt,
+      ).toContain('ONE rounded, typical adult weight');
+      const { service, provider } = build({ sources: [] });
+      await assess(service);
+      expect(
+        (
+          (provider!.generateText.mock.calls as never[][])[0][0] as {
+            prompt: string;
+          }
+        ).prompt,
+      ).not.toContain('typical adult weight');
+    });
+  });
+
   it('marks a source that names another game for the subject as contradicting, with its own words', async () => {
     const { service, budget, provider } = build({
       sources: [

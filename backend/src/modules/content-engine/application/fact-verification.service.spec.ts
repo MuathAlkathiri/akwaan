@@ -173,6 +173,7 @@ describe('FactVerificationService', () => {
         prompt: string;
         answers: string[];
         options?: string[];
+        everyClaimShown?: boolean;
       };
       claims: string[];
       /** Per search: the sources found and what the reader says of them. */
@@ -291,6 +292,21 @@ describe('FactVerificationService', () => {
         claims: ["Michael Jackson's glove was sold at auction in 2010."],
         searches: [[{ relation: 'contradicts', claimIsSide: true }]],
       });
+      expect(result.state).toBe('CONTRADICTED');
+    });
+
+    it('never calls a value a side detail when the game shows every value', async () => {
+      const { result } = await run({
+        question: {
+          prompt: 'خمّن المخفي',
+          answers: ['اللاما'],
+          everyClaimShown: true,
+        },
+        claims: ['وزن اللاما النموذجي حوالي 150 كجم'],
+        searches: [[{ relation: 'contradicts', claimIsSide: true }]],
+      });
+      expect(result.claims[0]).toMatchObject({ state: 'CONTRADICTED' });
+      expect(result.claims[0].critical).not.toBe(false);
       expect(result.state).toBe('CONTRADICTED');
     });
 

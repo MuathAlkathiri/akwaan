@@ -1157,6 +1157,7 @@ export class ContentEngineOrchestratorService {
           worldKey: job.worldKey,
           mechanicKey: job.mechanicKey,
           session: screenSession,
+          beingWritten: true,
         },
       );
 
