@@ -7,6 +7,10 @@ export default function FarFriendPage() {
   const { token } = useParams<{ token: string }>();
   const way = useSearchParams().get("way");
   return token ? (
-    <FarPage token={token} {...(way === "screen" ? { way } : {})} />
+    <FarPage
+      token={token}
+      {...(way === "screen" ? { way } : {})}
+      plays={way === "play"}
+    />
   ) : null;
 }

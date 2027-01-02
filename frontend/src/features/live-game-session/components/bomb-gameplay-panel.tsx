@@ -227,7 +227,8 @@ export function BombGameplayPanel({
   // In the room's call, or on its way back to it, this phone only types: an
   // iPhone hears nothing in the recognitions after its first, and each of them
   // takes the microphone from the call.
-  const typesOnly = Boolean(useRoomVoice()) && typedFirst;
+  const typedCall = useRoomVoice()?.typed === true;
+  const typesOnly = phone && typedCall;
   const [answer, setAnswer] = useState("");
   // One guard for every answer path. Typing, Enter and a final voice transcript
   // all converge on `submitAnswer`, so closing the window there closes it for
@@ -1210,11 +1211,12 @@ export function BombGameplayPanel({
     // One engine ends and the next opens many times in a turn. The player is
     // told what holds for the turn, not what this moment's engine is doing.
     const micNote =
-      voice.muted ||
-      voice.stalled ||
-      (!voice.listening &&
-        voice.state !== "idle" &&
-        voice.state !== "listening");
+      !typesOnly &&
+      (voice.muted ||
+        voice.stalled ||
+        (!voice.listening &&
+          voice.state !== "idle" &&
+          voice.state !== "listening"));
     const notes = (
       <>
         {clipWaiting && (
@@ -1318,7 +1320,9 @@ export function BombGameplayPanel({
         }
         sending={sending}
         mic={
-          voice.muted
+          typesOnly
+            ? "none"
+            : voice.muted
             ? "muted"
             : voice.listening && !clipWaiting
               ? "listening"

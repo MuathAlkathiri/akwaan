@@ -39,6 +39,9 @@ const LOST_MS = 5_000;
 const MORE_MS = 1_500;
 const SLOWEST_MS = 20_000;
 
+/** Answers that no second try changes. */
+const ENDS = new Set(["VOICE_OFF", "VOICE_OVER", "VOICE_TAKEN"]);
+
 /** One line to the relay: made, used and thrown away whole. */
 interface Line {
   /** Made once the server has given this phone its place. */
@@ -233,7 +236,7 @@ export class RelayedCall implements VoiceCall {
     const joined = await this.channel.join();
     if (this.line !== line) return;
     if (!joined.ok) {
-      if (joined.code === "VOICE_OFF" || joined.code === "VOICE_OVER") {
+      if (ENDS.has(joined.code)) {
         this.end();
       } else if (joined.code === "VOICE_NOT_SEATED") {
         this.beginIn(SEAT_AGAIN_MS);

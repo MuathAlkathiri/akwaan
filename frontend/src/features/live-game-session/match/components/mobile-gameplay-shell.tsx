@@ -26,6 +26,8 @@ import {
 import { QuestionVerdict } from "../../components/question-verdict";
 import { useLiveSession } from "../../hooks/live-session-context";
 import { isOnePlayerASide, seated } from "../../hooks/one-player-a-side";
+import { FarCallStrip } from "../../voice/far-call-strip";
+import { useFarCall } from "../../voice/use-far-call";
 import { RoomVoiceProvider, useVoiceCall } from "../../voice/use-voice-call";
 import { useLiveSessionClock } from "../../hooks/live-session-clock-context";
 import type { LiveSessionSnapshot } from "../../model";
@@ -300,15 +302,27 @@ export function MobileGameplayShell({
   const screenButton = turnAlert && <FarPhoneButton />;
   const bell = turnAlert && !endOnStage && <TurnAlertSwitch compact />;
   const chat = useRoomChat(sounds ? participant : undefined);
-  const voice = useVoiceCall(sounds ? participant : undefined);
+  // With a TV there is a call only for a friend who is far away, and only for
+  // whoever pressed to be in it.
+  const farCall = useFarCall(turnAlert && !noTv ? participant : undefined);
+  const voice = useVoiceCall(
+    sounds || farCall?.chosen ? participant : undefined,
+    farCall?.chosen,
+  );
   const inRoom = snapshot && (chat || voice) ? seated(snapshot) : [];
   // Alone in the room there is nobody to write or speak to.
-  const strip = snapshot && inRoom.length > 1 && (
-    <RoomStrip
-      room={{ players: inRoom, teams: snapshot.teams }}
-      {...(chat ? { chat } : {})}
-    />
-  );
+  const strip =
+    snapshot && farCall ? (
+      <FarCallStrip call={farCall} players={snapshot.participants} />
+    ) : (
+      snapshot &&
+      inRoom.length > 1 && (
+        <RoomStrip
+          room={{ players: inRoom, teams: snapshot.teams }}
+          {...(chat ? { chat } : {})}
+        />
+      )
+    );
   const questionHeader: QuestionHeader | undefined =
     framed && !copyUp && team && identity && snapshot
       ? {
@@ -444,6 +458,7 @@ export function MobileGameplayShell({
                 {turnAlert && <TurnAlertSwitch />}
               </div>
             )}
+            {strip && <div className={shellStyles.call}>{strip}</div>}
           </div>
           )}
 

@@ -22,6 +22,25 @@
   background: #ff7a66;
   color: var(--look-ink);
 }
+.button.enter {
+  padding: 0 14px;
+  background: var(--look-gold);
+  color: var(--look-ink);
+}
+/* What the row says, in whatever its buttons leave. */
+.line {
+  min-width: 0;
+  flex: 1 1 0;
+  margin: 0;
+  overflow: hidden;
+  padding-inline-start: 10px;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.4;
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .button[data-waiting] {
   opacity: 0.6;
 }
