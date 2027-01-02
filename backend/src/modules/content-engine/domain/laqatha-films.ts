@@ -246,6 +246,35 @@ export function filmDrawOrder(
     );
 }
 
+/** The names its clues may not say: a series shares them, as «باتمان» is. */
+const seriesNames = (film: LaqathaFilmRecord): string[] =>
+  film.giveaways.map(normalizeAnswer).filter(Boolean);
+
+/**
+ * The first `count` films, each from the series the batch holds least of.
+ * A second film of a series is drawn only when no other series is left.
+ */
+export function spreadSeries(
+  ordered: readonly LaqathaFilmRecord[],
+  count: number,
+  held: readonly LaqathaFilmRecord[] = [],
+): LaqathaFilmRecord[] {
+  const open = [...ordered];
+  const batch = held.map(seriesNames);
+  const picked: LaqathaFilmRecord[] = [];
+  while (picked.length < count && open.length) {
+    const alike = open.map((film) => {
+      const names = new Set(seriesNames(film));
+      return batch.filter((other) => other.some((name) => names.has(name)))
+        .length;
+    });
+    const [film] = open.splice(alike.indexOf(Math.min(...alike)), 1);
+    picked.push(film);
+    batch.push(seriesNames(film));
+  }
+  return picked;
+}
+
 export interface WrittenClue {
   text: string;
   /** The listed scene it says, or null when the reply names none. */

@@ -24,6 +24,7 @@ import {
   laqathaPayload,
   readClues,
   readFilmRecords,
+  spreadSeries,
   type LaqathaFilmRecord,
   type LaqathaProblem,
   type WrittenClue,
@@ -139,9 +140,12 @@ export class LaqathaFilmService {
     usedEntityIds?: readonly string[];
     /** Refused in an earlier batch: drawn once the fresh ones are used. */
     triedEntityIds?: readonly string[];
+    /** Already in this batch, when one of its films is being replaced. */
+    batchEntityIds?: readonly string[];
   }): LaqathaFilmRecord[] {
+    const films = this.records(input.scopeKey);
     const open = filmDrawOrder(
-      this.records(input.scopeKey),
+      films,
       input.seed,
       input.usedEntityIds,
       input.triedEntityIds,
@@ -151,7 +155,13 @@ export class LaqathaFilmService {
         `${input.count} film(s) asked and ${open.length} unused left in ${laqathaFilmsPath(input.scopeKey)}`,
       );
     }
-    return open.slice(0, input.count);
+    return spreadSeries(
+      open,
+      input.count,
+      films.filter(({ key }) =>
+        input.batchEntityIds?.includes(filmEntityId(key)),
+      ),
+    );
   }
 
   /** The model's replies, checked, repaired once and made into candidates. */

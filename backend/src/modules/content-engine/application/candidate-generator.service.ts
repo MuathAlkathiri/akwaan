@@ -1723,6 +1723,8 @@ export interface GenerateInput {
   playerUses?: ReadonlyMap<string, number>;
   /** رسالة من المسافر: places an earlier batch refused, drawn last. */
   triedEntityIds?: readonly string[];
+  /** القطها: films this job already holds, so a replacement is not alike. */
+  batchEntityIds?: readonly string[];
   /** Recent «ممل» / «غامض» rejections; see `formatOwnerRejections`. */
   ownerRejections?: readonly OwnerRejection[];
   ownerTaste?: OwnerTaste;
@@ -3132,6 +3134,7 @@ export class CandidateGeneratorService {
           count,
           usedEntityIds: input.existingEntityIds,
           triedEntityIds: input.triedEntityIds,
+          batchEntityIds: input.batchEntityIds,
         });
       } catch (error) {
         if (error instanceof LaqathaFilmsExhaustedError) {

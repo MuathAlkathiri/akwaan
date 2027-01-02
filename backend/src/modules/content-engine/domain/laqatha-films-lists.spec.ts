@@ -5,6 +5,7 @@ import {
   laqathaAcceptedAnswers,
   laqathaFilmsPath,
   readFilmRecords,
+  spreadSeries,
   type LaqathaFilmRecord,
 } from './laqatha-films';
 
@@ -63,6 +64,30 @@ describe('the film lists', () => {
         owner.set(answer, film.key);
       }
     expect(shared).toEqual([]);
+  });
+
+  it.each([
+    ['fantasy', 'Narnia'],
+    ['superheroes', 'Batman'],
+    ['superheroes', 'Spider-Man'],
+    ['disney-pixar', 'Toy Story'],
+  ])('%s: a batch of six holds one %s film', (scope, name) => {
+    const { films } = raw(scope);
+    const ofSeries = (film: LaqathaFilmRecord) => film.giveaways.includes(name);
+    // The series first, so only the spread can keep its second film out.
+    const order = [
+      ...films.filter(ofSeries),
+      ...films.filter((film) => !ofSeries(film)),
+    ];
+    expect(order.filter(ofSeries).length).toBeGreaterThan(1);
+    expect(spreadSeries(order, 6).filter(ofSeries)).toHaveLength(1);
+  });
+
+  it('says no size for the Winter Soldier ships: their page gives none', () => {
+    const ships = all
+      .find(({ film }) => film.titleEn.endsWith('The Winter Soldier'))!
+      .film.scenes.find(({ quote }) => quote.includes('Helicarriers'))!;
+    expect(ships.fact).not.toMatch(/giant|huge/iu);
   });
 
   it('shows the English title first', () => {

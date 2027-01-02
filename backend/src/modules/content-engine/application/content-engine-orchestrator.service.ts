@@ -518,6 +518,8 @@ export class ContentEngineOrchestratorService {
       let existingEntityIds: string[] = [];
       // رسالة من المسافر: places refused in an earlier batch, drawn last.
       let triedEntityIds: string[] = [];
+      // القطها: films this job already holds, when one is being replaced.
+      let batchEntityIds: string[] = [];
       // The FIFA cards of the Scope's other batches, in every challenge.
       let othersCards: unknown[] = [];
       let ownerRejections: OwnerRejection[] = [];
@@ -567,11 +569,20 @@ export class ContentEngineOrchestratorService {
               ({ used: existingEntityIds, tried: triedEntityIds } =
                 placeHistory(records));
             // القطها: a film the Scope's Bomb already asks is spent too.
-            if (job.mechanicKey === LAQATHA_SLUG && this.laqathaFilms)
+            if (job.mechanicKey === LAQATHA_SLUG && this.laqathaFilms) {
+              const films = this.laqathaFilms.records(job.scopeKey);
+              const history = session?.historicalRecords ?? [];
               ({ used: existingEntityIds, tried: triedEntityIds } = filmHistory(
-                this.laqathaFilms.records(job.scopeKey),
-                session?.historicalRecords ?? [],
+                films,
+                history,
               ));
+              batchEntityIds = filmHistory(
+                films,
+                history.filter(
+                  (record) => String(record.jobId) === String(job.jobId),
+                ),
+              ).used;
+            }
             answerLibrary = (session?.answerLibrary ?? []).map((entry) => ({
               key: entry.canonicalKey,
               label: answerChoiceLabel(entry.forms),
@@ -598,6 +609,7 @@ export class ContentEngineOrchestratorService {
             existingPrompts = [];
             existingEntityIds = [];
             triedEntityIds = [];
+            batchEntityIds = [];
             othersCards = [];
             ownerRejections = [];
             answerLibrary = [];
@@ -798,6 +810,7 @@ export class ContentEngineOrchestratorService {
           existingEntityIds,
           playerUses: playerUsesOf(othersCards),
           ...(triedEntityIds.length ? { triedEntityIds } : {}),
+          ...(batchEntityIds.length ? { batchEntityIds } : {}),
           ...(ownerRejections.length ? { ownerRejections } : {}),
           ...(taste ? { ownerTaste: taste.taste } : {}),
           ...(answerLibrary.length ? { answerLibrary } : {}),
