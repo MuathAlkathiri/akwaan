@@ -2,7 +2,12 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState, useSyncExternalStore, type ReactNode } from "react";
+import {
+  useEffect,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+} from "react";
 import { toast } from "sonner";
 import { AkwaanLoader } from "@/components/akwaan/akwaan-loader";
 import { ScannableQr } from "@/components/akwaan/scannable-qr";
@@ -32,17 +37,39 @@ function useInHand() {
 
 /**
  * A far friend's link: which way they will play. `way` is a way already chosen,
- * from the phone they play on.
+ * from the phone they play on; `plays` is the phone that read the second
+ * screen's own barcode, which goes on to its seat.
  */
-export function FarPage({ token, way }: { token: string; way?: FarWay }) {
+export function FarPage({
+  token,
+  way,
+  plays = false,
+}: {
+  token: string;
+  way?: FarWay;
+  plays?: boolean;
+}) {
   const router = useRouter();
   const { room, problem, retry } = useWatchedRoom(token);
   const inHand = useInHand();
   const [secondScreen, setSecondScreen] = useState(way === "screen");
   const known = useFarSeat(room?.sessionId);
 
+  // Remembered as the far player's phone: nothing in the join page tells it.
+  const ownCode = room?.joinCode ?? known?.joinCode;
+  useEffect(() => {
+    if (!plays || !room || !ownCode) return;
+    rememberFarSeat({
+      sessionId: room.sessionId,
+      token,
+      way: "screen",
+      joinCode: ownCode,
+    });
+    router.replace(new URL(buildJoinInvite(ownCode).url).pathname);
+  }, [ownCode, plays, room, router, token]);
+
   if (problem) return <FarProblemScreen problem={problem} onAgain={retry} />;
-  if (!room) {
+  if (!room || (plays && ownCode)) {
     return (
       <Page>
         <AkwaanLoader label="نجهّز المباراة..." />
@@ -53,7 +80,7 @@ export function FarPage({ token, way }: { token: string; way?: FarWay }) {
     router.push(`/far/${encodeURIComponent(token)}/screen`);
 
   // A full room gives no code; whoever has a seat in it goes back by their own.
-  const joinCode = room.joinCode ?? known?.joinCode;
+  const joinCode = ownCode;
   const invite = joinCode ? buildJoinInvite(joinCode) : undefined;
   const joinPath = invite && new URL(invite.url).pathname;
   const remember = (chosen: FarWay) =>
@@ -156,7 +183,7 @@ export function FarPage({ token, way }: { token: string; way?: FarWay }) {
           </p>
           <div className="size-[260px] rounded-[28px] bg-white p-4">
             <ScannableQr
-              value={invite.url}
+              value={`${farPageUrl(token)}?way=play`}
               fluid
               className="rounded-none border-0 p-0 hover:shadow-none"
             />

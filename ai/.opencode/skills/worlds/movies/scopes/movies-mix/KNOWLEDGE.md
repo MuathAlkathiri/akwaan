@@ -227,6 +227,8 @@ claim.
 | كم قارورة شرب فورست عند الرئيس في «Forrest Gump»؟ | 15 قارورة | 0 إلى 40 |
 | كم شخص كان بالبيت ليلة السفر في «Home Alone»؟ | 15 شخص | 0 إلى 40 |
 | كم قدم طول القرش في «Jaws»؟ | 25 قدم | 0 إلى 40 |
+| كم متسابق يدخل الحلبة في «The Hunger Games»؟ | 24 شخص | 0 إلى 40 |
+| كم قانون لنادي القتال في «Fight Club»؟ | 8 قانون | 0 إلى 40 |
 
 ### أرقام من الشاشة › كم سنة؟ (`mix-numbers` › `how-old-long`)
 
@@ -237,6 +239,8 @@ claim.
 | كم سنة صوّروا ترومان بدون علمه في «The Truman Show»؟ | 30 سنة | 0 إلى 90 |
 | كم سنة قضاها بروكس بالسجن في «The Shawshank Redemption»؟ | 50 سنة | 0 إلى 90 |
 | كم سنة بين الغرق وقصة روز العجوز في «Titanic»؟ | 84 سنة | 0 إلى 90 |
+| كم سنة ظل Chuck بالجزيرة في «Cast Away»؟ | 4 سنة | 0 إلى 90 |
+| كم سنة ظلت العروس بالغيبوبة في «Kill Bill»؟ | 4 سنة | 0 إلى 90 |
 
 ### أرقام من الشاشة › كم الوقت؟ (`mix-numbers` › `how-days-hours`)
 
@@ -254,6 +258,10 @@ claim.
 | كم قيراط ألماسة روز الزرقاء في «Titanic»؟ | 56 قيراط | 0 إلى 100 |
 | كم درجة ذكاء فورست في «Forrest Gump»؟ | 75 درجة | 0 إلى 100 |
 | كم بالمية نسبة صراحة تارس في «Interstellar»؟ | 90 % | 0 إلى 100 |
+| كم ميل بالساعة لازم توصل السيارة في «Back to the Future»؟ | 88 ميل | 0 إلى 100 |
+| كم دولار سعر ميلك شيك Mia في «Pulp Fiction»؟ | 5 دولار | 0 إلى 100 |
+| كم ماخ لازم يوصل Maverick في «Top Gun: Maverick»؟ | 10 ماخ | 0 إلى 100 |
+| كم ألف دولار طلب Quint لصيد القرش في «Jaws»؟ | 10 ألف دولار | 0 إلى 100 |
 
 ## Family matrix
 
@@ -264,9 +272,9 @@ claim.
 | 1 | `five-clue-movie-ladder` | خمسة أدلة على الفيلم | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | `laqatha` |
 | 2 | `iconic-scene-decision` | وش صار في المشهد؟ (موقوفة) | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 3 | `prop-power-rule` | الأداة والقوة والقاعدة (موقوفة) | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
-| 4 | `actor-or-voice` | مين الممثل أو الصوت؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 4 | `actor-or-voice` | مين الممثل أو الصوت؟ (موقوفة) | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 5 | `secret-identity-alias` | الهوية الحقيقية واللقب (موقوفة) | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
-| 6 | `odd-movie-out` | الفيلم الدخيل | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 6 | `odd-movie-out` | الفيلم الدخيل (موقوفة) | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 7 | `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
 | 8 | `movie-timeline` | وين يقع على الخط؟ (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
 | 9 | `voice-mimic` | تقليد الصوت | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
@@ -275,7 +283,7 @@ claim.
 | 12 | `character-face` | مين هذي الشخصية؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
 | 13 | `iconic-prop` | وش اسم هالغرض؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
 | 14 | `quote-missing-word` | الكلمة الناقصة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
-| 15 | `quote-to-movie` | من أي فيلم؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
+| 15 | `quote-to-movie` | من أي فيلم؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 16 | `mix-why` | ليش سواها؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 17 | `mix-moments` | وش صار بعدها؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 18 | `mix-rules` | قانون الفيلم | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
@@ -284,13 +292,15 @@ claim.
 | 21 | `which-part` | في أي جزء؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 22 | `character-age` | كم عمره في الفيلم؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
 | 23 | `series-count` | كم جزء نزل؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
-| 24 | `film-length` | كم مدته؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
-| 25 | `film-in-drawings` | الفيلم بالرسمات | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
+| 24 | `film-length` | كم مدته؟ (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
+| 25 | `film-in-drawings` | الفيلم بالرسمات (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
 | 26 | `whose-shadow` | ظل مين؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
+| 27 | `who-did` | مين سوّاها؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 28 | `not-there` | مين ما كان موجود؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 
 ## Machine-Readable Family Catalog
 
-عوائل سكوب **أفلام عالمية (`movies.movies-mix`)** على لوح عالم الأفلام: القطها (التوقيع) واقرأ خصمك ومين أقرب والقنبلة. اختيارات المالك 2026-12-14: القنبلة خمس عوائل (صورة «وش اسم الفيلم؟» من قرار 2026-12-11، والوجه، والغرض، وبطاقتين نصيتين)، واقرأ خصمك خمس عوائل. البطاقتين النصيتين موقوفتين لين يجي بنكهم المتحقق. مقاطع تقليد الصوت من يوتيوب (`audioSource: game-youtube`): المراجع يختار المقطع وثانية البداية.
+عوائل سكوب **أفلام عالمية (`movies.movies-mix`)** على لوح عالم الأفلام: القطها (التوقيع) واقرأ خصمك ومين أقرب والقنبلة. اختيارات المالك 2026-12-14: القنبلة خمس عوائل (صورة «وش اسم الفيلم؟» من قرار 2026-12-11، والوجه، والغرض، وبطاقتين نصيتين)، واقرأ خصمك خمس عوائل. البطاقتين النصيتين موقوفتين لين يجي بنكهم المتحقق. مراجعة المالك 2027-01-02: توقفت «الفيلم بالرسمات» و«مين الممثل أو الصوت؟» و«كم مدته؟» و«الفيلم الدخيل»، وانتقلت «من أي فيلم؟» من القنبلة إلى اقرأ خصمك باختيارات، وانضافت «مين سوّاها؟» و«مين ما كان موجود؟». مقاطع تقليد الصوت من يوتيوب (`audioSource: game-youtube`): المراجع يختار المقطع وثانية البداية.
 
 ```akwaan-families
 {
@@ -301,7 +311,7 @@ claim.
     {
       "familyKey": "five-clue-movie-ladder",
       "name": "خمسة أدلة على الفيلم",
-      "description": "فيلم من الأفلام العالمية الكبيرة اللي يعرفها الكل خارج السكوبات الثلاثة الثانية بخمسة أدلة متدرجة (5→1 نقاط): الأول تفصيلة يعرفها المتابع بس، والأخير وصف واضح. كل دليل 8 كلمات أو أقل، ولا كلمة من اسم الفيلم في الأدلة 1–4، وصورة وحدة على الأكثر (الأفضل في الدليل 4). الجواب اسم الفيلم: العنوان العربي اللي يعرفه اللاعبون أول، ثم الإنجليزي، ثم كل كتابة معقولة. بدون حرق: لا موت متأخر ولا كشف هوية ولا نهاية فيلم. المحرك ما يولّد القطها للحين؛ عناصرها تنضاف يدويًا.",
+      "description": "فيلم من الأفلام العالمية الكبيرة اللي يعرفها الكل خارج السكوبات الثلاثة الثانية بخمسة أدلة من الأصعب للأسهل (5→1 نقاط). كل دليل مشهد يصير داخل الفيلم، 8 كلمات أو أقل، بسعودي بسيط، وأسماء الأفلام والشخصيات بالإنجليزي. الأول صحيح ومحدد ويفتح نقاش، وأغلب الناس يعرفونه عند الثالث أو الرابع، والخامس شبه واضح. بدون ممثل ولا مخرج ولا سنة ولا جوائز ولا إيرادات، وبدون الاسم ولا كلمة تكشفه، وبدون حرق النهاية. نص بس، بدون صور. الجواب: العنوان الإنجليزي أول، ثم العربي، ثم كل كتابة معقولة. الأفلام ومشاهدها ومصادرها في films.json حق السكوب، والمحرك يكتب منها بس.",
       "playerSolve": "التقط الفيلم من أصعب دليل تقدر عليه قبل خصمك.",
       "modality": "text",
       "evidenceType": "none",
@@ -408,7 +418,8 @@ claim.
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review of every family, 2027-01-02: who played it is trivia about actors, not about the film. «مين سوّاها؟» (who-did) asks about the characters instead.",
       "variants": [
         {
           "key": "who-plays",
@@ -468,7 +479,8 @@ claim.
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review of every family, 2027-01-02: the shared trait is trivia about directors, actors and studios. «مين ما كان موجود؟» (not-there) asks about the scene instead.",
       "variants": [
         {
           "key": "odd-one-out",
@@ -863,8 +875,14 @@ claim.
         {
           "key": "vehicle",
           "name": "مركبة",
-          "brief": "مركبة أو سيارة أيقونية",
+          "brief": "مركبة أو سيارة أيقونية، مو سفينة",
           "prompt": "وش اسم هالمركبة؟"
+        },
+        {
+          "key": "ship",
+          "name": "سفينة",
+          "brief": "سفينة أيقونية، في البحر أو في الفضاء",
+          "prompt": "وش اسم هالسفينة؟"
         },
         {
           "key": "artifact",
@@ -1036,160 +1054,435 @@ claim.
     {
       "familyKey": "quote-to-movie",
       "name": "من أي فيلم؟",
-      "description": "بطاقة نصية يرسمها المحرك (D-140): 4 كلمات أو أقل من جملة مشهورة، واللاعب يكتب اسم الفيلم. جمل الأفلام الأصلية بالإنجليزي كما يعرفها الجمهور. السؤال «من أي فيلم هالمقولة؟» والجملة في `cardText`، والجملة ما فيها اسم الفيلم ولا اسم شخصية يكشفه (D-141).",
-      "playerSolve": "اعرف الفيلم من جملته.",
+      "description": "جملة قصيرة مشهورة داخل السؤال، واللاعب يختار فيلمها من أربعة أفلام تشبه بعض. الجملة ما فيها اسم الفيلم ولا اسم شخصية يكشفه. السؤال وجوابه من bank بالحرف (content-sources/movies/movies-mix/quote-to-movie.json).",
+      "playerSolve": "اسمع الجملة، وتذكّر وين انقالت.",
       "modality": "text",
       "evidenceType": "none",
-      "scalability": "HIGH",
+      "scalability": "MEDIUM",
       "mechanicFit": {
         "laqatha": "DO_NOT_FORCE",
-        "read-your-opponent": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
         "closest": "DO_NOT_FORCE",
-        "bomb": "EXCELLENT"
+        "bomb": "DO_NOT_FORCE"
       },
       "answerModes": [
-        "match"
+        "multiple_choice"
       ],
       "status": "active",
       "variants": [
         {
           "key": "name-the-movie",
-          "name": "اسم الفيلم",
-          "brief": "جملة مشهورة والجواب اسم فيلمها",
-          "prompt": "من أي فيلم هالمقولة؟"
+          "name": "من أي فيلم؟",
+          "brief": "Which of four films a line everybody repeats is from.",
+          "evidenceType": "none",
+          "pausedFor": [
+            "bomb"
+          ],
+          "capacity": 12
         }
       ],
-      "capacity": 80,
+      "capacity": 12,
       "bank": [
         {
           "key": "bq-mx-titanic-king",
           "variant": "name-the-movie",
-          "cardText": "king of the world!",
-          "brief": "«Titanic». نص البطاقة (cardText) حرفيًا: «king of the world!». والجواب «Titanic». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "difficulty": "easy",
+          "brief": "جملة «I'm the king of the world» من فيلم «Titanic».",
           "subject": [
+            "Titanic"
+          ],
+          "prompt": "«I'm the king of the world» من أي فيلم؟",
+          "options": [
             "Titanic",
-            "تايتانيك"
+            "The Wolf of Wall Street",
+            "Catch Me If You Can",
+            "Inception"
+          ],
+          "reasons": [
+            "نفس البطل ويصرخ بحماس",
+            "نفس البطل وثقته عالية",
+            "نفس البطل وفيلم مشهور"
           ],
           "readings": [
             {
-              "source": "imdb.com",
-              "quote": "Jack: I'm the king of the world! — Titanic (1997)."
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Titanic_(1997_film)",
+              "quote": "I'm the king of the world!"
             },
             {
-              "source": "en.wikipedia.org",
-              "quote": "I'm the king of the world! — Leonardo DiCaprio in Titanic."
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Titanic_(1997_film)",
+              "quote": "\"I'm the king of the world!\" As everyone knew, that was the most famous line in Titanic"
             }
-          ],
-          "accepted": [
-            "Titanic",
-            "تايتانيك",
-            "تيتانيك"
-          ],
-          "difficulty": "easy"
+          ]
         },
         {
           "key": "bq-mx-gladiator-entertained",
           "variant": "name-the-movie",
-          "cardText": "Are you not entertained?",
-          "brief": "«Gladiator». نص البطاقة (cardText) حرفيًا: «Are you not entertained?». والجواب «Gladiator». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "difficulty": "easy",
+          "brief": "جملة «Are you not entertained?» من فيلم «Gladiator».",
           "subject": [
             "Gladiator",
-            "غلادييتر"
+            "المصارع"
+          ],
+          "prompt": "«Are you not entertained?» من أي فيلم؟",
+          "options": [
+            "Gladiator",
+            "300",
+            "Dune",
+            "The Hunger Games"
+          ],
+          "reasons": [
+            "قتال قديم وصراخ",
+            "قتال قدام جمهور",
+            "قتال للتسلية قدام الناس"
           ],
           "readings": [
             {
-              "source": "imdb.com",
-              "quote": "Maximus: Are you not entertained? — Gladiator (2000)."
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Gladiator_(2000_film)",
+              "quote": "Are you not entertained?"
             },
             {
-              "source": "en.wikipedia.org",
-              "quote": "Are you not entertained? — Russell Crowe in Gladiator."
+              "source": "filmsite.org",
+              "url": "https://www.filmsite.org/gladiator.html",
+              "quote": "Are you not entertained? Are you not entertained?"
             }
-          ],
-          "accepted": [
-            "Gladiator",
-            "غلادييتر",
-            "المصارع"
-          ],
-          "difficulty": "easy"
+          ]
         },
         {
           "key": "bq-mx-forrest-chocolates",
           "variant": "name-the-movie",
-          "cardText": "box of chocolates",
-          "brief": "«Forrest Gump». نص البطاقة (cardText) حرفيًا: «box of chocolates». والجواب «Forrest Gump». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "difficulty": "easy",
+          "brief": "جملة «Life was like a box of chocolates» من فيلم «Forrest Gump».",
           "subject": [
+            "Forrest Gump"
+          ],
+          "prompt": "«Life was like a box of chocolates» من أي فيلم؟",
+          "options": [
             "Forrest Gump",
-            "فورست غامب"
+            "The Terminal",
+            "The Shawshank Redemption",
+            "Cast Away"
+          ],
+          "reasons": [
+            "بطله بسيط وطيب",
+            "حكم عن الحياة والأمل",
+            "نفس البطل لحاله يتأمل"
           ],
           "readings": [
             {
-              "source": "imdb.com",
-              "quote": "Life was like a box of chocolates — Forrest Gump (1994)."
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Forrest_Gump",
+              "quote": "life was like a box of chocolates"
             },
             {
-              "source": "en.wikipedia.org",
-              "quote": "Box of chocolates — iconic quote from Forrest Gump."
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Forrest_Gump",
+              "quote": "Mama always said life was like a box of chocolates."
             }
-          ],
-          "accepted": [
-            "Forrest Gump",
-            "فورست غامب",
-            "فورست جامب"
-          ],
-          "difficulty": "easy"
+          ]
         },
         {
           "key": "bq-mx-taken-find-you",
           "variant": "name-the-movie",
-          "cardText": "I will find you",
-          "brief": "«Taken». نص البطاقة (cardText) حرفيًا: «I will find you». والجواب «Taken». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "difficulty": "easy",
+          "brief": "جملة «I will find you, and I will kill you» من فيلم «Taken».",
           "subject": [
+            "Taken"
+          ],
+          "prompt": "«I will find you, and I will kill you» من أي فيلم؟",
+          "options": [
             "Taken",
-            "تيكن"
+            "John Wick",
+            "Léon: The Professional",
+            "Rambo"
+          ],
+          "reasons": [
+            "انتقام وتهديد هادي",
+            "قاتل محترف ما يرحم",
+            "جندي يطارد خصومه"
           ],
           "readings": [
             {
-              "source": "imdb.com",
-              "quote": "Bryan Mills: I will look for you, I will find you, and I will kill you — Taken (2008)."
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Taken_(film)",
+              "quote": "I will find you... and I will kill you."
             },
             {
-              "source": "en.wikipedia.org",
-              "quote": "I will find you — Liam Neeson's famous phone speech in Taken."
+              "source": "Fandom",
+              "url": "https://taken.fandom.com/wiki/Bryan_Mills",
+              "quote": "I will find you, and I will kill you."
             }
+          ]
+        },
+        {
+          "key": "bq-mx-taxi-talking",
+          "variant": "name-the-movie",
+          "difficulty": "medium",
+          "brief": "جملة «You talkin' to me?» من فيلم «Taxi Driver».",
+          "subject": [
+            "Taxi Driver",
+            "سائق التاكسي"
           ],
-          "accepted": [
-            "Taken",
-            "تيكن"
+          "prompt": "«You talkin' to me?» من أي فيلم؟",
+          "options": [
+            "Taxi Driver",
+            "Goodfellas",
+            "Scarface",
+            "The Departed"
           ],
-          "difficulty": "easy"
+          "reasons": [
+            "نفس الممثل وعصابات",
+            "بطل متهور وكلامه عصبي",
+            "كلام شوارع وتوتر"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Taxi_Driver",
+              "quote": "You talkin' to me?"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Taxi_Driver",
+              "quote": "\"You talkin' to me?\""
+            }
+          ]
+        },
+        {
+          "key": "bq-mx-topgun-speed",
+          "variant": "name-the-movie",
+          "difficulty": "easy",
+          "brief": "جملة «I feel the need, the need for speed» من فيلم «Top Gun».",
+          "subject": [
+            "Top Gun",
+            "توب قن"
+          ],
+          "prompt": "«I feel the need, the need for speed» من أي فيلم؟",
+          "options": [
+            "Top Gun",
+            "The Fast and the Furious",
+            "Transformers",
+            "Mission: Impossible"
+          ],
+          "reasons": [
+            "سباقات وسرعة",
+            "سيارات ومطاردات",
+            "مغامرات خطيرة وسريعة"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Top_Gun",
+              "quote": "I feel the need. The need for speed."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Top_Gun",
+              "quote": "I feel the need—the need for speed"
+            }
+          ]
+        },
+        {
+          "key": "bq-mx-jurassic-life",
+          "variant": "name-the-movie",
+          "difficulty": "medium",
+          "brief": "جملة «Life finds a way» من فيلم «Jurassic Park».",
+          "subject": [
+            "Jurassic Park"
+          ],
+          "prompt": "«Life finds a way» من أي فيلم؟",
+          "options": [
+            "Jurassic Park",
+            "The Martian",
+            "Interstellar",
+            "A Quiet Place"
+          ],
+          "reasons": [
+            "عالِم يصارع عشان يعيش",
+            "بقاء البشر والعلم",
+            "عايلة تحاول تنجو"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Jurassic_Park_(film)",
+              "quote": "Life finds a way."
+            },
+            {
+              "source": "Fandom",
+              "url": "https://jurassicpark.fandom.com/wiki/Ian_Malcolm",
+              "quote": "Life, uh, finds a way."
+            }
+          ]
+        },
+        {
+          "key": "bq-mx-starwars-force",
+          "variant": "name-the-movie",
+          "difficulty": "easy",
+          "brief": "جملة «May the Force be with you» من فيلم «Star Wars».",
+          "subject": [
+            "Star Wars"
+          ],
+          "prompt": "«May the Force be with you» من أي فيلم؟",
+          "options": [
+            "Star Wars",
+            "Dune",
+            "The Matrix",
+            "Avatar"
+          ],
+          "reasons": [
+            "فضاء وقوى خارقة",
+            "قتال وقدرات خفية",
+            "عالم غريب وطاقة"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Star_Wars_(film)",
+              "quote": "May the Force be with you."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Star_Wars_(film)",
+              "quote": "\"May the Force be with you.\""
+            }
+          ]
+        },
+        {
+          "key": "bq-mx-prestige-watching",
+          "variant": "name-the-movie",
+          "difficulty": "hard",
+          "brief": "جملة «Are you watching closely?» من فيلم «The Prestige».",
+          "subject": [
+            "The Prestige",
+            "العظمة"
+          ],
+          "prompt": "«Are you watching closely?» من أي فيلم؟",
+          "options": [
+            "The Prestige",
+            "Inception",
+            "Saw",
+            "Catch Me If You Can"
+          ],
+          "reasons": [
+            "نفس المخرج والخداع",
+            "ألعاب نفسية وتحذير",
+            "خدع ونصب على الناس"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/The_Prestige",
+              "quote": "Are you watching closely?"
+            },
+            {
+              "source": "imsdb.com",
+              "url": "https://imsdb.com/scripts/Prestige,-The.html",
+              "quote": "Are you watching closely?"
+            }
+          ]
+        },
+        {
+          "key": "bq-mx-pulp-what",
+          "variant": "name-the-movie",
+          "difficulty": "medium",
+          "brief": "جملة «Say what again, I dare you» من فيلم «Pulp Fiction».",
+          "subject": [
+            "Pulp Fiction"
+          ],
+          "prompt": "«Say what again, I dare you» من أي فيلم؟",
+          "options": [
+            "Pulp Fiction",
+            "Django Unchained",
+            "Kill Bill",
+            "Goodfellas"
+          ],
+          "reasons": [
+            "نفس الممثل والمخرج",
+            "نفس المخرج وتهديدات",
+            "عصابات ومسدسات"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Pulp_Fiction",
+              "quote": "SAY \"WHAT\" AGAIN! I DARE YOU!"
+            },
+            {
+              "source": "imsdb.com",
+              "url": "https://imsdb.com/scripts/Pulp-Fiction.html",
+              "quote": "again! I dare ya"
+            }
+          ]
+        },
+        {
+          "key": "bq-mx-hunger-odds",
+          "variant": "name-the-movie",
+          "difficulty": "easy",
+          "brief": "جملة «May the odds be ever in your favor» من فيلم «The Hunger Games».",
+          "subject": [
+            "The Hunger Games"
+          ],
+          "prompt": "«May the odds be ever in your favor» من أي فيلم؟",
+          "options": [
+            "The Hunger Games",
+            "Gladiator",
+            "300",
+            "Dune"
+          ],
+          "reasons": [
+            "قتال للبقاء قدام جمهور",
+            "جيوش وخطابات تشجيع",
+            "صراع على الحكم"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/The_Hunger_Games_(film)",
+              "quote": "may the odds be ever in your favour."
+            },
+            {
+              "source": "Fandom",
+              "url": "https://thehungergames.fandom.com/wiki/Effie_Trinket",
+              "quote": "May the odds be ever in your favor!"
+            }
+          ]
         },
         {
           "key": "bq-mx-fast-family",
           "variant": "name-the-movie",
-          "cardText": "I got family",
-          "brief": "«Fast & Furious». نص البطاقة (cardText) حرفيًا: «I got family». والجواب «Fast & Furious». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "difficulty": "medium",
+          "brief": "جملة «I don't have friends. I got family» من فيلم «Fast & Furious».",
           "subject": [
             "Fast & Furious",
             "فاست اند فيوريوس"
           ],
+          "prompt": "«I don't have friends. I got family» من أي فيلم؟",
+          "options": [
+            "Fast & Furious",
+            "The Godfather",
+            "Goodfellas",
+            "John Wick"
+          ],
+          "reasons": [
+            "كلام كبير عن العايلة",
+            "أصحاب وعصابة وولاء",
+            "انتقام وعالم عصابات"
+          ],
           "readings": [
             {
-              "source": "imdb.com",
-              "quote": "Dom Toretto: I don't have friends. I got family — Furious 7."
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Furious_7",
+              "quote": "I don't have friends. I got family."
             },
             {
-              "source": "en.wikipedia.org",
-              "quote": "I got family — Dominic Toretto's signature line in Fast & Furious."
+              "source": "Fandom",
+              "url": "https://fastandfurious.fandom.com/wiki/Family",
+              "quote": "I don't have friends. I got family."
             }
-          ],
-          "accepted": [
-            "Fast & Furious",
-            "Fast and Furious",
-            "فاست اند فيوريوس",
-            "السرعة والغضب"
-          ],
-          "difficulty": "easy"
+          ]
         }
       ]
     },
@@ -2955,7 +3248,7 @@ claim.
           "brief": "A count said or shown on screen. Slider 0 to 40؛ السؤال من bank بالحرف.",
           "closestSliderMode": "numeric-range",
           "evidenceType": "none",
-          "capacity": 3
+          "capacity": 5
         },
         {
           "key": "how-old-long",
@@ -2963,7 +3256,7 @@ claim.
           "brief": "A span of years said in the film. Slider 0 to 90؛ السؤال من bank بالحرف.",
           "closestSliderMode": "numeric-range",
           "evidenceType": "none",
-          "capacity": 5
+          "capacity": 7
         },
         {
           "key": "how-days-hours",
@@ -2979,7 +3272,7 @@ claim.
           "brief": "Money, weight, a score or a percentage said on screen. Slider 0 to 100؛ السؤال من bank بالحرف.",
           "closestSliderMode": "numeric-range",
           "evidenceType": "none",
-          "capacity": 4
+          "capacity": 8
         }
       ],
       "bank": [
@@ -3068,6 +3361,64 @@ claim.
             "max": 40,
             "step": 1,
             "unit": "قدم"
+          }
+        },
+        {
+          "key": "mix-hunger-tributes",
+          "variant": "how-many",
+          "difficulty": "medium",
+          "brief": "There are 24 tributes in the Games, two from each of twelve districts. (sources in content-sources/movies/movies-mix/mix-numbers.json). Text question, no picture.",
+          "subject": [
+            "The Hunger Games"
+          ],
+          "readings": [
+            {
+              "source": "Fandom",
+              "url": "https://thehungergames.fandom.com/wiki/74th_Hunger_Games",
+              "quote": "The 24 tributes were set up in a ring around it"
+            },
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/The_Hunger_Games_(film)",
+              "quote": "round up twenty-four of them at random"
+            }
+          ],
+          "prompt": "كم متسابق يدخل الحلبة في «The Hunger Games»؟",
+          "correctValue": 24,
+          "slider": {
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "شخص"
+          }
+        },
+        {
+          "key": "mix-fightclub-rules",
+          "variant": "how-many",
+          "difficulty": "medium",
+          "brief": "Fight Club has eight rules. (sources in content-sources/movies/movies-mix/mix-numbers.json). Text question, no picture.",
+          "subject": [
+            "Fight Club"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Fight_Club_(film)",
+              "quote": "And the eighth and final rule"
+            },
+            {
+              "source": "imsdb.com",
+              "url": "https://imsdb.com/scripts/Fight-Club.html",
+              "quote": "rule -- if this is your first night"
+            }
+          ],
+          "prompt": "كم قانون لنادي القتال في «Fight Club»؟",
+          "correctValue": 8,
+          "slider": {
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "قانون"
           }
         },
         {
@@ -3208,6 +3559,64 @@ claim.
           ],
           "prompt": "كم سنة بين الغرق وقصة روز العجوز في «Titanic»؟",
           "correctValue": 84,
+          "slider": {
+            "min": 0,
+            "max": 90,
+            "step": 1,
+            "unit": "سنة"
+          }
+        },
+        {
+          "key": "mix-castaway-years",
+          "variant": "how-old-long",
+          "difficulty": "medium",
+          "brief": "Chuck spends four years on the island. (sources in content-sources/movies/movies-mix/mix-numbers.json). Text question, no picture.",
+          "subject": [
+            "Cast Away"
+          ],
+          "readings": [
+            {
+              "source": "imsdb.com",
+              "url": "https://imsdb.com/scripts/Cast-Away.html",
+              "quote": "Chuck Noland for four years."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Cast_Away",
+              "quote": "Four years later, Chuck, now bearded and disheveled"
+            }
+          ],
+          "prompt": "كم سنة ظل Chuck بالجزيرة في «Cast Away»؟",
+          "correctValue": 4,
+          "slider": {
+            "min": 0,
+            "max": 90,
+            "step": 1,
+            "unit": "سنة"
+          }
+        },
+        {
+          "key": "mix-killbill-coma",
+          "variant": "how-old-long",
+          "difficulty": "medium",
+          "brief": "The Bride wakes from her coma four years later. (sources in content-sources/movies/movies-mix/mix-numbers.json). Text question, no picture.",
+          "subject": [
+            "Kill Bill"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Kill_Bill:_Volume_1",
+              "quote": "The Bride awakens four years later"
+            },
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Kill_Bill:_Volume_1",
+              "quote": "But on that day, four years ago"
+            }
+          ],
+          "prompt": "كم سنة ظلت العروس بالغيبوبة في «Kill Bill»؟",
+          "correctValue": 4,
           "slider": {
             "min": 0,
             "max": 90,
@@ -3417,14 +3826,130 @@ claim.
             "step": 1,
             "unit": "%"
           }
+        },
+        {
+          "key": "mix-bttf-speed",
+          "variant": "how-far-much",
+          "difficulty": "easy",
+          "brief": "The DeLorean travels through time on reaching 88 miles per hour. (sources in content-sources/movies/movies-mix/mix-numbers.json). Text question, no picture.",
+          "subject": [
+            "Back to the Future"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Back_to_the_Future",
+              "quote": "activating time travel when reaching 88 miles per hour"
+            },
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Back_to_the_Future",
+              "quote": "when this baby hits 88 miles per hour"
+            }
+          ],
+          "prompt": "كم ميل بالساعة لازم توصل السيارة في «Back to the Future»؟",
+          "correctValue": 88,
+          "slider": {
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "ميل"
+          }
+        },
+        {
+          "key": "mix-pulp-shake",
+          "variant": "how-far-much",
+          "difficulty": "medium",
+          "brief": "Mia's milkshake costs five dollars. (sources in content-sources/movies/movies-mix/mix-numbers.json). Text question, no picture.",
+          "subject": [
+            "Pulp Fiction"
+          ],
+          "readings": [
+            {
+              "source": "imsdb.com",
+              "url": "https://imsdb.com/scripts/Pulp-Fiction.html",
+              "quote": "Did you just order a five-dollar"
+            },
+            {
+              "source": "Fandom",
+              "url": "https://pulpfiction.fandom.com/wiki/Mia_Wallace",
+              "quote": "her $5 shakes vanilla flavored"
+            }
+          ],
+          "prompt": "كم دولار سعر ميلك شيك Mia في «Pulp Fiction»؟",
+          "correctValue": 5,
+          "slider": {
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "دولار"
+          }
+        },
+        {
+          "key": "mix-maverick-mach",
+          "variant": "how-far-much",
+          "difficulty": "hard",
+          "brief": "Maverick has to push the Darkstar to Mach 10. (sources in content-sources/movies/movies-mix/mix-numbers.json). Text question, no picture.",
+          "subject": [
+            "Top Gun: Maverick"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Top_Gun:_Maverick",
+              "quote": "he cannot resist pushing beyond Mach 10"
+            },
+            {
+              "source": "Fandom",
+              "url": "https://topgun.fandom.com/wiki/Pete_Mitchell",
+              "quote": "by reaching Mach 10, the stated goal of the project"
+            }
+          ],
+          "prompt": "كم ماخ لازم يوصل Maverick في «Top Gun: Maverick»؟",
+          "correctValue": 10,
+          "slider": {
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "ماخ"
+          }
+        },
+        {
+          "key": "mix-jaws-bounty",
+          "variant": "how-far-much",
+          "difficulty": "hard",
+          "brief": "Quint asks ten thousand dollars to kill the shark. (sources in content-sources/movies/movies-mix/mix-numbers.json). Text question, no picture.",
+          "subject": [
+            "Jaws"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Jaws_(film)",
+              "quote": "offers his services for $10,000"
+            },
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Jaws_(film)",
+              "quote": "$10,000 for me by myself."
+            }
+          ],
+          "prompt": "كم ألف دولار طلب Quint لصيد القرش في «Jaws»؟",
+          "correctValue": 10,
+          "slider": {
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "ألف دولار"
+          }
         }
       ],
-      "capacity": 15
+      "capacity": 23
     },
     {
       "familyKey": "who-said",
       "name": "مين قالها؟",
-      "description": "جملة مشهورة من فيلم، واللاعب يختار الشخصية اللي قالتها. الاختيارات من نفس الفيلم أو من أفلام تشبهه. السؤال وجوابه من bank بالحرف (content-sources/movies/movies-mix/who-said.json).",
+      "description": "جملة مشهورة من فيلم، واللاعب يختار الشخصية اللي قالتها. السؤال يسمّي الفيلم، والاختيارات كلها شخصيات من نفس الفيلم. السؤال وجوابه من bank بالحرف (content-sources/movies/movies-mix/who-said.json).",
       "playerSolve": "اسمع الجملة بصوت صاحبها.",
       "modality": "text",
       "evidenceType": "none",
@@ -3445,40 +3970,11 @@ claim.
           "name": "مين قالها؟",
           "brief": "Which character said a line everybody repeats.",
           "evidenceType": "none",
-          "capacity": 18
+          "capacity": 15
         }
       ],
-      "capacity": 18,
+      "capacity": 15,
       "bank": [
-        {
-          "key": "mix-said-hasta-la-vista",
-          "variant": "who-said",
-          "difficulty": "easy",
-          "brief": "The Terminator قال «Hasta la vista, baby» في «Terminator 2».",
-          "subject": [
-            "The Terminator",
-            "المدمر"
-          ],
-          "prompt": "مين قال «Hasta la vista, baby»؟",
-          "options": [
-            "The Terminator",
-            "RoboCop",
-            "Rambo",
-            "Predator"
-          ],
-          "reasons": [
-            "روبوت أكشن من نفس الجيل",
-            "بطل أكشن من نفس الجيل",
-            "خصم Arnold في فيلم ثاني"
-          ],
-          "readings": [
-            {
-              "source": "Wikiquote",
-              "url": "https://en.wikiquote.org/wiki/Terminator_2:_Judgment_Day",
-              "quote": "And if you want to shine them on, it's \"Hasta la vista, baby\". Terminator: Hasta la vista, baby?"
-            }
-          ]
-        },
         {
           "key": "mix-said-there-is-no-try",
           "variant": "who-said",
@@ -3488,17 +3984,17 @@ claim.
             "Yoda",
             "يودا"
           ],
-          "prompt": "مين قال «Do or do not. There is no try»؟",
+          "prompt": "مين قال «Do or do not. There is no try» في «The Empire Strikes Back»؟",
           "options": [
             "Yoda",
             "Obi-Wan Kenobi",
             "Darth Vader",
-            "Qui-Gon Jinn"
+            "Emperor"
           ],
           "reasons": [
-            "حكيم ومعلم Luke الأول",
+            "معلم Luke الأول",
             "كلامه جاد ومختصر",
-            "معلم Jedi حكيم"
+            "كبير الأشرار وكلامه حكم"
           ],
           "readings": [
             {
@@ -3512,21 +4008,21 @@ claim.
           "key": "mix-said-thirsty-for-more",
           "variant": "who-said",
           "difficulty": "medium",
-          "brief": "Kevin McCallister قال «Are you thirsty for more» في «Home Alone».",
+          "brief": "Kevin قال «Are you thirsty for more» في «Home Alone».",
           "subject": [
             "Kevin McCallister",
             "كيفن"
           ],
-          "prompt": "مين قال «Are you thirsty for more»؟",
+          "prompt": "مين قال «Are you thirsty for more» في «Home Alone»؟",
           "options": [
-            "Kevin McCallister",
+            "Kevin",
             "Harry",
             "Marv",
-            "Buzz McCallister"
+            "Buzz"
           ],
           "reasons": [
-            "الحرامي في نفس المشهد",
-            "الحرامي الثاني في نفس المشهد",
+            "الحرامي في المطاردة",
+            "الحرامي الثاني ويستفز",
             "أخوه المستفز"
           ],
           "readings": [
@@ -3545,23 +4041,23 @@ claim.
           "subject": [
             "Tyler Durden"
           ],
-          "prompt": "مين قال «You do not talk about Fight Club»؟",
+          "prompt": "مين قال «You do not talk about Fight Club» في «Fight Club»؟",
           "options": [
             "Tyler Durden",
-            "John Wick",
-            "Jordan Belfort",
-            "Tony Montana"
+            "Marla Singer",
+            "Angel Face",
+            "Robert Paulson"
           ],
           "reasons": [
-            "نادي سري وضرب يشبهان عالمه",
-            "زعيم يخطب في جماعته",
-            "شخصية قوية وكلامها مشهور"
+            "قريبة من أصحاب النادي",
+            "من أعضاء النادي الأوفياء",
+            "يعرف النادي ويتكلم عنه"
           ],
           "readings": [
             {
               "source": "Wikiquote",
               "url": "https://en.wikiquote.org/wiki/Fight_Club_(film)",
-              "quote": "The first rule of Fight Club is:You do not talk about Fight Club."
+              "quote": "You do not talk about Fight Club."
             }
           ]
         },
@@ -3574,17 +4070,17 @@ claim.
             "Neo",
             "نيو"
           ],
-          "prompt": "مين قال «I know kung fu»؟",
+          "prompt": "مين قال «I know kung fu» في «The Matrix»؟",
           "options": [
             "Neo",
             "Morpheus",
-            "Mr. Miyagi",
-            "John Wick"
+            "Trinity",
+            "Tank"
           ],
           "reasons": [
-            "كان واقف قدامه بالمشهد",
-            "معلم قتال مشهور",
-            "نفس الممثل وفيلم ثاني"
+            "المعلم اللي تدرب معه",
+            "تقاتل مثل المحترفين",
+            "هو اللي يحمّل البرامج"
           ],
           "readings": [
             {
@@ -3603,17 +4099,17 @@ claim.
             "Agent Smith",
             "العميل سميث"
           ],
-          "prompt": "مين قال «Goodbye, Mr. Anderson»؟",
+          "prompt": "مين قال «Goodbye, Mr. Anderson» في «The Matrix»؟",
           "options": [
             "Agent Smith",
             "Morpheus",
             "Cypher",
-            "The Architect"
+            "Trinity"
           ],
           "reasons": [
-            "يعرف الاسم الحقيقي لـNeo",
+            "ودّع Neo أكثر من موقف",
             "خان المجموعة",
-            "كلامه رسمي وبارد"
+            "قريبة من Neo"
           ],
           "readings": [
             {
@@ -3632,17 +4128,17 @@ claim.
             "Jenny",
             "جيني"
           ],
-          "prompt": "مين قال «Run, Forrest, run»؟",
+          "prompt": "مين قال «Run, Forrest, run» في «Forrest Gump»؟",
           "options": [
             "Jenny",
             "Bubba",
             "Lieutenant Dan",
-            "أم Forrest"
+            "Mrs. Gump"
           ],
           "reasons": [
             "صاحبه في الجيش",
             "ضابطه في الجيش",
-            "أقرب الناس له وهو صغير"
+            "أمه وتخاف عليه"
           ],
           "readings": [
             {
@@ -3661,17 +4157,17 @@ claim.
             "Rose",
             "روز"
           ],
-          "prompt": "مين قال «I'm flying, Jack»؟",
+          "prompt": "مين قال «I'm flying, Jack» في «Titanic»؟",
           "options": [
             "Rose",
+            "Fabrizio",
             "Molly Brown",
-            "Allie",
-            "Elizabeth Swann"
+            "Ruth"
           ],
           "reasons": [
-            "كانت صديقة Jack على السفينة",
-            "بطلة The Notebook الرومانسية",
-            "بطلة على سفينة وتعرف Jack ثاني"
+            "صاحب Jack المقرب",
+            "تساعد Jack في السفينة",
+            "أم Rose"
           ],
           "readings": [
             {
@@ -3690,7 +4186,7 @@ claim.
             "John Hammond",
             "جون هاموند"
           ],
-          "prompt": "مين قال «Welcome to Jurassic Park»؟",
+          "prompt": "مين قال «Welcome to Jurassic Park» في «Jurassic Park»؟",
           "options": [
             "John Hammond",
             "Alan Grant",
@@ -3698,15 +4194,15 @@ claim.
             "Dennis Nedry"
           ],
           "reasons": [
-            "عالم الديناصورات بطل الفيلم",
-            "كلامه أشهر كلام بالفيلم",
+            "عالم الديناصورات في الجولة",
+            "كلامه ساخر ومشهور",
             "يشتغل في الحديقة"
           ],
           "readings": [
             {
-              "source": "Jurassicpark Fandom",
+              "source": "Fandom",
               "url": "https://jurassicpark.fandom.com/wiki/John_Hammond",
-              "quote": "\"There it is.\"\"Welcome to Jurassic Park\" - John Hammond"
+              "quote": "\"Welcome to Jurassic Park\" - John Hammond"
             }
           ]
         },
@@ -3719,17 +4215,17 @@ claim.
             "Chief Brody",
             "Martin Brody"
           ],
-          "prompt": "مين قال «You're gonna need a bigger boat»؟",
+          "prompt": "مين قال «You're gonna need a bigger boat» في «Jaws»؟",
           "options": [
             "Chief Brody",
             "Quint",
             "Matt Hooper",
-            "Jack Sparrow"
+            "Mayor Vaughn"
           ],
           "reasons": [
-            "الصياد صاحب القارب",
-            "خبير القروش معهم",
-            "قبطان مشهور"
+            "صاحب القارب",
+            "خبير القروش",
+            "دايم يتكلم عن البحر"
           ],
           "readings": [
             {
@@ -3748,17 +4244,17 @@ claim.
             "Doc Brown",
             "Emmett Brown"
           ],
-          "prompt": "مين قال «Where we're going, we don't need roads»؟",
+          "prompt": "مين قال «Where we're going, we don't need roads» في «Back to the Future»؟",
           "options": [
             "Doc Brown",
             "Marty McFly",
-            "Dominic Toretto",
-            "Han Solo"
+            "Biff",
+            "George McFly"
           ],
           "reasons": [
-            "راكب معه في نفس السيارة",
-            "ملك السيارات",
-            "يسوق مركبة طايرة"
+            "سافر بالسيارة معه",
+            "يتكلم بثقة ويتفاخر",
+            "صار واثق في الأخير"
           ],
           "readings": [
             {
@@ -3777,17 +4273,17 @@ claim.
             "Optimus Prime",
             "أوبتيموس برايم"
           ],
-          "prompt": "مين قال «Autobots, roll out»؟",
+          "prompt": "مين قال «Autobots, roll out» في «Transformers»؟",
           "options": [
             "Optimus Prime",
-            "Bumblebee",
             "Megatron",
-            "Ironhide"
+            "Ironhide",
+            "Jazz"
           ],
           "reasons": [
-            "أشهر واحد من Autobots",
-            "قائد بس للطرف الثاني",
-            "من Autobots ومقاتل قوي"
+            "زعيم الطرف الثاني",
+            "محارب وأوامره قوية",
+            "من فريق Autobots"
           ],
           "readings": [
             {
@@ -3806,81 +4302,23 @@ claim.
             "Princess Leia",
             "ليا"
           ],
-          "prompt": "مين قال «Help me, Obi-Wan Kenobi»؟",
+          "prompt": "مين قال «Help me, Obi-Wan Kenobi» في «Star Wars»؟",
           "options": [
             "Princess Leia",
             "Luke Skywalker",
-            "Padmé Amidala",
+            "C-3PO",
             "Han Solo"
           ],
           "reasons": [
-            "كان يتعلم عند Obi-Wan",
-            "تعرف Obi-Wan من زمان",
-            "كان معهم في نفس الفيلم"
+            "دوّر على Obi-Wan",
+            "دايم يطلب النجدة",
+            "يحتاج مساعدة كثير"
           ],
           "readings": [
             {
               "source": "Wikiquote",
               "url": "https://en.wikiquote.org/wiki/Star_Wars_(film)",
               "quote": "This is our most desperate hour. Help me, Obi-Wan Kenobi. You're my only hope."
-            }
-          ]
-        },
-        {
-          "key": "mix-said-thinkin-im-back",
-          "variant": "who-said",
-          "difficulty": "easy",
-          "brief": "John Wick قال «Yeah, I'm thinkin' I'm back» في «John Wick».",
-          "subject": [
-            "John Wick",
-            "جون ويك"
-          ],
-          "prompt": "مين قال «Yeah, I'm thinkin' I'm back»؟",
-          "options": [
-            "John Wick",
-            "Ethan Hunt",
-            "Rocky Balboa",
-            "Jason Bourne"
-          ],
-          "reasons": [
-            "بطل أكشن يرجع كل مرة",
-            "رجع للحلبة أكثر من مرة",
-            "قاتل محترف انسحب ورجع"
-          ],
-          "readings": [
-            {
-              "source": "Johnwick Fandom",
-              "url": "https://johnwick.fandom.com/wiki/John_Wick",
-              "quote": "And I haven't really had an answer. But now, yeah, I'm thinkin' I'm back!"
-            }
-          ]
-        },
-        {
-          "key": "mix-said-good-night",
-          "variant": "who-said",
-          "difficulty": "medium",
-          "brief": "Truman Burbank قال «Good afternoon, good evening, and good night» في «The Truman Show».",
-          "subject": [
-            "Truman Burbank",
-            "ترومان"
-          ],
-          "prompt": "مين قال «Good afternoon, good evening, and good night»؟",
-          "options": [
-            "Truman Burbank",
-            "Forrest Gump",
-            "The Mask",
-            "Willy Wonka"
-          ],
-          "reasons": [
-            "طيب ويسلم على الكل",
-            "نفس الممثل Jim Carrey",
-            "مبتسم ويرحب بضيوفه"
-          ],
-          "readings": [
-            {
-              "source": "Wikiquote",
-              "url": "https://en.wikiquote.org/wiki/The_Truman_Show",
-              "quote": "Good morning, and in case I don't see ya: Good afternoon, good evening, and good night!"
             }
           ]
         },
@@ -3893,17 +4331,17 @@ claim.
             "Jigsaw",
             "جيغسو"
           ],
-          "prompt": "مين قال «I want to play a game»؟",
+          "prompt": "مين قال «I want to play a game» في «Saw»؟",
           "options": [
             "Jigsaw",
-            "Pennywise",
-            "Ghostface",
-            "The Joker"
+            "Amanda",
+            "Dr. Gordon",
+            "Adam"
           ],
           "reasons": [
-            "يلعب بضحاياه ويضحك",
-            "يسأل ضحاياه بالتلفون",
-            "يحب الألعاب والاختبارات"
+            "ناجية من لعبته",
+            "دكتور محبوس وعقله بارد",
+            "محبوس معه في الحمام"
           ],
           "readings": [
             {
@@ -3917,22 +4355,22 @@ claim.
           "key": "mix-said-captain-now",
           "variant": "who-said",
           "difficulty": "easy",
-          "brief": "القرصان Muse قال «I'm the captain now» في «Captain Phillips».",
+          "brief": "Muse قال «I'm the captain now» في «Captain Phillips».",
           "subject": [
             "القرصان Muse",
             "Abduwali Muse"
           ],
-          "prompt": "مين قال «I'm the captain now»؟",
+          "prompt": "مين قال «I'm the captain now» في «Captain Phillips»؟",
           "options": [
-            "القرصان Muse",
-            "Jack Sparrow",
+            "Muse",
             "Captain Phillips",
-            "Davy Jones"
+            "Bilal",
+            "Najee"
           ],
           "reasons": [
-            "أشهر قرصان بالأفلام",
-            "هو الكابتن الأصلي للسفينة",
-            "قبطان مرعب"
+            "هو قبطان السفينة",
+            "قرصان من نفس المجموعة",
+            "قرصان عصبي ومتسلط"
           ],
           "readings": [
             {
@@ -3951,17 +4389,17 @@ claim.
             "Ivan Drago",
             "إيفان دراغو"
           ],
-          "prompt": "مين قال «If he dies, he dies»؟",
+          "prompt": "مين قال «If he dies, he dies» في «Rocky IV»؟",
           "options": [
             "Ivan Drago",
-            "Apollo Creed",
-            "Clubber Lang",
-            "John Wick"
+            "Rocky",
+            "Ludmilla",
+            "Paulie"
           ],
           "reasons": [
-            "كان طرف في نفس النزال",
-            "خصم Rocky الشرس قبله",
-            "قاتل بارد وقليل كلام"
+            "خصم Drago بالنزال",
+            "زوجة Drago وتتكلم عنه",
+            "لسانه طويل"
           ],
           "readings": [
             {
@@ -5142,7 +5580,8 @@ claim.
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review of every family, 2027-01-02: nobody remembers how long a film is. The numbers people remember are inside the story, in the Scope's own «أرقام من الشاشة».",
       "variants": [
         {
           "key": "film-length",
@@ -5355,7 +5794,8 @@ claim.
       "answerModes": [
         "match"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review of every family, 2027-01-02: the drawings do not say the film.",
       "variants": [
         {
           "key": "drawings",
@@ -5467,6 +5907,993 @@ claim.
             "شريك"
           ],
           "search": "Shrek black silhouette"
+        }
+      ]
+    },
+    {
+      "familyKey": "who-did",
+      "name": "مين سوّاها؟",
+      "description": "شي مشهور صار قدامنا على الشاشة، واللاعب يختار مين سوّاه. الاختيارات كلها شخصيات من نفس الفيلم، وما ينكشف فيها حرق نهاية. السؤال وجوابه من bank بالحرف (content-sources/movies/movies-mix/who-did.json).",
+      "playerSolve": "رجّع المشهد في راسك، وشوف مين كان فيه.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "laqatha": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "who-did",
+          "name": "مين سوّاها؟",
+          "brief": "Which character of the film did a famous thing on screen.",
+          "evidenceType": "none",
+          "capacity": 15
+        }
+      ],
+      "capacity": 15,
+      "bank": [
+        {
+          "key": "mix-did-jp-security",
+          "variant": "who-did",
+          "difficulty": "easy",
+          "brief": "Dennis Nedry shuts down the park's security system to steal embryos.",
+          "subject": [
+            "Jurassic Park"
+          ],
+          "prompt": "مين طفّى حماية الحديقة في «Jurassic Park»؟",
+          "options": [
+            "Dennis Nedry",
+            "John Hammond",
+            "Donald Gennaro",
+            "Ian Malcolm"
+          ],
+          "reasons": [
+            "صاحب الحديقة ويتحكم بكل شي",
+            "محامي يهتم بالفلوس",
+            "دايم ينتقد نظام الحديقة"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Jurassic_Park_(film)",
+              "quote": "Nedry deactivates the park's security system"
+            },
+            {
+              "source": "Fandom",
+              "url": "https://jurassicpark.fandom.com/wiki/Jurassic_Park_(film)",
+              "quote": "He deactivates the park’s security system"
+            }
+          ]
+        },
+        {
+          "key": "mix-did-titanic-necklace",
+          "variant": "who-did",
+          "difficulty": "hard",
+          "brief": "Lovejoy slips the diamond necklace into Jack's coat pocket.",
+          "subject": [
+            "Titanic"
+          ],
+          "prompt": "مين دسّ العقد بجيب Jack في «Titanic»؟",
+          "options": [
+            "Lovejoy",
+            "Cal",
+            "Ruth",
+            "Fabrizio"
+          ],
+          "reasons": [
+            "هو صاحب الخطة والغيرة",
+            "أم Rose وما تبي Jack",
+            "صاحبه ودايم جنبه"
+          ],
+          "readings": [
+            {
+              "source": "imsdb.com",
+              "url": "https://imsdb.com/scripts/Titanic.html",
+              "quote": "diamond necklace into the pocket of his overcoat"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Titanic_(1997_film)",
+              "quote": "he has Lovejoy plant the necklace on Jack"
+            }
+          ]
+        },
+        {
+          "key": "mix-did-home-shovel",
+          "variant": "who-did",
+          "difficulty": "easy",
+          "brief": "Old Man Marley knocks the burglars out with his snow shovel.",
+          "subject": [
+            "Home Alone"
+          ],
+          "prompt": "مين ضرب الحرامية بالمجرفة في «Home Alone»؟",
+          "options": [
+            "Marley",
+            "Kevin",
+            "Buzz",
+            "Gus Polinski"
+          ],
+          "reasons": [
+            "هو اللي يحارب الحرامية",
+            "أخوه الكبير العنيف",
+            "يساعد أمه في الرجوع"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Home_Alone",
+              "quote": "but Marley intervenes and knocks them unconscious with his snow shovel"
+            },
+            {
+              "source": "Fandom",
+              "url": "https://homealone.fandom.com/wiki/Marley",
+              "quote": "kindly neighbor who was rumored to be a serial killer called the South Bend Shovel Slayer"
+            }
+          ]
+        },
+        {
+          "key": "mix-did-sw-hand",
+          "variant": "who-did",
+          "difficulty": "easy",
+          "brief": "Darth Vader cuts off Luke's right hand in their duel.",
+          "subject": [
+            "The Empire Strikes Back"
+          ],
+          "prompt": "مين قطع يد Luke في «The Empire Strikes Back»؟",
+          "options": [
+            "Darth Vader",
+            "Boba Fett",
+            "Emperor",
+            "Lando"
+          ],
+          "reasons": [
+            "صياد مكافآت يطاردهم",
+            "كبير الأشرار",
+            "خان المجموعة بالمدينة"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/The_Empire_Strikes_Back",
+              "quote": "Vader defeats Luke, severing his right hand"
+            },
+            {
+              "source": "Fandom",
+              "url": "https://starwars.fandom.com/wiki/Duel_in_Cloud_City",
+              "quote": "Darth Vader cuts off Luke Skywalker's right hand"
+            }
+          ]
+        },
+        {
+          "key": "mix-did-sw-lando",
+          "variant": "who-did",
+          "difficulty": "medium",
+          "brief": "Lando, forced by Vader, hands Han's group over to the Empire.",
+          "subject": [
+            "The Empire Strikes Back"
+          ],
+          "prompt": "مين سلّم Han للإمبراطورية في «The Empire Strikes Back»؟",
+          "options": [
+            "Lando",
+            "Boba Fett",
+            "C-3PO",
+            "Chewbacca"
+          ],
+          "reasons": [
+            "صياد مكافآت يطارده",
+            "دايم يتكلم ويخرب الخطط",
+            "رفيقه اللي ما يفارقه"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/The_Empire_Strikes_Back",
+              "quote": "Vader forces Lando to surrender the group to the Empire"
+            },
+            {
+              "source": "Fandom",
+              "url": "https://starwars.fandom.com/wiki/Lando_Calrissian",
+              "quote": "disgusted with the evil he has been forced to collaborate with"
+            }
+          ]
+        },
+        {
+          "key": "mix-did-matrix-pill",
+          "variant": "who-did",
+          "difficulty": "easy",
+          "brief": "Morpheus offers Neo the red pill and the blue pill.",
+          "subject": [
+            "The Matrix"
+          ],
+          "prompt": "مين خيّر Neo بين الحبتين في «The Matrix»؟",
+          "options": [
+            "Morpheus",
+            "Trinity",
+            "Oracle",
+            "Cypher"
+          ],
+          "reasons": [
+            "هي اللي وصلته أول",
+            "تعطي نصايح للمختارين",
+            "من طاقم السفينة ويعرف الحبوب"
+          ],
+          "readings": [
+            {
+              "source": "Fandom",
+              "url": "https://matrix.fandom.com/wiki/Morpheus",
+              "quote": "Morpheus offers Neo a choice between the red pill and the blue pill"
+            },
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/The_Matrix_(film)",
+              "quote": "You take the red pill, you stay in Wonderland, and I show you how deep the rabbit hole goes."
+            }
+          ]
+        },
+        {
+          "key": "mix-did-godfather-restaurant",
+          "variant": "who-did",
+          "difficulty": "medium",
+          "brief": "Michael shoots Sollozzo and McCluskey at the restaurant with a planted gun.",
+          "subject": [
+            "The Godfather",
+            "العرّاب"
+          ],
+          "prompt": "مين طلّع مسدس من الحمام في «The Godfather»؟",
+          "options": [
+            "Michael",
+            "Sonny",
+            "Fredo",
+            "Tom Hagen"
+          ],
+          "reasons": [
+            "عصبي ويحب المواجهة",
+            "أخوهم في العايلة",
+            "محامي العايلة"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/The_Godfather",
+              "quote": "At the meeting, Michael shoots Sollozzo and McCluskey dead"
+            },
+            {
+              "source": "Fandom",
+              "url": "https://godfather.fandom.com/wiki/Michael_Corleone",
+              "quote": "Michael volunteered to murder the men responsible, Virgil Sollozzo and McCluskey"
+            }
+          ]
+        },
+        {
+          "key": "mix-did-gladiator-marcus",
+          "variant": "who-did",
+          "difficulty": "easy",
+          "brief": "Commodus kills his father Marcus Aurelius.",
+          "subject": [
+            "Gladiator",
+            "المصارع"
+          ],
+          "prompt": "مين قتل الإمبراطور العجوز في «Gladiator»؟",
+          "options": [
+            "Commodus",
+            "Maximus",
+            "Lucilla",
+            "Gracchus"
+          ],
+          "reasons": [
+            "القائد اللي قرّبه الإمبراطور",
+            "بنت الإمبراطور",
+            "عضو مجلس يعارض الحكم"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Gladiator_(2000_film)",
+              "quote": "Commodus, the ambitious son of Emperor Marcus Aurelius, murders his father"
+            },
+            {
+              "source": "Fandom",
+              "url": "https://gladiator.fandom.com/wiki/Commodus",
+              "quote": "He later killed his father after he announced that General Maximus Meridius would be his successor."
+            }
+          ]
+        },
+        {
+          "key": "mix-did-pulp-twist",
+          "variant": "who-did",
+          "difficulty": "easy",
+          "brief": "Vincent Vega dances the twist with Mia at the restaurant contest.",
+          "subject": [
+            "Pulp Fiction"
+          ],
+          "prompt": "مين رقص مع Mia بالمسابقة في «Pulp Fiction»؟",
+          "options": [
+            "Vincent",
+            "Jules",
+            "Butch",
+            "Marsellus"
+          ],
+          "reasons": [
+            "شريكه بالشغل",
+            "ملاكم له علاقة بالعصابة",
+            "زوجها"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Pulp_Fiction",
+              "quote": "participate in a twist contest"
+            },
+            {
+              "source": "Fandom",
+              "url": "https://pulpfiction.fandom.com/wiki/Vincent_Vega",
+              "quote": "Mia and Vincent then enter a dance contest."
+            }
+          ]
+        },
+        {
+          "key": "mix-did-inception-corridor",
+          "variant": "who-did",
+          "difficulty": "medium",
+          "brief": "Arthur fights Fischer's projections in the rotating hotel corridor.",
+          "subject": [
+            "Inception"
+          ],
+          "prompt": "مين قاتل بالممر اللي يدور في «Inception»؟",
+          "options": [
+            "Arthur",
+            "Cobb",
+            "Eames",
+            "Saito"
+          ],
+          "reasons": [
+            "قائد الفريق",
+            "يقاتل وكثير الحركة",
+            "صاحب المهمة ومعهم بالحلم"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Inception",
+              "quote": "who plays Arthur, spent several weeks learning to fight in a corridor that spun"
+            },
+            {
+              "source": "Fandom",
+              "url": "https://inception.fandom.com/wiki/Arthur",
+              "quote": "Arthur struggles to fight off the projections"
+            }
+          ]
+        },
+        {
+          "key": "mix-did-bttf-punch",
+          "variant": "who-did",
+          "difficulty": "easy",
+          "brief": "George McFly knocks Biff out with one punch.",
+          "subject": [
+            "Back to the Future"
+          ],
+          "prompt": "مين طيّح Biff ببوكس في «Back to the Future»؟",
+          "options": [
+            "George",
+            "Marty",
+            "Doc",
+            "Strickland"
+          ],
+          "reasons": [
+            "دايم يتهاوش مع Biff",
+            "يدافع عن Marty",
+            "مدير المدرسة الصارم"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Back_to_the_Future",
+              "quote": "an enraged George knocks him unconscious"
+            },
+            {
+              "source": "Fandom",
+              "url": "https://backtothefuture.fandom.com/wiki/George_McFly",
+              "quote": "George would come to the"
+            }
+          ]
+        },
+        {
+          "key": "mix-did-mi-vault",
+          "variant": "who-did",
+          "difficulty": "easy",
+          "brief": "Ethan hangs from a cable in the CIA vault heist.",
+          "subject": [
+            "Mission: Impossible"
+          ],
+          "prompt": "مين تعلّق بالحبل داخل الخزنة في «Mission: Impossible»؟",
+          "options": [
+            "Ethan Hunt",
+            "Krieger",
+            "Luther",
+            "Claire"
+          ],
+          "reasons": [
+            "هو اللي يمسك الحبل فوق",
+            "خبير الكمبيوتر بالمهمة",
+            "من الفريق بالعملية"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Mission:_Impossible_(film)",
+              "quote": "the scene in the vault heist where Cruise is suspended by a cable"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Mission:_Impossible_(film)",
+              "quote": "steal the authentic list in an elaborate heist"
+            },
+            {
+              "source": "Fandom",
+              "url": "https://missionimpossible.fandom.com/wiki/Mission:_Impossible_(film)",
+              "quote": "he must break into a high-profile security building to retrieve an important file"
+            }
+          ]
+        },
+        {
+          "key": "mix-did-hunger-bread",
+          "variant": "who-did",
+          "difficulty": "medium",
+          "brief": "Peeta once gave bread to a hungry Katniss.",
+          "subject": [
+            "The Hunger Games"
+          ],
+          "prompt": "مين رمى الخبز لـKatniss وهي جوعانة في «The Hunger Games»؟",
+          "options": [
+            "Peeta",
+            "Gale",
+            "Haymitch",
+            "Prim"
+          ],
+          "reasons": [
+            "صاحبها اللي يصيد معها",
+            "مدربها",
+            "أختها الصغيرة"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Peeta_Mellark",
+              "quote": "he had burned bread to give to a hungry Katniss"
+            },
+            {
+              "source": "Fandom",
+              "url": "https://thehungergames.fandom.com/wiki/Peeta_Mellark",
+              "quote": "Boy with the bread (by Katniss Everdeen)"
+            }
+          ]
+        },
+        {
+          "key": "mix-did-300-kick",
+          "variant": "who-did",
+          "difficulty": "easy",
+          "brief": "Leonidas kicks the Persian messenger into the well.",
+          "subject": [
+            "300"
+          ],
+          "prompt": "مين رفس رسول الفرس بالبير في «300»؟",
+          "options": [
+            "Leonidas",
+            "Dilios",
+            "Gorgo",
+            "Captain Artemis"
+          ],
+          "reasons": [
+            "جندي يحكي القصة",
+            "الملكة اللي عطت الإشارة",
+            "قائد كبير بالجيش"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/300_(film)",
+              "quote": "before Leonidas kicks him into a deep well"
+            },
+            {
+              "source": "Fandom",
+              "url": "https://300.fandom.com/wiki/Leonidas",
+              "quote": "Leonidas kicked him into a pit"
+            }
+          ]
+        },
+        {
+          "key": "mix-did-museum-keys",
+          "variant": "who-did",
+          "difficulty": "medium",
+          "brief": "Dexter the capuchin monkey steals Larry's keys.",
+          "subject": [
+            "Night at the Museum"
+          ],
+          "prompt": "مين سرق مفاتيح Larry في «Night at the Museum»؟",
+          "options": [
+            "Dexter",
+            "Rexy",
+            "Attila",
+            "Jedediah"
+          ],
+          "reasons": [
+            "يلاحق Larry طول الليل",
+            "زعيم يحب السرقة والهجوم",
+            "صغير ويحب المقالب"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Night_at_the_Museum",
+              "quote": "Dexter steals his keys again"
+            },
+            {
+              "source": "Fandom",
+              "url": "https://natm.fandom.com/wiki/Dexter",
+              "quote": "even steals his keys"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "not-there",
+      "name": "مين ما كان موجود؟",
+      "description": "مشهد أو فريق أو معركة مشهورة، واللاعب يختار الشخصية اللي ما كانت فيها. الثلاثة الباقين مؤكد إنهم كانوا موجودين. السؤال وجوابه من bank بالحرف (content-sources/movies/movies-mix/not-there.json).",
+      "playerSolve": "عدّ اللي كانوا في المشهد، واللي يبقى هو الجواب.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "laqatha": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "not-there",
+          "name": "مين ما كان موجود؟",
+          "brief": "Which of four characters was not in a famous scene, team or fight.",
+          "evidenceType": "none",
+          "capacity": 12
+        }
+      ],
+      "capacity": 12,
+      "bank": [
+        {
+          "key": "mix-absent-jp-trex",
+          "variant": "not-there",
+          "difficulty": "medium",
+          "brief": "Ellie Sattler was not in the tour cars when the T. rex attacked.",
+          "subject": [
+            "Jurassic Park"
+          ],
+          "prompt": "مين ما حضر هجوم الديناصور عالسيارات في «Jurassic Park»؟",
+          "options": [
+            "Ellie Sattler",
+            "Alan Grant",
+            "Ian Malcolm",
+            "Gennaro"
+          ],
+          "reasons": [
+            "عالم يحاول ينقذ العيال",
+            "راكب يتكلم كثير",
+            "المحامي اللي بالجولة"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Jurassic_Park_(film)",
+              "quote": "Sattler stays behind to study a sick Triceratops"
+            },
+            {
+              "source": "Fandom",
+              "url": "https://jurassicpark.fandom.com/wiki/Ellie_Sattler",
+              "quote": "Because she stayed in the Triceratops Enclosure, she was not attacked by Rexy like the rest of the group."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Jurassic_Park_(film)",
+              "quote": "The Tyrannosaurus devours Gennar"
+            }
+          ]
+        },
+        {
+          "key": "mix-absent-sw-falcon",
+          "variant": "not-there",
+          "difficulty": "easy",
+          "brief": "Leia was not on the Falcon when it left Tatooine.",
+          "subject": [
+            "Star Wars"
+          ],
+          "prompt": "مين ما ركب مع Han من Tatooine في «Star Wars»؟",
+          "options": [
+            "Leia",
+            "Luke",
+            "Obi-Wan",
+            "Chewbacca"
+          ],
+          "reasons": [
+            "شاب طلب التوصيلة",
+            "الشيخ اللي دفع لـHan",
+            "مساعد Han بالطيارة"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Star_Wars_(film)",
+              "quote": "Luke and Obi-Wan travel with the droids to Mos Eisley and hire the smuggler Han Solo and his Wookiee partner Chewbacca"
+            },
+            {
+              "source": "Fandom",
+              "url": "https://starwars.fandom.com/wiki/Star_Wars:_Episode_IV_A_New_Hope",
+              "quote": "Vader, however, had sensed his presence through the Force, and, while Obi-Wan makes his way to the Millennium Falcon"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Star_Wars_(film)",
+              "quote": "Han and Chewbacca unexpectedly return in the Falcon"
+            }
+          ]
+        },
+        {
+          "key": "mix-absent-esb-cloud",
+          "variant": "not-there",
+          "difficulty": "medium",
+          "brief": "Luke did not travel with Han to Cloud City.",
+          "subject": [
+            "The Empire Strikes Back"
+          ],
+          "prompt": "مين ما سافر مع Han Solo لمدينة السحاب؟",
+          "options": [
+            "Luke",
+            "Leia",
+            "Chewbacca",
+            "C-3PO"
+          ],
+          "reasons": [
+            "رفيقة Han بالرحلة",
+            "مساعده بالطيارة",
+            "الروبوت اللي دايم معهم"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/The_Empire_Strikes_Back",
+              "quote": "Han's group travels to the floating Cloud City on the gas planet Bespin"
+            },
+            {
+              "source": "Fandom",
+              "url": "https://starwars.fandom.com/wiki/Lando_Calrissian",
+              "quote": "Organa and Chewbacca could never leave Cloud City"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/The_Empire_Strikes_Back",
+              "quote": "Meanwhile, Luke travels with R2-D2 in his X-wing fighter to Dagobah"
+            }
+          ]
+        },
+        {
+          "key": "mix-absent-jaws-orca",
+          "variant": "not-there",
+          "difficulty": "easy",
+          "brief": "The mayor did not board the Orca.",
+          "subject": [
+            "Jaws"
+          ],
+          "prompt": "مين ما طلع على قارب صيد القرش في «Jaws»؟",
+          "options": [
+            "Mayor Vaughn",
+            "Brody",
+            "Hooper",
+            "Quint"
+          ],
+          "reasons": [
+            "رئيس الشرطة يخاف البحر",
+            "خبير القروش",
+            "صاحب القارب"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Jaws_(film)",
+              "quote": "the three head out to sea on Quint's boat, the Orca"
+            },
+            {
+              "source": "Fandom",
+              "url": "https://jaws.fandom.com/wiki/Larry_Vaughn",
+              "quote": "Lawrence \"Larry\" Vaughn was the mayor of Amity Island."
+            }
+          ]
+        },
+        {
+          "key": "mix-absent-inception-snow",
+          "variant": "not-there",
+          "difficulty": "hard",
+          "brief": "Arthur did not enter the snow level.",
+          "subject": [
+            "Inception"
+          ],
+          "prompt": "مين ما كان بمستوى الثلج في «Inception»؟",
+          "options": [
+            "Arthur",
+            "Eames",
+            "Ariadne",
+            "Saito"
+          ],
+          "reasons": [
+            "صاحب حلم القلعة",
+            "المصممة اللي دخلت معهم",
+            "مصاب بس كمّل معهم"
+          ],
+          "readings": [
+            {
+              "source": "Fandom",
+              "url": "https://inception.fandom.com/wiki/Arthur",
+              "quote": "Arthur remains behind to protect them from Fischer's projections"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Inception",
+              "quote": "an alpine fortress dreamt by Eames"
+            }
+          ]
+        },
+        {
+          "key": "mix-absent-godfather-dinner",
+          "variant": "not-there",
+          "difficulty": "medium",
+          "brief": "Sonny was not at the restaurant meeting.",
+          "subject": [
+            "The Godfather",
+            "العرّاب"
+          ],
+          "prompt": "مين ما كان على عشاء المطعم في «The Godfather»؟",
+          "options": [
+            "Sonny",
+            "Michael",
+            "Sollozzo",
+            "McCluskey"
+          ],
+          "reasons": [
+            "أخوهم المتحمس للقتال",
+            "الابن اللي وافق يروح",
+            "رئيس الشرطة"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/The_Godfather",
+              "quote": "a meeting between himself, McCluskey, and Michael"
+            },
+            {
+              "source": "Fandom",
+              "url": "https://godfather.fandom.com/wiki/Michael_Corleone",
+              "quote": "Michael volunteered to murder the men responsible, Virgil Sollozzo and McCluskey"
+            }
+          ]
+        },
+        {
+          "key": "mix-absent-bttf-mall",
+          "variant": "not-there",
+          "difficulty": "medium",
+          "brief": "Jennifer was not at the Twin Pines mall that night.",
+          "subject": [
+            "Back to the Future"
+          ],
+          "prompt": "مين ما كان بمواقف المول أول مرة في «Back to the Future»؟",
+          "options": [
+            "Jennifer",
+            "Marty",
+            "Doc",
+            "Einstein"
+          ],
+          "reasons": [
+            "حبيبة Marty وتطلع معه كثير",
+            "الولد اللي سافر بالزمن",
+            "صاحب الآلة"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Back_to_the_Future",
+              "quote": "Marty meets his eccentric scientist friend, Emmett \"Doc\" Brown, in the Twin Pines mall parking lot"
+            },
+            {
+              "source": "Fandom",
+              "url": "https://backtothefuture.fandom.com/wiki/Jennifer_Parker",
+              "quote": "Jennifer to Marty after he returned from 1955"
+            }
+          ]
+        },
+        {
+          "key": "mix-absent-titanic-dinner",
+          "variant": "not-there",
+          "difficulty": "easy",
+          "brief": "Fabrizio did not attend the first-class dinner.",
+          "subject": [
+            "Titanic"
+          ],
+          "prompt": "مين ما حضر عشاء الدرجة الأولى في «Titanic»؟",
+          "options": [
+            "Fabrizio",
+            "Rose",
+            "Cal",
+            "Molly Brown"
+          ],
+          "reasons": [
+            "البنت اللي دعت Jack",
+            "خطيب Rose",
+            "اللي سلّفت Jack البدلة"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Titanic_(1997_film)",
+              "quote": "Her fiancé's invitation to dine with them the next evening"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Titanic_(1997_film)",
+              "quote": "lends him a suit of evening clothes (bought for her son) when he is invited to dinner in the first-class dining saloon"
+            },
+            {
+              "source": "imsdb.com",
+              "url": "https://imsdb.com/scripts/Titanic.html",
+              "quote": "JACK DAWSON and FABRIZIO DE ROSSI"
+            }
+          ]
+        },
+        {
+          "key": "mix-absent-hunger-careers",
+          "variant": "not-there",
+          "difficulty": "hard",
+          "brief": "Thresh was not in the Career alliance.",
+          "subject": [
+            "The Hunger Games"
+          ],
+          "prompt": "مين ما كان بتحالف المحترفين في «The Hunger Games»؟",
+          "options": [
+            "Thresh",
+            "Cato",
+            "Clove",
+            "Glimmer"
+          ],
+          "reasons": [
+            "قائد التحالف",
+            "رامية السكاكين بالتحالف",
+            "البنت اللي ماتت بالدبابير"
+          ],
+          "readings": [
+            {
+              "source": "Fandom",
+              "url": "https://thehungergames.fandom.com/wiki/Careers",
+              "quote": "Cato and Clove from 2"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/The_Hunger_Games_(film)",
+              "quote": "killing Glimmer and forcing the rest to flee"
+            },
+            {
+              "source": "Fandom",
+              "url": "https://thehungergames.fandom.com/wiki/Thresh",
+              "quote": "the Careers attempt to recruit him for their alliance, but he refuses"
+            }
+          ]
+        },
+        {
+          "key": "mix-absent-pulp-apartment",
+          "variant": "not-there",
+          "difficulty": "medium",
+          "brief": "Butch was not in the apartment.",
+          "subject": [
+            "Pulp Fiction"
+          ],
+          "prompt": "مين ما كان بالشقة وقت أخذ الشنطة في «Pulp Fiction»؟",
+          "options": [
+            "Butch",
+            "Jules",
+            "Vincent",
+            "Brett"
+          ],
+          "reasons": [
+            "صاحب الجملة المشهورة",
+            "شريكه بالمهمة",
+            "صاحب الشقة"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Pulp_Fiction",
+              "quote": "Jules Winnfield and Vincent Vega, drive to an apartment to retrieve a briefcase from Brett"
+            },
+            {
+              "source": "imsdb.com",
+              "url": "https://imsdb.com/scripts/Pulp-Fiction.html",
+              "quote": "As Jules and Brett talk, Vincent moves behind the young Guys."
+            }
+          ]
+        },
+        {
+          "key": "mix-absent-tpm-town",
+          "variant": "not-there",
+          "difficulty": "hard",
+          "brief": "Obi-Wan stayed on the ship.",
+          "subject": [
+            "The Phantom Menace",
+            "تهديد الشبح"
+          ],
+          "prompt": "مين ما نزل يدور قطعة الغيار في «The Phantom Menace»؟",
+          "options": [
+            "Obi-Wan",
+            "Qui-Gon",
+            "Padmé",
+            "Jar Jar"
+          ],
+          "reasons": [
+            "معلم Jedi اللي قاد المجموعة",
+            "البنت المتنكرة كخادمة",
+            "المخلوق المزعج معهم"
+          ],
+          "readings": [
+            {
+              "source": "Fandom",
+              "url": "https://starwars.fandom.com/wiki/Obi-Wan_Kenobi",
+              "quote": "Kenobi remained on the ship, while Jinn, Binks, the droid R2-D2, and Amidala"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Star_Wars:_Episode_I_–_The_Phantom_Menace",
+              "quote": "Qui-Gon, Jar Jar, R2, and Padmé visit the settlement"
+            }
+          ]
+        },
+        {
+          "key": "mix-absent-interstellar-water",
+          "variant": "not-there",
+          "difficulty": "medium",
+          "brief": "Romilly did not land on Miller's planet.",
+          "subject": [
+            "Interstellar"
+          ],
+          "prompt": "مين ما نزل على كوكب الموج في «Interstellar»؟",
+          "options": [
+            "Romilly",
+            "Cooper",
+            "Brand",
+            "Doyle"
+          ],
+          "reasons": [
+            "قائد الرحلة",
+            "بنت البروفيسور",
+            "عالم من الطاقم"
+          ],
+          "readings": [
+            {
+              "source": "Fandom",
+              "url": "https://interstellarfilm.fandom.com/wiki/Romilly",
+              "quote": "Romilly opts to remain onboard Endurance with TARS"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Interstellar_(film)",
+              "quote": "Cooper, Doyle, and Brand use a lander craft to investigate Miller's planet"
+            }
+          ]
         }
       ]
     }

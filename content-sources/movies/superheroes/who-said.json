@@ -9,17 +9,17 @@
       "Steve Rogers",
       "كابتن أمريكا"
     ],
-    "prompt": "مين قال «Avengers... assemble»؟",
+    "prompt": "مين قال «Avengers... assemble» في «Avengers: Endgame»؟",
     "options": [
       "Captain America",
       "Iron Man",
-      "Nick Fury",
-      "Thor"
+      "Thor",
+      "Black Panther"
     ],
     "reasons": [
       "قائد ثاني في الفريق",
-      "هو اللي أسّس الفريق",
-      "واقف جنبه في نفس المعركة"
+      "يحب يشجّع قبل القتال",
+      "ملك يقود جيشه للمعركة"
     ],
     "readings": [
       {
@@ -39,7 +39,7 @@
       "Steve Rogers",
       "كابتن أمريكا"
     ],
-    "prompt": "مين أمر Hulk وقال له «Smash»؟",
+    "prompt": "مين قال لـHulk «Smash» في «The Avengers»؟",
     "options": [
       "Captain America",
       "Iron Man",
@@ -49,7 +49,7 @@
     "reasons": [
       "دايم يستفز Hulk",
       "هي اللي تعرف تهدّيه",
-      "كان معهم في نفس اللقطة"
+      "يوزّع المهام من فوق"
     ],
     "readings": [
       {
@@ -68,17 +68,17 @@
       "Loki",
       "لوكي"
     ],
-    "prompt": "مين قال «I have an army»؟",
+    "prompt": "مين قال «I have an army» في «The Avengers»؟",
     "options": [
       "Loki",
-      "Thanos",
-      "Ultron",
-      "Hela"
+      "Thor",
+      "Nick Fury",
+      "Captain America"
     ],
     "reasons": [
-      "صاحب الجيش الأكبر",
-      "عنده جيش روبوتات",
-      "رجعت بجيش في Asgard"
+      "أمير من Asgard",
+      "قائد S.H.I.E.L.D",
+      "جندي وقائد ميداني"
     ],
     "readings": [
       {
@@ -103,17 +103,17 @@
       "هالك",
       "Bruce Banner"
     ],
-    "prompt": "مين قال «Puny god»؟",
+    "prompt": "مين قال «Puny god» في «The Avengers»؟",
     "options": [
       "Hulk",
-      "Thanos",
-      "Drax",
-      "Iron Man"
+      "Thor",
+      "Iron Man",
+      "Captain America"
     ],
     "reasons": [
-      "يستهين بالآلهة دايم",
-      "يتكلم بكلمات قليلة",
-      "مشهور بالتعليقات الساخرة"
+      "يتخانق مع أخوه",
+      "مشهور بالتعليقات الساخرة",
+      "وقف ضد Loki طول الفيلم"
     ],
     "readings": [
       {
@@ -127,22 +127,22 @@
     "key": "hero-said-friend-from-work",
     "variant": "who-said",
     "difficulty": "easy",
-    "brief": "Thor قال «He's a friend from work» في «Thor: Ragnarok».",
+    "brief": "Thor قال «He's a friend from work» في «Ragnarok».",
     "subject": [
       "Thor",
       "ثور"
     ],
-    "prompt": "مين قال «He's a friend from work»؟",
+    "prompt": "مين قال «He's a friend from work» في «Ragnarok»؟",
     "options": [
       "Thor",
       "Loki",
-      "Hulk",
-      "Star-Lord"
+      "Valkyrie",
+      "Grandmaster"
     ],
     "reasons": [
-      "كان حاضر في نفس المشهد",
-      "هو الصديق المقصود",
-      "مشهور بالنكت وقت القتال"
+      "كان واقف يتفرج",
+      "تعرف Hulk من قبل",
+      "صاحب الحلبة والأبطال"
     ],
     "readings": [
       {
@@ -162,17 +162,17 @@
       "دراكس",
       "Drax the Destroyer"
     ],
-    "prompt": "مين قال «Nothing goes over my head»؟",
+    "prompt": "مين قال «Nothing goes over my head» في «Guardians of the Galaxy»؟",
     "options": [
       "Drax",
       "Rocket",
       "Star-Lord",
-      "Groot"
+      "Gamora"
     ],
     "reasons": [
-      "هو اللي كان يتكلم عنه",
       "يحب يستعرض بنفسه",
-      "من نفس الفريق"
+      "دايم واثق من نفسه",
+      "مقاتلة سريعة مرة"
     ],
     "readings": [
       {
@@ -191,17 +191,17 @@
       "Thanos",
       "ثانوس"
     ],
-    "prompt": "مين قال «Perfectly balanced, as all things should be»؟",
+    "prompt": "مين قال «Perfectly balanced, as all things should be» في «Avengers: Infinity War»؟",
     "options": [
       "Thanos",
       "Doctor Strange",
-      "Ultron",
-      "Vision"
+      "Vision",
+      "Ebony Maw"
     ],
     "reasons": [
-      "يتكلم دايم عن التوازن",
-      "يبي يصلح العالم بطريقته",
-      "كلامه فلسفي وهادي"
+      "ساحر يتكلم بحكمة",
+      "كلامه فلسفي وهادي",
+      "يتكلم بفخامة عن Thanos"
     ],
     "readings": [
       {
@@ -220,17 +220,17 @@
       "Doctor Strange",
       "دكتور سترينج"
     ],
-    "prompt": "مين قال «We're in the endgame now»؟",
+    "prompt": "مين قال «We're in the endgame now» في «Avengers: Infinity War»؟",
     "options": [
       "Doctor Strange",
       "Iron Man",
       "Thanos",
-      "Nick Fury"
+      "Bruce Banner"
     ],
     "reasons": [
       "هو اللي سأله قبلها",
       "كان كاسب المعركة",
-      "يحب الجمل الغامضة"
+      "عارف وش جاي عليهم"
     ],
     "readings": [
       {
@@ -254,17 +254,17 @@
       "Shuri",
       "شوري"
     ],
-    "prompt": "مين قال «What are those?»؟",
+    "prompt": "مين قال «What are those?» في «Black Panther»؟",
     "options": [
       "Shuri",
       "Okoye",
       "Nakia",
-      "Killmonger"
+      "M'Baku"
     ],
     "reasons": [
-      "دايم قريبة من الملك",
       "كانت معه في المهمة",
-      "أسلوبه أمريكي"
+      "تعرف الملك من زمان",
+      "يحب يتمسخر على الملك"
     ],
     "readings": [
       {
@@ -278,13 +278,13 @@
     "key": "hero-said-mary-poppins",
     "variant": "who-said",
     "difficulty": "medium",
-    "brief": "Yondu قال «I'm Mary Poppins, y'all!» في «Guardians of the Galaxy Vol. 2».",
+    "brief": "Yondu قال «I'm Mary Poppins, y'all» في «Guardians of the Galaxy Vol. 2».",
     "subject": [
       "Yondu",
       "يوندو",
       "Yondu Udonta"
     ],
-    "prompt": "مين قال «I'm Mary Poppins, y'all»؟",
+    "prompt": "مين قال «I'm Mary Poppins, y'all» في «Guardians of the Galaxy Vol. 2»؟",
     "options": [
       "Yondu",
       "Star-Lord",
@@ -314,17 +314,17 @@
       "توني ستارك",
       "Iron Man"
     ],
-    "prompt": "مين قال «If you're nothing without this suit»؟",
+    "prompt": "مين قال «If you're nothing without this suit» في «Spider-Man: Homecoming»؟",
     "options": [
       "Tony Stark",
       "Happy Hogan",
-      "Captain America",
-      "Nick Fury"
+      "Aunt May",
+      "Adrian Toomes"
     ],
     "reasons": [
       "كان مسؤول عن Peter",
-      "يحب النصايح",
-      "يعامل الأبطال بحزم"
+      "تخاف عليه وتنصحه",
+      "يبي يبعده عن طريقه"
     ],
     "readings": [
       {
@@ -344,17 +344,17 @@
       "ألفرد",
       "Alfred Pennyworth"
     ],
-    "prompt": "مين قال «Some men just want to watch the world burn»؟",
+    "prompt": "مين قال «Some men just want to watch the world burn» في «The Dark Knight»؟",
     "options": [
       "Alfred",
       "Joker",
-      "Two-Face",
-      "Batman"
+      "Harvey Dent",
+      "James Gordon"
     ],
     "reasons": [
       "الجملة تنوصف فيه",
-      "صار يحب الفوضى",
-      "هو اللي سمعها"
+      "محامي يحب الخطب",
+      "شرطي شاف الكثير"
     ],
     "readings": [
       {
@@ -373,17 +373,17 @@
       "Bane",
       "بين"
     ],
-    "prompt": "مين قال «You merely adopted the dark»؟",
+    "prompt": "مين قال «You merely adopted the dark» في «The Dark Knight Rises»؟",
     "options": [
       "Bane",
-      "Joker",
-      "Ra's al Ghul",
-      "Batman"
+      "Batman",
+      "Catwoman",
+      "Scarecrow"
     ],
     "reasons": [
-      "أشهر خصوم Batman",
-      "درّب Batman في الظلام",
-      "الظلام أسلوبه هو"
+      "الظلام أسلوبه هو",
+      "تشتغل وتسرق بالليل",
+      "يحب الخوف والظلام"
     ],
     "readings": [
       {
@@ -402,17 +402,17 @@
       "Joker",
       "الجوكر"
     ],
-    "prompt": "مين قال «You complete me»؟",
+    "prompt": "مين قال «You complete me» في «The Dark Knight»؟",
     "options": [
       "Joker",
       "Batman",
-      "Catwoman",
-      "Harvey Dent"
+      "Harvey Dent",
+      "Rachel"
     ],
     "reasons": [
-      "كان قدامه في نفس المشهد",
-      "بينها وبينه إعجاب",
-      "من نفس الفيلم"
+      "كان قدامه في التحقيق",
+      "كان يحب Rachel",
+      "بينها وبين Bruce مشاعر"
     ],
     "readings": [
       {
@@ -426,13 +426,13 @@
     "key": "hero-said-that-name",
     "variant": "who-said",
     "difficulty": "medium",
-    "brief": "Batman قال «Why did you say that name?» في «Batman v Superman: Dawn of Justice».",
+    "brief": "Batman قال «Why did you say that name?» في «Dawn of Justice».",
     "subject": [
       "Batman",
       "باتمان",
       "Bruce Wayne"
     ],
-    "prompt": "مين قال «Why did you say that name?»؟",
+    "prompt": "مين قال «Why did you say that name?» في «Dawn of Justice»؟",
     "options": [
       "Batman",
       "Superman",
@@ -442,7 +442,7 @@
     "reasons": [
       "هو اللي نطق الاسم",
       "خطف صاحبة الاسم",
-      "ظهرت في نفس الفيلم"
+      "دخلت المعركة بعدها"
     ],
     "readings": [
       {
@@ -462,17 +462,17 @@
       "نورمان أوزبورن",
       "Green Goblin"
     ],
-    "prompt": "مين قال «I'm something of a scientist myself»؟",
+    "prompt": "مين قال «I'm something of a scientist myself» في «Spider-Man (2002)»؟",
     "options": [
       "Norman Osborn",
-      "Otto Octavius",
-      "Tony Stark",
-      "Bruce Banner"
+      "Peter Parker",
+      "Harry Osborn",
+      "J. Jonah Jameson"
     ],
     "reasons": [
-      "عالم وخصم Spider-Man",
-      "مخترع مشهور",
-      "عالم معروف"
+      "شاطر في العلوم",
+      "أبوه عالم ومخترع",
+      "يدّعي إنه يفهم بكل شي"
     ],
     "readings": [
       {
@@ -483,56 +483,26 @@
     ]
   },
   {
-    "key": "hero-said-tiger",
-    "variant": "who-said",
-    "difficulty": "medium",
-    "brief": "Mary Jane قال «Go get 'em, tiger» في «Spider-Man 2».",
-    "subject": [
-      "Mary Jane",
-      "ماري جين",
-      "MJ"
-    ],
-    "prompt": "مين قال «Go get 'em, tiger»؟",
-    "options": [
-      "Mary Jane",
-      "Gwen Stacy",
-      "Aunt May",
-      "Harry Osborn"
-    ],
-    "reasons": [
-      "حبيبة Peter في سلسلة ثانية",
-      "تشجعه دايم",
-      "أقرب أصحابه"
-    ],
-    "readings": [
-      {
-        "source": "hero Fandom",
-        "url": "https://hero.fandom.com/wiki/Mary_Jane_Watson_(Spider-Man_Films)",
-        "quote": "Go get 'em, tiger. „ ~ Mary Jane's famous line"
-      }
-    ]
-  },
-  {
     "key": "hero-said-pizza-time",
     "variant": "who-said",
     "difficulty": "easy",
-    "brief": "Peter Parker قال «Pizza time!» في «Spider-Man 2».",
+    "brief": "Peter Parker قال «Pizza time» في «Spider-Man 2».",
     "subject": [
       "Peter Parker",
       "بيتر باركر",
       "Spider-Man"
     ],
-    "prompt": "مين قال «Pizza time»؟",
+    "prompt": "مين قال «Pizza time» في «Spider-Man 2»؟",
     "options": [
       "Peter Parker",
       "Harry Osborn",
       "J. Jonah Jameson",
-      "Ned Leeds"
+      "Otto Octavius"
     ],
     "reasons": [
       "صاحبه في نفس الأفلام",
-      "كان مديره في الجريدة",
-      "صاحب Peter في أفلام ثانية"
+      "يطلب ويستعجل دايم",
+      "ياكل وهو يشتغل"
     ],
     "readings": [
       {

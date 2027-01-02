@@ -6,7 +6,7 @@ import type {
   LiveSessionSnapshot,
 } from "../model";
 import type { ChatSent } from "../chat/chat-channel";
-import type { VoiceNotice, VoiceReply } from "../voice/voice-channel";
+import type { FarCallState, VoiceNotice, VoiceReply } from "../voice/voice-channel";
 import type { MatchChangedEvent } from "../match/types";
 import {
   claimedRevisions,
@@ -166,6 +166,8 @@ export class LiveSessionSocket {
     onChat?: (event: string, payload: unknown) => void;
     /** The same: what the server says of the room's call. */
     onVoice?: (notice: VoiceNotice) => void;
+    /** A match with a TV: the call with its far friend opened or changed. */
+    onVoiceRoom?: (call: FarCallState) => void;
   }): void {
     this.disconnect();
     this.sessionId = input.sessionId;
@@ -425,6 +427,9 @@ export class LiveSessionSocket {
     );
     socket.on("voice:notice", (notice: VoiceNotice) =>
       input.onVoice?.(notice),
+    );
+    socket.on("voice:room", (call: FarCallState) =>
+      input.onVoiceRoom?.(call),
     );
     socket.on("live-session:match-changed", (event: MatchChangedEvent) => {
       if (input.shouldRecoverMatch?.(event) === false) return;

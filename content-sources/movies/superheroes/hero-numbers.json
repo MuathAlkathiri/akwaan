@@ -262,6 +262,58 @@
       ]
     },
     {
+      "key": "banner-stuck-as-hulk",
+      "template": "years",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Banner has been Hulk for two years when Thor finds him.",
+      "subject": [
+        "Thor: Ragnarok"
+      ],
+      "prompt": "كم سنة ظل Banner عالق بشكل Hulk في «Ragnarok»؟",
+      "value": 2,
+      "unit": "سنة",
+      "sources": [
+        {
+          "source": "marvelcinematicuniverse Fandom",
+          "url": "https://marvelcinematicuniverse.fandom.com/wiki/Hulk",
+          "quote": "I've been Hulk for two years?"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Thor:_Ragnarok",
+          "quote": "In the two years since the film Avengers: Age of Ultron (2015), he has become a successful and popular gla"
+        }
+      ]
+    },
+    {
+      "key": "logan-no-mutants-years",
+      "template": "years",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "No mutant has been born in twenty-five years.",
+      "subject": [
+        "Logan"
+      ],
+      "prompt": "كم سنة ما انولد متحوّل جديد في «Logan»؟",
+      "value": 25,
+      "unit": "سنة",
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Logan_(film)",
+          "quote": "no mutants have been born in 25 years"
+        },
+        {
+          "source": "imsdb.com",
+          "url": "https://imsdb.com/scripts/Logan.html",
+          "quote": "new one born in twenty-five years."
+        }
+      ]
+    },
+    {
       "key": "strange-pins-in-hands",
       "template": "small-count",
       "difficulty": "hard",
@@ -418,6 +470,137 @@
       ]
     },
     {
+      "key": "insight-helicarriers",
+      "template": "small-count",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Project Insight launches three Helicarriers.",
+      "subject": [
+        "Captain America: The Winter Soldier"
+      ],
+      "prompt": "كم حاملة طيارة طايرة جهّزوا في «The Winter Soldier»؟",
+      "value": 3,
+      "unit": "حاملة",
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Captain_America:_The_Winter_Soldier",
+          "quote": "three Helicarriers linked to spy satellites"
+        },
+        {
+          "source": "marvelcinematicuniverse Fandom",
+          "url": "https://marvelcinematicuniverse.fandom.com/wiki/Project_Insight",
+          "quote": "The project involved three linked Helicarriers"
+        }
+      ]
+    },
+    {
+      "key": "bonesaw-minutes",
+      "template": "small-count",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Peter has to last three minutes against Bone Saw.",
+      "subject": [
+        "Spider-Man (2002)",
+        "Spider-Man"
+      ],
+      "prompt": "كم دقيقة لازم يصمد Peter قدام Bonesaw بـ«Spider-Man»؟",
+      "value": 3,
+      "unit": "دقيقة",
+      "sources": [
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/Spider-Man_(2002_film)",
+          "quote": "stay in the ring for three minutes"
+        },
+        {
+          "source": "spiderman-films.fandom.com",
+          "url": "https://spiderman-films.fandom.com/wiki/Bone_Saw_McGraw",
+          "quote": "last three minutes in a cage match with Bonesaw McGraw"
+        }
+      ]
+    },
+    {
+      "key": "wakanda-tribes",
+      "template": "small-count",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Wakanda began with five tribes.",
+      "subject": [
+        "Black Panther"
+      ],
+      "prompt": "كم قبيلة تحاربت زمان في «Black Panther»؟",
+      "value": 5,
+      "unit": "قبيلة",
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Black_Panther_(film)",
+          "quote": "five African tribes warred over a meteorite containing the metal vibranium"
+        },
+        {
+          "source": "marvelcinematicuniverse Fandom",
+          "url": "https://marvelcinematicuniverse.fandom.com/wiki/Black_Panther_(film)",
+          "quote": "five African tribes war over a meteorite made up of the alien metal vibranium"
+        }
+      ]
+    },
+    {
+      "key": "mother-boxes",
+      "template": "small-count",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "There are three Mother Boxes on Earth.",
+      "subject": [
+        "Justice League"
+      ],
+      "prompt": "كم «Mother Box» على الأرض في «Justice League»؟",
+      "value": 3,
+      "unit": "صندوق",
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Justice_League_(film)",
+          "quote": "the combined energies of the three Mother Boxes"
+        },
+        {
+          "source": "dcextendeduniverse Fandom",
+          "url": "https://dcextendeduniverse.fandom.com/wiki/Mother_Box",
+          "quote": "The three Mother Boxes present on Earth"
+        }
+      ]
+    },
+    {
+      "key": "atlantis-kingdoms",
+      "template": "small-count",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Orm wants to unite the seven underwater kingdoms.",
+      "subject": [
+        "Aquaman"
+      ],
+      "prompt": "كم مملكة كانت لـAtlantis في «Aquaman»؟",
+      "value": 7,
+      "unit": "مملكة",
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Aquaman_(film)",
+          "quote": "uniting the seven underwater kingdoms"
+        },
+        {
+          "source": "dcextendeduniverse Fandom",
+          "url": "https://dcextendeduniverse.fandom.com/wiki/Atlantis",
+          "quote": "the seven Kingdoms would eventually undergo significant changes"
+        }
+      ]
+    },
+    {
       "key": "wrestling-pay-dollars",
       "template": "big-count",
       "difficulty": "medium",
@@ -519,6 +702,32 @@
           "source": "hypebeast.com",
           "url": "https://hypebeast.com/2017/5/final-spider-man-homecoming-trailer",
           "quote": "Good evening Peter, you have 576 possible web-shooter combinations"
+        }
+      ]
+    },
+    {
+      "key": "wolverine-years-back",
+      "template": "big-count",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Wolverine is sent back fifty years.",
+      "subject": [
+        "X-Men: Days of Future Past"
+      ],
+      "prompt": "كم سنة رجع Wolverine للماضي في «Days of Future Past»؟",
+      "value": 50,
+      "unit": "سنة",
+      "sources": [
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/X-Men:_Days_of_Future_Past",
+          "quote": "It'll be like the last fifty years never happened."
+        },
+        {
+          "source": "xmenmovies Fandom",
+          "url": "https://xmenmovies.fandom.com/wiki/X-Men:_Days_of_Future_Past",
+          "quote": "information regarding the last fifty years"
         }
       ]
     }

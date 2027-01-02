@@ -1,0 +1,2614 @@
+{
+  "scope": "movies/superheroes",
+  "note": "Checked films for القطها (five-clue-movie-ladder). A scene's level is how much it gives away: 1 hardest, 5 easiest.",
+  "films": [
+    {
+      "key": "the-avengers",
+      "titleEn": "The Avengers",
+      "titleAr": "المنتقمون",
+      "article": "https://en.wikipedia.org/wiki/The_Avengers_(2012_film)",
+      "accepted": [
+        "The Avengers",
+        "المنتقمون",
+        "أفنجرز",
+        "افنجر",
+        "ذا افنجرز",
+        "ذي افنجرز",
+        "Avengers 1",
+        "افنجرز 1",
+        "المنتقمون 1",
+        "The Avengers 2012"
+      ],
+      "series": {
+        "names": [
+          "Avengers",
+          "افنجرز",
+          "أفنجرز",
+          "المنتقمون",
+          "The Avengers"
+        ],
+        "part": 1
+      },
+      "giveaways": [
+        "Avengers",
+        "افنجرز",
+        "أفنجرز",
+        "المنتقمون",
+        "The Avengers"
+      ],
+      "people": [
+        "Joss Whedon",
+        "جوس ويدون",
+        "Robert Downey Jr.",
+        "روبرت داوني جونيور",
+        "Chris Evans",
+        "كريس إيفانز",
+        "Chris Hemsworth",
+        "كريس هيمسورث",
+        "Scarlett Johansson",
+        "سكارليت جوهانسون",
+        "Tom Hiddleston",
+        "توم هيدلستون",
+        "Mark Ruffalo",
+        "مارك رافالو"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "An old man refuses to kneel to him.",
+          "source": "https://marvelcinematicuniverse.fandom.com/wiki/Loki",
+          "quote": "The man said he would not kneel before a man like him, Loki arrogantly argued that there were and never had been men like him as he deemed himself vastly superior to all humans though the old man corrected Loki"
+        },
+        {
+          "level": 1,
+          "fact": "His glass cell can drop him thirty thousand feet.",
+          "source": "https://marvelcinematicuniverse.fandom.com/wiki/Loki",
+          "quote": "If Loki tried to escape or break through the cell, it would drop him 30,000 feet straight downward"
+        },
+        {
+          "level": 2,
+          "fact": "Two heroes fight each other and flatten part of a forest.",
+          "source": "https://marvelcinematicuniverse.fandom.com/wiki/The_Avengers",
+          "quote": "Stark flies in and attacks Thor, engaging him in a battle that levels part of the forest."
+        },
+        {
+          "level": 2,
+          "fact": "A hard blow to the head frees the archer's mind.",
+          "source": "https://marvelcinematicuniverse.fandom.com/wiki/The_Avengers",
+          "quote": "Romanoff confronts Barton, and after an intense fight, she is able to break Loki's control by delivering a concussive blow to Barton's head."
+        },
+        {
+          "level": 2,
+          "fact": "Stark offers his enemy a drink before the attack.",
+          "source": "https://marvelcinematicuniverse.fandom.com/wiki/Loki",
+          "quote": "Stark offered Loki a drink while he claimed that once the Chitauri arrived nothing could stop him."
+        },
+        {
+          "level": 3,
+          "fact": "His secret is that he is always angry.",
+          "source": "https://marvelcinematicuniverse.fandom.com/wiki/Hulk",
+          "quote": "Banner responded that his secret to learning how to induce a controlled transformation was that he was always angry."
+        },
+        {
+          "level": 3,
+          "fact": "The spy agency's base is a ship that flies.",
+          "source": "https://en.wikipedia.org/wiki/The_Avengers_(2012_film)",
+          "quote": "Loki is imprisoned in S.H.I.E.L.D.'s flying base, the Helicarrier."
+        },
+        {
+          "level": 4,
+          "fact": "Hulk grabs Loki and slams him into the ground repeatedly.",
+          "source": "https://marvelcinematicuniverse.fandom.com/wiki/Loki",
+          "quote": "Loki's frustrated rant only goaded Hulk into simply picking him up and repeatedly slamming him into the ground"
+        },
+        {
+          "level": 4,
+          "fact": "The heroes sit in a shawarma place eating in silence.",
+          "source": "https://marvelcinematicuniverse.fandom.com/wiki/The_Avengers",
+          "quote": "gathered at an empty Shawarma Palace and ate in silence."
+        },
+        {
+          "level": 5,
+          "fact": "Nick Fury gathers six heroes to stop Loki.",
+          "source": "https://en.wikipedia.org/wiki/The_Avengers_(2012_film)",
+          "quote": "Nick Fury and the spy agency S.H.I.E.L.D. recruit Tony Stark, Steve Rogers, Bruce Banner, Thor, Natasha Romanoff, and Clint Barton to form a team capable of stopping Thor's brother Loki from subjugating Earth."
+        }
+      ]
+    },
+    {
+      "key": "avengers-age-of-ultron",
+      "titleEn": "Avengers: Age of Ultron",
+      "titleAr": "أفنجرز: عصر ألترون",
+      "article": "https://en.wikipedia.org/wiki/Avengers:_Age_of_Ultron",
+      "accepted": [
+        "Avengers: Age of Ultron",
+        "أفنجرز: عصر ألترون",
+        "Age of Ultron",
+        "المنتقمون عصر الترون",
+        "عصر الترون",
+        "ايج اوف الترون",
+        "ايج اوف التورن",
+        "افنجرز ايج اوف الترون",
+        "Avengers Ultron",
+        "افنجرز الترون",
+        "Ultron",
+        "الترون"
+      ],
+      "series": {
+        "names": [
+          "Avengers",
+          "افنجرز",
+          "أفنجرز",
+          "المنتقمون",
+          "The Avengers"
+        ],
+        "part": 2
+      },
+      "giveaways": [
+        "Avengers",
+        "افنجرز",
+        "أفنجرز",
+        "المنتقمون",
+        "Ultron",
+        "ألترون",
+        "الترون",
+        "Age of Ultron",
+        "عصر ألترون"
+      ],
+      "people": [
+        "Joss Whedon",
+        "جوس ويدون",
+        "Robert Downey Jr.",
+        "روبرت داوني جونيور",
+        "Chris Evans",
+        "كريس إيفانز",
+        "Chris Hemsworth",
+        "كريس هيمسورث",
+        "Scarlett Johansson",
+        "سكارليت جوهانسون",
+        "James Spader",
+        "جيمس سبيدر",
+        "Elizabeth Olsen",
+        "إليزابيث أولسن"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "He cuts a man's arm off, then apologizes immediately.",
+          "source": "https://marvelcinematicuniverse.fandom.com/wiki/Ultron",
+          "quote": "in a fit of anger, sliced Klaue's arm off, only to immediately apologize"
+        },
+        {
+          "level": 1,
+          "fact": "The heroes hide at a farm with their friend's family.",
+          "source": "https://en.wikipedia.org/wiki/Avengers:_Age_of_Ultron",
+          "quote": "send the team into hiding at Barton's farmhouse with his family."
+        },
+        {
+          "level": 1,
+          "fact": "He scolds his friend for swearing in the middle of battle.",
+          "source": "https://marvelcinematicuniverse.fandom.com/wiki/Iron_Man",
+          "quote": "When Iron Man swore during the mission, Captain America told him to watch his language"
+        },
+        {
+          "level": 2,
+          "fact": "A girl's powers make the heroes see vivid hallucinations.",
+          "source": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers:_Age_of_Ultron",
+          "quote": "Wanda attacks Thor, Black Widow, and Captain America, resulting in vivid hallucinations"
+        },
+        {
+          "level": 2,
+          "fact": "A damaged robot interrupts the party and calls them killers.",
+          "source": "https://marvelcinematicuniverse.fandom.com/wiki/Thor",
+          "quote": "Suddenly, a loud noise rang in the team's ear as they were greeted by a heavily damaged Iron Legion drone then accused them all of being killers."
+        },
+        {
+          "level": 3,
+          "fact": "At the party, everyone tries to lift Thor's hammer.",
+          "source": "https://marvelcinematicuniverse.fandom.com/wiki/Ultron",
+          "quote": "While all the Avengers in the Avengers Tower were celebrating and trying to lift Mjølnir"
+        },
+        {
+          "level": 3,
+          "fact": "Stark keeps punching Hulk and telling him to sleep.",
+          "source": "https://en.wikiquote.org/wiki/Avengers:_Age_of_Ultron",
+          "quote": "Tony: [while punching a hypnotized Hulk, trying to knock him out with the Hulkbuster] Go to sleep."
+        },
+        {
+          "level": 4,
+          "fact": "A robot mockingly sings that he has no strings.",
+          "source": "https://marvelcinematicuniverse.fandom.com/wiki/Ultron",
+          "quote": "Ultron mockingly began singing \"{{WPS|I've Got No Strings}}"
+        },
+        {
+          "level": 4,
+          "fact": "A machine lifts a large part of a city into the sky.",
+          "source": "https://en.wikipedia.org/wiki/Avengers:_Age_of_Ultron",
+          "quote": "build a machine to lift a large part of the capital city into the sky"
+        },
+        {
+          "level": 5,
+          "fact": "Stark's own artificial intelligence decides to wipe out humanity.",
+          "source": "https://en.wikipedia.org/wiki/Avengers:_Age_of_Ultron",
+          "quote": "an artificial intelligence created by Tony Stark (Downey) and Bruce Banner (Ruffalo)—who plans to bring about world peace by causing human extinction."
+        }
+      ]
+    },
+    {
+      "key": "avengers-infinity-war",
+      "titleEn": "Avengers: Infinity War",
+      "titleAr": "أفنجرز: إنفينيتي وور",
+      "article": "https://en.wikipedia.org/wiki/Avengers:_Infinity_War",
+      "accepted": [
+        "Avengers: Infinity War",
+        "أفنجرز: إنفينيتي وور",
+        "Infinity War",
+        "المنتقمون الحرب اللانهائية",
+        "المنتقمون حرب اللانهاية",
+        "حرب اللانهاية",
+        "الحرب اللانهائية",
+        "انفنتي وور",
+        "انفينتي وور",
+        "انفنيتي وور",
+        "انفينيتي وور",
+        "انفنتي وار",
+        "افنجرز انفنتي وور",
+        "افنجرز انفينتي وور"
+      ],
+      "series": {
+        "names": [
+          "Avengers",
+          "افنجرز",
+          "أفنجرز",
+          "المنتقمون",
+          "The Avengers"
+        ],
+        "part": 3
+      },
+      "giveaways": [
+        "Avengers",
+        "افنجرز",
+        "أفنجرز",
+        "المنتقمون",
+        "Infinity War",
+        "انفنتي وور",
+        "إنفينيتي وور",
+        "الحرب اللانهائية",
+        "حرب اللانهاية",
+        "Infinity"
+      ],
+      "people": [
+        "Anthony Russo",
+        "أنتوني روسو",
+        "Joe Russo",
+        "جو روسو",
+        "Robert Downey Jr.",
+        "روبرت داوني جونيور",
+        "Chris Hemsworth",
+        "كريس هيمسورث",
+        "Josh Brolin",
+        "جوش برولين",
+        "Chris Pratt",
+        "كريس برات",
+        "Benedict Cumberbatch",
+        "بينديكت كامبرباتش",
+        "Zoe Saldaña",
+        "زوي سالدانا"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "A student spots the spaceship from his school bus.",
+          "source": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers:_Infinity_War",
+          "quote": "the Q-Ship is seen by Peter Parker, on a school bus to the Museum of Modern Art, and he rushes in to investigate."
+        },
+        {
+          "level": 1,
+          "fact": "He pulls the trigger and only soap bubbles come out.",
+          "source": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers:_Infinity_War",
+          "quote": "Quill pulls the trigger, only for the gun to shoot harmless bubbles"
+        },
+        {
+          "level": 1,
+          "fact": "He holds the forge open with his own body.",
+          "source": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers:_Infinity_War",
+          "quote": "Thor is forced to risk his life, using his own body to hold the forge's iris open."
+        },
+        {
+          "level": 2,
+          "fact": "He sees millions of futures and they win only one.",
+          "source": "https://en.wikipedia.org/wiki/Avengers:_Infinity_War",
+          "quote": "Strange views millions of possible futures, seeing only one in which the Avengers win."
+        },
+        {
+          "level": 2,
+          "fact": "The villain throws a moon at Iron Man.",
+          "source": "https://marvelcinematicuniverse.fandom.com/wiki/Thanos",
+          "quote": "Iron Man expressed his anger at Thanos throwing the moon at him"
+        },
+        {
+          "level": 3,
+          "fact": "Banner begs Hulk to come out, and he shouts no.",
+          "source": "https://en.wikiquote.org/wiki/Avengers:_Infinity_War",
+          "quote": "[Hulk: No-o-o-o!] What do you mean, \"No\"?!"
+        },
+        {
+          "level": 3,
+          "fact": "Groot gives his own arm as the axe's handle.",
+          "source": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers:_Infinity_War",
+          "quote": "Groot sacrifices his left arm for the weapon's handle"
+        },
+        {
+          "level": 3,
+          "fact": "They pin the villain's limbs while Mantis makes him sleep.",
+          "source": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers:_Infinity_War",
+          "quote": "Strange, Parker and Drax are able to pin down Thanos' limbs while Mantis uses her powers to put him to sleep."
+        },
+        {
+          "level": 4,
+          "fact": "Massive alien armies arrive to attack Wakanda.",
+          "source": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers:_Infinity_War",
+          "quote": "massive armies of Outriders led by Proxima Midnight and Cull Obsidian arrive in Wakanda"
+        },
+        {
+          "level": 5,
+          "fact": "Thanos wants all the stones to erase half the universe with a snap.",
+          "source": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers:_Infinity_War",
+          "quote": "he plans to simply snap his fingers after acquiring all six Infinity Stones and cause half the universe's population to cease to exist"
+        }
+      ]
+    },
+    {
+      "key": "avengers-endgame",
+      "titleEn": "Avengers: Endgame",
+      "titleAr": "أفنجرز: إند غيم",
+      "article": "https://en.wikipedia.org/wiki/Avengers:_Endgame",
+      "accepted": [
+        "Avengers: Endgame",
+        "أفنجرز: إند غيم",
+        "Endgame",
+        "End Game",
+        "المنتقمون نهاية اللعبة",
+        "المنتقمون اللعبة الاخيرة",
+        "نهاية اللعبة",
+        "اند قيم",
+        "اندقيم",
+        "اند غيم",
+        "اند جيم",
+        "اندجيم",
+        "افنجرز اند قيم",
+        "افنجرز اند جيم",
+        "افنجرز اندجيم"
+      ],
+      "series": {
+        "names": [
+          "Avengers",
+          "افنجرز",
+          "أفنجرز",
+          "المنتقمون",
+          "The Avengers"
+        ],
+        "part": 4
+      },
+      "giveaways": [
+        "Avengers",
+        "افنجرز",
+        "أفنجرز",
+        "المنتقمون",
+        "Endgame",
+        "End Game",
+        "إندغيم",
+        "اند قيم",
+        "نهاية اللعبة"
+      ],
+      "people": [
+        "Anthony Russo",
+        "أنتوني روسو",
+        "Joe Russo",
+        "جو روسو",
+        "Robert Downey Jr.",
+        "روبرت داوني جونيور",
+        "Chris Evans",
+        "كريس إيفانز",
+        "Chris Hemsworth",
+        "كريس هيمسورث",
+        "Paul Rudd",
+        "بول رود",
+        "Josh Brolin",
+        "جوش برولين"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "A landing spaceship ruins his tacos, so his friend shares.",
+          "source": "https://marvelcinematicuniverse.fandom.com/wiki/Hulk",
+          "quote": "Banner offered his tacos to Lang after his were destroyed by the Benatar landing"
+        },
+        {
+          "level": 1,
+          "fact": "He teaches his daughter archery while the family prepares a picnic.",
+          "source": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers:_Endgame",
+          "quote": "guides his daughter Lila in archery at his homestead while his wife Laura and his two sons prepare a picnic."
+        },
+        {
+          "level": 1,
+          "fact": "Two are lost in space and their supplies are running out.",
+          "source": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers:_Endgame",
+          "quote": "Tony Stark and Nebula are adrift in space on the Benatar, their fuel and supplies dwindling."
+        },
+        {
+          "level": 2,
+          "fact": "A rat walks over a control panel and frees a trapped man.",
+          "source": "https://marvelcinematicuniverse.fandom.com/wiki/Ant-Man",
+          "quote": "Lang remained trapped in the Quantum Realm for five hours until he was freed by a {{WPS|rat}} that walked across the van's hood and accidentally activated its control panel."
+        },
+        {
+          "level": 2,
+          "fact": "He threatens a video game player who insulted his friend.",
+          "source": "https://marvelcinematicuniverse.fandom.com/wiki/Thor",
+          "quote": "Korg, who notified Thor of an abusive {{WPS|Fortnite}} player called NoobMaster69, who was insulting him and Miek. Infuriated, Thor threatened NoobMaster and promised to hurt him if he continued with the insults."
+        },
+        {
+          "level": 2,
+          "fact": "They test the machine and he comes back a baby.",
+          "source": "https://en.wikiquote.org/wiki/Avengers:_Endgame",
+          "quote": "This time, it's a baby in the Ant-Man suit]"
+        },
+        {
+          "level": 3,
+          "fact": "The elevator can't take his weight, so Hulk gets the stairs.",
+          "source": "https://marvelcinematicuniverse.fandom.com/wiki/Hulk",
+          "quote": "Stark informed Hulk that they had already reached the maximum weight occupancy and that he would have to take the stairs"
+        },
+        {
+          "level": 3,
+          "fact": "Captain America has to fight his own past self.",
+          "source": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers:_Endgame",
+          "quote": "is forced to fight his 2012 self who confuses him for Loki."
+        },
+        {
+          "level": 4,
+          "fact": "Thor lets himself go and becomes overweight.",
+          "source": "https://en.wikipedia.org/wiki/Avengers:_Endgame",
+          "quote": "recruit an overweight, despondent Thor."
+        },
+        {
+          "level": 5,
+          "fact": "The heroes go back in time to collect the Infinity Stones.",
+          "source": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers:_Endgame",
+          "quote": "The Avengers plan out their Time Heist, using points from their past to pinpoint locations for the Infinity Stones"
+        }
+      ]
+    },
+    {
+      "key": "captain-america-the-winter-soldier",
+      "titleEn": "Captain America: The Winter Soldier",
+      "titleAr": "كابتن أمريكا: جندي الشتاء",
+      "article": "https://en.wikipedia.org/wiki/Captain_America:_The_Winter_Soldier",
+      "accepted": [
+        "Captain America: The Winter Soldier",
+        "كابتن أمريكا: جندي الشتاء",
+        "The Winter Soldier",
+        "جندي الشتاء",
+        "وينتر سولجر",
+        "ونتر سولجر",
+        "ذا وينتر سولجر",
+        "كابتن امريكا وينتر سولجر",
+        "كابتن امريكا ونتر سولجر",
+        "كابتن امريكا ذا وينتر سولجر"
+      ],
+      "series": {
+        "names": [
+          "Captain America",
+          "كابتن أمريكا",
+          "كابتن امريكا"
+        ],
+        "part": 2
+      },
+      "giveaways": [
+        "Captain America",
+        "كابتن أمريكا",
+        "كابتن امريكا",
+        "Winter Soldier",
+        "جندي الشتاء",
+        "وينتر سولجر"
+      ],
+      "people": [
+        "Anthony Russo",
+        "أنتوني روسو",
+        "Joe Russo",
+        "جو روسو",
+        "Chris Evans",
+        "كريس إيفانز",
+        "Scarlett Johansson",
+        "سكارليت جوهانسون",
+        "Sebastian Stan",
+        "سيباستيان ستان",
+        "Anthony Mackie",
+        "أنتوني ماكي",
+        "Robert Redford",
+        "روبرت ريدفورد",
+        "Samuel L. Jackson",
+        "صامويل جاكسون"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "Attackers dressed as policemen ambush him on the way.",
+          "source": "https://marvelcinematicuniverse.fandom.com/wiki/Captain_America:_The_Winter_Soldier",
+          "quote": "Fury leaves the Triskelion and is in-route to meet with Maria Hill when he is attacked by assassins impersonating policemen."
+        },
+        {
+          "level": 1,
+          "fact": "He breaks into the museum and steals his own old uniform.",
+          "source": "https://marvelcinematicuniverse.fandom.com/wiki/Captain_America:_The_Winter_Soldier",
+          "quote": "he breaks into the Smithsonian and steals his old uniform."
+        },
+        {
+          "level": 1,
+          "fact": "A scientist's mind still lives inside an old supercomputer.",
+          "source": "https://en.wikipedia.org/wiki/Captain_America:_The_Winter_Soldier",
+          "quote": "they activate a supercomputer containing the preserved consciousness of Arnim Zola."
+        },
+        {
+          "level": 2,
+          "fact": "He jumps from the jet, and they ask about his parachute.",
+          "source": "https://en.wikiquote.org/wiki/Captain_America:_The_Winter_Soldier",
+          "quote": "[Jumps out of the jet]\nSTRIKE Agent: Was he wearing a parachute?"
+        },
+        {
+          "level": 2,
+          "fact": "He says \"on your left\" and easily overtakes him.",
+          "source": "https://en.wikiquote.org/wiki/Captain_America:_The_Winter_Soldier",
+          "quote": "Rogers: [Easily overtakes him] On your left."
+        },
+        {
+          "level": 3,
+          "fact": "He realizes everyone in the elevator came to capture him.",
+          "source": "https://marvelcinematicuniverse.fandom.com/wiki/Captain_America:_The_Winter_Soldier",
+          "quote": "While in the elevator, Rogers is joined by Rumlow and several STRIKE operatives, and soon realizes that they are there to capture him."
+        },
+        {
+          "level": 3,
+          "fact": "A masked man catches the shield with a metal arm.",
+          "source": "https://marvelcinematicuniverse.fandom.com/wiki/Captain_America:_The_Winter_Soldier",
+          "quote": "He throws his shield at the masked man on the rooftop, but is surprised when the man is able to catch the shield with his cybernetic arm"
+        },
+        {
+          "level": 4,
+          "fact": "Nick Fury gives him a flash drive and says trust no one.",
+          "source": "https://en.wikipedia.org/wiki/Captain_America:_The_Winter_Soldier",
+          "quote": "Rogers a flash drive of the ship's data and tells him to trust no one."
+        },
+        {
+          "level": 4,
+          "fact": "Three giant flying ships are built to eliminate threats early.",
+          "source": "https://en.wikipedia.org/wiki/Captain_America:_The_Winter_Soldier",
+          "quote": "three Helicarriers linked to spy satellites, designed to preemptively eliminate threats."
+        },
+        {
+          "level": 5,
+          "fact": "Steve Rogers and Black Widow are hunted by their own agency.",
+          "source": "https://en.wikipedia.org/wiki/Captain_America:_The_Winter_Soldier",
+          "quote": "He is branded a fugitive, escapes from S.T.R.I.K.E., and is joined by Romanoff."
+        }
+      ]
+    },
+    {
+      "key": "captain-america-civil-war",
+      "titleEn": "Captain America: Civil War",
+      "titleAr": "كابتن أمريكا: الحرب الأهلية",
+      "article": "https://en.wikipedia.org/wiki/Captain_America:_Civil_War",
+      "accepted": [
+        "Captain America: Civil War",
+        "كابتن أمريكا: الحرب الأهلية",
+        "Civil War",
+        "الحرب الاهلية",
+        "سيفل وور",
+        "سيفيل وور",
+        "سيفل وار",
+        "كابتن امريكا سيفل وور",
+        "كابتن امريكا سيفيل وور",
+        "Marvel Civil War"
+      ],
+      "series": {
+        "names": [
+          "Captain America",
+          "كابتن أمريكا",
+          "كابتن امريكا"
+        ],
+        "part": 3
+      },
+      "giveaways": [
+        "Captain America",
+        "كابتن أمريكا",
+        "كابتن امريكا",
+        "Civil War",
+        "الحرب الأهلية",
+        "سيفل وور"
+      ],
+      "people": [
+        "Anthony Russo",
+        "أنتوني روسو",
+        "Joe Russo",
+        "جو روسو",
+        "Chris Evans",
+        "كريس إيفانز",
+        "Robert Downey Jr.",
+        "روبرت داوني جونيور",
+        "Sebastian Stan",
+        "سيباستيان ستان",
+        "Chadwick Boseman",
+        "تشادويك بوسمان",
+        "Tom Holland",
+        "توم هولاند",
+        "Daniel Brühl",
+        "دانيال برول"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "He rudely refuses to move his car seat for more leg room.",
+          "source": "https://marvelcinematicuniverse.fandom.com/wiki/Captain_America",
+          "quote": "rudely refusing to move his seat to give Barnes more leg room"
+        },
+        {
+          "level": 1,
+          "fact": "He lies to his aunt about who beat him up.",
+          "source": "https://marvelcinematicuniverse.fandom.com/wiki/Captain_America:_Civil_War",
+          "quote": "Parker lies to his Aunt May about exactly how he got his injuries"
+        },
+        {
+          "level": 2,
+          "fact": "He catches a man trying to escape in a helicopter.",
+          "source": "https://marvelcinematicuniverse.fandom.com/wiki/Captain_America:_Civil_War",
+          "quote": "Barnes nearly gets away in a helicopter before being caught by Rogers."
+        },
+        {
+          "level": 2,
+          "fact": "Secret words in a book switch on a man's brainwashing.",
+          "source": "https://en.wikipedia.org/wiki/Captain_America:_Civil_War",
+          "quote": "stealing a book containing the trigger words that activate Barnes's brainwashing."
+        },
+        {
+          "level": 2,
+          "fact": "A prince vows to kill the man accused of bombing his father.",
+          "source": "https://en.wikipedia.org/wiki/Captain_America:_Civil_War",
+          "quote": "a bomb kills King T'Chaka of Wakanda. Security footage indicates the bomber is Barnes, whom T'Chaka's son, T'Challa, vows to kill."
+        },
+        {
+          "level": 3,
+          "fact": "A tiny hero rides an arrow into Iron Man's suit.",
+          "source": "https://marvelcinematicuniverse.fandom.com/wiki/Captain_America",
+          "quote": "shooting his scatter arrow with Ant-Man riding it, which had then allowed Ant-Man to enter in the Iron Man Armor"
+        },
+        {
+          "level": 3,
+          "fact": "They wrap a giant's legs with webbing to bring him down.",
+          "source": "https://en.wikiquote.org/wiki/Captain_America:_Civil_War",
+          "quote": "[Starts to wrap his webbing around Giant-Man's legs]"
+        },
+        {
+          "level": 4,
+          "fact": "Spider-Man snatches the shield with his web.",
+          "source": "https://en.wikiquote.org/wiki/Captain_America:_Civil_War",
+          "quote": "[Spider-Man uses his webbing to yank Cap's shield out of his hands"
+        },
+        {
+          "level": 4,
+          "fact": "Stark accepts government control of the heroes and Rogers refuses.",
+          "source": "https://en.wikipedia.org/wiki/Captain_America:_Civil_War",
+          "quote": "Tony Stark supports oversight because of his role in Ultron's creation and Sokovia's devastation, while Rogers has more faith in his own judgment than that of politicians."
+        },
+        {
+          "level": 5,
+          "fact": "Two teams of heroes fight each other and wreck an airport.",
+          "source": "https://marvelcinematicuniverse.fandom.com/wiki/Captain_America:_Civil_War",
+          "quote": "the Avengers get into a massive fight which destroys a large section of the airport."
+        }
+      ]
+    },
+    {
+      "key": "thor-ragnarok",
+      "titleEn": "Thor: Ragnarok",
+      "titleAr": "ثور: راجناروك",
+      "article": "https://en.wikipedia.org/wiki/Thor:_Ragnarok",
+      "accepted": [
+        "Thor: Ragnarok",
+        "ثور: راجناروك",
+        "Ragnarok",
+        "راجناروك",
+        "راقناروك",
+        "راغناروك",
+        "ثور راقناروك",
+        "ثور راغناروك"
+      ],
+      "series": {
+        "names": [
+          "Thor",
+          "ثور"
+        ],
+        "part": 3
+      },
+      "giveaways": [
+        "Thor",
+        "ثور",
+        "Ragnarok",
+        "راجناروك",
+        "راقناروك",
+        "راغناروك"
+      ],
+      "people": [
+        "Taika Waititi",
+        "تايكا وايتيتي",
+        "Chris Hemsworth",
+        "كريس هيمسورث",
+        "Tom Hiddleston",
+        "توم هيدلستون",
+        "Cate Blanchett",
+        "كيت بلانشيت",
+        "Tessa Thompson",
+        "تيسا تومبسون",
+        "Jeff Goldblum",
+        "جيف غولدبلوم",
+        "Mark Ruffalo",
+        "مارك رافالو"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "He tells his problems to a skeleton in his cage.",
+          "source": "https://marvelcinematicuniverse.fandom.com/wiki/Thor:_Ragnarok",
+          "quote": "He rambles toward a skeleton sharing his cage"
+        },
+        {
+          "level": 1,
+          "fact": "The king relaxes watching a play about his son's heroic death.",
+          "source": "https://marvelcinematicuniverse.fandom.com/wiki/Thor:_Ragnarok",
+          "quote": "Odin, who is watching a play about the valiant death of Loki"
+        },
+        {
+          "level": 1,
+          "fact": "His brother once became a snake, then stabbed him.",
+          "source": "https://marvelcinematicuniverse.fandom.com/wiki/Hulk",
+          "quote": "Loki had turned into a snake and stabbed them when they were children"
+        },
+        {
+          "level": 2,
+          "fact": "He complains that he had been falling for half an hour.",
+          "source": "https://marvelcinematicuniverse.fandom.com/wiki/Thor:_Ragnarok",
+          "quote": "Loki shouts at Strange that he had been falling for half an hour"
+        },
+        {
+          "level": 2,
+          "fact": "An old man cuts his hair before the big fight.",
+          "source": "https://marvelcinematicuniverse.fandom.com/wiki/Thor:_Ragnarok",
+          "quote": "having his hair cut by an old man and choosing his weapons."
+        },
+        {
+          "level": 3,
+          "fact": "He pretends his brother is sick, then throws him at guards.",
+          "source": "https://marvelcinematicuniverse.fandom.com/wiki/Loki",
+          "quote": "pretending Loki needed some medical assistance before throwing his brother at the Sakaaran Guards"
+        },
+        {
+          "level": 3,
+          "fact": "The ruler of a garbage planet buys him as a gladiator.",
+          "source": "https://en.wikipedia.org/wiki/Thor:_Ragnarok",
+          "quote": "crash-lands on Sakaar, a garbage planet surrounded by wormholes. A slave trader designated Scrapper 142 subdues him with an obedience disk and sells him as a gladiator to Sakaar's ruler, the Grandmaster"
+        },
+        {
+          "level": 4,
+          "fact": "She catches the hammer with one hand and shatters it.",
+          "source": "https://marvelcinematicuniverse.fandom.com/wiki/Thor:_Ragnarok",
+          "quote": "she easily catches it with one hand and destroys it into pieces."
+        },
+        {
+          "level": 4,
+          "fact": "He sees Hulk in the arena and shouts: friend from work!",
+          "source": "https://en.wikiquote.org/wiki/Thor:_Ragnarok",
+          "quote": "[As his gladiator arena opponent is revealed to be the Hulk] YEEEEES! We know each other! He's a friend from work!"
+        },
+        {
+          "level": 5,
+          "fact": "Hela demands that Asgard accept her as its queen.",
+          "source": "https://marvelcinematicuniverse.fandom.com/wiki/Thor:_Ragnarok",
+          "quote": "the Goddess of Death announces Odin's passing and that she has also disposed of Thor and Loki, demanding they recognize her as their new queen."
+        }
+      ]
+    },
+    {
+      "key": "spider-man-2002",
+      "titleEn": "Spider-Man",
+      "titleAr": "سبايدرمان",
+      "article": "https://en.wikipedia.org/wiki/Spider-Man_(2002_film)",
+      "accepted": [
+        "Spider-Man",
+        "سبايدرمان",
+        "Spiderman",
+        "سبايدر مان",
+        "سبايدرمن",
+        "سبايدر من",
+        "الرجل العنكبوت",
+        "Spider-Man 1",
+        "Spiderman 1",
+        "سبايدرمان 1",
+        "سبايدر مان 1",
+        "الرجل العنكبوت 1",
+        "Spider-Man 2002",
+        "سبايدرمان 2002"
+      ],
+      "giveaways": [
+        "Spider-Man",
+        "Spiderman",
+        "سبايدرمان",
+        "سبايدر مان",
+        "الرجل العنكبوت",
+        "Spider",
+        "عنكبوت"
+      ],
+      "people": [
+        "Sam Raimi",
+        "سام ريمي",
+        "Tobey Maguire",
+        "توبي ماغواير",
+        "توبي مغواير",
+        "Willem Dafoe",
+        "ويليم دافو",
+        "Kirsten Dunst",
+        "كيرستن دانست",
+        "James Franco",
+        "جيمس فرانكو",
+        "J. K. Simmons"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "She slips at lunch and he catches her before she falls.",
+          "source": "https://spiderman-films.fandom.com/wiki/Spider-Man_(Tobey_Maguire)",
+          "quote": "During lunch that day, Peter unwittingly tapped into his increased sensory abilities; enabling him to sense the danger caused by a puddle, and automatically catch the supposed victim, Mary Jane, as she fell."
+        },
+        {
+          "level": 1,
+          "fact": "Three thousand dollars for anyone who survives three minutes of wrestling.",
+          "source": "https://spiderman-films.fandom.com/wiki/Spider-Man_(Tobey_Maguire)",
+          "quote": "an ad offering $3,000 prize money for anyone who could survive three minutes in a wrestling ring"
+        },
+        {
+          "level": 1,
+          "fact": "He lets a thief run away to get even with the boss.",
+          "source": "https://spiderman-films.fandom.com/wiki/Spider-Man_(film)",
+          "quote": "When a thief steals money from the promoter, Peter allows him to escape as revenge."
+        },
+        {
+          "level": 2,
+          "fact": "He wakes up with muscles and better eyesight.",
+          "source": "https://spiderman-films.fandom.com/wiki/Spider-Man_(film)",
+          "quote": "The next morning, Peter finds that his previously impaired vision has improved and that his body has metamorphosized into a more muscular physique."
+        },
+        {
+          "level": 2,
+          "fact": "He must choose: the girl or a tram car full of children.",
+          "source": "https://en.wikipedia.org/wiki/Spider-Man_(2002_film)",
+          "quote": "Norman captures Mary Jane and a Roosevelt Island Tramway car full of children. He tells Peter to choose whom to rescue"
+        },
+        {
+          "level": 3,
+          "fact": "He sells the newspaper pictures of himself.",
+          "source": "https://spiderman-films.fandom.com/wiki/Spider-Man_(Tobey_Maguire)",
+          "quote": "he works as a photographer for the Daily Bugle, and gained notoriety for capturing photos of his alter ego"
+        },
+        {
+          "level": 3,
+          "fact": "His uncle advises him: with great power comes great responsibility.",
+          "source": "https://spiderman-films.fandom.com/wiki/Spider-Man_(film)",
+          "quote": "Rebuffing Ben's advice that \"with great power comes great responsibility,\""
+        },
+        {
+          "level": 4,
+          "fact": "Mary Jane kisses him upside down in the rain.",
+          "source": "https://spiderman-films.fandom.com/wiki/Spider-Man_(Tobey_Maguire)",
+          "quote": "pulls part of his mask down and shares a passionate kiss with her savior upside down in the rain"
+        },
+        {
+          "level": 4,
+          "fact": "The Green Goblin offers him a partnership and he refuses.",
+          "source": "https://spiderman-films.fandom.com/wiki/Spider-Man_(film)",
+          "quote": "The Goblin offers Spider-Man a place at his side, but Spider-Man refuses."
+        },
+        {
+          "level": 5,
+          "fact": "Peter Parker gets bitten on a school trip and changes forever.",
+          "source": "https://spiderman-films.fandom.com/wiki/Spider-Man_(Tobey_Maguire)",
+          "quote": "On a school field trip to a laboratory at Columbia University in early to mid 2002, an escaped genetically altered super-spider bites Peter on his hand; the spider’s complex mutagenic enzymes were introduced into Peter’s DNA, changing his life forever."
+        }
+      ]
+    },
+    {
+      "key": "spider-man-2",
+      "titleEn": "Spider-Man 2",
+      "titleAr": "سبايدرمان 2",
+      "article": "https://en.wikipedia.org/wiki/Spider-Man_2",
+      "accepted": [
+        "Spider-Man 2",
+        "سبايدرمان 2",
+        "Spiderman 2",
+        "سبايدر مان 2",
+        "الرجل العنكبوت 2",
+        "سبايدرمان الجزء الثاني",
+        "Spider-Man 2004"
+      ],
+      "series": {
+        "names": [
+          "Spider-Man",
+          "Spiderman",
+          "سبايدرمان",
+          "سبايدر مان",
+          "الرجل العنكبوت"
+        ],
+        "part": 2
+      },
+      "giveaways": [
+        "Spider-Man",
+        "Spiderman",
+        "سبايدرمان",
+        "سبايدر مان",
+        "الرجل العنكبوت",
+        "Spider",
+        "عنكبوت"
+      ],
+      "people": [
+        "Sam Raimi",
+        "سام ريمي",
+        "Tobey Maguire",
+        "توبي ماغواير",
+        "توبي مغواير",
+        "Alfred Molina",
+        "ألفريد مولينا",
+        "Kirsten Dunst",
+        "كيرستن دانست",
+        "James Franco",
+        "جيمس فرانكو",
+        "J. K. Simmons"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "He drops the boxes on the desk and says: pizza time!",
+          "source": "https://en.wikiquote.org/wiki/Spider-Man_2",
+          "quote": "[drops boxes of pizza on desk] Pizza time!"
+        },
+        {
+          "level": 1,
+          "fact": "A car flies through the café window at the two of them.",
+          "source": "https://spiderman-films.fandom.com/wiki/Doctor_Octopus_(Alfred_Molina)",
+          "quote": "found Peter and Mary Jane Watson in a coffee shop and greeted them by throwing a car through the window."
+        },
+        {
+          "level": 1,
+          "fact": "His landlord asks for the rent every time he sees him.",
+          "source": "https://en.wikiquote.org/wiki/Spider-Man_2",
+          "quote": "Mr. Ditkovich, at numerous points in the film: Rent?"
+        },
+        {
+          "level": 2,
+          "fact": "A garbage man sells his costume to the newspaper.",
+          "source": "https://spiderman-films.fandom.com/wiki/Spider-Man_2",
+          "quote": "A garbage man brings Spider-Man's discarded costume to sell at the The Daily Bugle."
+        },
+        {
+          "level": 2,
+          "fact": "His aunt saves him with a blow from her umbrella.",
+          "source": "https://spiderman-films.fandom.com/wiki/Spider-Man_2",
+          "quote": "May smashes a sunglasses lens with her umbrella, sparing Spider-Man"
+        },
+        {
+          "level": 3,
+          "fact": "His powers fail from stress, so he quits being a hero.",
+          "source": "https://spiderman-films.fandom.com/wiki/Spider-Man_2",
+          "quote": "After a doctor tells him that his physical problems are due to mental stress, he gives up being Spider-Man"
+        },
+        {
+          "level": 3,
+          "fact": "Metal tentacles wake up in hospital and attack the surgeons.",
+          "source": "https://spiderman-films.fandom.com/wiki/Doctor_Octopus_(Alfred_Molina)",
+          "quote": "Octavius was taken to a hospital to have the appendages removed, but the tentacles assert their newly gained free will and brutally kill the surgeons."
+        },
+        {
+          "level": 4,
+          "fact": "He stops a runaway train with his webs.",
+          "source": "https://spiderman-films.fandom.com/wiki/Spider-Man_2",
+          "quote": "He tries to stop the train in many ways but he uses his webbing to stop it"
+        },
+        {
+          "level": 4,
+          "fact": "Two boys return his mask and promise to keep his secret.",
+          "source": "https://spiderman-films.fandom.com/wiki/Spider-Man_2",
+          "quote": "Two boys hand Peter his mask and promise not to reveal his true identity."
+        },
+        {
+          "level": 5,
+          "fact": "Doctor Octopus, a scientist with four mechanical arms.",
+          "source": "https://spiderman-films.fandom.com/wiki/Spider-Man_2",
+          "quote": "Otto Octavius becomes a supervillain, known as Doctor Octopus, after a failed fusion experiment leaves him fused to four mechanical tentacles"
+        }
+      ]
+    },
+    {
+      "key": "spider-man-no-way-home",
+      "titleEn": "Spider-Man: No Way Home",
+      "titleAr": "سبايدرمان: نو واي هوم",
+      "article": "https://en.wikipedia.org/wiki/Spider-Man:_No_Way_Home",
+      "accepted": [
+        "Spider-Man: No Way Home",
+        "سبايدرمان: نو واي هوم",
+        "No Way Home",
+        "نو وي هوم",
+        "نو واي هوم",
+        "سبايدر مان نو واي هوم",
+        "سبايدرمان نو وي هوم",
+        "سبايدرمان لا طريق للوطن",
+        "سبايدرمان لا طريق للعودة",
+        "الرجل العنكبوت لا طريق للوطن",
+        "لا طريق للوطن",
+        "الرجل العنكبوت نو واي هوم"
+      ],
+      "giveaways": [
+        "Spider-Man",
+        "Spiderman",
+        "سبايدرمان",
+        "سبايدر مان",
+        "الرجل العنكبوت",
+        "Spider",
+        "عنكبوت",
+        "No Way Home",
+        "نو واي هوم",
+        "لا طريق للوطن"
+      ],
+      "people": [
+        "Jon Watts",
+        "جون واتس",
+        "Tom Holland",
+        "توم هولاند",
+        "Zendaya",
+        "زيندايا",
+        "Benedict Cumberbatch",
+        "بينديكت كامبرباتش",
+        "Jacob Batalon",
+        "جيكوب باتالون",
+        "Willem Dafoe",
+        "ويليم دافو",
+        "Alfred Molina",
+        "ألفريد مولينا"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "A lawyer catches a brick flying through the window.",
+          "source": "https://en.wikiquote.org/wiki/Spider-Man:_No_Way_Home",
+          "quote": "(Matt Murdock, his lawyer, who is secretly Daredevil, has just caught a brick flying through Peter's window)"
+        },
+        {
+          "level": 1,
+          "fact": "The scandal gets him and his friends rejected by every college.",
+          "source": "https://marvelcinematicuniverse.fandom.com/wiki/Spider-Man:_No_Way_Home",
+          "quote": "the intense controversy causes them to be rejected from every college they apply to, including MIT."
+        },
+        {
+          "level": 1,
+          "fact": "He saves a woman on the bridge, so she helps his friends.",
+          "source": "https://marvelcinematicuniverse.fandom.com/wiki/Spider-Man:_No_Way_Home",
+          "quote": "rescues the MIT admin from falling off the bridge, who decides to help get him and his friends admitted out of gratitude."
+        },
+        {
+          "level": 2,
+          "fact": "His friend accidentally opens a portal with a magic ring.",
+          "source": "https://marvelcinematicuniverse.fandom.com/wiki/Spider-Man:_No_Way_Home",
+          "quote": "Leeds manages to open a portal with the Sling Ring by accident."
+        },
+        {
+          "level": 2,
+          "fact": "He takes control of his enemy's metal arms.",
+          "source": "https://marvelcinematicuniverse.fandom.com/wiki/Spider-Man:_No_Way_Home",
+          "quote": "Spider-Man then takes control of Doctor Octopus' tentacles with the suit's nanites"
+        },
+        {
+          "level": 3,
+          "fact": "He ties up Doctor Strange and steals his ring.",
+          "source": "https://marvelcinematicuniverse.fandom.com/wiki/Spider-Man:_No_Way_Home",
+          "quote": "Spider-Man entangles Strange in a web matrix and steals his Sling Ring"
+        },
+        {
+          "level": 3,
+          "fact": "He keeps interrupting the spell with exceptions until it breaks.",
+          "source": "https://en.wikipedia.org/wiki/Spider-Man:_No_Way_Home",
+          "quote": "it is corrupted when Peter repeatedly requests alterations to let his loved ones retain their memories."
+        },
+        {
+          "level": 4,
+          "fact": "A broken spell brings people who know him from other universes.",
+          "source": "https://en.wikipedia.org/wiki/Spider-Man:_No_Way_Home",
+          "quote": "the corrupted spell summoned people from other universes within the multiverse who know Spider-Man's identity."
+        },
+        {
+          "level": 4,
+          "fact": "He wants to cure the villains before sending them home.",
+          "source": "https://en.wikipedia.org/wiki/Spider-Man:_No_Way_Home",
+          "quote": "Peter argues that they should first help each villain to possibly change their fates upon their return."
+        },
+        {
+          "level": 5,
+          "fact": "Peter Parker asks Doctor Strange to make everyone forget his secret.",
+          "source": "https://en.wikipedia.org/wiki/Spider-Man:_No_Way_Home",
+          "quote": "Strange begins to cast a spell that would make everyone forget Peter is Spider-Man"
+        }
+      ]
+    },
+    {
+      "key": "spider-man-into-the-spider-verse",
+      "titleEn": "Spider-Man: Into the Spider-Verse",
+      "titleAr": "سبايدرمان: داخل عالم العنكبوت",
+      "article": "https://en.wikipedia.org/wiki/Spider-Man:_Into_the_Spider-Verse",
+      "accepted": [
+        "Spider-Man: Into the Spider-Verse",
+        "سبايدرمان: داخل عالم العنكبوت",
+        "Into the Spider-Verse",
+        "Into the Spiderverse",
+        "Spider-Verse 1",
+        "Spiderverse 1",
+        "سبايدر فيرس 1",
+        "سبايدرفيرس 1",
+        "انتو ذا سبايدر فيرس",
+        "انتو ذا سبايدرفيرس",
+        "سبايدرمان انتو ذا سبايدر فيرس",
+        "سبايدرمان انتو ذا سبايدرفيرس",
+        "سبايدرمان في عالم العنكبوت",
+        "داخل عالم العنكبوت"
+      ],
+      "giveaways": [
+        "Spider-Man",
+        "Spiderman",
+        "سبايدرمان",
+        "سبايدر مان",
+        "الرجل العنكبوت",
+        "Spider",
+        "عنكبوت",
+        "Spider-Verse",
+        "Spiderverse",
+        "سبايدر فيرس",
+        "عالم العنكبوت"
+      ],
+      "people": [
+        "Bob Persichetti",
+        "Peter Ramsey",
+        "Rodney Rothman",
+        "Shameik Moore",
+        "شاميك مور",
+        "Jake Johnson",
+        "جيك جونسون",
+        "Hailee Steinfeld",
+        "هايلي ستاينفيلد",
+        "Mahershala Ali",
+        "ماهرشالا علي",
+        "Nicolas Cage",
+        "نيكولاس كيج"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "He gets zero on purpose, and the teacher works it out.",
+          "source": "https://spiderman-films.fandom.com/wiki/Spider-Man:_Into_the_Spider-Verse",
+          "quote": "His teacher confronts him on a true or false test that he scored a zero on, noting that the only way he could do that would be to know every answer and purposely answer wrong."
+        },
+        {
+          "level": 1,
+          "fact": "On his way to school he secretly sticks up his drawings.",
+          "source": "https://spiderman-films.fandom.com/wiki/Spider-Man:_Into_the_Spider-Verse",
+          "quote": "Miles starts walking to school, secretly putting stickers with his art on it."
+        },
+        {
+          "level": 1,
+          "fact": "He grabs the whole computer and runs out with it.",
+          "source": "https://spiderman-films.fandom.com/wiki/Spider-Man:_Into_the_Spider-Verse",
+          "quote": "Miles grabs the computer itself and runs out."
+        },
+        {
+          "level": 2,
+          "fact": "His hand gets stuck in the girl's hair.",
+          "source": "https://spiderman-films.fandom.com/wiki/Spider-Man:_Into_the_Spider-Verse",
+          "quote": "ends up getting his hand stuck on her hair."
+        },
+        {
+          "level": 2,
+          "fact": "They hide on the ceiling while his roommate walks in.",
+          "source": "https://spiderman-films.fandom.com/wiki/Spider-Man:_Into_the_Spider-Verse",
+          "quote": "Miles' roommate Ganke Lee enters and the group sneak around on the ceiling."
+        },
+        {
+          "level": 3,
+          "fact": "A divorced, overweight version of the hero arrives from another world.",
+          "source": "https://spiderman-films.fandom.com/wiki/Spider-Man:_Into_the_Spider-Verse",
+          "quote": "Peter and Mary Jane divorced. Peter moved into his own apartment and became slightly overweight. One day while eating pizza, Peter noticed a portal in his ceiling that pulled him into another dimension."
+        },
+        {
+          "level": 3,
+          "fact": "He paints his suit black and red, then jumps.",
+          "source": "https://spiderman-films.fandom.com/wiki/Spider-Man:_Into_the_Spider-Verse",
+          "quote": "Miles paints the costume black and red then jumps off a building in a leap of faith"
+        },
+        {
+          "level": 4,
+          "fact": "A cartoon pig was bitten and became a hero like them.",
+          "source": "https://en.wikiquote.org/wiki/Spider-Man:_Into_the_Spider-Verse",
+          "quote": "Spider-Ham: I was bitten by a radioactive pig."
+        },
+        {
+          "level": 4,
+          "fact": "A black-and-white hero and a girl with a robot join them.",
+          "source": "https://spiderman-films.fandom.com/wiki/Spider-Man:_Into_the_Spider-Verse",
+          "quote": "a black and white noir version of Spider-Man also named Peter Parker, a young Japanese girl with an advanced robot"
+        },
+        {
+          "level": 5,
+          "fact": "Brooklyn teen Miles Morales learns more than one can wear the mask.",
+          "source": "https://spiderman-films.fandom.com/wiki/Spider-Man:_Into_the_Spider-Verse",
+          "quote": "introduces Brooklyn teen Miles Morales, and the limitless possibilities of the Spider-Verse, where more than one can wear the mask."
+        }
+      ]
+    },
+    {
+      "key": "batman-begins",
+      "titleEn": "Batman Begins",
+      "titleAr": "باتمان يبدأ",
+      "article": "https://en.wikipedia.org/wiki/Batman_Begins",
+      "accepted": [
+        "Batman Begins",
+        "باتمان يبدأ",
+        "باتمان بيغنز",
+        "باتمان بيقنز",
+        "باتمان بيجنز",
+        "باتمان بيغينز",
+        "باتمان بيقينز",
+        "بداية باتمان",
+        "باتمان البداية",
+        "بات مان بيغنز",
+        "الرجل الوطواط يبدا"
+      ],
+      "giveaways": [
+        "Batman",
+        "باتمان",
+        "بات مان",
+        "الرجل الوطواط",
+        "الرجل الخفاش",
+        "الوطواط",
+        "Begins",
+        "بيغنز",
+        "يبدأ"
+      ],
+      "people": [
+        "Christopher Nolan",
+        "كريستوفر نولان",
+        "Christian Bale",
+        "كريستيان بيل",
+        "Michael Caine",
+        "مايكل كين",
+        "Liam Neeson",
+        "ليام نيسون",
+        "Katie Holmes",
+        "كيتي هولمز",
+        "Gary Oldman",
+        "غاري أولدمان",
+        "Cillian Murphy",
+        "كيليان مورفي",
+        "Morgan Freeman",
+        "مورغان فريمان"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "He spars with another man on a frozen lake.",
+          "source": "https://en.wikiquote.org/wiki/Batman_Begins",
+          "quote": "[Bruce and Ducard spar on a frozen lake]"
+        },
+        {
+          "level": 1,
+          "fact": "He pretends to be drunk to throw out his guests.",
+          "source": "https://dc.fandom.com/wiki/Batman_Begins_(Movie)",
+          "quote": "Bruce tricks everyone to leave after being rude, pretending he was drunk to save them from being killed."
+        },
+        {
+          "level": 1,
+          "fact": "He must bring a rare blue flower from the mountain.",
+          "source": "https://en.wikiquote.org/wiki/Batman_Begins",
+          "quote": "there is a rare blue flower that grows on the eastern slopes. Pick one of these flowers."
+        },
+        {
+          "level": 2,
+          "fact": "He tries the armored car and asks: does it come in black?",
+          "source": "https://en.wikiquote.org/wiki/Batman_Begins",
+          "quote": "So, what do you think?\nBruce: Does it come in black?"
+        },
+        {
+          "level": 2,
+          "fact": "The rich heir spends seven years among the world's criminals.",
+          "source": "https://en.wikipedia.org/wiki/Batman_Begins",
+          "quote": "Bruce spends the next seven years traveling the world, training in combat, and immersing himself in the criminal underworld."
+        },
+        {
+          "level": 3,
+          "fact": "He ties the mob boss to a searchlight.",
+          "source": "https://batman.fandom.com/wiki/Batman_Begins",
+          "quote": "leaves the mob boss tied to a searchlight"
+        },
+        {
+          "level": 3,
+          "fact": "A doctor wears a scarecrow mask and sprays fear gas.",
+          "source": "https://en.wikipedia.org/wiki/Batman_Begins",
+          "quote": "Donning a scarecrow mask, Crane sprays Falcone with a fear-inducing hallucinogen"
+        },
+        {
+          "level": 3,
+          "fact": "A drug that causes terror is put in the city's water.",
+          "source": "https://en.wikipedia.org/wiki/Batman_Begins",
+          "quote": "Crane, who reveals that the drug has been introduced into Gotham's water supply"
+        },
+        {
+          "level": 4,
+          "fact": "A boy falls down a well and bats swarm him.",
+          "source": "https://batman.fandom.com/wiki/Batman_Begins",
+          "quote": "Bruce Wayne falls down a well, where he is caught in a swarm of bats."
+        },
+        {
+          "level": 5,
+          "fact": "Bruce Wayne finds a huge cave under his mansion.",
+          "source": "https://en.wikipedia.org/wiki/Batman_Begins",
+          "quote": "Bruce explores it further and discovers a vast cave beneath Wayne Manor."
+        }
+      ]
+    },
+    {
+      "key": "the-dark-knight",
+      "titleEn": "The Dark Knight",
+      "titleAr": "فارس الظلام",
+      "article": "https://en.wikipedia.org/wiki/The_Dark_Knight",
+      "accepted": [
+        "The Dark Knight",
+        "فارس الظلام",
+        "دارك نايت",
+        "ذا دارك نايت",
+        "الفارس الاسود",
+        "باتمان فارس الظلام",
+        "باتمان دارك نايت",
+        "Batman The Dark Knight",
+        "Batman Dark Knight",
+        "باتمان ذا دارك نايت"
+      ],
+      "giveaways": [
+        "Batman",
+        "باتمان",
+        "بات مان",
+        "الرجل الوطواط",
+        "الرجل الخفاش",
+        "الوطواط",
+        "Dark Knight",
+        "The Dark Knight",
+        "فارس الظلام",
+        "دارك نايت"
+      ],
+      "people": [
+        "Christopher Nolan",
+        "كريستوفر نولان",
+        "Christian Bale",
+        "كريستيان بيل",
+        "Heath Ledger",
+        "هيث ليدجر",
+        "Aaron Eckhart",
+        "آرون إيكهارت",
+        "Michael Caine",
+        "مايكل كين",
+        "Gary Oldman",
+        "غاري أولدمان",
+        "Maggie Gyllenhaal",
+        "ماغي جيلنهال",
+        "Morgan Freeman",
+        "مورغان فريمان"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "A bank robbery where each robber kills the next.",
+          "source": "https://en.wikipedia.org/wiki/The_Dark_Knight",
+          "quote": "A gang of masked criminals robs a mafia-owned bank in Gotham City, betraying and killing each other until the sole survivor"
+        },
+        {
+          "level": 1,
+          "fact": "He shows them hand grenades hidden under his jacket.",
+          "source": "https://en.wikiquote.org/wiki/The_Dark_Knight",
+          "quote": "Enough from the clown!\nThe Joker: [revealing hand grenades under his jacket]"
+        },
+        {
+          "level": 2,
+          "fact": "He makes a pencil disappear in front of the mob.",
+          "source": "https://en.wikiquote.org/wiki/The_Dark_Knight",
+          "quote": "[sticks a pencil into the table, point first] I'm gonna make this pencil disappear."
+        },
+        {
+          "level": 2,
+          "fact": "He burns a huge pile of the mob's money.",
+          "source": "https://batman.fandom.com/wiki/The_Joker_(Nolanverse)",
+          "quote": "half the Mob's smuggled money, which Joker then doused with gasoline, and set alight with the Chechen's cigar, with Lau on top of the burning money pile."
+        },
+        {
+          "level": 3,
+          "fact": "Two ferries, and each one holds the other's detonator.",
+          "source": "https://dc.fandom.com/wiki/The_Dark_Knight_(Movie)",
+          "quote": "one carrying convicts, and the other filled with regular citizens—and tells the passengers on each that the only way to save themselves is to trigger the explosives on the other ferry"
+        },
+        {
+          "level": 3,
+          "fact": "He walks into the hospital dressed as a nurse.",
+          "source": "https://batman.fandom.com/wiki/The_Joker_(Nolanverse)",
+          "quote": "the Joker disguised himself as a nurse and entered the hospital room of Harvey."
+        },
+        {
+          "level": 3,
+          "fact": "He asks his victim: want to know how I got these scars?",
+          "source": "https://en.wikiquote.org/wiki/The_Dark_Knight",
+          "quote": "You wanna know how I got these scars?"
+        },
+        {
+          "level": 4,
+          "fact": "Half of the prosecutor's face gets burned.",
+          "source": "https://en.wikipedia.org/wiki/The_Dark_Knight",
+          "quote": "severely burning Dent's face on one side."
+        },
+        {
+          "level": 5,
+          "fact": "The Joker turns Gotham upside down.",
+          "source": "https://en.wikipedia.org/wiki/The_Dark_Knight",
+          "quote": "Their efforts are derailed by the Joker, an anarchistic mastermind who seeks to test how far Batman will go to save the city from chaos."
+        }
+      ]
+    },
+    {
+      "key": "the-dark-knight-rises",
+      "titleEn": "The Dark Knight Rises",
+      "titleAr": "نهوض فارس الظلام",
+      "article": "https://en.wikipedia.org/wiki/The_Dark_Knight_Rises",
+      "accepted": [
+        "The Dark Knight Rises",
+        "نهوض فارس الظلام",
+        "دارك نايت رايزز",
+        "ذا دارك نايت رايزز",
+        "دارك نايت رايسز",
+        "دارك نايت رايزس",
+        "صعود فارس الظلام",
+        "فارس الظلام ينهض",
+        "باتمان دارك نايت رايزز",
+        "باتمان نهوض فارس الظلام",
+        "Batman The Dark Knight Rises"
+      ],
+      "giveaways": [
+        "Batman",
+        "باتمان",
+        "بات مان",
+        "الرجل الوطواط",
+        "الرجل الخفاش",
+        "الوطواط",
+        "Dark Knight",
+        "The Dark Knight",
+        "فارس الظلام",
+        "دارك نايت",
+        "Rises",
+        "رايزز",
+        "نهوض"
+      ],
+      "people": [
+        "Christopher Nolan",
+        "كريستوفر نولان",
+        "Christian Bale",
+        "كريستيان بيل",
+        "Tom Hardy",
+        "توم هاردي",
+        "Anne Hathaway",
+        "آن هاثاواي",
+        "Michael Caine",
+        "مايكل كين",
+        "Gary Oldman",
+        "غاري أولدمان",
+        "Joseph Gordon-Levitt",
+        "جوزيف غوردون ليفيت",
+        "Marion Cotillard",
+        "ماريون كوتيار"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "A maid steals his mother's pearl necklace.",
+          "source": "https://batman.fandom.com/wiki/Batman_(Nolanverse)",
+          "quote": "a maid, later to be revealed as Selina Kyle, is stealing Bruce's mother's pearl necklace from his private quarters."
+        },
+        {
+          "level": 1,
+          "fact": "He has locked himself in his mansion for eight years.",
+          "source": "https://batman.fandom.com/wiki/The_Dark_Knight_Rises",
+          "quote": "Bruce Wayne has locked himself inside Wayne Manor for the past eight years"
+        },
+        {
+          "level": 1,
+          "fact": "They use his stolen fingerprints and he goes bankrupt.",
+          "source": "https://batman.fandom.com/wiki/The_Dark_Knight_Rises",
+          "quote": "uses a stolen set of Bruce's fingerprints to place a number of risky investments in his name, bankrupting Bruce"
+        },
+        {
+          "level": 2,
+          "fact": "One plane hooks another in the air and its wings snap.",
+          "source": "https://batman.fandom.com/wiki/The_Dark_Knight_Rises",
+          "quote": "Another plane hooks on and pulls the CIA plane causing the wings to snap off."
+        },
+        {
+          "level": 2,
+          "fact": "Nearly all the city's police get trapped underground.",
+          "source": "https://batman.fandom.com/wiki/The_Dark_Knight_Rises",
+          "quote": "Bane lures the vast majority of Gotham's police force underground and sets off a chain of explosives across the city which simultaneously trap the officers"
+        },
+        {
+          "level": 3,
+          "fact": "Explosions hit the city during a football game.",
+          "source": "https://batman.fandom.com/wiki/The_Dark_Knight_Rises",
+          "quote": "sets off a chain of explosives across the city which simultaneously trap the officers, kill Mayor Garcia at a football game"
+        },
+        {
+          "level": 3,
+          "fact": "Only a child ever escaped from that deep prison.",
+          "source": "https://batman.fandom.com/wiki/The_Dark_Knight_Rises",
+          "quote": "The other inmates relate the story of the only person to ever successfully escape from the prison, a child"
+        },
+        {
+          "level": 4,
+          "fact": "He says nobody cared about him until he wore the mask.",
+          "source": "https://en.wikiquote.org/wiki/The_Dark_Knight_Rises",
+          "quote": "Bane: No one cared who I was until I put on the mask."
+        },
+        {
+          "level": 4,
+          "fact": "The masked villain breaks the hero's back.",
+          "source": "https://batman.fandom.com/wiki/Batman_(Nolanverse)",
+          "quote": "Bane breaks Batman's back over his knee"
+        },
+        {
+          "level": 5,
+          "fact": "Bane cuts Gotham off from the outside world.",
+          "source": "https://en.wikipedia.org/wiki/The_Dark_Knight_Rises",
+          "quote": "Bane detonates explosives to trap the police forces in the sewers and destroys all but one of the bridges surrounding the city, cutting off most access to the outside world."
+        }
+      ]
+    },
+    {
+      "key": "the-batman",
+      "titleEn": "The Batman",
+      "titleAr": "ذا باتمان",
+      "article": "https://en.wikipedia.org/wiki/The_Batman_(film)",
+      "accepted": [
+        "The Batman",
+        "ذا باتمان",
+        "باتمان",
+        "بات مان",
+        "الرجل الوطواط",
+        "الوطواط",
+        "الرجل الخفاش",
+        "ذا بات مان",
+        "The Batman 2022",
+        "باتمان 2022"
+      ],
+      "giveaways": [
+        "Batman",
+        "باتمان",
+        "بات مان",
+        "الرجل الوطواط",
+        "الرجل الخفاش",
+        "الوطواط",
+        "The Batman",
+        "ذا باتمان"
+      ],
+      "people": [
+        "Matt Reeves",
+        "مات ريفز",
+        "Robert Pattinson",
+        "روبرت باتينسون",
+        "Zoë Kravitz",
+        "زوي كرافيتز",
+        "Paul Dano",
+        "بول دانو",
+        "Colin Farrell",
+        "كولين فاريل",
+        "Jeffrey Wright",
+        "جيفري رايت",
+        "John Turturro",
+        "جون تورتورو",
+        "Andy Serkis",
+        "أندي سيركيس"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "A masked killer murders the mayor on Halloween.",
+          "source": "https://en.wikipedia.org/wiki/The_Batman_(film)",
+          "quote": "On Halloween, Gotham City mayor Don Mitchell Jr. is murdered by a masked serial killer"
+        },
+        {
+          "level": 1,
+          "fact": "She enters the club wearing a contact lens that films.",
+          "source": "https://dc.fandom.com/wiki/The_Batman_(Movie)",
+          "quote": "Wearing a video-recording contact lens and an earpiece connected to Batman, Selina's infiltration of the Lounge"
+        },
+        {
+          "level": 1,
+          "fact": "The butler opens a letter bomb meant for his boss.",
+          "source": "https://en.wikipedia.org/wiki/The_Batman_(film)",
+          "quote": "is hospitalized after opening a letter bomb addressed to Bruce."
+        },
+        {
+          "level": 2,
+          "fact": "The killer sends a man to the funeral with a bomb collar.",
+          "source": "https://en.wikipedia.org/wiki/The_Batman_(film)",
+          "quote": "straps a timed collar bomb to his neck, and sends him to interrupt Mitchell's funeral."
+        },
+        {
+          "level": 2,
+          "fact": "He glides off the building and botches the landing.",
+          "source": "https://batman.fandom.com/wiki/Batman_(Reevesverse)",
+          "quote": "he equipped his wingsuit and made an escape by gliding to the street below, though received minor injuries in a botched landing attempt."
+        },
+        {
+          "level": 2,
+          "fact": "He draws a question mark in his coffee awaiting arrest.",
+          "source": "https://batman.fandom.com/wiki/The_Riddler_(Reevesverse)",
+          "quote": "As he waited for his arrest, Nashton ordered coffee and pumpkin pie, drawing a question mark in his drink as he waited."
+        },
+        {
+          "level": 3,
+          "fact": "The thug asks who he is, and he says: I'm vengeance.",
+          "source": "https://en.wikiquote.org/wiki/The_Batman_(film)",
+          "quote": "The hell are you supposed to be?\nBatman: I’m vengeance."
+        },
+        {
+          "level": 3,
+          "fact": "The killer murders again and leaves the masked hero another message.",
+          "source": "https://en.wikipedia.org/wiki/The_Batman_(film)",
+          "quote": "kills the police commissioner, Pete Savage, and leaves another message for Batman."
+        },
+        {
+          "level": 4,
+          "fact": "His car leaps through the fire chasing the Penguin.",
+          "source": "https://batman.fandom.com/wiki/The_Penguin_(Reevesverse)",
+          "quote": "the Batmobile leaped through the inferno and rammed into the car, causing it to go spinning into the air and crash."
+        },
+        {
+          "level": 5,
+          "fact": "Bruce Wayne investigates the Riddler after two years as a masked vigilante.",
+          "source": "https://en.wikipedia.org/wiki/The_Batman_(film)",
+          "quote": "the Riddler. Reclusive billionaire Bruce Wayne, who has operated for two years as the vigilante Batman, investigates the murder"
+        }
+      ]
+    },
+    {
+      "key": "joker",
+      "titleEn": "Joker",
+      "titleAr": "الجوكر",
+      "article": "https://en.wikipedia.org/wiki/Joker_(2019_film)",
+      "accepted": [
+        "Joker",
+        "الجوكر",
+        "Joker 1",
+        "جوكر 1",
+        "Joker 2019",
+        "جوكر 2019",
+        "ذا جوكر"
+      ],
+      "giveaways": [
+        "Joker",
+        "The Joker",
+        "جوكر",
+        "الجوكر"
+      ],
+      "people": [
+        "Todd Phillips",
+        "تود فيليبس",
+        "Joaquin Phoenix",
+        "خواكين فينيكس",
+        "واكين فينيكس",
+        "Robert De Niro",
+        "روبرت دي نيرو",
+        "Zazie Beetz",
+        "زازي بيتز",
+        "Frances Conroy",
+        "فرانسيس كونروي"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "Teenagers steal his sign, then beat him in an alley.",
+          "source": "https://batman.fandom.com/wiki/Arthur_Fleck",
+          "quote": "a group of teenagers had stolen the sign, causing him to chase them into an alley where they broke the sign on him"
+        },
+        {
+          "level": 1,
+          "fact": "He does magic tricks to make a rich boy smile.",
+          "source": "https://batman.fandom.com/wiki/Arthur_Fleck",
+          "quote": "met a young but emotionless Bruce Wayne, performing magic tricks to try and make him smile."
+        },
+        {
+          "level": 2,
+          "fact": "His gun falls out while performing at a children's hospital.",
+          "source": "https://en.wikipedia.org/wiki/Joker_(2019_film)",
+          "quote": "while performing at a children's hospital, Arthur's gun accidentally falls out of his pocket"
+        },
+        {
+          "level": 2,
+          "fact": "Three drunk businessmen beat him on the subway.",
+          "source": "https://batman.fandom.com/wiki/Joker_(film)",
+          "quote": "During the subway ride home, Arthur is beaten by three drunken Wayne Enterprises businessmen"
+        },
+        {
+          "level": 3,
+          "fact": "A famous TV host mocks his clip on his show.",
+          "source": "https://batman.fandom.com/wiki/Joker_(film)",
+          "quote": "A popular talk show host, Murray Franklin, mocks Arthur by showing clips from the routine on his show."
+        },
+        {
+          "level": 3,
+          "fact": "A disorder makes him laugh at the wrong times.",
+          "source": "https://batman.fandom.com/wiki/Joker_(film)",
+          "quote": "causes him to laugh uncontrollably at inopportune times"
+        },
+        {
+          "level": 4,
+          "fact": "People in the city wear clown masks because of him.",
+          "source": "https://batman.fandom.com/wiki/Joker_(film)",
+          "quote": "protesters donning clown masks in the unidentified killer's image."
+        },
+        {
+          "level": 4,
+          "fact": "He dances on the long stairs in the street.",
+          "source": "https://en.wikipedia.org/wiki/Joker_(2019_film)",
+          "quote": "most stressful filming was the \"stair dance\" scene on what is now colloquially known as the Joker Stairs"
+        },
+        {
+          "level": 5,
+          "fact": "Arthur Fleck works as a clown in Gotham.",
+          "source": "https://batman.fandom.com/wiki/Joker_(film)",
+          "quote": "Arthur Fleck works as a clown-for-hire and lives with his mother, Penny, in Gotham City."
+        }
+      ]
+    },
+    {
+      "key": "man-of-steel",
+      "titleEn": "Man of Steel",
+      "titleAr": "مان أوف ستيل",
+      "article": "https://en.wikipedia.org/wiki/Man_of_Steel_(film)",
+      "accepted": [
+        "Man of Steel",
+        "مان أوف ستيل",
+        "رجل الفولاذ",
+        "رجل من فولاذ",
+        "الرجل الفولاذي",
+        "مان اوف ستييل",
+        "سوبرمان مان اوف ستيل",
+        "سوبرمان رجل الفولاذ",
+        "Superman Man of Steel"
+      ],
+      "giveaways": [
+        "Superman",
+        "سوبرمان",
+        "سوبر مان",
+        "Man of Steel",
+        "مان أوف ستيل",
+        "رجل الفولاذ",
+        "رجل من فولاذ"
+      ],
+      "people": [
+        "Zack Snyder",
+        "زاك سنايدر",
+        "Henry Cavill",
+        "هنري كافيل",
+        "Amy Adams",
+        "إيمي آدمز",
+        "Michael Shannon",
+        "مايكل شانون",
+        "Kevin Costner",
+        "كيفن كوستنر",
+        "Russell Crowe",
+        "راسل كرو",
+        "Diane Lane",
+        "دايان لين"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "A truck driver comes back to find logs through his truck.",
+          "source": "https://dcextendeduniverse.fandom.com/wiki/Man_of_Steel",
+          "quote": "as the trucker leaves, he is shocked to find his rig impaled on several of the tree logs he was hauling."
+        },
+        {
+          "level": 1,
+          "fact": "The school bus falls in a river and one student pushes it out.",
+          "source": "https://dc.fandom.com/wiki/Man_of_Steel_(Movie)",
+          "quote": "the bus Clark and his schoolmates were onboard falls into a river. Faced between using his powers and letting people die, Clark chooses the former. He swims to the bottom of the river and singlehandedly pushes the bus into land."
+        },
+        {
+          "level": 1,
+          "fact": "His father goes back for the dog as the tornado approaches.",
+          "source": "https://dc.fandom.com/wiki/Man_of_Steel_(Movie)",
+          "quote": "the family dog, Hank, is still stuck in the truck and Clark attempts to retrieve him, but Jonathan elects to do it"
+        },
+        {
+          "level": 2,
+          "fact": "Sounds and X-ray sight overwhelm him, so he hides in a closet.",
+          "source": "https://dc.fandom.com/wiki/Man_of_Steel_(Movie)",
+          "quote": "Clark's X-ray vision and super-hearing activate in an inconvenient time and he hides in a janitor's closet"
+        },
+        {
+          "level": 2,
+          "fact": "He holds up a collapsing oil rig so the workers escape.",
+          "source": "https://dcextendeduniverse.fandom.com/wiki/Man_of_Steel",
+          "quote": "he rushes to keep a part of the rig from collapsing. As the chopper flies away with the rig's crew"
+        },
+        {
+          "level": 3,
+          "fact": "He stands up and breaks his handcuffs easily.",
+          "source": "https://dcextendeduniverse.fandom.com/wiki/Man_of_Steel",
+          "quote": "Clark stands up and effortlessly breaks his handcuffs"
+        },
+        {
+          "level": 3,
+          "fact": "An alien message takes over every screen on Earth.",
+          "source": "https://dc.fandom.com/wiki/Man_of_Steel_(Movie)",
+          "quote": "They broadcast a message that hijacks every electronic device on Earth, from television screens to cellphones."
+        },
+        {
+          "level": 4,
+          "fact": "He explains the S on his chest means hope.",
+          "source": "https://dcextendeduniverse.fandom.com/wiki/Man_of_Steel",
+          "quote": "She asks him about the \"S\" on his chest which he tells her is not an S as Humans know it, but the Kryptonian symbol of hope."
+        },
+        {
+          "level": 4,
+          "fact": "He practises leaping, then flies faster than sound.",
+          "source": "https://dcextendeduniverse.fandom.com/wiki/Man_of_Steel",
+          "quote": "first taking flying leaps, before eventually being able to fly at great speeds, breaking the sound barrier."
+        },
+        {
+          "level": 5,
+          "fact": "General Zod demands that Earth hand over Kal-El.",
+          "source": "https://dcextendeduniverse.fandom.com/wiki/Man_of_Steel",
+          "quote": "He threatens Earth by demanding either the people of Earth hand over Kal-El"
+        }
+      ]
+    },
+    {
+      "key": "x-men",
+      "titleEn": "X-Men",
+      "titleAr": "إكس مين",
+      "article": "https://en.wikipedia.org/wiki/X-Men_(film)",
+      "accepted": [
+        "X-Men",
+        "إكس مين",
+        "Xmen",
+        "اكسمن",
+        "اكس من",
+        "اكسمين",
+        "رجال اكس",
+        "الرجال اكس 1",
+        "X-Men 1",
+        "Xmen 1",
+        "اكس مين 1",
+        "اكس من 1",
+        "X-Men 2000"
+      ],
+      "giveaways": [
+        "X-Men",
+        "Xmen",
+        "إكس مين",
+        "اكس من",
+        "رجال إكس",
+        "X"
+      ],
+      "people": [
+        "Bryan Singer",
+        "براين سينغر",
+        "Hugh Jackman",
+        "هيو جاكمان",
+        "Patrick Stewart",
+        "باتريك ستيوارت",
+        "Ian McKellen",
+        "إيان ماكيلين",
+        "Halle Berry",
+        "هالي بيري",
+        "Famke Janssen",
+        "فامكه يانسن",
+        "Anna Paquin",
+        "آنا باكوين",
+        "James Marsden",
+        "جيمس مارسدن"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "A girl's kiss puts her boyfriend in a coma.",
+          "source": "https://xmenmovies.fandom.com/wiki/X-Men_(film)",
+          "quote": "she kisses her boyfriend David and puts him into a deep coma for three weeks."
+        },
+        {
+          "level": 1,
+          "fact": "The runaway girl enters a bar and watches a cage fight.",
+          "source": "https://xmenmovies.fandom.com/wiki/Wolverine",
+          "quote": "Marie, going by the name Rogue, walked inside a building where a crowd was cheering at a caged wrestling match beside a bar"
+        },
+        {
+          "level": 1,
+          "fact": "A man's body suddenly turns into a puddle of water.",
+          "source": "https://xmenmovies.fandom.com/wiki/X-Men_(film)",
+          "quote": "Kelly dissolves into a puddle of water when his mutation becomes unstable."
+        },
+        {
+          "level": 2,
+          "fact": "His teammate's motorcycle is missing because he rode it away.",
+          "source": "https://xmenmovies.fandom.com/wiki/Wolverine",
+          "quote": "Scott noticed that his motorcycle was missing.\n\nOn the road, Logan was riding Scott's motorcycle to the train station"
+        },
+        {
+          "level": 2,
+          "fact": "She wakes him from a nightmare and his claws stab her.",
+          "source": "https://xmenmovies.fandom.com/wiki/Wolverine",
+          "quote": "Rogue entered and tried to wake him up, but as he awoke, still tense from the nightmare, he screamed and his claws unsheathed in her chest."
+        },
+        {
+          "level": 3,
+          "fact": "A shapeshifter pretends to be her friend so she leaves school.",
+          "source": "https://xmenmovies.fandom.com/wiki/X-Men_(film)",
+          "quote": "she is convinced by Mystique (disguised as Bobby Drake) that Xavier is angry with her and that she should leave the school."
+        },
+        {
+          "level": 3,
+          "fact": "He dislikes the uniform, and they ask: prefer yellow spandex?",
+          "source": "https://en.wikipedia.org/wiki/X-Men_(film)",
+          "quote": "Cyclops' line \"What would you prefer, yellow spandex?\"—when Wolverine complains about wearing their uniforms"
+        },
+        {
+          "level": 4,
+          "fact": "A mansion is secretly a school for children with powers.",
+          "source": "https://xmenmovies.fandom.com/wiki/X-Men_(film)",
+          "quote": "bring them to the X-Mansion. Professor Charles Xavier runs the facility, and leads a group of mutants who are trying to seek peace with the human race, educate young mutants in the responsible use of their powers"
+        },
+        {
+          "level": 4,
+          "fact": "Magneto puts his machine on the Statue of Liberty.",
+          "source": "https://xmenmovies.fandom.com/wiki/X-Men_(film)",
+          "quote": "find Magneto's machine on the Statue of Liberty"
+        },
+        {
+          "level": 5,
+          "fact": "Cyclops and Storm rescue Wolverine and bring him to the professor.",
+          "source": "https://xmenmovies.fandom.com/wiki/X-Men_(film)",
+          "quote": "Cyclops and Storm arrive to save Wolverine and Rogue and bring them to the X-Mansion. Professor Charles Xavier runs the facility"
+        }
+      ]
+    },
+    {
+      "key": "logan",
+      "titleEn": "Logan",
+      "titleAr": "لوغان",
+      "article": "https://en.wikipedia.org/wiki/Logan_(film)",
+      "accepted": [
+        "Logan",
+        "لوغان",
+        "لوقان",
+        "لوجان",
+        "Wolverine Logan",
+        "وولفرين لوغان",
+        "ولفرين لوغان",
+        "Logan 2017"
+      ],
+      "series": {
+        "names": [
+          "Wolverine",
+          "وولفرين",
+          "ولفرين"
+        ],
+        "part": 3
+      },
+      "giveaways": [
+        "Logan",
+        "لوغان",
+        "لوجان",
+        "لوقان",
+        "Wolverine",
+        "وولفرين",
+        "ولفرين"
+      ],
+      "people": [
+        "James Mangold",
+        "جيمس مانغولد",
+        "Hugh Jackman",
+        "هيو جاكمان",
+        "Patrick Stewart",
+        "باتريك ستيوارت",
+        "Dafne Keen",
+        "دافني كين",
+        "Boyd Holbrook",
+        "بويد هولبروك",
+        "Stephen Merchant",
+        "ستيفن ميرشانت"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "The aging hero works as a limousine driver.",
+          "source": "https://en.wikipedia.org/wiki/Logan_(film)",
+          "quote": "an aging Logan suffers as his healing ability is failing, slowly poisoned by his adamantium skeletal grafts. Working as a limousine driver in El Paso, Texas"
+        },
+        {
+          "level": 1,
+          "fact": "He gives her money to ride the electronic pony.",
+          "source": "https://xmenmovies.fandom.com/wiki/Logan_(film)",
+          "quote": "gives Laura money for the electronic pony ride at the gas station."
+        },
+        {
+          "level": 1,
+          "fact": "They help a family on the road and get invited to dinner.",
+          "source": "https://xmenmovies.fandom.com/wiki/Logan_(film)",
+          "quote": "After helping get the truck on the road, they are then invited for dinner by the couple"
+        },
+        {
+          "level": 2,
+          "fact": "The old man calms the runaway horses with his mind.",
+          "source": "https://xmenmovies.fandom.com/wiki/Logan_(film)",
+          "quote": "The horses are set loose, but are calmed and return back to their owner by Xavier using his powers on the horses."
+        },
+        {
+          "level": 2,
+          "fact": "A little girl throws the store clerk down over sunglasses.",
+          "source": "https://xmenmovies.fandom.com/wiki/Laura",
+          "quote": "she flips the store clerk on to the floor and nearly stabs him just because he tried to take away \"her\" sunglasses"
+        },
+        {
+          "level": 2,
+          "fact": "He finds the safe place they're seeking in a comic book.",
+          "source": "https://en.wikipedia.org/wiki/Logan_(film)",
+          "quote": "Logan discovers that Eden appears in Laura's X-Men comic and tells her it is fictional."
+        },
+        {
+          "level": 3,
+          "fact": "The sick professor's seizure freezes everyone in the hotel.",
+          "source": "https://xmenmovies.fandom.com/wiki/Logan_(film)",
+          "quote": "Xavier suffers another seizure and freezes everyone at the hotel with a psychic blast."
+        },
+        {
+          "level": 3,
+          "fact": "The hero's wounds no longer heal and his metal poisons him.",
+          "source": "https://en.wikipedia.org/wiki/Logan_(film)",
+          "quote": "an aging Logan suffers as his healing ability is failing, slowly poisoned by his adamantium skeletal grafts."
+        },
+        {
+          "level": 4,
+          "fact": "A little girl has metal claws just like his.",
+          "source": "https://xmenmovies.fandom.com/wiki/Laura",
+          "quote": "with similar powers, including regeneration and adamantium claws."
+        },
+        {
+          "level": 5,
+          "fact": "The old clawed hero hides the sick Charles Xavier near Mexico.",
+          "source": "https://xmenmovies.fandom.com/wiki/Logan_(film)",
+          "quote": "a weary Logan cares for an ailing Charles Xavier in a hide out on the Mexican border."
+        }
+      ]
+    },
+    {
+      "key": "deadpool",
+      "titleEn": "Deadpool",
+      "titleAr": "ديدبول",
+      "article": "https://en.wikipedia.org/wiki/Deadpool_(film)",
+      "accepted": [
+        "Deadpool",
+        "ديدبول",
+        "ديد بول",
+        "دد بول",
+        "ددبول",
+        "Dead Pool",
+        "Deadpool 1",
+        "ديدبول 1",
+        "ديد بول 1",
+        "Deadpool 2016"
+      ],
+      "giveaways": [
+        "Deadpool",
+        "Dead Pool",
+        "ديدبول",
+        "ديد بول"
+      ],
+      "people": [
+        "Tim Miller",
+        "تيم ميلر",
+        "Ryan Reynolds",
+        "رايان رينولدز",
+        "Morena Baccarin",
+        "مورينا باكارين",
+        "Ed Skrein",
+        "إد سكرين",
+        "T.J. Miller",
+        "Gina Carano",
+        "جينا كارانو"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "A girl hires him to stop a pizza boy bothering her.",
+          "source": "https://xmenmovies.fandom.com/wiki/Deadpool",
+          "quote": "Wade takes a job from a teenage girl named Megan to get a pizza delivery boy named Jeremy to stop stalking her."
+        },
+        {
+          "level": 1,
+          "fact": "He gets bored in the taxi and moves up front to chat.",
+          "source": "https://xmenmovies.fandom.com/wiki/Deadpool",
+          "quote": "While waiting in the cab, Wade sits bored in the backseat. He slides up front to chat with the taxi driver, Dopinder."
+        },
+        {
+          "level": 2,
+          "fact": "He forgets his weapons bag and has only twelve bullets.",
+          "source": "https://xmenmovies.fandom.com/wiki/Deadpool",
+          "quote": "realizes he forgot his bag of weapons and only has 12 rounds in his guns."
+        },
+        {
+          "level": 2,
+          "fact": "He moves in with an old blind woman.",
+          "source": "https://xmenmovies.fandom.com/wiki/Deadpool_(film)",
+          "quote": "moves into the home of an elderly blind woman named Al."
+        },
+        {
+          "level": 2,
+          "fact": "He shows a crayon drawing: have you seen this man?",
+          "source": "https://en.wikiquote.org/wiki/Deadpool_(film)",
+          "quote": "[in the front seat, he holds the crayon drawing from earlier] Have you seen this man?"
+        },
+        {
+          "level": 3,
+          "fact": "He cuts off his own hand to escape the handcuffs.",
+          "source": "https://en.wikiquote.org/wiki/Deadpool_(film)",
+          "quote": "[Saws his hand off to escape from being handcuffed to Colossus]"
+        },
+        {
+          "level": 3,
+          "fact": "She's about to jump, and he shouts: superhero landing!",
+          "source": "https://en.wikiquote.org/wiki/Deadpool_(film)",
+          "quote": "[Sees Angel Dust preparing to jump down] Superhero landing!"
+        },
+        {
+          "level": 4,
+          "fact": "He jokes that the studio could only afford two X-Men.",
+          "source": "https://xmenmovies.fandom.com/wiki/Deadpool",
+          "quote": "it looks like the studio couldn't afford more than two X-Men."
+        },
+        {
+          "level": 4,
+          "fact": "His suit is red so enemies don't see him bleed.",
+          "source": "https://en.wikiquote.org/wiki/Deadpool_(film)",
+          "quote": "\"Why the red suit?\" Well, that's so bad guys can't see me bleed."
+        },
+        {
+          "level": 5,
+          "fact": "Wade Wilson's healing powers leave his face badly disfigured.",
+          "source": "https://xmenmovies.fandom.com/wiki/Deadpool_(film)",
+          "quote": "Wade develops a healing factor which fights his cancer, but his cancer gains the same healing factor, leaving him with a severely disfigured face and skin"
+        }
+      ]
+    },
+    {
+      "key": "deadpool-and-wolverine",
+      "titleEn": "Deadpool & Wolverine",
+      "titleAr": "ديدبول وولفرين",
+      "article": "https://en.wikipedia.org/wiki/Deadpool_%26_Wolverine",
+      "accepted": [
+        "Deadpool & Wolverine",
+        "ديدبول وولفرين",
+        "Deadpool and Wolverine",
+        "Deadpool vs Wolverine",
+        "ديدبول و وولفرين",
+        "ديدبول و ولفرين",
+        "ديد بول وولفرين",
+        "ديد بول و وولفرين",
+        "ديدبول اند وولفرين",
+        "ديدبول ضد وولفرين"
+      ],
+      "series": {
+        "names": [
+          "Deadpool",
+          "ديدبول",
+          "ديد بول"
+        ],
+        "part": 3
+      },
+      "giveaways": [
+        "Deadpool",
+        "Dead Pool",
+        "ديدبول",
+        "ديد بول",
+        "Wolverine",
+        "وولفرين",
+        "ولفرين"
+      ],
+      "people": [
+        "Shawn Levy",
+        "شون ليفي",
+        "Ryan Reynolds",
+        "رايان رينولدز",
+        "Hugh Jackman",
+        "هيو جاكمان",
+        "Emma Corrin",
+        "إيما كورين",
+        "Matthew Macfadyen",
+        "ماثيو ماكفادين",
+        "Morena Baccarin",
+        "مورينا باكارين"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "The retired hero now sells used cars.",
+          "source": "https://en.wikipedia.org/wiki/Deadpool_%26_Wolverine",
+          "quote": "retired from being the masked mercenary Deadpool, and works as a used-car salesman"
+        },
+        {
+          "level": 1,
+          "fact": "They take him away from his own birthday party.",
+          "source": "https://en.wikipedia.org/wiki/Deadpool_%26_Wolverine",
+          "quote": "During Wade's birthday party, he is detained by the Time Variance Authority"
+        },
+        {
+          "level": 2,
+          "fact": "He applies to join the Avengers and gets rejected.",
+          "source": "https://en.wikipedia.org/wiki/Deadpool_%26_Wolverine",
+          "quote": "hoping to join that reality's Avengers. He is rejected by Happy Hogan"
+        },
+        {
+          "level": 2,
+          "fact": "He digs up a dead hero's grave because he needs him.",
+          "source": "https://marvelcinematicuniverse.fandom.com/wiki/Deadpool_%26_Wolverine",
+          "quote": "Deadpool exhumes Wolverine's grave but finds out that he is completely dead"
+        },
+        {
+          "level": 2,
+          "fact": "The villains' base is Ant-Man's giant corpse.",
+          "source": "https://marvelcinematicuniverse.fandom.com/wiki/Deadpool_%26_Wolverine",
+          "quote": "bring them along with a Minuteman to their base in the giant corpse of Ant-Man."
+        },
+        {
+          "level": 3,
+          "fact": "The two heroes have a long, brutal fight inside a Honda.",
+          "source": "https://en.wikiquote.org/wiki/Deadpool_%26_Wolverine",
+          "quote": "[a very, VERY lengthy fight ensues as the two duke it out]\n[After the initial Honda Odyssey brawl, they pause]"
+        },
+        {
+          "level": 3,
+          "fact": "They meet a dog version of the hero with her owner.",
+          "source": "https://marvelcinematicuniverse.fandom.com/wiki/Deadpool_%26_Wolverine",
+          "quote": "they meet two Deadpool Variants, Dogpool and her owner Nicepool."
+        },
+        {
+          "level": 4,
+          "fact": "He travels between universes looking for a replacement clawed hero.",
+          "source": "https://en.wikipedia.org/wiki/Deadpool_%26_Wolverine",
+          "quote": "Wade travels the multiverse searching for a replacement \"variant\" of Logan."
+        },
+        {
+          "level": 4,
+          "fact": "A whole army of copies of him attacks.",
+          "source": "https://en.wikipedia.org/wiki/Deadpool_%26_Wolverine",
+          "quote": "Cassandra summons an army of Deadpool variants"
+        },
+        {
+          "level": 5,
+          "fact": "Wade Wilson and Logan are thrown into the Void together.",
+          "source": "https://en.wikipedia.org/wiki/Deadpool_%26_Wolverine",
+          "quote": "Paradox sends Wade and Logan to the Void, a wasteland at the end of time."
+        }
+      ]
+    },
+    {
+      "key": "aquaman",
+      "titleEn": "Aquaman",
+      "titleAr": "أكوامان",
+      "article": "https://en.wikipedia.org/wiki/Aquaman_(film)",
+      "accepted": [
+        "Aquaman",
+        "أكوامان",
+        "اكوا مان",
+        "اكوامن",
+        "اكوا من",
+        "رجل الماء",
+        "رجل البحر",
+        "Aqua Man",
+        "Aquaman 1",
+        "اكوامان 1",
+        "Aquaman 2018"
+      ],
+      "giveaways": [
+        "Aquaman",
+        "Aqua Man",
+        "أكوامان",
+        "اكوا مان",
+        "رجل الماء",
+        "رجل البحر"
+      ],
+      "people": [
+        "James Wan",
+        "جيمس وان",
+        "Jason Momoa",
+        "جيسون موموا",
+        "Amber Heard",
+        "أمبر هيرد",
+        "Patrick Wilson",
+        "باتريك ويلسون",
+        "Nicole Kidman",
+        "نيكول كيدمان",
+        "Willem Dafoe",
+        "ويليم دافو",
+        "Yahya Abdul-Mateen II",
+        "يحيى عبد المتين"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "Bullies corner a boy on a school trip for talking to fish.",
+          "source": "https://dcextendeduniverse.fandom.com/wiki/Aquaman",
+          "quote": "when his school went on a field trip to the Boston Aquarium in Massachusetts, Arthur was confronted by two bullies for seemingly talking to the animals in the tank."
+        },
+        {
+          "level": 1,
+          "fact": "A lighthouse keeper rescues a queen and they fall in love.",
+          "source": "https://dcextendeduniverse.fandom.com/wiki/Aquaman_(film)",
+          "quote": "lighthouse keeper Tom Curry rescues Atlanna, the queen of the underwater nation of Atlantis, and they fall in love"
+        },
+        {
+          "level": 1,
+          "fact": "A pirate vows revenge for his father.",
+          "source": "https://dcextendeduniverse.fandom.com/wiki/Aquaman_(film)",
+          "quote": "Kane's attempt to kill Aquaman ultimately costs him his life, and his son, David Kane, vows revenge against Arthur."
+        },
+        {
+          "level": 2,
+          "fact": "The two of them jump from a plane over the desert.",
+          "source": "https://dcextendeduniverse.fandom.com/wiki/Aquaman",
+          "quote": "Together, Arthur and Mera take a flight to the Sahara, jumping out of the plane when they arrive."
+        },
+        {
+          "level": 2,
+          "fact": "They scare off sea monsters with torches.",
+          "source": "https://dcextendeduniverse.fandom.com/wiki/Aquaman",
+          "quote": "a legion of amphibious monsters known as the Trench, but they managed to fend them off using torches to scare them"
+        },
+        {
+          "level": 3,
+          "fact": "He lifts a submarine to the surface by himself.",
+          "source": "https://dcextendeduniverse.fandom.com/wiki/Aquaman",
+          "quote": "he lifted the submarine into the surface and broke into it to fight the Pirates."
+        },
+        {
+          "level": 3,
+          "fact": "He challenges his brother in the Ring of Fire.",
+          "source": "https://dcextendeduniverse.fandom.com/wiki/Aquaman_(film)",
+          "quote": "Arthur instead challenges him to a duel in the Ring of Fire."
+        },
+        {
+          "level": 3,
+          "fact": "A tidal wave hits his car on the way home.",
+          "source": "https://dcextendeduniverse.fandom.com/wiki/Aquaman",
+          "quote": "On the way home, Arthur noticed that there was a tidal wave coming toward him which Curry tried to stop the car, but was hit by the wave."
+        },
+        {
+          "level": 4,
+          "fact": "He searches for a lost trident that proves he is king.",
+          "source": "https://dcextendeduniverse.fandom.com/wiki/Aquaman_(film)",
+          "quote": "find the Trident of Atlan, a magic artifact that once belonged to Atlantis’ first ruler, in order to reclaim his rightful place as king."
+        },
+        {
+          "level": 5,
+          "fact": "Arthur, son of Atlantis's queen, talks to sea creatures.",
+          "source": "https://dcextendeduniverse.fandom.com/wiki/Aquaman_(film)",
+          "quote": "the queen of the underwater nation of Atlantis, and they fall in love and have a son, Arthur Curry, who is born with the power to communicate with marine lifeforms."
+        }
+      ]
+    },
+    {
+      "key": "shazam",
+      "titleEn": "Shazam!",
+      "titleAr": "شازام",
+      "article": "https://en.wikipedia.org/wiki/Shazam!_(film)",
+      "accepted": [
+        "Shazam!",
+        "شازام",
+        "شزام",
+        "شازام 1",
+        "Shazam 1",
+        "Shazam 2019"
+      ],
+      "giveaways": [
+        "Shazam",
+        "شازام",
+        "شزام"
+      ],
+      "people": [
+        "David F. Sandberg",
+        "ديفيد ساندبرغ",
+        "Zachary Levi",
+        "زاكاري ليفاي",
+        "Asher Angel",
+        "آشر آنجل",
+        "Mark Strong",
+        "مارك سترونغ",
+        "Jack Dylan Grazer",
+        "جاك ديلان غريزر",
+        "Djimon Hounsou",
+        "جيمون هونسو"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "A little boy gets separated from his mother at a carnival.",
+          "source": "https://dcextendeduniverse.fandom.com/wiki/Shazam",
+          "quote": "Billy was separated from his mother at the Philadelphia Winter Carnival."
+        },
+        {
+          "level": 1,
+          "fact": "He locks policemen in a store to use their computer.",
+          "source": "https://en.wikipedia.org/wiki/Shazam!_(film)",
+          "quote": "He locks some police officers in a store to use their computer to locate her"
+        },
+        {
+          "level": 1,
+          "fact": "He hits the bullies with his new brother's crutch.",
+          "source": "https://dcextendeduniverse.fandom.com/wiki/Shazam!",
+          "quote": "stands up to the bullies, and hits them with Freddy's crutch."
+        },
+        {
+          "level": 2,
+          "fact": "He jumps off a skateboard ramp to see if he can fly.",
+          "source": "https://dcextendeduniverse.fandom.com/wiki/Shazam",
+          "quote": "Billy was able to jump into the air in an attempt to fly, launching himself ten feet over a skateboard halfpipe ramp."
+        },
+        {
+          "level": 2,
+          "fact": "He zaps a cash machine and takes money to go shopping.",
+          "source": "https://dcextendeduniverse.fandom.com/wiki/Shazam!",
+          "quote": "They go to an ATM, zapping it and taking some of the money which is used to purchase merchandise."
+        },
+        {
+          "level": 2,
+          "fact": "They walk into a store robbery and bullets don't hurt him.",
+          "source": "https://dcextendeduniverse.fandom.com/wiki/Shazam",
+          "quote": "Billy and Freddy stumble upon a robbery where they discover that Billy has super strength and invulnerability to gunfire."
+        },
+        {
+          "level": 3,
+          "fact": "He accidentally endangers a bus full of people, then saves it.",
+          "source": "https://en.wikipedia.org/wiki/Shazam!_(film)",
+          "quote": "after accidentally endangering, then saving, a bus full of people."
+        },
+        {
+          "level": 3,
+          "fact": "He takes selfies and shows off lightning for tips.",
+          "source": "https://dcextendeduniverse.fandom.com/wiki/Shazam!",
+          "quote": "Billy does various things, taking selfies, and showing off lightning for tips and money."
+        },
+        {
+          "level": 4,
+          "fact": "The subway takes a boy to an old wizard's cave.",
+          "source": "https://dcextendeduniverse.fandom.com/wiki/Shazam",
+          "quote": "while on the subway, Billy was transported to a mysterious cave and is confronted by the wizard"
+        },
+        {
+          "level": 5,
+          "fact": "Billy Batson says one word and becomes an adult hero.",
+          "source": "https://en.wikipedia.org/wiki/Shazam!_(film)",
+          "quote": "The dying wizard chooses him as his new champion; by saying \"Shazam,\" Billy transforms into an adult superhero."
+        }
+      ]
+    },
+    {
+      "key": "venom",
+      "titleEn": "Venom",
+      "titleAr": "فينوم",
+      "article": "https://en.wikipedia.org/wiki/Venom_(2018_film)",
+      "accepted": [
+        "Venom",
+        "فينوم",
+        "فينم",
+        "فينيم",
+        "فينوم 1",
+        "Venom 1",
+        "Venom 2018"
+      ],
+      "giveaways": [
+        "Venom",
+        "فينوم",
+        "فينم"
+      ],
+      "people": [
+        "Ruben Fleischer",
+        "روبن فلايشر",
+        "Tom Hardy",
+        "توم هاردي",
+        "Michelle Williams",
+        "ميشيل ويليامز",
+        "Riz Ahmed",
+        "ريز أحمد",
+        "Reid Scott",
+        "ريد سكوت",
+        "Woody Harrelson",
+        "وودي هارلسون"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "He confronts a powerful man and two people get fired.",
+          "source": "https://spiderman-films.fandom.com/wiki/Venom_(film)",
+          "quote": "Eddie confronts Carlton with questions regarding the many problems with what he was doing, using things from what he stole from Anne's email, leading to them both being fired from their jobs"
+        },
+        {
+          "level": 1,
+          "fact": "He is so hungry he eats chicken from the garbage.",
+          "source": "https://spiderman-films.fandom.com/wiki/Venom_(Tom_Hardy)",
+          "quote": "Eddie felt incredibly hungry and decided to eat frozen tater tots and chicken from the garbage"
+        },
+        {
+          "level": 1,
+          "fact": "A man threatens the shopkeeper to have her money ready.",
+          "source": "https://spiderman-films.fandom.com/wiki/Venom_(Tom_Hardy)",
+          "quote": "a man walked inside the store and told her that if she didn't have her money ready she'll die."
+        },
+        {
+          "level": 2,
+          "fact": "He gets into a lobster tank and starts eating them.",
+          "source": "https://spiderman-films.fandom.com/wiki/Venom_(Tom_Hardy)",
+          "quote": "Eddie went inside a lobster tank and starts to eat them."
+        },
+        {
+          "level": 2,
+          "fact": "He growls at Ziggy, who panics in fear.",
+          "source": "https://en.wikiquote.org/wiki/Venom_(2018_film)",
+          "quote": "(Brock, as a semi-mutated Venom, growls at him and Ziggy panics and reacts in fear)"
+        },
+        {
+          "level": 3,
+          "fact": "The voice tells him to jump, so he takes the elevator.",
+          "source": "https://en.wikiquote.org/wiki/Venom_(2018_film)",
+          "quote": "[after Eddie leaves the evidence on his boss's desk] Jump.\n[Eddie refuses and goes to the elevator instead.]"
+        },
+        {
+          "level": 3,
+          "fact": "An MRI machine weakens the creature living in him.",
+          "source": "https://spiderman-films.fandom.com/wiki/Venom_(film)",
+          "quote": "Eddie uses an MRI machine to weaken the symbiote"
+        },
+        {
+          "level": 3,
+          "fact": "He flees on a motorcycle and something inside him helps.",
+          "source": "https://spiderman-films.fandom.com/wiki/Venom_(Tom_Hardy)",
+          "quote": "Eddie hopped on a motorcycle, slowly getting away from the thugs with Venom's help"
+        },
+        {
+          "level": 4,
+          "fact": "The voice in his head tells him he is a loser.",
+          "source": "https://en.wikiquote.org/wiki/Venom_(2018_film)",
+          "quote": "I am inside your head. You are a loser, Eddie."
+        },
+        {
+          "level": 5,
+          "fact": "An alien creature lives inside journalist Eddie Brock.",
+          "source": "https://en.wikipedia.org/wiki/Venom_(2018_film)",
+          "quote": "In the film, Eddie, a struggling journalist, gains superpowers after becoming the host of Venom, an alien symbiote"
+        }
+      ]
+    }
+  ]
+}

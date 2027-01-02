@@ -67,9 +67,12 @@ This World supplies presentation context only.
   - `CONNECTION` (Shared ensemble casts)
   - `ODD_ONE_OUT` (Outlier film from director/franchise)
 - **Archetypes to Limit**:
-  - Box office exact grosses. A film's length is asked only by «كم مدته؟»
-    (`film-length`, owner 2026-12-26), nearest wins, for a film people
-    remember as long or short.
+  - Box office exact grosses, release years and a film's length («كم مدته؟»
+    stopped, owner 2027-01-02). A number is asked only from inside the story,
+    by «أرقام من الشاشة».
+  - Who played a role, who directed a film, what two films share: the owner
+    stopped these families on 2027-01-02. Ask about the characters and the
+    scene: who said it, who did it, who was not there.
   - Background extras without narrative impact.
 - **Content Dimensions to Rotate Through**:
   - Heroes & Villains, Directors & Actors, Iconic Props & Vehicles, Plot Climax Moments, Cinematic Universes & Franchises.

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useMemo, useState } from "react";
+import { useLayoutEffect, useMemo, useState } from "react";
 import { AkwaanLoader } from "@/components/akwaan/akwaan-loader";
 import { watchOnlyClient } from "@/lib/api/client";
 import { InviteCodeContext } from "../components/invite-friends";
@@ -18,6 +18,7 @@ import {
 } from "./copy-bridge";
 import { FarProblemScreen } from "./far-problem";
 import { installPageSound } from "./page-sound";
+import { useScreenAwake } from "../hooks/use-screen-awake";
 import { useWatchedRoom } from "./use-watched-room";
 import type { WatchedRoom } from "./viewer-link-api";
 
@@ -125,28 +126,4 @@ function Waiting() {
       <AkwaanLoader label="نجهّز المباراة..." />
     </div>
   );
-}
-
-function useScreenAwake() {
-  useEffect(() => {
-    let lock: { release: () => Promise<void> } | undefined;
-    let left = false;
-    const hold = async () => {
-      if (document.visibilityState !== "visible") return;
-      try {
-        const next = await navigator.wakeLock?.request("screen");
-        if (left) void next?.release();
-        else lock = next;
-      } catch {
-        // Low battery, or a browser without it: the screen dims as usual.
-      }
-    };
-    void hold();
-    document.addEventListener("visibilitychange", hold);
-    return () => {
-      left = true;
-      document.removeEventListener("visibilitychange", hold);
-      void lock?.release();
-    };
-  }, []);
 }

@@ -1,0 +1,366 @@
+[
+  {
+    "key": "bq-sh-joker-serious",
+    "variant": "name-the-movie",
+    "difficulty": "easy",
+    "brief": "«Why so serious?» من «The Dark Knight».",
+    "subject": [
+      "The Dark Knight"
+    ],
+    "prompt": "«Why so serious?» من أي فيلم؟",
+    "options": [
+      "The Dark Knight",
+      "Joker",
+      "Suicide Squad",
+      "Batman Begins"
+    ],
+    "reasons": [
+      "فيلم Joker لحاله",
+      "فيه Joker ثاني",
+      "بداية ثلاثية Batman"
+    ],
+    "readings": [
+      {
+        "source": "Wikiquote",
+        "url": "https://en.wikiquote.org/wiki/The_Dark_Knight",
+        "quote": "He turns to me, and he says, \"Why so serious?\""
+      },
+      {
+        "source": "batman Fandom",
+        "url": "https://batman.fandom.com/wiki/The_Joker_(Nolanverse)",
+        "quote": "\"Why so serious?\""
+      }
+    ]
+  },
+  {
+    "key": "bq-sh-strange-bargain",
+    "variant": "name-the-movie",
+    "difficulty": "easy",
+    "brief": "«I've come to bargain» من «Doctor Strange».",
+    "subject": [
+      "Doctor Strange"
+    ],
+    "prompt": "«I've come to bargain» من أي فيلم؟",
+    "options": [
+      "Doctor Strange",
+      "Avengers: Infinity War",
+      "Thor: Ragnarok",
+      "Guardians of the Galaxy"
+    ],
+    "reasons": [
+      "فيه مساومة على حجر",
+      "فيه سحر وعوالم ثانية",
+      "فيه مفاوضة مع أشرار"
+    ],
+    "readings": [
+      {
+        "source": "Wikiquote",
+        "url": "https://en.wikiquote.org/wiki/Doctor_Strange_(film)",
+        "quote": "Strange: Dormammu, I've come to bargain!"
+      },
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/Doctor_Strange/Quote",
+        "quote": "Dormammu, I've come to bargain."
+      }
+    ]
+  },
+  {
+    "key": "bq-sh-infinity-mr-stark",
+    "variant": "name-the-movie",
+    "difficulty": "easy",
+    "brief": "«I don't feel so good» من «Avengers: Infinity War».",
+    "subject": [
+      "Avengers: Infinity War"
+    ],
+    "prompt": "«I don't feel so good» من أي فيلم؟",
+    "options": [
+      "Avengers: Infinity War",
+      "Spider-Man: Homecoming",
+      "Captain America: Civil War",
+      "Avengers: Endgame"
+    ],
+    "reasons": [
+      "Peter مع Stark كثير",
+      "أول مشاركة Peter مع Stark",
+      "فيه غبار ورجعة"
+    ],
+    "readings": [
+      {
+        "source": "Wikiquote",
+        "url": "https://en.wikiquote.org/wiki/Avengers:_Infinity_War",
+        "quote": "Mr. Stark, I don't feel so good."
+      },
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/Spider-Man/Quote",
+        "quote": "I don't feel so good."
+      }
+    ]
+  },
+  {
+    "key": "bq-sh-avengers-angry",
+    "variant": "name-the-movie",
+    "difficulty": "easy",
+    "brief": "«I'm always angry» من «The Avengers».",
+    "subject": [
+      "The Avengers",
+      "المنتقمون"
+    ],
+    "prompt": "«I'm always angry» من أي فيلم؟",
+    "options": [
+      "The Avengers",
+      "The Incredible Hulk",
+      "Thor: Ragnarok",
+      "Captain America: The Winter Soldier"
+    ],
+    "reasons": [
+      "فيلم Hulk لحاله",
+      "Hulk مصارع غاضب فيه",
+      "الجملة انقالت لـCap"
+    ],
+    "readings": [
+      {
+        "source": "Wikiquote",
+        "url": "https://en.wikiquote.org/wiki/The_Avengers_(2012_film)",
+        "quote": "That's my secret, Cap. I'm always angry."
+      },
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/Hulk/Quote",
+        "quote": "I'm always angry."
+      }
+    ]
+  },
+  {
+    "key": "bq-sh-ragnarok-get-help",
+    "variant": "name-the-movie",
+    "difficulty": "medium",
+    "brief": "«Get Help» من «Thor: Ragnarok».",
+    "subject": [
+      "Thor: Ragnarok"
+    ],
+    "prompt": "«Get Help» من أي فيلم؟",
+    "options": [
+      "Thor: Ragnarok",
+      "Thor: The Dark World",
+      "Avengers: Age of Ultron",
+      "Avengers: Infinity War"
+    ],
+    "reasons": [
+      "فيه الأخوين سوا",
+      "فيه مزح بين الأبطال",
+      "Thor ينكّت فيه كثير"
+    ],
+    "readings": [
+      {
+        "source": "Wikiquote",
+        "url": "https://en.wikiquote.org/wiki/Thor:_Ragnarok",
+        "quote": "Hey, let's do \"Get Help\"."
+      },
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/Loki/Quote",
+        "quote": "Hey, let's do 'Get Help'."
+      }
+    ]
+  },
+  {
+    "key": "bq-sh-dark-knight-die-hero",
+    "variant": "name-the-movie",
+    "difficulty": "medium",
+    "brief": "«You either die a hero» من «The Dark Knight».",
+    "subject": [
+      "The Dark Knight"
+    ],
+    "prompt": "«You either die a hero» من أي فيلم؟",
+    "options": [
+      "The Dark Knight",
+      "Batman Begins",
+      "Joker",
+      "Man of Steel"
+    ],
+    "reasons": [
+      "فيه كلام عن الأبطال",
+      "بطله صار شرير",
+      "فيه دروس عن البطل"
+    ],
+    "readings": [
+      {
+        "source": "Wikiquote",
+        "url": "https://en.wikiquote.org/wiki/The_Dark_Knight",
+        "quote": "You either die a hero, or you live long enough to see yourself become the villain."
+      },
+      {
+        "source": "batman Fandom",
+        "url": "https://batman.fandom.com/wiki/Two-Face_(Nolanverse)",
+        "quote": "\"You either die a hero, or you live long enough to see yourself become the villain.\""
+      }
+    ]
+  },
+  {
+    "key": "bq-sh-guardians-dance-off",
+    "variant": "name-the-movie",
+    "difficulty": "medium",
+    "brief": "«Dance-off, bro!» من «Guardians of the Galaxy».",
+    "subject": [
+      "Guardians of the Galaxy"
+    ],
+    "prompt": "«Dance-off, bro!» من أي فيلم؟",
+    "options": [
+      "Guardians of the Galaxy",
+      "Deadpool",
+      "Thor: Ragnarok",
+      "Spider-Man: Into the Spider-Verse"
+    ],
+    "reasons": [
+      "بطله يحب يستهبل",
+      "كوميديا وأغاني قديمة",
+      "موسيقى وحركة شبابية"
+    ],
+    "readings": [
+      {
+        "source": "Wikiquote",
+        "url": "https://en.wikiquote.org/wiki/Guardians_of_the_Galaxy_(film)",
+        "quote": "Quill: Dance-off, bro! You and me."
+      },
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/Peter_Quill",
+        "quote": "Quill challenges Ronan to a dance off"
+      }
+    ]
+  },
+  {
+    "key": "bq-sh-league-rich",
+    "variant": "name-the-movie",
+    "difficulty": "medium",
+    "brief": "«What are your superpowers again?» من «Justice League».",
+    "subject": [
+      "Justice League"
+    ],
+    "prompt": "«What are your superpowers again?» من أي فيلم؟",
+    "options": [
+      "Justice League",
+      "The Avengers",
+      "Spider-Man: Homecoming",
+      "Shazam!"
+    ],
+    "reasons": [
+      "أبطال يتجمعون أول مرة",
+      "ولد متحمس يسأل كثير",
+      "فيه أسئلة عن القوى"
+    ],
+    "readings": [
+      {
+        "source": "Wikiquote",
+        "url": "https://en.wikiquote.org/wiki/Justice_League_(film)",
+        "quote": "What are your superpowers again? Bruce: I'm rich."
+      },
+      {
+        "source": "dcextendeduniverse Fandom",
+        "url": "https://dcextendeduniverse.fandom.com/wiki/Batman",
+        "quote": "\"What are your superpowers again?\""
+      }
+    ]
+  },
+  {
+    "key": "bq-sh-spider-verse-leap",
+    "variant": "name-the-movie",
+    "difficulty": "hard",
+    "brief": "«It's a leap of faith» من «Spider-Man: Into the Spider-Verse».",
+    "subject": [
+      "Spider-Man: Into the Spider-Verse"
+    ],
+    "prompt": "«It's a leap of faith» من أي فيلم؟",
+    "options": [
+      "Spider-Man: Into the Spider-Verse",
+      "Spider-Man: Homecoming",
+      "Spider-Man: No Way Home",
+      "Spider-Man 2"
+    ],
+    "reasons": [
+      "مراهق يتعلم يصير بطل",
+      "أكثر من Spider-Man سوا",
+      "Peter يتعب من دوره"
+    ],
+    "readings": [
+      {
+        "source": "Wikiquote",
+        "url": "https://en.wikiquote.org/wiki/Spider-Man:_Into_the_Spider-Verse",
+        "quote": "It's a leap of faith. That's all it is, Miles. A leap of faith."
+      },
+      {
+        "source": "intothespiderverse.fandom.com",
+        "url": "https://intothespiderverse.fandom.com/wiki/Peter_B._Parker",
+        "quote": "becoming Spider-Man simply took a \"leap of faith\""
+      }
+    ]
+  },
+  {
+    "key": "bq-sh-joker-tragedy",
+    "variant": "name-the-movie",
+    "difficulty": "hard",
+    "brief": "«I used to think that my life was a tragedy» من «Joker».",
+    "subject": [
+      "Joker"
+    ],
+    "prompt": "«I used to think that my life was a tragedy» من أي فيلم؟",
+    "options": [
+      "Joker",
+      "The Dark Knight",
+      "The Batman",
+      "Logan"
+    ],
+    "reasons": [
+      "فيه Joker وقصصه",
+      "جوّه كئيب ومظلم",
+      "بطل حزين ومكسور"
+    ],
+    "readings": [
+      {
+        "source": "Wikiquote",
+        "url": "https://en.wikiquote.org/wiki/Joker_(2019_film)",
+        "quote": "I used to think that my life was a tragedy"
+      },
+      {
+        "source": "joker.fandom.com",
+        "url": "https://joker.fandom.com/wiki/Arthur_Fleck",
+        "quote": "I used to think that my life was a tragedy"
+      }
+    ]
+  },
+  {
+    "key": "bq-sh-thor-another",
+    "variant": "name-the-movie",
+    "difficulty": "medium",
+    "brief": "«This drink, I like it. Another!» من «Thor».",
+    "subject": [
+      "Thor"
+    ],
+    "prompt": "«This drink, I like it. Another!» من أي فيلم؟",
+    "options": [
+      "Thor",
+      "The Avengers",
+      "Guardians of the Galaxy",
+      "Captain America: The First Avenger"
+    ],
+    "reasons": [
+      "Thor جديد على الفريق",
+      "غريب على كوكب غير كوكبه",
+      "بطل من زمن ثاني"
+    ],
+    "readings": [
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/Thor/Quote",
+        "quote": "This drink, I like it. Another!"
+      },
+      {
+        "source": "imsdb.com",
+        "url": "https://imsdb.com/scripts/Thor.html",
+        "quote": "Another!"
+      }
+    ]
+  }
+]

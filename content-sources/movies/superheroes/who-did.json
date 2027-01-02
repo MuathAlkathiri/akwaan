@@ -1,0 +1,433 @@
+[
+  {
+    "key": "hero-did-shield-broken",
+    "variant": "who-did",
+    "difficulty": "easy",
+    "brief": "Thanos breaks Captain America's shield with his blade.",
+    "subject": [
+      "Avengers: Endgame"
+    ],
+    "prompt": "مين كسر درع Captain America في «Endgame»؟",
+    "options": [
+      "Thanos",
+      "Nebula",
+      "Thor",
+      "Iron Man"
+    ],
+    "reasons": [
+      "بنت Thanos وسلاحها حاد",
+      "ضرباته قوية مرة",
+      "بينه وبين Steve خلاف قديم"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Captain_America%27s_shield",
+        "quote": "the shield is fractured by Thanos' double-sided blade"
+      },
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers:_Endgame",
+        "quote": "Thanos severely injures him and nearly destroys his shield with his sword."
+      }
+    ]
+  },
+  {
+    "key": "hero-did-snap-back",
+    "variant": "who-did",
+    "difficulty": "easy",
+    "brief": "Hulk snaps with the stones and brings back the vanished.",
+    "subject": [
+      "Avengers: Endgame"
+    ],
+    "prompt": "مين طقطق ورجّع المختفين في «Endgame»؟",
+    "options": [
+      "Hulk",
+      "Iron Man",
+      "Thor",
+      "Rocket"
+    ],
+    "reasons": [
+      "عبقري وصاحب أفكار الرجعة",
+      "يبي يصلّح غلطته",
+      "ساعد يصنع القفاز"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Avengers:_Endgame",
+        "quote": "Banner, who has the most resistance to radiation, uses the gauntlet to undo Thanos's disintegrations."
+      },
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers:_Endgame",
+        "quote": "he successfully snaps his fingers and brings the victims of the Snap back to life"
+      }
+    ]
+  },
+  {
+    "key": "hero-did-gave-time-stone",
+    "variant": "who-did",
+    "difficulty": "medium",
+    "brief": "Doctor Strange hands the Time Stone to Thanos to save Tony.",
+    "subject": [
+      "Avengers: Infinity War"
+    ],
+    "prompt": "مين عطى Thanos حجر الزمن في «Infinity War»؟",
+    "options": [
+      "Doctor Strange",
+      "Iron Man",
+      "Vision",
+      "Star-Lord"
+    ],
+    "reasons": [
+      "كان تحت رحمة Thanos",
+      "عنده حجر في راسه",
+      "خطته خربت قدام Thanos"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Avengers:_Infinity_War",
+        "quote": "Strange offers the Time Stone in exchange for sparing Stark's life."
+      },
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers:_Infinity_War",
+        "quote": "agreeing to hand over the Time Stone to Thanos"
+      }
+    ]
+  },
+  {
+    "key": "hero-did-ruined-glove-plan",
+    "variant": "who-did",
+    "difficulty": "easy",
+    "brief": "Star-Lord loses his temper and attacks Thanos while they are pulling off the gauntlet.",
+    "subject": [
+      "Avengers: Infinity War"
+    ],
+    "prompt": "مين خرّب سحب قفاز Thanos في «Infinity War»؟",
+    "options": [
+      "Star-Lord",
+      "Drax",
+      "Iron Man",
+      "Mantis"
+    ],
+    "reasons": [
+      "عنده ثأر قديم",
+      "كان يسحب القفاز",
+      "هي اللي منوّمة Thanos"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Avengers:_Infinity_War",
+        "quote": "Enraged, Quill attacks Thanos, allowing him to break the group's hold"
+      },
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers:_Infinity_War",
+        "quote": "Quill becomes enraged and attacks the Mad Titan, breaking Mantis' hold on him"
+      }
+    ]
+  },
+  {
+    "key": "hero-did-nuke-through-portal",
+    "variant": "who-did",
+    "difficulty": "easy",
+    "brief": "Iron Man carries the nuclear missile through the portal.",
+    "subject": [
+      "The Avengers",
+      "المنتقمون"
+    ],
+    "prompt": "مين شال الصاروخ داخل البوابة في «The Avengers»؟",
+    "options": [
+      "Iron Man",
+      "Thor",
+      "Captain America",
+      "Hawkeye"
+    ],
+    "reasons": [
+      "يقدر يطير بمطرقته",
+      "هو قائد المعركة",
+      "سهامه توصل بعيد"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/The_Avengers_(2012_film)",
+        "quote": "Stark intercepts the missile and flies it toward the Chitauri fleet through the wormhole."
+      },
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/The_Avengers",
+        "quote": "Iron Man intercepts the missile and takes it through the portal"
+      }
+    ]
+  },
+  {
+    "key": "hero-did-closed-portal",
+    "variant": "who-did",
+    "difficulty": "medium",
+    "brief": "Black Widow closes the portal with Loki's scepter.",
+    "subject": [
+      "The Avengers",
+      "المنتقمون"
+    ],
+    "prompt": "مين سكّر البوابة في «The Avengers»؟",
+    "options": [
+      "Black Widow",
+      "Iron Man",
+      "Thor",
+      "Captain America"
+    ],
+    "reasons": [
+      "دخل البوابة بنفسه",
+      "مطرقته تقدر تدمّرها",
+      "هو اللي يعطي الأوامر"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/The_Avengers_(2012_film)",
+        "quote": "Romanoff uses Loki's scepter to close the wormhole."
+      },
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/The_Avengers",
+        "quote": "Romanoff then closes the portal"
+      }
+    ]
+  },
+  {
+    "key": "hero-did-grew-giant",
+    "variant": "who-did",
+    "difficulty": "easy",
+    "brief": "Ant-Man grows into a giant during the airport fight.",
+    "subject": [
+      "Captain America: Civil War"
+    ],
+    "prompt": "مين كبر وصار عملاق في مطار «Civil War»؟",
+    "options": [
+      "Ant-Man",
+      "Vision",
+      "War Machine",
+      "Spider-Man"
+    ],
+    "reasons": [
+      "يقدر يغيّر كثافة جسمه",
+      "عنده بدلة كلها أجهزة",
+      "بدلته جديدة ومفاجآت"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Captain_America:_Civil_War",
+        "quote": "Lang grow in size to become Giant-Man in the airport battle"
+      },
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/Captain_America:_Civil_War",
+        "quote": "Ant-Man uses his suit to grow gargantuan"
+      }
+    ]
+  },
+  {
+    "key": "hero-did-waterfall-throw",
+    "variant": "who-did",
+    "difficulty": "easy",
+    "brief": "Killmonger throws T'Challa over a waterfall.",
+    "subject": [
+      "Black Panther"
+    ],
+    "prompt": "مين رمى T'Challa من الشلال في «Black Panther»؟",
+    "options": [
+      "Killmonger",
+      "M'Baku",
+      "Klaue",
+      "W'Kabi"
+    ],
+    "reasons": [
+      "قاتل الملك عند الشلال",
+      "عدو قديم لواكاندا",
+      "انقلب على صاحبه"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Black_Panther_(film)",
+        "quote": "T'Challa is presumed dead after Killmonger throws him over a waterfall."
+      },
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/Black_Panther_(film)",
+        "quote": "Killmonger defeats T'Challa and hurls him over a waterfall"
+      }
+    ]
+  },
+  {
+    "key": "hero-did-ferry",
+    "variant": "who-did",
+    "difficulty": "medium",
+    "brief": "Iron Man arrives and saves the split ferry.",
+    "subject": [
+      "Spider-Man: Homecoming"
+    ],
+    "prompt": "مين رجّع نصّين العبّارة لبعض في «Homecoming»؟",
+    "options": [
+      "Iron Man",
+      "Spider-Man",
+      "Vulture",
+      "Happy Hogan"
+    ],
+    "reasons": [
+      "حاول يمسكها بشبكته",
+      "كان طاير فوق السفينة",
+      "مسؤول عن مراقبة Peter"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Spider-Man:_Homecoming",
+        "quote": "Stark arrives and helps Peter save the passengers"
+      },
+      {
+        "source": "Wikiquote",
+        "url": "https://en.wikiquote.org/wiki/Spider-Man:_Homecoming",
+        "quote": "[Iron Man has a heart-to-heart with Spider-Man after saving the Staten Island Ferry]"
+      }
+    ]
+  },
+  {
+    "key": "hero-did-sold-thor",
+    "variant": "who-did",
+    "difficulty": "medium",
+    "brief": "Valkyrie captures Thor and sells him to the Grandmaster.",
+    "subject": [
+      "Thor: Ragnarok"
+    ],
+    "prompt": "مين قبض على Thor وباعه في «Ragnarok»؟",
+    "options": [
+      "Valkyrie",
+      "Loki",
+      "Korg",
+      "Hela"
+    ],
+    "reasons": [
+      "سبق غدر بأخوه",
+      "مقاتل في سجن الحلبة",
+      "تبي تتخلّص منه"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Thor:_Ragnarok",
+        "quote": "A slave trader designated Scrapper 142 subdues him with an obedience disk and sells him as a gladiator"
+      },
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/Valkyrie",
+        "quote": "found the Asgardian prince Thor and sold him to the Grandmaster"
+      }
+    ]
+  },
+  {
+    "key": "hero-did-lifted-stadium",
+    "variant": "who-did",
+    "difficulty": "easy",
+    "brief": "Magneto lifts a whole stadium and drops it around the White House.",
+    "subject": [
+      "X-Men: Days of Future Past"
+    ],
+    "prompt": "مين رفع الملعب كله في «Days of Future Past»؟",
+    "options": [
+      "Magneto",
+      "Professor X",
+      "Mystique",
+      "Beast"
+    ],
+    "reasons": [
+      "عقله أقوى سلاح",
+      "تحب تسوي المفاجآت",
+      "قوي وضخم ووحشي"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/X-Men:_Days_of_Future_Past",
+        "quote": "barricades the White House by lifting RFK Stadium over it."
+      },
+      {
+        "source": "xmenmovies Fandom",
+        "url": "https://xmenmovies.fandom.com/wiki/X-Men:_Days_of_Future_Past",
+        "quote": "Magneto activates the Sentinels and drops a baseball stadium around the White House"
+      }
+    ]
+  },
+  {
+    "key": "hero-did-cave-partner",
+    "variant": "who-did",
+    "difficulty": "medium",
+    "brief": "Yinsen secretly builds the first arc reactor and suit with Tony in the cave.",
+    "subject": [
+      "Iron Man"
+    ],
+    "prompt": "مين ساعد Tony يبني البدلة بالكهف في «Iron Man»؟",
+    "options": [
+      "Yinsen",
+      "Rhodey",
+      "Obadiah Stane",
+      "Pepper Potts"
+    ],
+    "reasons": [
+      "صاحبه العسكري المقرب",
+      "شريكه في الشركة",
+      "تساعده في كل شي"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Iron_Man_(2008_film)",
+        "quote": "Stark and Yinsen secretly build a small, powerful electric generator called an arc reactor"
+      },
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/Iron_Man_(film)",
+        "quote": "Stark and Yinsen secretly build a powerful electric generator called an Arc Reactor"
+      }
+    ]
+  },
+  {
+    "key": "hero-did-vision-lifts-hammer",
+    "variant": "who-did",
+    "difficulty": "easy",
+    "brief": "Vision lifts Thor's hammer and hands it over.",
+    "subject": [
+      "Avengers: Age of Ultron"
+    ],
+    "prompt": "مين شال مطرقة Thor بكل سهولة في «Age of Ultron»؟",
+    "options": [
+      "Vision",
+      "Captain America",
+      "Iron Man",
+      "Hawkeye"
+    ],
+    "reasons": [
+      "حرّكها شوي في الحفلة",
+      "جرّب بقفاز بدلته",
+      "هو اللي قال أي أحد يقدر"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Avengers:_Age_of_Ultron",
+        "quote": "being worthy of lifting Thor's hammer"
+      },
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/Vision",
+        "quote": "casually lifted Mjølnir and offered it back to Thor"
+      }
+    ]
+  }
+]

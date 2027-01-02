@@ -257,6 +257,93 @@
       ]
     },
     {
+      "key": "fan-num-harry-age",
+      "template": "how-old-long",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Harry learns he is a wizard on his eleventh birthday.",
+      "subject": [
+        "هاري بوتر وحجر الفلاسفة",
+        "Harry Potter and the Philosopher's Stone",
+        "هاري بوتر 1",
+        "Philosopher's Stone"
+      ],
+      "prompt": "كم كان عمر Harry يوم عرف إنه ساحر؟",
+      "value": 11,
+      "unit": "سنة",
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Philosopher's_Stone_(film)",
+          "quote": "until his eleventh birthday approaches"
+        },
+        {
+          "source": "www.filmsite.org",
+          "url": "https://www.filmsite.org/series-harrypotter.html",
+          "quote": "On the stroke of midnight when Harry turned"
+        }
+      ]
+    },
+    {
+      "key": "fan-num-goblet-age",
+      "template": "how-old-long",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Students under 17 may not enter the Triwizard Tournament.",
+      "subject": [
+        "هاري بوتر وكأس النار",
+        "Harry Potter and the Goblet of Fire",
+        "هاري بوتر 4",
+        "Goblet of Fire"
+      ],
+      "prompt": "كم أقل عمر يشارك بالمسابقة في «Harry Potter 4»؟",
+      "value": 17,
+      "unit": "سنة",
+      "sources": [
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/Harry_Potter_and_the_Goblet_of_Fire_(film)",
+          "quote": "no student under the age of 17 shall be allowed to put forth their name"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Goblet_of_Fire_(film)",
+          "quote": "students under the age of seventeen are ineligible"
+        }
+      ]
+    },
+    {
+      "key": "fan-num-mutiny",
+      "template": "how-old-long",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Ten years have passed since Barbossa's mutiny against Jack.",
+      "subject": [
+        "قراصنة الكاريبي: لعنة اللؤلؤة السوداء",
+        "Pirates of the Caribbean: The Curse of the Black Pearl",
+        "قراصنة الكاريبي 1",
+        "The Curse of the Black Pearl"
+      ],
+      "prompt": "قبل كم سنة خان Barbossa صاحبه Jack Sparrow؟",
+      "value": 10,
+      "unit": "سنة",
+      "sources": [
+        {
+          "source": "www.filmsite.org",
+          "url": "https://www.filmsite.org/series-piratesofcaribbean.html",
+          "quote": "Will learned that ten years earlier, Captain Jack was formerly"
+        },
+        {
+          "source": "pirates Fandom",
+          "url": "https://pirates.fandom.com/wiki/Hector_Barbossa",
+          "quote": "Ten years you carry that pistol, and now you waste your shot."
+        }
+      ]
+    },
+    {
       "key": "dudley-presents",
       "template": "how-many",
       "difficulty": "medium",
@@ -344,6 +431,92 @@
       ]
     },
     {
+      "key": "fan-num-men-rings",
+      "template": "how-many",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Nine rings were gifted to the race of Men.",
+      "subject": [
+        "سيد الخواتم: زمالة الخاتم",
+        "The Lord of the Rings: The Fellowship of the Ring",
+        "سيد الخواتم 1",
+        "The Fellowship of the Ring"
+      ],
+      "prompt": "كم خاتم انعطى للبشر في «The Fellowship of the Ring»؟",
+      "value": 9,
+      "unit": "خاتم",
+      "sources": [
+        {
+          "source": "IMSDb",
+          "url": "https://imsdb.com/scripts/Lord-of-the-Rings-Fellowship-of-the-Ring,-The.html",
+          "quote": "rings were gifted to the"
+        },
+        {
+          "source": "lotr Fandom",
+          "url": "https://lotr.fandom.com/wiki/The_Lord_of_the_Rings:_The_Fellowship_of_the_Ring",
+          "quote": "nine rings were gifted to the race of Men"
+        }
+      ]
+    },
+    {
+      "key": "fan-num-dwarves",
+      "template": "how-many",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Thirteen dwarves make up Thorin's company.",
+      "subject": [
+        "الهوبيت: رحلة غير متوقعة",
+        "The Hobbit: An Unexpected Journey",
+        "الهوبيت 1",
+        "An Unexpected Journey"
+      ],
+      "prompt": "كم قزم جا بيت Bilbo في «The Hobbit 1»؟",
+      "value": 13,
+      "unit": "قزم",
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/The_Hobbit:_An_Unexpected_Journey",
+          "quote": "accompany thirteen Dwarves"
+        },
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/The_Hobbit:_An_Unexpected_Journey",
+          "quote": "Thirteen Dwarves and a wizard named Gandalf the Grey"
+        }
+      ]
+    },
+    {
+      "key": "fan-num-jumanji-lives",
+      "template": "how-many",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Each player has three lives.",
+      "subject": [
+        "جومانجي: مرحباً في الأدغال",
+        "Jumanji: Welcome to the Jungle",
+        "Welcome to the Jungle"
+      ],
+      "prompt": "كم روح عند كل لاعب في «Welcome to the Jungle»؟",
+      "value": 3,
+      "unit": "روح",
+      "sources": [
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/Jumanji:_Welcome_to_the_Jungle",
+          "quote": "We each have three lives, guys."
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Jumanji:_Welcome_to_the_Jungle",
+          "quote": "Three marks on their arms denote their lives in the game"
+        }
+      ]
+    },
+    {
       "key": "jack-island",
       "template": "how-days-hours",
       "difficulty": "medium",
@@ -369,6 +542,35 @@
           "source": "IMSDb",
           "url": "https://imsdb.com/scripts/Pirates-of-the-Caribbean.html",
           "quote": "Last time, I was here a grand total of three days."
+        }
+      ]
+    },
+    {
+      "key": "fan-num-gandalf-day",
+      "template": "how-days-hours",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Gandalf says to look for him at first light on the fifth day.",
+      "subject": [
+        "سيد الخواتم: البرجان",
+        "The Lord of the Rings: The Two Towers",
+        "سيد الخواتم 2",
+        "The Two Towers"
+      ],
+      "prompt": "في أي يوم وعد Gandalf يرجع في «The Two Towers»؟",
+      "value": 5,
+      "unit": "يوم",
+      "sources": [
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/The_Lord_of_the_Rings:_The_Two_Towers",
+          "quote": "Look to my coming at first light on the fifth day."
+        },
+        {
+          "source": "IMSDb",
+          "url": "https://imsdb.com/scripts/Lord-of-the-Rings-The-Two-Towers.html",
+          "quote": "the fifth day. At"
         }
       ]
     },
@@ -514,6 +716,35 @@
           "source": "Filmsite",
           "url": "https://www.filmsite.org/series-piratesofcaribbean.html",
           "quote": "Aztec gold, one of 882 identical pieces they delivered in a stone chest to Cortes himself."
+        }
+      ]
+    },
+    {
+      "key": "fan-num-elrond",
+      "template": "how-far-much",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Elrond was there three thousand years ago when Isildur took the Ring.",
+      "subject": [
+        "سيد الخواتم: زمالة الخاتم",
+        "The Lord of the Rings: The Fellowship of the Ring",
+        "سيد الخواتم 1",
+        "The Fellowship of the Ring"
+      ],
+      "prompt": "قبل كم سنة شاف Elrond الخاتم مع Isildur؟",
+      "value": 3000,
+      "unit": "سنة",
+      "sources": [
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/The_Lord_of_the_Rings:_The_Fellowship_of_the_Ring",
+          "quote": "I was there three thousand years ago, when Isildur took the Ring."
+        },
+        {
+          "source": "lotr Fandom",
+          "url": "https://lotr.fandom.com/wiki/Elrond",
+          "quote": "I was there three thousand years ago, when Isildur took the ring."
         }
       ]
     }

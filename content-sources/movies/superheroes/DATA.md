@@ -1,6 +1,6 @@
 # «أبطال خارقين» (`movies/superheroes`): researched text banks
 
-Read 2026-12-20. **71 questions: 21 مين أقرب, 50 اقرأ خصمك.** Every row is in its family's `bank` in `ai/.opencode/skills/worlds/movies/scopes/superheroes/KNOWLEDGE.md`, word for word, and the engine adds nothing to it.
+Read 2026-12-20. **76 questions: 27 مين أقرب, 49 اقرأ خصمك.** Every row is in its family's `bank` in `ai/.opencode/skills/worlds/movies/scopes/superheroes/KNOWLEDGE.md`, word for word, and the engine adds nothing to it.
 
 ## What is here
 
@@ -12,9 +12,9 @@ Read 2026-12-20. **71 questions: 21 مين أقرب, 50 اقرأ خصمك.** Eve
 | `hero-moments.json` «وش صار بعدها؟» | اقرأ خصمك | `odd-detail` «التفصيلة الغريبة» | 10 |  |  |
 | `hero-rules.json` «قانون الفيلم» | اقرأ خصمك | `world-rule` «وش القانون؟» | 5 |  |  |
 | `hero-rules.json` «قانون الفيلم» | اقرأ خصمك | `object-secret` «وش سر الغرض؟» | 9 |  |  |
-| `hero-numbers.json` «أرقام من الشاشة» | مين أقرب | `hours` «كم ساعة؟» | 5 | 0 to 90, step 1 |  |
-| `hero-numbers.json` «أرقام من الشاشة» | مين أقرب | `years` «كم سنة؟» | 5 | 0 to 40, step 1 |  |
-| `hero-numbers.json` «أرقام من الشاشة» | مين أقرب | `small-count` «رقم صغير» | 6 | 0 to 70, step 1 |  |
+| `hero-numbers.json` «أرقام من الشاشة» | مين أقرب | `hours` «كم ساعة؟» | 4 | 0 to 90, step 1 |  |
+| `hero-numbers.json` «أرقام من الشاشة» | مين أقرب | `years` «كم سنة؟» | 7 | 0 to 40, step 1 |  |
+| `hero-numbers.json` «أرقام من الشاشة» | مين أقرب | `small-count` «رقم صغير» | 11 | 0 to 70, step 1 |  |
 | `hero-numbers.json` «أرقام من الشاشة» | مين أقرب | `big-count` «رقم كبير» | 5 | 0 to 700, step 1 |  |
 
 ## Rules the rows follow
@@ -52,3 +52,18 @@ Read 2026-12-20. **71 questions: 21 مين أقرب, 50 اقرأ خصمك.** Eve
 | وش صار لماقنيتو والرئيس كينيدي | سياسة وكشف متأخر |
 | كم سنة قفزت القصة في «إندقيم» | حرق لبداية الفيلم ونهاية اللي قبله |
 | كم دولار طلب ريس من فوكس في «ذا دارك نايت» | 10 ملايين، لقيناها في مصدر واحد |
+
+## Changed 2027-01-02 (owner's review of every family)
+
+| File (= family) | Challenge | Rows |
+|---|---|---|
+| `who-said.json` «مين قالها؟» | اقرأ خصمك | 17 |
+| `quote-to-movie.json` «من أي فيلم؟» | اقرأ خصمك | 11 |
+| `who-did.json` «مين سوّاها؟» | اقرأ خصمك | 13 |
+| `not-there.json` «مين ما كان موجود؟» | اقرأ خصمك | 14 |
+
+- `ai/scripts/build_family_banks.py` writes these four into the catalog. Edit the file, never the bank.
+- «مين قالها؟» names the film, and its four options are characters of that film. One page is enough for a line's speaker, because the page is a transcript or the character's own.
+- «من أي فيلم؟» moved from القنبلة to اقرأ خصمك. Its English lines are in two pages each.
+- «مين سوّاها؟» and «مين ما كان موجود؟» are new, with two sites for each answer. In the second, the pages name the three who were there. That the fourth was absent is often read from a full list of names, not from a sentence that says so.
+- «أرقام من الشاشة» got new rows: numbers inside the story only. «كم مدته؟», «الفيلم بالرسمات» and «مين الممثل أو الصوت؟» stopped. «الفيلم الدخيل» stopped too.

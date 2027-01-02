@@ -209,6 +209,12 @@ established usage.
 | كم سنة قضتها رابونزل بالبرج في «Tangled»؟ | 18 سنة | 0 إلى 90 |
 | بأي عمر تصيب اللعنة الأميرة في «Sleeping Beauty»؟ | 16 سنة | 0 إلى 90 |
 | كم عمر آندي في «Toy Story 3»؟ | 17 سنة | 0 إلى 90 |
+| كم سنة لين تصطف الكواكب في «Hercules»؟ | 18 سنة | 0 إلى 90 |
+| كم سنة المفروض تطول رحلة البشر في «WALL-E»؟ | 5 سنة | 0 إلى 90 |
+| كم سنة مرّت بعد منع الأبطال في «The Incredibles»؟ | 15 سنة | 0 إلى 90 |
+| كم سنة بين موت الأهل وتتويج Elsa في «Frozen»؟ | 3 سنة | 0 إلى 90 |
+| بأي عمر تنتهي مهلة الوردة في «Beauty and the Beast»؟ | 21 سنة | 0 إلى 90 |
+| كم سنة غابت Bo Peep عن Woody في «Toy Story 4»؟ | 9 سنة | 0 إلى 90 |
 
 ### أرقام من الشاشة › كم العدد؟ (`dp-numbers` › `how-many`)
 
@@ -218,6 +224,8 @@ established usage.
 | كم أخ أكبر من الأمير هانز في «Frozen»؟ | 12 أخ | 0 إلى 20 |
 | كم مرة فاز الملك بالبطولة في «Cars»؟ | 7 مرة | 0 إلى 20 |
 | كم جرو ولدت بيرديتا في «‎101 Dalmatians»؟ | 15 جرو | 0 إلى 20 |
+| كم نجمة كان عند مطعم Gusteau في «Ratatouille»؟ | 5 نجمة | 0 إلى 20 |
+| كم أسبوع ما أكل Bruce سمك في «Finding Nemo»؟ | 3 أسبوع | 0 إلى 20 |
 
 ### أرقام من الشاشة › كم ساعة؟ (`dp-numbers` › `how-hours`)
 
@@ -235,7 +243,7 @@ established usage.
 | 1 | `five-clue-movie-ladder` | خمسة أدلة على الفيلم | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | `laqatha` |
 | 2 | `iconic-scene-decision` | وش صار في المشهد؟ (موقوفة) | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 3 | `prop-power-rule` | الأداة والقوة والقاعدة (موقوفة) | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
-| 4 | `actor-or-voice` | مين الممثل أو الصوت؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 4 | `actor-or-voice` | مين الممثل أو الصوت؟ (موقوفة) | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 5 | `odd-movie-out` | الفيلم الدخيل | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 6 | `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
 | 7 | `movie-timeline` | وين يقع على الخط؟ (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
@@ -244,7 +252,7 @@ established usage.
 | 10 | `character-face` | مين هذي الشخصية؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
 | 11 | `iconic-prop` | وش اسم هالغرض؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
 | 12 | `quote-missing-word` | الكلمة الناقصة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
-| 13 | `quote-to-movie` | من أي فيلم؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
+| 13 | `quote-to-movie` | من أي فيلم؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 14 | `dp-why` | ليش سواها؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 15 | `dp-moments` | وش صار بعدها؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 16 | `dp-rules` | قانون الفيلم | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
@@ -252,13 +260,15 @@ established usage.
 | 18 | `who-said` | مين قالها؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 19 | `which-part` | في أي جزء؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 20 | `character-age` | كم عمره في الفيلم؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
-| 21 | `film-length` | كم مدته؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
-| 22 | `film-in-drawings` | الفيلم بالرسمات | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
+| 21 | `film-length` | كم مدته؟ (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
+| 22 | `film-in-drawings` | الفيلم بالرسمات (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
 | 23 | `whose-shadow` | ظل مين؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
+| 24 | `who-did` | مين سوّاها؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 25 | `not-there` | مين ما كان موجود؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 
 ## Machine-Readable Family Catalog
 
-عوائل سكوب **ديزني وبيكسار (`movies.disney-pixar`)** على لوح عالم الأفلام: القطها (التوقيع) واقرأ خصمك ومين أقرب والقنبلة. اختيارات المالك 2026-12-14: القنبلة خمس عوائل (صورة «وش اسم الفيلم؟» من قرار 2026-12-11، والوجه، والغرض، وبطاقتين نصيتين)، واقرأ خصمك خمس عوائل. البطاقتين النصيتين موقوفتين لين يجي بنكهم المتحقق. مقاطع تقليد الصوت من يوتيوب (`audioSource: game-youtube`): المراجع يختار المقطع وثانية البداية.
+عوائل سكوب **ديزني وبيكسار (`movies.disney-pixar`)** على لوح عالم الأفلام: القطها (التوقيع) واقرأ خصمك ومين أقرب والقنبلة. اختيارات المالك 2026-12-14: القنبلة خمس عوائل (صورة «وش اسم الفيلم؟» من قرار 2026-12-11، والوجه، والغرض، وبطاقتين نصيتين)، واقرأ خصمك خمس عوائل. البطاقتين النصيتين موقوفتين لين يجي بنكهم المتحقق. مراجعة المالك 2027-01-02: توقفت «الفيلم بالرسمات» و«مين الممثل أو الصوت؟» و«كم مدته؟»، وانتقلت «من أي فيلم؟» من القنبلة إلى اقرأ خصمك باختيارات، وانضافت «مين سوّاها؟» و«مين ما كان موجود؟». و«الفيلم الدخيل» بقى منه الاستوديو بس: بيكسار أو لا. مقاطع تقليد الصوت من يوتيوب (`audioSource: game-youtube`): المراجع يختار المقطع وثانية البداية.
 
 ```akwaan-families
 {
@@ -269,7 +279,7 @@ established usage.
     {
       "familyKey": "five-clue-movie-ladder",
       "name": "خمسة أدلة على الفيلم",
-      "description": "فيلم من أفلام الأنيميشن من ديزني وبيكسار بخمسة أدلة متدرجة (5→1 نقاط): الأول تفصيلة يعرفها المتابع بس، والأخير وصف واضح. كل دليل 8 كلمات أو أقل، ولا كلمة من اسم الفيلم في الأدلة 1–4، وصورة وحدة على الأكثر (الأفضل في الدليل 4). الجواب اسم الفيلم: العنوان العربي اللي يعرفه اللاعبون أول، ثم الإنجليزي، ثم كل كتابة معقولة. بدون حرق: لا موت متأخر ولا كشف هوية ولا نهاية فيلم. المحرك ما يولّد القطها للحين؛ عناصرها تنضاف يدويًا.",
+      "description": "فيلم من أفلام الأنيميشن من ديزني وبيكسار بخمسة أدلة من الأصعب للأسهل (5→1 نقاط). كل دليل مشهد يصير داخل الفيلم، 8 كلمات أو أقل، بسعودي بسيط، وأسماء الأفلام والشخصيات بالإنجليزي. الأول صحيح ومحدد ويفتح نقاش، وأغلب الناس يعرفونه عند الثالث أو الرابع، والخامس شبه واضح. بدون ممثل ولا مخرج ولا سنة ولا جوائز ولا إيرادات، وبدون الاسم ولا كلمة تكشفه، وبدون حرق النهاية. نص بس، بدون صور. الجواب: العنوان الإنجليزي أول، ثم العربي، ثم كل كتابة معقولة. الأفلام ومشاهدها ومصادرها في films.json حق السكوب، والمحرك يكتب منها بس.",
       "playerSolve": "التقط الفيلم من أصعب دليل تقدر عليه قبل خصمك.",
       "modality": "text",
       "evidenceType": "none",
@@ -376,7 +386,8 @@ established usage.
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review of every family, 2027-01-02: who played it is trivia about actors, not about the film. «مين سوّاها؟» (who-did) asks about the characters instead.",
       "variants": [
         {
           "key": "arabic-dub-voice",
@@ -394,7 +405,7 @@ established usage.
     {
       "familyKey": "odd-movie-out",
       "name": "الفيلم الدخيل",
-      "description": "أربعة أفلام، ثلاثة منها من نفس الاستوديو (ديزني أو بيكسار) أو يشتركون في صفة واضحة، وواحد دخيل. الصفة ثابتة ومتفق عليها.",
+      "description": "أربعة أفلام، ثلاثة منها من بيكسار وواحد من ديزني، أو ثلاثة من ديزني وواحد من بيكسار. الصفة الوحيدة هي الاستوديو: من بيكسار أو لا. لا مخرج ولا ممثل ولا سلسلة ولا سنة.",
       "playerSolve": "دوّر الصفة اللي تجمع الثلاثة.",
       "modality": "text",
       "evidenceType": "none",
@@ -413,7 +424,7 @@ established usage.
         {
           "key": "odd-one-out",
           "name": "الدخيل",
-          "brief": "ثلاثة يشتركون في صفة وواحد لا"
+          "brief": "ثلاثة من بيكسار وواحد لا، أو العكس. ما فيه صفة ثانية"
         }
       ],
       "capacity": 80
@@ -777,8 +788,14 @@ established usage.
         {
           "key": "vehicle",
           "name": "مركبة",
-          "brief": "مركبة أو سيارة أيقونية",
+          "brief": "مركبة أو سيارة أيقونية، مو سفينة",
           "prompt": "وش اسم هالمركبة؟"
+        },
+        {
+          "key": "ship",
+          "name": "سفينة",
+          "brief": "سفينة أيقونية، في البحر أو في الفضاء",
+          "prompt": "وش اسم هالسفينة؟"
         },
         {
           "key": "artifact",
@@ -944,159 +961,376 @@ established usage.
     {
       "familyKey": "quote-to-movie",
       "name": "من أي فيلم؟",
-      "description": "بطاقة نصية يرسمها المحرك (D-140): 4 كلمات أو أقل من جملة مشهورة، واللاعب يكتب اسم الفيلم. جمل الدبلجة المصرية اللي تربّى عليها الجمهور، أو الأصل الإنجليزي للأفلام اللي ما انعرفت بالدبلجة. السؤال «من أي فيلم هالمقولة؟» والجملة في `cardText`، والجملة ما فيها اسم الفيلم ولا اسم شخصية يكشفه (D-141).",
-      "playerSolve": "اعرف الفيلم من جملته.",
+      "description": "جملة قصيرة مشهورة داخل السؤال، واللاعب يختار فيلمها من أربعة أفلام تشبه بعض. الجملة ما فيها اسم الفيلم ولا اسم شخصية يكشفه. السؤال وجوابه من bank بالحرف (content-sources/movies/disney-pixar/quote-to-movie.json).",
+      "playerSolve": "اسمع الجملة، وتذكّر وين انقالت.",
       "modality": "text",
       "evidenceType": "none",
-      "scalability": "HIGH",
+      "scalability": "MEDIUM",
       "mechanicFit": {
         "laqatha": "DO_NOT_FORCE",
-        "read-your-opponent": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
         "closest": "DO_NOT_FORCE",
-        "bomb": "EXCELLENT"
+        "bomb": "DO_NOT_FORCE"
       },
       "answerModes": [
-        "match"
+        "multiple_choice"
       ],
       "status": "active",
       "variants": [
         {
           "key": "name-the-movie",
-          "name": "اسم الفيلم",
-          "brief": "جملة مشهورة والجواب اسم فيلمها",
-          "prompt": "من أي فيلم هالمقولة؟"
+          "name": "من أي فيلم؟",
+          "brief": "Which of four films a line everybody repeats is from.",
+          "evidenceType": "none",
+          "pausedFor": [
+            "bomb"
+          ],
+          "capacity": 10
         }
       ],
-      "capacity": 80,
+      "capacity": 10,
       "bank": [
         {
-          "key": "bq-dp-monsters-shalabi",
+          "key": "bq-dp-toystory-snake",
           "variant": "name-the-movie",
-          "cardText": "شلبي سوليفان",
-          "brief": "«شركة المرعبين المحدودة». نص البطاقة (cardText) حرفيًا: «شلبي سوليفان». والجواب «شركة المرعبين المحدودة». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "difficulty": "easy",
+          "brief": "«There's a snake in my boot» من فيلم «Toy Story».",
           "subject": [
-            "شركة المرعبين المحدودة",
-            "مارد وشوشني"
+            "حكاية لعبة",
+            "Toy Story"
+          ],
+          "prompt": "«There's a snake in my boot» من أي فيلم؟",
+          "options": [
+            "Toy Story",
+            "Cars",
+            "Tangled",
+            "Wreck-It Ralph"
+          ],
+          "reasons": [
+            "أجواء ريف وصحراء",
+            "فيه أحذية ومغامرة",
+            "فيه ألعاب تتكلم"
           ],
           "readings": [
             {
-              "source": "ar.wikipedia.org",
-              "quote": "شلبي سوليفان ومارد وشوشني في فيلم شركة المرعبين المحدودة."
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Toy_Story",
+              "quote": "There's a snake in my boots."
             },
             {
-              "source": "youtube.com",
-              "quote": "شلبي سوليفان — شركة المرعبين المحدودة ديزني بالعربي."
+              "source": "Pixar Fandom",
+              "url": "https://pixar.fandom.com/wiki/Woody",
+              "quote": "There's a snake in my boot"
             }
-          ],
-          "accepted": [
-            "شركة المرعبين المحدودة",
-            "شركة المرعبين",
-            "Monsters Inc"
-          ],
-          "difficulty": "easy"
+          ]
         },
         {
           "key": "bq-dp-ratatouille-cook",
           "variant": "name-the-movie",
-          "cardText": "الكل يقدر يطبخ",
-          "brief": "«الفأر الطباخ» (راتاتوي). نص البطاقة (cardText) حرفيًا: «الكل يقدر يطبخ». والجواب «الفأر الطباخ». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "difficulty": "easy",
+          "brief": "«Anyone can cook» من فيلم «Ratatouille».",
           "subject": [
             "الفأر الطباخ",
-            "راتاتوي"
+            "Ratatouille"
+          ],
+          "prompt": "«Anyone can cook» من أي فيلم؟",
+          "options": [
+            "Ratatouille",
+            "Beauty and the Beast",
+            "Encanto",
+            "Coco"
+          ],
+          "reasons": [
+            "فيه أغنية كلها أكل",
+            "العايلة تطبخ علاج سحري",
+            "مطبخ العايلة حاضر دايم"
           ],
           "readings": [
             {
-              "source": "imdb.com",
-              "quote": "Chef Gusteau: Anyone can cook — Ratatouille (2007)."
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Ratatouille_(film)",
+              "quote": "Anyone can cook"
             },
             {
-              "source": "youtube.com",
-              "quote": "الكل يقدر يطبخ — الفأر الطباخ ديزني بالعربي."
+              "source": "Pixar Fandom",
+              "url": "https://pixar.fandom.com/wiki/Auguste_Gusteau",
+              "quote": "\"Anyone can cook.\""
             }
-          ],
-          "accepted": [
-            "الفأر الطباخ",
-            "راتاتوي",
-            "Ratatouille"
-          ],
-          "difficulty": "easy"
+          ]
         },
         {
           "key": "bq-dp-lionking-scar",
           "variant": "name-the-movie",
-          "cardText": "عاش الملك",
-          "brief": "«الأسد الملك». نص البطاقة (cardText) حرفيًا: «عاش الملك». والجواب «الأسد الملك». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "difficulty": "medium",
+          "brief": "«Long live the king» من فيلم «The Lion King».",
           "subject": [
             "الأسد الملك",
-            "سكار"
+            "The Lion King"
+          ],
+          "prompt": "«Long live the king» من أي فيلم؟",
+          "options": [
+            "The Lion King",
+            "Aladdin",
+            "Frozen",
+            "Sleeping Beauty"
+          ],
+          "reasons": [
+            "وزير يبي مكان السلطان",
+            "أمير يطمع بالعرش",
+            "فيه ملك ومملكة ملعونة"
           ],
           "readings": [
             {
-              "source": "imdb.com",
-              "quote": "Scar: Long live the king — The Lion King (1994)."
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/The_Lion_King",
+              "quote": "Long live the king."
             },
             {
-              "source": "youtube.com",
-              "quote": "سكار: عاش الملك — الأسد الملك ديزني بالعربي."
+              "source": "Disney Fandom",
+              "url": "https://disney.fandom.com/wiki/Scar",
+              "quote": "\"Long live the king.\""
             }
-          ],
-          "accepted": [
-            "الأسد الملك",
-            "The Lion King",
-            "لايون كينج"
-          ],
-          "difficulty": "easy"
+          ]
         },
         {
-          "key": "bq-dp-aladdin-genie",
+          "key": "bq-dp-monsters-care",
           "variant": "name-the-movie",
-          "cardText": "شبيك لبيك",
-          "brief": "«علاء الدين». نص البطاقة (cardText) حرفيًا: «شبيك لبيك». والجواب «علاء الدين». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "difficulty": "medium",
+          "brief": "«We scare because we care» من فيلم «Monsters, Inc.».",
           "subject": [
-            "علاء الدين",
-            "الجني"
+            "شركة المرعبين المحدودة",
+            "Monsters, Inc.",
+            "Monsters, Inc"
+          ],
+          "prompt": "«We scare because we care» من أي فيلم؟",
+          "options": [
+            "Monsters, Inc.",
+            "Inside Out",
+            "Big Hero 6",
+            "Zootopia"
+          ],
+          "reasons": [
+            "فيه شعور اسمه الخوف",
+            "فيه روبوت شعاره العناية",
+            "فيه حيوانات تخوّف فجأة"
           ],
           "readings": [
             {
-              "source": "ar.wikipedia.org",
-              "quote": "الجني في فيلم علاء الدين لديزني."
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Monsters,_Inc.",
+              "quote": "We Scare Because We Care"
             },
             {
-              "source": "youtube.com",
-              "quote": "شبيك لبيك — الجني في علاء الدين ديزني بالعربي."
+              "source": "Pixar Fandom",
+              "url": "https://pixar.fandom.com/wiki/Monsters,_Inc._(company)",
+              "quote": "\"We scare because we care\""
             }
-          ],
-          "accepted": [
+          ]
+        },
+        {
+          "key": "bq-dp-aladdin-world",
+          "variant": "name-the-movie",
+          "difficulty": "easy",
+          "brief": "«A whole new world» من فيلم «Aladdin».",
+          "subject": [
             "علاء الدين",
             "Aladdin"
           ],
-          "difficulty": "easy"
-        },
-        {
-          "key": "bq-dp-toystory-snake",
-          "variant": "name-the-movie",
-          "cardText": "في تعبان في جزمتي",
-          "brief": "«حكاية لعبة». نص البطاقة (cardText) حرفيًا: «في تعبان في جزمتي». والجواب «حكاية لعبة». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
-          "subject": [
-            "حكاية لعبة",
-            "وودي"
+          "prompt": "«A whole new world» من أي فيلم؟",
+          "options": [
+            "Aladdin",
+            "Tangled",
+            "The Little Mermaid",
+            "Moana"
+          ],
+          "reasons": [
+            "بنت تشوف العالم أول مرة",
+            "تحلم بعالم غير عالمها",
+            "رحلة ورا المعروف"
           ],
           "readings": [
             {
-              "source": "imdb.com",
-              "quote": "Woody: There's a snake in my boot! — Toy Story (1995)."
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Aladdin_(1992_Disney_film)",
+              "quote": "A whole new world / A new fantastic point of view"
             },
             {
-              "source": "youtube.com",
-              "quote": "وودي: في تعبان في جزمتي — حكاية لعبة ديزني بالعربي."
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Aladdin_(1992_Disney_film)",
+              "quote": "\"A Whole New World\""
             }
+          ]
+        },
+        {
+          "key": "bq-dp-lilo-ohana",
+          "variant": "name-the-movie",
+          "difficulty": "easy",
+          "brief": "«Ohana means family» من فيلم «Lilo & Stitch».",
+          "subject": [
+            "ليلو وستيتش",
+            "Lilo & Stitch"
           ],
-          "accepted": [
-            "حكاية لعبة",
-            "Toy Story",
-            "توي ستوري"
+          "prompt": "«Ohana means family» من أي فيلم؟",
+          "options": [
+            "Lilo & Stitch",
+            "Moana",
+            "Encanto",
+            "Coco"
           ],
-          "difficulty": "easy"
+          "reasons": [
+            "أجواء جزيرة في المحيط",
+            "قصة عن العايلة",
+            "العايلة أهم شي فيه"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Lilo_%26_Stitch",
+              "quote": "Ohana means family."
+            },
+            {
+              "source": "Disney Fandom",
+              "url": "https://disney.fandom.com/wiki/Lilo_Pelekai",
+              "quote": "Ohana means family."
+            }
+          ]
+        },
+        {
+          "key": "bq-dp-up-adventure",
+          "variant": "name-the-movie",
+          "difficulty": "medium",
+          "brief": "«Adventure is out there» من فيلم «Up».",
+          "subject": [
+            "فوق",
+            "Up"
+          ],
+          "prompt": "«Adventure is out there» من أي فيلم؟",
+          "options": [
+            "Up",
+            "Moana",
+            "Tarzan",
+            "Finding Nemo"
+          ],
+          "reasons": [
+            "مغامرة ورا البحر",
+            "مستكشفين في الغابة",
+            "رحلة بعيدة عن البيت"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Up_(2009_film)",
+              "quote": "Adventure is out there!"
+            },
+            {
+              "source": "Pixar Fandom",
+              "url": "https://pixar.fandom.com/wiki/Charles_Muntz",
+              "quote": "\"Adventure is out there!\""
+            }
+          ]
+        },
+        {
+          "key": "bq-dp-moana-welcome",
+          "variant": "name-the-movie",
+          "difficulty": "medium",
+          "brief": "«What can I say except you're welcome» من فيلم «Moana».",
+          "subject": [
+            "موانا",
+            "Moana"
+          ],
+          "prompt": "«What can I say except you're welcome» من أي فيلم؟",
+          "options": [
+            "Moana",
+            "Hercules",
+            "Aladdin",
+            "Tangled"
+          ],
+          "reasons": [
+            "بطل خارق يتباهى بنفسه",
+            "الجني يتفاخر وهو يغني",
+            "بطل لسانه حلو ومغرور"
+          ],
+          "readings": [
+            {
+              "source": "Disney Fandom",
+              "url": "https://disney.fandom.com/wiki/You%27re_Welcome",
+              "quote": "What can I say except \"You're welcome\""
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Moana_(2016_film)",
+              "quote": "You're Welcome"
+            }
+          ]
+        },
+        {
+          "key": "bq-dp-cars-kachow",
+          "variant": "name-the-movie",
+          "difficulty": "easy",
+          "brief": "«Ka-chow» من فيلم «Cars».",
+          "subject": [
+            "سيارات",
+            "Cars"
+          ],
+          "prompt": "«Ka-chow» من أي فيلم؟",
+          "options": [
+            "Cars",
+            "The Incredibles",
+            "Wreck-It Ralph",
+            "Big Hero 6"
+          ],
+          "reasons": [
+            "أبطال سريعين ولهم حركات",
+            "فيه سباقات وصيحات",
+            "فيه أصوات قتالية مضحكة"
+          ],
+          "readings": [
+            {
+              "source": "Pixar Fandom",
+              "url": "https://pixar.fandom.com/wiki/Lightning_McQueen",
+              "quote": "\"Ka-chow!\""
+            },
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Cars_(film)",
+              "quote": "Kachow!"
+            }
+          ]
+        },
+        {
+          "key": "bq-dp-snowwhite-mirror",
+          "variant": "name-the-movie",
+          "difficulty": "easy",
+          "brief": "«Magic mirror on the wall» من فيلم «Snow White and the Seven Dwarfs».",
+          "subject": [
+            "بياض الثلج",
+            "Snow White and the Seven Dwarfs",
+            "Snow White"
+          ],
+          "prompt": "«Magic mirror on the wall» من أي فيلم؟",
+          "options": [
+            "Snow White and the Seven Dwarfs",
+            "Beauty and the Beast",
+            "Sleeping Beauty",
+            "Cinderella"
+          ],
+          "reasons": [
+            "عندهم مراية سحرية",
+            "ساحرة تغار من أميرة",
+            "زوجة أب تغار من جمالها"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Snow_White_and_the_Seven_Dwarfs_(1937_film)",
+              "quote": "Magic Mirror on the wall, who is the fairest one of all?"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Snow_White_and_the_Seven_Dwarfs_(1937_film)",
+              "quote": "asks her Magic Mirror daily"
+            }
+          ]
         }
       ]
     },
@@ -2674,7 +2908,7 @@ established usage.
           "brief": "عمر أو سنين تنذكر بالفيلم. المؤشر من 0 إلى 90؛ السؤال من bank بالحرف.",
           "closestSliderMode": "numeric-range",
           "evidenceType": "none",
-          "capacity": 5
+          "capacity": 11
         },
         {
           "key": "how-many",
@@ -2682,7 +2916,7 @@ established usage.
           "brief": "عدد صغير أو أيام تنذكر بالفيلم. المؤشر من 0 إلى 20؛ السؤال من bank بالحرف.",
           "closestSliderMode": "numeric-range",
           "evidenceType": "none",
-          "capacity": 4
+          "capacity": 6
         },
         {
           "key": "how-hours",
@@ -3054,6 +3288,185 @@ established usage.
           }
         },
         {
+          "key": "dp-n-planets",
+          "variant": "how-years",
+          "difficulty": "hard",
+          "brief": "The planets align in eighteen years, when Hades can free the Titans. (sources in content-sources/movies/disney-pixar/dp-numbers.json). Text question, no picture.",
+          "subject": [
+            "هرقل",
+            "Hercules"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Hercules_(1997_film)",
+              "quote": "in eighteen years, a planetary alignment will allow him to free the Titans"
+            },
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Hercules_(1997_film)",
+              "quote": "In 18 years precisely, The planets will align"
+            }
+          ],
+          "prompt": "كم سنة لين تصطف الكواكب في «Hercules»؟",
+          "correctValue": 18,
+          "slider": {
+            "min": 0,
+            "max": 90,
+            "step": 1,
+            "unit": "سنة"
+          }
+        },
+        {
+          "key": "dp-n-axiom",
+          "variant": "how-years",
+          "difficulty": "medium",
+          "brief": "The Axiom was sold as a five-year cruise. (sources in content-sources/movies/disney-pixar/dp-numbers.json). Text question, no picture.",
+          "subject": [
+            "WALL-E"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/WALL-E",
+              "quote": "Spend your five-year cruise in style"
+            },
+            {
+              "source": "Disney Fandom",
+              "url": "https://disney.fandom.com/wiki/Axiom",
+              "quote": "Spend your five-year cruise in style"
+            }
+          ],
+          "prompt": "كم سنة المفروض تطول رحلة البشر في «WALL-E»؟",
+          "correctValue": 5,
+          "slider": {
+            "min": 0,
+            "max": 90,
+            "step": 1,
+            "unit": "سنة"
+          }
+        },
+        {
+          "key": "dp-n-incredibles-gap",
+          "variant": "how-years",
+          "difficulty": "hard",
+          "brief": "Fifteen years pass after supers are forced into hiding. (sources in content-sources/movies/disney-pixar/dp-numbers.json). Text question, no picture.",
+          "subject": [
+            "الخارقون",
+            "The Incredibles"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/The_Incredibles",
+              "quote": "Fifteen years later, Bob lives with Helen"
+            },
+            {
+              "source": "Pixar Fandom",
+              "url": "https://pixar.fandom.com/wiki/The_Incredibles",
+              "quote": "Fifteen years later, Mr. Incredible and Elastigirl"
+            }
+          ],
+          "prompt": "كم سنة مرّت بعد منع الأبطال في «The Incredibles»؟",
+          "correctValue": 15,
+          "slider": {
+            "min": 0,
+            "max": 90,
+            "step": 1,
+            "unit": "سنة"
+          }
+        },
+        {
+          "key": "dp-n-elsa-crown",
+          "variant": "how-years",
+          "difficulty": "medium",
+          "brief": "Elsa is crowned three years after her parents die. (sources in content-sources/movies/disney-pixar/dp-numbers.json). Text question, no picture.",
+          "subject": [
+            "فروزن",
+            "Frozen"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Elsa_(Frozen)",
+              "quote": "Three years after her parents die at sea, Elsa is crowned"
+            },
+            {
+              "source": "Disney Fandom",
+              "url": "https://disney.fandom.com/wiki/Arendelle",
+              "quote": "Three years after their deaths, on the day of Elsa's coronation"
+            }
+          ],
+          "prompt": "كم سنة بين موت الأهل وتتويج Elsa في «Frozen»؟",
+          "correctValue": 3,
+          "slider": {
+            "min": 0,
+            "max": 90,
+            "step": 1,
+            "unit": "سنة"
+          }
+        },
+        {
+          "key": "dp-n-beast-rose",
+          "variant": "how-years",
+          "difficulty": "hard",
+          "brief": "The enchanted rose blooms until the Beast's 21st year. (sources in content-sources/movies/disney-pixar/dp-numbers.json). Text question, no picture.",
+          "subject": [
+            "الجميلة والوحش",
+            "Beauty and the Beast"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Beauty_and_the_Beast_(1991_film)",
+              "quote": "which would bloom until his twenty-first year"
+            },
+            {
+              "source": "Disney Fandom",
+              "url": "https://disney.fandom.com/wiki/Enchanted_Rose",
+              "quote": "which would bloom until his twenty-first year"
+            }
+          ],
+          "prompt": "بأي عمر تنتهي مهلة الوردة في «Beauty and the Beast»؟",
+          "correctValue": 21,
+          "slider": {
+            "min": 0,
+            "max": 90,
+            "step": 1,
+            "unit": "سنة"
+          }
+        },
+        {
+          "key": "dp-n-bo-gap",
+          "variant": "how-years",
+          "difficulty": "hard",
+          "brief": "Toy Story 4 opens nine years before the main story, when Bo Peep leaves. (sources in content-sources/movies/disney-pixar/dp-numbers.json). Text question, no picture.",
+          "subject": [
+            "حكاية لعبة 4",
+            "Toy Story 4"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Toy_Story_4",
+              "quote": "Nine years ago, Woody and Bo Peep rescue"
+            },
+            {
+              "source": "Pixar Fandom",
+              "url": "https://pixar.fandom.com/wiki/Bo_Peep",
+              "quote": "Nine years later, Bo encounters Woody again"
+            }
+          ],
+          "prompt": "كم سنة غابت Bo Peep عن Woody في «Toy Story 4»؟",
+          "correctValue": 9,
+          "slider": {
+            "min": 0,
+            "max": 90,
+            "step": 1,
+            "unit": "سنة"
+          }
+        },
+        {
           "key": "dp-d-ariel",
           "variant": "how-many",
           "difficulty": "easy",
@@ -3175,6 +3588,66 @@ established usage.
           }
         },
         {
+          "key": "dp-n-gusteau-stars",
+          "variant": "how-many",
+          "difficulty": "medium",
+          "brief": "Gusteau's had five stars before Ego's review. (sources in content-sources/movies/disney-pixar/dp-numbers.json). Text question, no picture.",
+          "subject": [
+            "الفأر الطباخ",
+            "Ratatouille"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Ratatouille",
+              "quote": "Gusteau's restaurant lost one of its five stars"
+            },
+            {
+              "source": "Pixar Fandom",
+              "url": "https://pixar.fandom.com/wiki/Auguste_Gusteau",
+              "quote": "lost one of its five stars"
+            }
+          ],
+          "prompt": "كم نجمة كان عند مطعم Gusteau في «Ratatouille»؟",
+          "correctValue": 5,
+          "slider": {
+            "min": 0,
+            "max": 20,
+            "step": 1,
+            "unit": "نجمة"
+          }
+        },
+        {
+          "key": "dp-n-bruce-weeks",
+          "variant": "how-many",
+          "difficulty": "hard",
+          "brief": "Bruce says it has been three weeks since his last fish. (sources in content-sources/movies/disney-pixar/dp-numbers.json). Text question, no picture.",
+          "subject": [
+            "البحث عن نيمو",
+            "Finding Nemo"
+          ],
+          "readings": [
+            {
+              "source": "IMSDb",
+              "url": "https://imsdb.com/scripts/Finding-Nemo.html",
+              "quote": "It has been three weeks since my last fish"
+            },
+            {
+              "source": "Pixar Fandom",
+              "url": "https://pixar.fandom.com/wiki/Bruce",
+              "quote": "he had not eaten a fish in 3 weeks"
+            }
+          ],
+          "prompt": "كم أسبوع ما أكل Bruce سمك في «Finding Nemo»؟",
+          "correctValue": 3,
+          "slider": {
+            "min": 0,
+            "max": 20,
+            "step": 1,
+            "unit": "أسبوع"
+          }
+        },
+        {
           "key": "dp-h-judy",
           "variant": "how-hours",
           "difficulty": "medium",
@@ -3235,12 +3708,12 @@ established usage.
           }
         }
       ],
-      "capacity": 18
+      "capacity": 26
     },
     {
       "familyKey": "who-said",
       "name": "مين قالها؟",
-      "description": "جملة مشهورة من فيلم، واللاعب يختار الشخصية اللي قالتها. الاختيارات من نفس الفيلم أو من أفلام تشبهه. السؤال وجوابه من bank بالحرف (content-sources/movies/disney-pixar/who-said.json).",
+      "description": "جملة مشهورة من فيلم، واللاعب يختار الشخصية اللي قالتها. السؤال يسمّي الفيلم، والاختيارات كلها شخصيات من نفس الفيلم. السؤال وجوابه من bank بالحرف (content-sources/movies/disney-pixar/who-said.json).",
       "playerSolve": "اسمع الجملة بصوت صاحبها.",
       "modality": "text",
       "evidenceType": "none",
@@ -3261,10 +3734,10 @@ established usage.
           "name": "مين قالها؟",
           "brief": "Which character said a line everybody repeats.",
           "evidenceType": "none",
-          "capacity": 18
+          "capacity": 16
         }
       ],
-      "capacity": 18,
+      "capacity": 16,
       "bank": [
         {
           "key": "dp-said-worth-melting",
@@ -3275,7 +3748,7 @@ established usage.
             "Olaf",
             "أولاف"
           ],
-          "prompt": "مين قال «Some people are worth melting for»؟",
+          "prompt": "مين قال «Some people are worth melting for» في «Frozen»؟",
           "options": [
             "Olaf",
             "Anna",
@@ -3299,23 +3772,23 @@ established usage.
           "key": "dp-said-the-claw",
           "variant": "who-said",
           "difficulty": "medium",
-          "brief": "Aliens الخضر قال «The claw is our master» في «Toy Story».",
+          "brief": "Aliens قال «The claw is our master» في «Toy Story».",
           "subject": [
             "Aliens الخضر",
             "Aliens",
             "الفضائيين الخضر"
           ],
-          "prompt": "مين قال «The claw is our master»؟",
+          "prompt": "مين قال «The claw is our master» في «Toy Story»؟",
           "options": [
-            "Aliens الخضر",
+            "Aliens",
             "Buzz Lightyear",
-            "Rex",
-            "Emperor Zurg"
+            "Woody",
+            "Rex"
           ],
           "reasons": [
-            "كان معهم داخل اللعبة",
-            "ديناصور وعنده مخالب",
-            "فضائي وعنده جيش"
+            "رائد فضاء وانحبس معهم",
+            "كان واقف قدام المخلب",
+            "ديناصور يخاف من كل شي"
           ],
           "readings": [
             {
@@ -3334,17 +3807,17 @@ established usage.
             "Woody",
             "وودي"
           ],
-          "prompt": "مين قال «So long, partner»؟",
+          "prompt": "مين قال «So long, partner» في «Toy Story 3»؟",
           "options": [
             "Woody",
+            "Andy",
             "Jessie",
-            "Stinky Pete",
             "Buzz Lightyear"
           ],
           "reasons": [
-            "راعية بقر مثله",
-            "من نفس مسلسل رعاة البقر",
-            "أعز أصحابه"
+            "يودّع ألعابه آخر مرة",
+            "راعية بقر وتتكلم مثله",
+            "أعز أصحاب Woody"
           ],
           "readings": [
             {
@@ -3363,7 +3836,7 @@ established usage.
             "Edna Mode",
             "إيدنا"
           ],
-          "prompt": "مين قال «No capes»؟",
+          "prompt": "مين قال «No capes» في «The Incredibles»؟",
           "options": [
             "Edna Mode",
             "Mr. Incredible",
@@ -3392,7 +3865,7 @@ established usage.
             "Frozone",
             "Lucius Best"
           ],
-          "prompt": "مين قال «Where is my super suit»؟",
+          "prompt": "مين قال «Where is my super suit» في «The Incredibles»؟",
           "options": [
             "Frozone",
             "Mr. Incredible",
@@ -3421,16 +3894,16 @@ established usage.
             "Dug",
             "دَغ"
           ],
-          "prompt": "مين قال «Squirrel»؟",
+          "prompt": "مين قال «Squirrel» في «Up»؟",
           "options": [
             "Dug",
             "Russell",
-            "Kevin الطائر",
+            "Kevin",
             "Carl"
           ],
           "reasons": [
-            "طفل يلاحق الحيوانات",
-            "حيوان يطارد كل شي",
+            "طفل متحمس للحيوانات",
+            "الطير اللي يطارد الأكل",
             "كان واقف معهم"
           ],
           "readings": [
@@ -3450,22 +3923,22 @@ established usage.
           "key": "dp-said-mine",
           "variant": "who-said",
           "difficulty": "easy",
-          "brief": "طيور النورس قال «Mine, mine, mine» في «Finding Nemo».",
+          "brief": "Seagulls قال «Mine, mine, mine» في «Finding Nemo».",
           "subject": [
             "طيور النورس",
             "Seagulls"
           ],
-          "prompt": "مين قال «Mine, mine, mine»؟",
+          "prompt": "مين قال «Mine, mine, mine» في «Finding Nemo»؟",
           "options": [
-            "طيور النورس",
-            "أسماك القرش",
-            "السلاحف",
-            "سمك الأنقليس"
+            "Seagulls",
+            "Nigel",
+            "Crush",
+            "Bruce"
           ],
           "reasons": [
-            "جوعانين ويطاردون السمك",
-            "مجموعة كبيرة تتكلم سوا",
-            "يخوفون السمك الصغير"
+            "طير مثلهم على الميناء",
+            "سلحفاة تتكلم بطريقة مضحكة",
+            "قرش جوعان ويطارد السمك"
           ],
           "readings": [
             {
@@ -3484,7 +3957,7 @@ established usage.
             "Bruce",
             "القرش بروس"
           ],
-          "prompt": "مين قال «Fish are friends, not food»؟",
+          "prompt": "مين قال «Fish are friends, not food» في «Finding Nemo»؟",
           "options": [
             "Bruce",
             "Crush",
@@ -3500,7 +3973,7 @@ established usage.
             {
               "source": "Pixar Fandom",
               "url": "https://pixar.fandom.com/wiki/Bruce",
-              "quote": "Fish are friends, not food.”—Bruce reciting the \"Fish Are Friends, Not Food\" support group slogan"
+              "quote": "Fish are friends, not food."
             }
           ]
         },
@@ -3513,7 +3986,7 @@ established usage.
             "Guido",
             "غيدو"
           ],
-          "prompt": "مين قال «Pit stop»؟",
+          "prompt": "مين قال «Pit stop» في «Cars»؟",
           "options": [
             "Guido",
             "Luigi",
@@ -3542,7 +4015,7 @@ established usage.
             "Roz",
             "روز"
           ],
-          "prompt": "مين قال «I'm watching you, Wazowski»؟",
+          "prompt": "مين قال «I'm watching you, Wazowski» في «Monsters, Inc.»؟",
           "options": [
             "Roz",
             "Randall",
@@ -3571,7 +4044,7 @@ established usage.
             "Boo",
             "بو"
           ],
-          "prompt": "مين قال «Kitty»؟",
+          "prompt": "مين قال «Kitty» في «Monsters, Inc.»؟",
           "options": [
             "Boo",
             "Mike Wazowski",
@@ -3600,7 +4073,7 @@ established usage.
             "Mushu",
             "موشو"
           ],
-          "prompt": "مين قال «Dishonor on your cow»؟",
+          "prompt": "مين قال «Dishonor on your cow» في «Mulan»؟",
           "options": [
             "Mushu",
             "Li Shang",
@@ -3629,7 +4102,7 @@ established usage.
             "Mufasa",
             "موفاسا"
           ],
-          "prompt": "مين قال «Remember who you are»؟",
+          "prompt": "مين قال «Remember who you are» في «The Lion King»؟",
           "options": [
             "Mufasa",
             "Rafiki",
@@ -3658,17 +4131,17 @@ established usage.
             "Pumbaa",
             "بومبا"
           ],
-          "prompt": "مين قال «They call me Mr. Pig»؟",
+          "prompt": "مين قال «They call me Mr. Pig» في «The Lion King»؟",
           "options": [
             "Pumbaa",
             "Timon",
-            "Hamm",
+            "Simba",
             "Zazu"
           ],
           "reasons": [
-            "صاحبه وكان معه بالمعركة",
-            "خنزير بس من Toy Story",
-            "يعصب إذا أحد أهانه"
+            "صاحبه ويتكلم عنه دايم",
+            "تربى معه وقلّد كلامه",
+            "طير يحب الألقاب الرسمية"
           ],
           "readings": [
             {
@@ -3692,17 +4165,17 @@ established usage.
             "Genie",
             "الجني"
           ],
-          "prompt": "مين قال «Phenomenal cosmic powers»؟",
+          "prompt": "مين قال «Phenomenal cosmic powers» في «Aladdin»؟",
           "options": [
             "Genie",
             "Jafar",
             "Aladdin",
-            "الساحرة Ursula"
+            "Iago"
           ],
           "reasons": [
-            "صار جني في آخر الفيلم",
-            "كان واقف قدامه بالمشهد",
-            "عندها قوى سحرية"
+            "طمع بقوة الجني",
+            "قدامه المصباح ويتمنى",
+            "ببغاء يعيد كلام غيره"
           ],
           "readings": [
             {
@@ -3721,81 +4194,23 @@ established usage.
             "Baymax",
             "بايماكس"
           ],
-          "prompt": "مين قال «I am not fast»؟",
+          "prompt": "مين قال «I am not fast» في «Big Hero 6»؟",
           "options": [
             "Baymax",
-            "Flash السلوث",
-            "Sulley",
-            "Pumbaa"
+            "Fred",
+            "Wasabi",
+            "Hiro"
           ],
           "reasons": [
-            "أبطأ شخصية في Zootopia",
-            "ضخم وحركته ثقيلة",
-            "ثقيل ويلهث إذا ركض"
+            "دايم يعلّق وهو يركض",
+            "يخاف ويتأخر عن الباقين",
+            "صغير ورجلينه قصيرة"
           ],
           "readings": [
             {
               "source": "Wikiquote",
               "url": "https://en.wikiquote.org/wiki/Big_Hero_6_(film)",
               "quote": "I cannot deactivate until you say you are satisfied with your care. [Repeated line] Oh, no. I am not fast."
-            }
-          ]
-        },
-        {
-          "key": "dp-said-wreck-it",
-          "variant": "who-said",
-          "difficulty": "easy",
-          "brief": "Ralph قال «I'm gonna wreck it» في «Wreck-It Ralph».",
-          "subject": [
-            "Ralph",
-            "رالف"
-          ],
-          "prompt": "مين قال «I'm gonna wreck it»؟",
-          "options": [
-            "Ralph",
-            "Fix-It Felix",
-            "Vanellope",
-            "King Candy"
-          ],
-          "reasons": [
-            "معه بنفس اللعبة بس يصلّح",
-            "تخرب السباقات بخللها",
-            "الشرير في الفيلم"
-          ],
-          "readings": [
-            {
-              "source": "Disney Fandom",
-              "url": "https://disney.fandom.com/wiki/Wreck-It_Ralph_(character)",
-              "quote": "“I'm gonna wreck it!” ―Ralph's catchphrase"
-            }
-          ]
-        },
-        {
-          "key": "dp-said-mother-knows-best",
-          "variant": "who-said",
-          "difficulty": "medium",
-          "brief": "Mother Gothel قال «Mother knows best» في «Tangled».",
-          "subject": [
-            "Mother Gothel",
-            "الأم جوثل"
-          ],
-          "prompt": "مين قال «Mother knows best»؟",
-          "options": [
-            "Mother Gothel",
-            "Lady Tremaine",
-            "Evil Queen",
-            "Ursula"
-          ],
-          "reasons": [
-            "زوجة أب Cinderella القاسية",
-            "زوجة أب Snow White",
-            "شريرة تخدع بنت صغيرة"
-          ],
-          "readings": [
-            {
-              "source": "Wikiquote",
-              "url": "https://en.wikiquote.org/wiki/Tangled",
-              "quote": "Mother Gothel: I love you most. [singing] Don't forget it. You'll regret it. Mother knows best."
             }
           ]
         }
@@ -4546,7 +4961,8 @@ established usage.
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review of every family, 2027-01-02: nobody remembers how long a film is. The numbers people remember are inside the story, in the Scope's own «أرقام من الشاشة».",
       "variants": [
         {
           "key": "film-length",
@@ -4733,7 +5149,8 @@ established usage.
       "answerModes": [
         "match"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review of every family, 2027-01-02: the drawings do not say the film.",
       "variants": [
         {
           "key": "drawings",
@@ -4866,6 +5283,1090 @@ established usage.
             "أرييل"
           ],
           "search": "Ariel black silhouette"
+        }
+      ]
+    },
+    {
+      "familyKey": "who-did",
+      "name": "مين سوّاها؟",
+      "description": "شي مشهور صار قدامنا على الشاشة، واللاعب يختار مين سوّاه. الاختيارات كلها شخصيات من نفس الفيلم، وما ينكشف فيها حرق نهاية. السؤال وجوابه من bank بالحرف (content-sources/movies/disney-pixar/who-did.json).",
+      "playerSolve": "رجّع المشهد في راسك، وشوف مين كان فيه.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "laqatha": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "who-did",
+          "name": "مين سوّاها؟",
+          "brief": "Which character of the film did a famous thing on screen.",
+          "evidenceType": "none",
+          "capacity": 17
+        }
+      ],
+      "capacity": 17,
+      "bank": [
+        {
+          "key": "dp-did-rafiki-lift",
+          "variant": "who-did",
+          "difficulty": "easy",
+          "brief": "Rafiki holds up newborn Simba before the animals.",
+          "subject": [
+            "الأسد الملك",
+            "The Lion King"
+          ],
+          "prompt": "مين رفع Simba وهو بيبي في «The Lion King»؟",
+          "options": [
+            "Rafiki",
+            "Mufasa",
+            "Zazu",
+            "Sarabi"
+          ],
+          "reasons": [
+            "أبوه وفخور فيه",
+            "مسؤول عن أخبار الملك",
+            "أمه وتشيله دايم"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/The_Lion_King",
+              "quote": "Simba, is presented to the gathered animals by Rafiki"
+            },
+            {
+              "source": "Disney Fandom",
+              "url": "https://disney.fandom.com/wiki/Rafiki",
+              "quote": "Rafiki presents the newborn Prince Simba"
+            }
+          ]
+        },
+        {
+          "key": "dp-did-jafar-beggar",
+          "variant": "who-did",
+          "difficulty": "easy",
+          "brief": "Jafar disguises himself as an old beggar to send Aladdin into the cave.",
+          "subject": [
+            "علاء الدين",
+            "Aladdin"
+          ],
+          "prompt": "مين تنكّر بشكل شايب داخل السجن في «Aladdin»؟",
+          "options": [
+            "Jafar",
+            "Genie",
+            "Sultan",
+            "Iago"
+          ],
+          "reasons": [
+            "الجني يغيّر شكله كثير",
+            "شايب ويحب الألعاب",
+            "ببغاء يعرف يقلّد"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Aladdin_(1992_Disney_film)",
+              "quote": "Jafar disguises himself as an elderly beggar"
+            },
+            {
+              "source": "Disney Fandom",
+              "url": "https://disney.fandom.com/wiki/Jafar",
+              "quote": "when he removes his beggar disguise"
+            }
+          ]
+        },
+        {
+          "key": "dp-did-mulan-pole",
+          "variant": "who-did",
+          "difficulty": "easy",
+          "brief": "Mulan is the first recruit to climb the pole and retrieve the arrow.",
+          "subject": [
+            "مولان",
+            "Mulan"
+          ],
+          "prompt": "مين وصل للسهم بأغنية «I'll Make a Man Out of You»؟",
+          "options": [
+            "Mulan",
+            "Yao",
+            "Ling",
+            "Chien-Po"
+          ],
+          "reasons": [
+            "أول واحد طلبوا منه يجيبه",
+            "خفيف ويتفاخر بنفسه",
+            "أقوى واحد فيهم"
+          ],
+          "readings": [
+            {
+              "source": "Disney Fandom",
+              "url": "https://disney.fandom.com/wiki/Fa_Mulan",
+              "quote": "she was first to climb the pole and retrieve an arrow embedded in the top"
+            },
+            {
+              "source": "IMSDb",
+              "url": "https://imsdb.com/scripts/Mulan.html",
+              "quote": "As Shang comes out of his tent, the arrow he shot up onto the pole comes down to his feet."
+            }
+          ]
+        },
+        {
+          "key": "dp-did-tamatoa-hook",
+          "variant": "who-did",
+          "difficulty": "medium",
+          "brief": "Tamatoa had been keeping Maui's fishhook in Lalotai.",
+          "subject": [
+            "موانا",
+            "Moana"
+          ],
+          "prompt": "مين كان محتفظ بخطاف Maui في «Moana»؟",
+          "options": [
+            "Tamatoa",
+            "Te Ka",
+            "Kakamora",
+            "Chief Tui"
+          ],
+          "reasons": [
+            "عدوة Maui من زمان",
+            "قراصنة يسرقون أي شي",
+            "يخبي أسرار في الكهف"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Moana_(2016_film)",
+              "quote": "Maui first needs to retrieve his fishhook in Lalotai, the Realm of Monsters, from Tamatoa"
+            },
+            {
+              "source": "Disney Fandom",
+              "url": "https://disney.fandom.com/wiki/Tamatoa",
+              "quote": "Maui's Fish Hook (formerly)"
+            }
+          ]
+        },
+        {
+          "key": "dp-did-duke-flowers",
+          "variant": "who-did",
+          "difficulty": "medium",
+          "brief": "Duke Weaselton steals the night howler bulbs from a florist.",
+          "subject": [
+            "زوتوبيا",
+            "Zootopia"
+          ],
+          "prompt": "مين سرق من محل الورد في «Zootopia»؟",
+          "options": [
+            "Duke Weaselton",
+            "Nick",
+            "Finnick",
+            "Flash"
+          ],
+          "reasons": [
+            "نصّاب ويعرف يبيع أي شي",
+            "صغير ويشتغل بالخفا",
+            "آخر واحد تتوقعه يسرق"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Zootopia",
+              "quote": "Duke Weaselton for robbing a florist"
+            },
+            {
+              "source": "Disney Fandom",
+              "url": "https://disney.fandom.com/wiki/Duke_Weaselton",
+              "quote": "the flowers Duke stole"
+            }
+          ]
+        },
+        {
+          "key": "dp-did-woody-window",
+          "variant": "who-did",
+          "difficulty": "easy",
+          "brief": "Woody accidentally knocks Buzz out of the window.",
+          "subject": [
+            "حكاية لعبة",
+            "Toy Story"
+          ],
+          "prompt": "مين طيّح Buzz من الشباك في «Toy Story»؟",
+          "options": [
+            "Woody",
+            "Rex",
+            "Mr. Potato Head",
+            "Sid"
+          ],
+          "reasons": [
+            "ديناصور متوتر ويخرب كل شي",
+            "يتنمر ويحب المشاكل",
+            "ولد يعذب الألعاب"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Toy_Story",
+              "quote": "accidentally knocks him out the window"
+            },
+            {
+              "source": "Pixar Fandom",
+              "url": "https://pixar.fandom.com/wiki/Woody",
+              "quote": "Buzz gets knocked out of the window"
+            }
+          ]
+        },
+        {
+          "key": "dp-did-al-steals-woody",
+          "variant": "who-did",
+          "difficulty": "easy",
+          "brief": "Al steals Woody from the yard sale.",
+          "subject": [
+            "حكاية لعبة 2",
+            "Toy Story 2"
+          ],
+          "prompt": "مين سرق Woody في «Toy Story 2»؟",
+          "options": [
+            "Al",
+            "Zurg",
+            "Stinky Pete",
+            "Jessie"
+          ],
+          "reasons": [
+            "الشرير اللي يطارد الألعاب",
+            "عجوز يبي Woody معه",
+            "تبيه ينضم للمجموعة"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Toy_Story_2",
+              "quote": "identifying the thief as Al McWhiggin"
+            },
+            {
+              "source": "Pixar Fandom",
+              "url": "https://pixar.fandom.com/wiki/Al_McWhiggin",
+              "quote": "Al steals Woody"
+            }
+          ]
+        },
+        {
+          "key": "dp-did-dory-address",
+          "variant": "who-did",
+          "difficulty": "easy",
+          "brief": "Dory reads and remembers the address on the diver's mask.",
+          "subject": [
+            "البحث عن نيمو",
+            "Finding Nemo"
+          ],
+          "prompt": "مين حفظ عنوان «P. Sherman» في «Finding Nemo»؟",
+          "options": [
+            "Dory",
+            "Marlin",
+            "Nigel",
+            "Gill"
+          ],
+          "reasons": [
+            "أبوه ويدوّر عليه",
+            "طير يعرف المنطقة كلها",
+            "يعرف كل شي عن العيادة"
+          ],
+          "readings": [
+            {
+              "source": "IMSDb",
+              "url": "https://imsdb.com/scripts/Finding-Nemo.html",
+              "quote": "I remember what it said!"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Finding_Nemo",
+              "quote": "Dory recalls that she can read the address"
+            }
+          ]
+        },
+        {
+          "key": "dp-did-dash-water",
+          "variant": "who-did",
+          "difficulty": "easy",
+          "brief": "Dash runs on water while escaping on the island.",
+          "subject": [
+            "الخارقون",
+            "The Incredibles"
+          ],
+          "prompt": "مين ركض فوق الموية في «The Incredibles»؟",
+          "options": [
+            "Dash",
+            "Violet",
+            "Frozone",
+            "Elastigirl"
+          ],
+          "reasons": [
+            "تسوي دروع وتختفي",
+            "يجمّد الموية ويتزلج عليها",
+            "تتمدد وتصير قارب"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/List_of_The_Incredibles_characters",
+              "quote": "his speed allows him to be able to run over water without submerging"
+            },
+            {
+              "source": "Disney Fandom",
+              "url": "https://disney.fandom.com/wiki/Dash_Parr",
+              "quote": "fast enough to run on water"
+            }
+          ]
+        },
+        {
+          "key": "dp-did-russell-kevin",
+          "variant": "who-did",
+          "difficulty": "easy",
+          "brief": "Russell names the bird Kevin.",
+          "subject": [
+            "فوق",
+            "Up"
+          ],
+          "prompt": "مين سمّى الطير Kevin في «Up»؟",
+          "options": [
+            "Russell",
+            "Carl",
+            "Dug",
+            "Muntz"
+          ],
+          "reasons": [
+            "صاحب البيت الطاير",
+            "كلب يتكلم ويعلّق",
+            "يدوّر على الطير من سنين"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Up_(2009_film)",
+              "quote": "a giant flightless bird that Russell names Kevin"
+            },
+            {
+              "source": "Pixar Fandom",
+              "url": "https://pixar.fandom.com/wiki/Russell",
+              "quote": "an exotic bird which he names Kevin"
+            }
+          ]
+        },
+        {
+          "key": "dp-did-abuelita-guitar",
+          "variant": "who-did",
+          "difficulty": "easy",
+          "brief": "Abuelita smashes Miguel's guitar.",
+          "subject": [
+            "كوكو",
+            "Coco"
+          ],
+          "prompt": "مين كسر قيتار Miguel في «Coco»؟",
+          "options": [
+            "Abuelita",
+            "Mama Coco",
+            "Enrique",
+            "Luisa"
+          ],
+          "reasons": [
+            "جدة الكبيرة وأبوها موسيقي",
+            "أبوه ومع رأي العايلة",
+            "أمه وخايفة عليه"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Coco_(2017_film)",
+              "quote": "Miguel's grandmother, Elena, destroys his guitar"
+            },
+            {
+              "source": "IMSDb",
+              "url": "https://imsdb.com/scripts/Coco.html",
+              "quote": "Abuelita smashes it to bits!"
+            }
+          ]
+        },
+        {
+          "key": "dp-did-linguini-soup",
+          "variant": "who-did",
+          "difficulty": "medium",
+          "brief": "Linguini ruins the soup on his first night at Gusteau's.",
+          "subject": [
+            "الفأر الطباخ",
+            "Ratatouille"
+          ],
+          "prompt": "مين خرّب الشوربة بالبداية في «Ratatouille»؟",
+          "options": [
+            "Linguini",
+            "Remy",
+            "Skinner",
+            "Colette"
+          ],
+          "reasons": [
+            "يحط يده بكل قدر",
+            "مدير المطبخ العصبي",
+            "طباخة مستعجلة بالشغل"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Ratatouille_(film)",
+              "quote": "fix a leek soup he ruined"
+            },
+            {
+              "source": "Pixar Fandom",
+              "url": "https://pixar.fandom.com/wiki/Alfredo_Linguini",
+              "quote": "improving the soup he (Linguini) had wrecked earlier"
+            }
+          ]
+        },
+        {
+          "key": "dp-did-triton-grotto",
+          "variant": "who-did",
+          "difficulty": "easy",
+          "brief": "King Triton destroys Ariel's collection.",
+          "subject": [
+            "حورية البحر",
+            "The Little Mermaid"
+          ],
+          "prompt": "مين دمّر أغراض Ariel في «The Little Mermaid»؟",
+          "options": [
+            "King Triton",
+            "Ursula",
+            "Sebastian",
+            "Flounder"
+          ],
+          "reasons": [
+            "الساحرة الشريرة",
+            "كان يراقبها ويشتكي منها",
+            "صاحبها ويعرف مكان أغراضها"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/The_Little_Mermaid_(1989_film)",
+              "quote": "destroys her collection of artifacts"
+            },
+            {
+              "source": "Disney Fandom",
+              "url": "https://disney.fandom.com/wiki/King_Triton",
+              "quote": "destroys her collection of human things"
+            }
+          ]
+        },
+        {
+          "key": "dp-did-beast-wolves",
+          "variant": "who-did",
+          "difficulty": "medium",
+          "brief": "The Beast rescues Belle from the wolves.",
+          "subject": [
+            "الجميلة والوحش",
+            "Beauty and the Beast"
+          ],
+          "prompt": "مين أنقذ Belle من الذياب؟",
+          "options": [
+            "Beast",
+            "Gaston",
+            "Maurice",
+            "LeFou"
+          ],
+          "reasons": [
+            "صياد ويبي يتزوجها",
+            "أبوها ويدوّر عليها",
+            "يمشي ورا Gaston بكل مكان"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Beauty_and_the_Beast_(1991_film)",
+              "quote": "Wolves ambush Belle, and the Beast rescues her"
+            },
+            {
+              "source": "Disney Fandom",
+              "url": "https://disney.fandom.com/wiki/Beast",
+              "quote": "rescuing her from a pack of wolves"
+            }
+          ]
+        },
+        {
+          "key": "dp-did-merryweather-curse",
+          "variant": "who-did",
+          "difficulty": "hard",
+          "brief": "Merryweather softens Maleficent's curse into sleep.",
+          "subject": [
+            "الجميلة النائمة",
+            "Sleeping Beauty"
+          ],
+          "prompt": "مين خفّف لعنة الموت في «Sleeping Beauty»؟",
+          "options": [
+            "Merryweather",
+            "Flora",
+            "Fauna",
+            "King Stefan"
+          ],
+          "reasons": [
+            "الجنية اللي تقود الثلاث",
+            "أهدتها هدية بالحفلة",
+            "أبوها ويبي يحميها"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Sleeping_Beauty_(1959_film)",
+              "quote": "Merryweather uses her gift to soften the curse"
+            },
+            {
+              "source": "Disney Fandom",
+              "url": "https://disney.fandom.com/wiki/Sleeping_Beauty",
+              "quote": "Merryweather uses her gift to soften it"
+            }
+          ]
+        },
+        {
+          "key": "dp-did-sadness-memory",
+          "variant": "who-did",
+          "difficulty": "easy",
+          "brief": "Sadness touches a happy memory and turns it sad.",
+          "subject": [
+            "قلباً وقالباً",
+            "Inside Out"
+          ],
+          "prompt": "مين لمس الذكرى وقلبها زرقا في «Inside Out»؟",
+          "options": [
+            "Sadness",
+            "Fear",
+            "Disgust",
+            "Anger"
+          ],
+          "reasons": [
+            "يتوتر ويلمس أي شي",
+            "تلعب بالأزرار وتتدخل",
+            "يعصب ويضرب اللوحة"
+          ],
+          "readings": [
+            {
+              "source": "Disney Fandom",
+              "url": "https://disney.fandom.com/wiki/Sadness",
+              "quote": "Sadness was touching a memory that was originally positive"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Inside_Out_(2015_film)",
+              "quote": "retroactively saddens joyous memories"
+            }
+          ]
+        },
+        {
+          "key": "dp-did-anxiety-vault",
+          "variant": "who-did",
+          "difficulty": "easy",
+          "brief": "Anxiety has the original emotions bottled up and thrown into the vault.",
+          "subject": [
+            "Inside Out 2",
+            "قلباً وقالباً 2"
+          ],
+          "prompt": "مين حبس Joy وربعها في «Inside Out 2»؟",
+          "options": [
+            "Anxiety",
+            "Envy",
+            "Embarrassment",
+            "Ennui"
+          ],
+          "reasons": [
+            "شعور صغير يبي مكان غيره",
+            "شعور ضخم ومستحي",
+            "شعور طفشان وماسك الجوال"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Inside_Out_2",
+              "quote": "Anxiety, deciding that Riley needs to change"
+            },
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Inside_Out_2",
+              "quote": "Anxiety and the other new emotions sent the original emotions to the Vault inside a jar."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "not-there",
+      "name": "مين ما كان موجود؟",
+      "description": "مشهد أو فريق أو معركة مشهورة، واللاعب يختار الشخصية اللي ما كانت فيها. الثلاثة الباقين مؤكد إنهم كانوا موجودين. السؤال وجوابه من bank بالحرف (content-sources/movies/disney-pixar/not-there.json).",
+      "playerSolve": "عدّ اللي كانوا في المشهد، واللي يبقى هو الجواب.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "laqatha": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "not-there",
+          "name": "مين ما كان موجود؟",
+          "brief": "Which of four characters was not in a famous scene, team or fight.",
+          "evidenceType": "none",
+          "capacity": 12
+        }
+      ],
+      "capacity": 12,
+      "bank": [
+        {
+          "key": "dp-absent-rafiki-graveyard",
+          "variant": "not-there",
+          "difficulty": "medium",
+          "brief": "Rafiki is not in the elephant graveyard scene.",
+          "subject": [
+            "الأسد الملك",
+            "The Lion King"
+          ],
+          "prompt": "مين ما كان في مقبرة الفيلة بـ«The Lion King»؟",
+          "options": [
+            "Rafiki",
+            "Nala",
+            "Zazu",
+            "Simba"
+          ],
+          "reasons": [
+            "راحت مع Simba تستكشف",
+            "طير الملك ولحقهم",
+            "هو اللي يبي يشوفها"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/The_Lion_King",
+              "quote": "Simba and his best friend, Nala, are chased by three spotted hyenas named Shenzi, Banzai, and Ed. Mufasa is alerted by his majordomo, the hornbill Zazu"
+            },
+            {
+              "source": "Disney Fandom",
+              "url": "https://disney.fandom.com/wiki/Elephant_Graveyard",
+              "quote": "which is where Simba and Nala visit"
+            }
+          ]
+        },
+        {
+          "key": "dp-absent-nala-hakuna",
+          "variant": "not-there",
+          "difficulty": "easy",
+          "brief": "Nala does not sing Hakuna Matata.",
+          "subject": [
+            "الأسد الملك",
+            "The Lion King"
+          ],
+          "prompt": "مين ما غنّى «Hakuna Matata» في «The Lion King»؟",
+          "options": [
+            "Nala",
+            "Timon",
+            "Pumbaa",
+            "Simba"
+          ],
+          "reasons": [
+            "صاحب الأغنية والفلسفة",
+            "يشاركه الغنا دايم",
+            "تعلّمها منهم وغناها"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/The_Lion_King",
+              "quote": "Pumbaa and Timon: [singing] Hakuna Matata!"
+            },
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/The_Lion_King",
+              "quote": "Young Simba and Timon: [singing]"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/The_Lion_King",
+              "quote": "an adult Simba rescues Timon and Pumbaa from a hungry lioness, who is revealed to be Nala"
+            }
+          ]
+        },
+        {
+          "key": "dp-absent-bopeep-rescue",
+          "variant": "not-there",
+          "difficulty": "medium",
+          "brief": "Bo Peep stays home while the toys go to rescue Woody.",
+          "subject": [
+            "حكاية لعبة 2",
+            "Toy Story 2"
+          ],
+          "prompt": "مين ما طلع ينقذ Woody في «Toy Story 2»؟",
+          "options": [
+            "Bo Peep",
+            "Rex",
+            "Hamm",
+            "Slinky"
+          ],
+          "reasons": [
+            "ديناصور يخاف من كل شي",
+            "حصالة ما تتحرك كثير",
+            "كلب زنبرك وبطيء"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Toy_Story_2",
+              "quote": "Buzz, Mr. Potato Head, Slinky Dog, Rex, and Hamm venture out to Al's Toy Barn to rescue Woody."
+            },
+            {
+              "source": "Pixar Fandom",
+              "url": "https://pixar.fandom.com/wiki/Toy_Story_2",
+              "quote": "Rex, Mr. Potato Head, Slinky Dog, and Hamm agree to join Buzz's rescue party"
+            }
+          ]
+        },
+        {
+          "key": "dp-absent-rex-pizzaplanet",
+          "variant": "not-there",
+          "difficulty": "medium",
+          "brief": "Rex never goes to Pizza Planet.",
+          "subject": [
+            "حكاية لعبة",
+            "Toy Story"
+          ],
+          "prompt": "مين ما وصل «Pizza Planet» في «Toy Story»؟",
+          "options": [
+            "Rex",
+            "Woody",
+            "Buzz",
+            "Sid"
+          ],
+          "reasons": [
+            "ركب سيارة التوصيل",
+            "دخل لعبة المخلب",
+            "كان يلعب هناك"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Toy_Story",
+              "quote": "At Pizza Planet, Buzz mistakes a claw machine for a rocket and climbs in, pursued by Woody. Sid Phillips"
+            },
+            {
+              "source": "IMSDb",
+              "url": "https://imsdb.com/scripts/Toy-Story.html",
+              "quote": "The delivery truck barrels into the parking lot and parks."
+            }
+          ]
+        },
+        {
+          "key": "dp-absent-frozone-island",
+          "variant": "not-there",
+          "difficulty": "medium",
+          "brief": "Frozone never goes to Syndrome's island.",
+          "subject": [
+            "الخارقون",
+            "The Incredibles"
+          ],
+          "prompt": "مين ما راح جزيرة Syndrome في «The Incredibles»؟",
+          "options": [
+            "Frozone",
+            "Elastigirl",
+            "Violet",
+            "Dash"
+          ],
+          "reasons": [
+            "طارت بطيارة تدوّر زوجها",
+            "انخشّت معهم بالطيارة",
+            "ركض في الغابة هناك"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/The_Incredibles",
+              "quote": "Helen borrows a private plane to fly to Nomanisan; Violet and Dash stow away"
+            },
+            {
+              "source": "Disney Fandom",
+              "url": "https://disney.fandom.com/wiki/Violet_Parr",
+              "quote": "they stow away on their mother's jet"
+            }
+          ]
+        },
+        {
+          "key": "dp-absent-boo-himalaya",
+          "variant": "not-there",
+          "difficulty": "easy",
+          "brief": "Boo is not with Mike and Sulley in the Himalayas.",
+          "subject": [
+            "شركة المرعبين المحدودة",
+            "Monsters, Inc.",
+            "Monsters, Inc"
+          ],
+          "prompt": "مين ما راح جبال الثلج في «Monsters, Inc.»؟",
+          "options": [
+            "Boo",
+            "Mike",
+            "Sulley",
+            "Yeti"
+          ],
+          "reasons": [
+            "انرمى هناك مع صاحبه",
+            "انطرد ويدوّر طريق الرجعة",
+            "وحش الثلج ساكن هناك"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Monsters,_Inc.",
+              "quote": "he abducts Boo and banishes Mike and Sulley to the Himalayas"
+            },
+            {
+              "source": "Pixar Fandom",
+              "url": "https://pixar.fandom.com/wiki/Monsters,_Inc._(film)",
+              "quote": "banishing the two to the Himalayas. The two stay with the Yeti"
+            }
+          ]
+        },
+        {
+          "key": "dp-absent-kingcandy-badanon",
+          "variant": "not-there",
+          "difficulty": "medium",
+          "brief": "King Candy does not attend the Bad-Anon meeting.",
+          "subject": [
+            "رالف المدمر",
+            "Wreck-It Ralph"
+          ],
+          "prompt": "مين ما حضر اجتماع الأشرار في «Wreck-It Ralph»؟",
+          "options": [
+            "King Candy",
+            "Bowser",
+            "Zangief",
+            "Clyde"
+          ],
+          "reasons": [
+            "شرير لعبة Mario المعروف",
+            "مصارع من لعبة قتال",
+            "شبح Pac-Man ويدير الجلسة"
+          ],
+          "readings": [
+            {
+              "source": "Disney Fandom",
+              "url": "https://disney.fandom.com/wiki/Bad-Anon",
+              "quote": "Clyde from Pac-Man (group leader)"
+            },
+            {
+              "source": "Disney Fandom",
+              "url": "https://disney.fandom.com/wiki/Bad-Anon",
+              "quote": "Zangief from Street Fighter II"
+            },
+            {
+              "source": "Disney Fandom",
+              "url": "https://disney.fandom.com/wiki/Bad-Anon",
+              "quote": "Bowser from Super Mario Bros."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Wreck-It_Ralph",
+              "quote": "including Bowser, Clyde, Doctor Eggman, M. Bison and Zangief"
+            }
+          ]
+        },
+        {
+          "key": "dp-absent-beast-beourguest",
+          "variant": "not-there",
+          "difficulty": "medium",
+          "brief": "The Beast is not at the Be Our Guest dinner.",
+          "subject": [
+            "الجميلة والوحش",
+            "Beauty and the Beast"
+          ],
+          "prompt": "مين ما حضر عشاء «Be Our Guest»؟",
+          "options": [
+            "Beast",
+            "Lumiere",
+            "Mrs. Potts",
+            "Cogsworth"
+          ],
+          "reasons": [
+            "الشمعدان اللي يقود الأغنية",
+            "إبريق الشاي ويقدم الأكل",
+            "الساعة وكان يبي يوقفها"
+          ],
+          "readings": [
+            {
+              "source": "Disney Fandom",
+              "url": "https://disney.fandom.com/wiki/Be_Our_Guest",
+              "quote": "by the castle's staff of enchanted servants to Belle"
+            },
+            {
+              "source": "Disney Fandom",
+              "url": "https://disney.fandom.com/wiki/Be_Our_Guest",
+              "quote": "This was against the Beast's orders, prompting Cogsworth to try and put an end to the spectacle"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Beauty_and_the_Beast_(1991_film)",
+              "quote": "sung to Belle by the objects"
+            }
+          ]
+        },
+        {
+          "key": "dp-absent-barbie-dump",
+          "variant": "not-there",
+          "difficulty": "medium",
+          "brief": "Barbie is not at the trash center with the other toys.",
+          "subject": [
+            "حكاية لعبة 3",
+            "Toy Story 3"
+          ],
+          "prompt": "مين ما وصل المحرقة في «Toy Story 3»؟",
+          "options": [
+            "Barbie",
+            "Rex",
+            "Jessie",
+            "Hamm"
+          ],
+          "reasons": [
+            "ديناصور يخاف من كل شي",
+            "راعية البقر صاحبة Woody",
+            "الحصالة اللي يعلّق دايم"
+          ],
+          "readings": [
+            {
+              "source": "Pixar Fandom",
+              "url": "https://pixar.fandom.com/wiki/Toy_Story_3",
+              "quote": "Barbie and Ken are forced to remain behind"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Toy_Story_3",
+              "quote": "The toys are brought to a local trash center"
+            },
+            {
+              "source": "Pixar Fandom",
+              "url": "https://pixar.fandom.com/wiki/Toy_Story_3",
+              "quote": "Lotso drags Woody into the dumpster with him, and the rest of Andy's toys refuse to abandon him and also jump in"
+            }
+          ]
+        },
+        {
+          "key": "dp-absent-embarrassment-vault",
+          "variant": "not-there",
+          "difficulty": "hard",
+          "brief": "Embarrassment is not one of the emotions locked in the vault.",
+          "subject": [
+            "Inside Out 2",
+            "قلباً وقالباً 2"
+          ],
+          "prompt": "مين ما انحبس في «Inside Out 2»؟",
+          "options": [
+            "Embarrassment",
+            "Joy",
+            "Anger",
+            "Disgust"
+          ],
+          "reasons": [
+            "قائدة الفريق القديم",
+            "عصبي وما يعجبه الوضع",
+            "من المشاعر الأصلية"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Inside_Out_2",
+              "quote": "has the old emotions bottled up and thrown into a vault"
+            },
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Inside_Out_2",
+              "quote": "Anxiety and the other new emotions sent the original emotions to the Vault inside a jar."
+            }
+          ]
+        },
+        {
+          "key": "dp-absent-kristoff-coronation",
+          "variant": "not-there",
+          "difficulty": "medium",
+          "brief": "Kristoff is not at the coronation.",
+          "subject": [
+            "فروزن",
+            "Frozen"
+          ],
+          "prompt": "مين ما حضر تتويج Elsa في «Frozen»؟",
+          "options": [
+            "Kristoff",
+            "Anna",
+            "Hans",
+            "Duke"
+          ],
+          "reasons": [
+            "أختها وكانت متحمسة",
+            "أمير جاي من برا",
+            "ضيف وشكله مريب"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Frozen_(2013_film)",
+              "quote": "Visiting dignitaries include the handsome Prince Hans"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Frozen_(2013_film)",
+              "quote": "She meets an ice courier named Kristoff"
+            },
+            {
+              "source": "Disney Fandom",
+              "url": "https://disney.fandom.com/wiki/Duke_of_Weselton",
+              "quote": "the Duke attends Elsa's crowning coronation"
+            }
+          ]
+        },
+        {
+          "key": "dp-absent-abuelita-deadland",
+          "variant": "not-there",
+          "difficulty": "easy",
+          "brief": "Abuelita never goes to the Land of the Dead.",
+          "subject": [
+            "كوكو",
+            "Coco"
+          ],
+          "prompt": "مين ما راح عالم الأموات في «Coco»؟",
+          "options": [
+            "Abuelita",
+            "Miguel",
+            "Dante",
+            "Mama Imelda"
+          ],
+          "reasons": [
+            "الولد اللي أخذ القيتار",
+            "الكلب اللي يلحقه",
+            "جدة العايلة الكبيرة"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Coco_(2017_film)",
+              "quote": "accidentally transported to the Land of the Dead"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Coco_(2017_film)",
+              "quote": "they realize Imelda cannot visit since Miguel removed her photo"
+            },
+            {
+              "source": "IMSDb",
+              "url": "https://imsdb.com/scripts/Coco.html",
+              "quote": "Dante"
+            }
+          ]
         }
       ]
     }

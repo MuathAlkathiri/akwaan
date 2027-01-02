@@ -2,6 +2,7 @@
 
 import type { ChatChannel, ChatListener } from "../chat/chat-channel";
 import type {
+  FarCallState,
   VoiceChannel,
   VoiceNotice,
   VoiceReply,
@@ -89,6 +90,7 @@ export function LiveSessionProvider({
   );
   const chatListeners = useRef(new Set<ChatListener>());
   const voiceListeners = useRef(new Set<(notice: VoiceNotice) => void>());
+  const farCallListeners = useRef(new Set<(call: FarCallState) => void>());
   const snapshotRef = useRef(state.snapshot);
   const syncStateRef = useRef(syncState);
   const restoredTimerRef = useRef<number>();
@@ -180,6 +182,8 @@ export function LiveSessionProvider({
         chatListeners.current.forEach((listener) => listener(event, payload)),
       onVoice: (notice) =>
         voiceListeners.current.forEach((listener) => listener(notice)),
+      onVoiceRoom: (call) =>
+        farCallListeners.current.forEach((listener) => listener(call)),
     });
     return () => {
       window.clearTimeout(restoredTimerRef.current);
@@ -405,11 +409,18 @@ export function LiveSessionProvider({
         code: "NO_ANSWER",
       };
     return {
-      join: () => ask("voice:join", { sessionId }),
+      join: (how) => ask("voice:join", { sessionId, ...how }),
       publish: (own) => ask("voice:publish", own),
       hear: () => ask("voice:hear"),
       answer: (sdp) => ask("voice:answer", { sdp }),
       leave: () => socketRef.current?.leaveVoice(),
+      room: (token) =>
+        ask("voice:room", { sessionId, ...(token ? { token } : {}) }),
+      listenRoom: (listener) => {
+        const listeners = farCallListeners.current;
+        listeners.add(listener);
+        return () => listeners.delete(listener);
+      },
       listen: (listener) => {
         const listeners = voiceListeners.current;
         listeners.add(listener);

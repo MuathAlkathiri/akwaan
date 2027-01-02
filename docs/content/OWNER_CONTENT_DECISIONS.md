@@ -1262,6 +1262,36 @@ whole file into a prompt.
 
 ---
 
+### D-146 · عالم الأفلام: نسأل عن المشهد والشخصية، مو عن الممثل والمدة
+
+- date: 2027-01-02
+- provenance: owner, مراجعة سؤال من كل عائلة (منقولة من جلسة المراجعة)
+- applies: world=movies; scope=*; mechanic=read-your-opponent,closest,bomb; family=who-said,quote-to-movie,who-did,not-there,odd-movie-out,actor-or-voice,film-length,film-in-drawings,iconic-prop
+- type: rule
+- status: active
+- supersedes: none؛ يوقف `film-length` اللي انفتحت في 2026-12-26
+- enforced: `movies-family-catalog.spec.ts`؛ `movies-bomb-quote-banks.spec.ts`؛ `test_family_catalog.py`؛ human (صحة الأسئلة)
+- decision: (1) «مين قالها؟» تسمّي الفيلم، وخياراتها كلها شخصيات من نفس الفيلم. (2) «من أي فيلم؟» تنتقل من القنبلة إلى اقرأ خصمك بأربعة أفلام. (3) توقفت «الفيلم بالرسمات» و«مين الممثل أو الصوت؟» و«كم مدته؟»، و«الفيلم الدخيل» إلا في ديزني وبيكسار بصفة وحدة: بيكسار أو لا. (4) عائلتين جديدة في اقرأ خصمك: «مين سوّاها؟» و«مين ما كان موجود؟». (5) الأرقام من داخل القصة بس، في «أرقام من الشاشة». (6) السفينة سؤالها «وش اسم هالسفينة؟».
+- limit: في «مين ما كان موجود؟» جواب واحد بس صحيح، والأربعة كلهم متحقق منهم.
+- note: «الأغنية بالرسمات» و«كلمات مين؟» في عالم الموسيقى ما تغيّرت.
+
+---
+
+### D-147 · القطها: خمسة مشاهد من الفيلم، من الأصعب للأسهل
+
+- date: 2027-01-02
+- provenance: owner, اعتماد شكل السؤال مع مثالين (منقولة من جلسة المراجعة)
+- applies: world=movies; scope=*; mechanic=laqatha; family=five-clue-movie-ladder
+- type: rule
+- status: active
+- supersedes: none؛ يحل محل وصف «تفصيلة يعرفها المتابع» وصورة الدليل الرابع والعنوان العربي أول في `WORLD_PLAN.md`
+- enforced: `laqatha-films.spec.ts`؛ `laqatha-films-lists.spec.ts`؛ `laqatha-generation.spec.ts`؛ human (المتعة)
+- decision: كل دليل شي يصير داخل الفيلم، 8 كلمات أو أقل، بسعودي بسيط، وأسماء الأفلام والشخصيات بالإنجليزي. بدون ممثل ولا مخرج ولا سنة ولا إيرادات ولا جوائز، وبدون الاسم ولا كلمة تكشفه، وبدون حرق النهاية. أغلب الناس يعرفونه عند الدليل الثالث أو الرابع، والخامس شبه واضح. نص بس، وكل دليل له مصدر.
+- limit: الفيلم ينسأل مرة وحدة في عالم الأفلام، وما ينسأل في القطها إذا القنبلة تسأل عن اسمه في نفس السكوب.
+- note: جزء من سلسلة له جوابه: اسمه أو السلسلة مع رقمه. «Harry Potter» لحالها ما تنحسب.
+
+---
+
 ## Open questions for the owner
 
 Collected by `python3 decisions.py --status open,conflict`. As of v2 (2026-12-03): none open. Decisions whose enforcement lags the repo are listed in `ai/content-skills/FOLLOW_UPS.md`.

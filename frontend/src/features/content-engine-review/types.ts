@@ -350,6 +350,11 @@ export interface ReviewCandidate {
     concept?: string;
     /** رسالة من المسافر: the article its clues were written from. */
     travelCallPlace?: { article?: string };
+    /** القطها: the page behind each clue, and what the checks found weak. */
+    laqathaFilm?: {
+      clues?: Array<{ text: string; source: string; quote: string }>;
+      notes?: Array<{ code: string; detail: string }>;
+    };
     /** Music asked by ear: the answer, and the songs in the clip as they play. */
     songSound?: {
       answer: string;

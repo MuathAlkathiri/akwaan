@@ -32,6 +32,12 @@
   overscroll-behavior: contain;
 }
 
+/* The call's row under a header that is no frame. */
+.call {
+  padding-bottom: 6px;
+  background: var(--shell-team);
+}
+
 /* A screen with no frame of its own keeps its air; the copy still has none. */
 .padded {
   --copy-bleed: 12px;

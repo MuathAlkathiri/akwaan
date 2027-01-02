@@ -1,0 +1,446 @@
+[
+  {
+    "key": "dp-absent-rafiki-graveyard",
+    "variant": "not-there",
+    "difficulty": "medium",
+    "brief": "Rafiki is not in the elephant graveyard scene.",
+    "subject": [
+      "الأسد الملك",
+      "The Lion King"
+    ],
+    "prompt": "مين ما كان في مقبرة الفيلة بـ«The Lion King»؟",
+    "options": [
+      "Rafiki",
+      "Nala",
+      "Zazu",
+      "Simba"
+    ],
+    "reasons": [
+      "راحت مع Simba تستكشف",
+      "طير الملك ولحقهم",
+      "هو اللي يبي يشوفها"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/The_Lion_King",
+        "quote": "Simba and his best friend, Nala, are chased by three spotted hyenas named Shenzi, Banzai, and Ed. Mufasa is alerted by his majordomo, the hornbill Zazu"
+      },
+      {
+        "source": "Disney Fandom",
+        "url": "https://disney.fandom.com/wiki/Elephant_Graveyard",
+        "quote": "which is where Simba and Nala visit"
+      }
+    ]
+  },
+  {
+    "key": "dp-absent-nala-hakuna",
+    "variant": "not-there",
+    "difficulty": "easy",
+    "brief": "Nala does not sing Hakuna Matata.",
+    "subject": [
+      "الأسد الملك",
+      "The Lion King"
+    ],
+    "prompt": "مين ما غنّى «Hakuna Matata» في «The Lion King»؟",
+    "options": [
+      "Nala",
+      "Timon",
+      "Pumbaa",
+      "Simba"
+    ],
+    "reasons": [
+      "صاحب الأغنية والفلسفة",
+      "يشاركه الغنا دايم",
+      "تعلّمها منهم وغناها"
+    ],
+    "readings": [
+      {
+        "source": "Wikiquote",
+        "url": "https://en.wikiquote.org/wiki/The_Lion_King",
+        "quote": "Pumbaa and Timon: [singing] Hakuna Matata!"
+      },
+      {
+        "source": "Wikiquote",
+        "url": "https://en.wikiquote.org/wiki/The_Lion_King",
+        "quote": "Young Simba and Timon: [singing]"
+      },
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/The_Lion_King",
+        "quote": "an adult Simba rescues Timon and Pumbaa from a hungry lioness, who is revealed to be Nala"
+      }
+    ]
+  },
+  {
+    "key": "dp-absent-bopeep-rescue",
+    "variant": "not-there",
+    "difficulty": "medium",
+    "brief": "Bo Peep stays home while the toys go to rescue Woody.",
+    "subject": [
+      "حكاية لعبة 2",
+      "Toy Story 2"
+    ],
+    "prompt": "مين ما طلع ينقذ Woody في «Toy Story 2»؟",
+    "options": [
+      "Bo Peep",
+      "Rex",
+      "Hamm",
+      "Slinky"
+    ],
+    "reasons": [
+      "ديناصور يخاف من كل شي",
+      "حصالة ما تتحرك كثير",
+      "كلب زنبرك وبطيء"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Toy_Story_2",
+        "quote": "Buzz, Mr. Potato Head, Slinky Dog, Rex, and Hamm venture out to Al's Toy Barn to rescue Woody."
+      },
+      {
+        "source": "Pixar Fandom",
+        "url": "https://pixar.fandom.com/wiki/Toy_Story_2",
+        "quote": "Rex, Mr. Potato Head, Slinky Dog, and Hamm agree to join Buzz's rescue party"
+      }
+    ]
+  },
+  {
+    "key": "dp-absent-rex-pizzaplanet",
+    "variant": "not-there",
+    "difficulty": "medium",
+    "brief": "Rex never goes to Pizza Planet.",
+    "subject": [
+      "حكاية لعبة",
+      "Toy Story"
+    ],
+    "prompt": "مين ما وصل «Pizza Planet» في «Toy Story»؟",
+    "options": [
+      "Rex",
+      "Woody",
+      "Buzz",
+      "Sid"
+    ],
+    "reasons": [
+      "ركب سيارة التوصيل",
+      "دخل لعبة المخلب",
+      "كان يلعب هناك"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Toy_Story",
+        "quote": "At Pizza Planet, Buzz mistakes a claw machine for a rocket and climbs in, pursued by Woody. Sid Phillips"
+      },
+      {
+        "source": "IMSDb",
+        "url": "https://imsdb.com/scripts/Toy-Story.html",
+        "quote": "The delivery truck barrels into the parking lot and parks."
+      }
+    ]
+  },
+  {
+    "key": "dp-absent-frozone-island",
+    "variant": "not-there",
+    "difficulty": "medium",
+    "brief": "Frozone never goes to Syndrome's island.",
+    "subject": [
+      "الخارقون",
+      "The Incredibles"
+    ],
+    "prompt": "مين ما راح جزيرة Syndrome في «The Incredibles»؟",
+    "options": [
+      "Frozone",
+      "Elastigirl",
+      "Violet",
+      "Dash"
+    ],
+    "reasons": [
+      "طارت بطيارة تدوّر زوجها",
+      "انخشّت معهم بالطيارة",
+      "ركض في الغابة هناك"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/The_Incredibles",
+        "quote": "Helen borrows a private plane to fly to Nomanisan; Violet and Dash stow away"
+      },
+      {
+        "source": "Disney Fandom",
+        "url": "https://disney.fandom.com/wiki/Violet_Parr",
+        "quote": "they stow away on their mother's jet"
+      }
+    ]
+  },
+  {
+    "key": "dp-absent-boo-himalaya",
+    "variant": "not-there",
+    "difficulty": "easy",
+    "brief": "Boo is not with Mike and Sulley in the Himalayas.",
+    "subject": [
+      "شركة المرعبين المحدودة",
+      "Monsters, Inc.",
+      "Monsters, Inc"
+    ],
+    "prompt": "مين ما راح جبال الثلج في «Monsters, Inc.»؟",
+    "options": [
+      "Boo",
+      "Mike",
+      "Sulley",
+      "Yeti"
+    ],
+    "reasons": [
+      "انرمى هناك مع صاحبه",
+      "انطرد ويدوّر طريق الرجعة",
+      "وحش الثلج ساكن هناك"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Monsters,_Inc.",
+        "quote": "he abducts Boo and banishes Mike and Sulley to the Himalayas"
+      },
+      {
+        "source": "Pixar Fandom",
+        "url": "https://pixar.fandom.com/wiki/Monsters,_Inc._(film)",
+        "quote": "banishing the two to the Himalayas. The two stay with the Yeti"
+      }
+    ]
+  },
+  {
+    "key": "dp-absent-kingcandy-badanon",
+    "variant": "not-there",
+    "difficulty": "medium",
+    "brief": "King Candy does not attend the Bad-Anon meeting.",
+    "subject": [
+      "رالف المدمر",
+      "Wreck-It Ralph"
+    ],
+    "prompt": "مين ما حضر اجتماع الأشرار في «Wreck-It Ralph»؟",
+    "options": [
+      "King Candy",
+      "Bowser",
+      "Zangief",
+      "Clyde"
+    ],
+    "reasons": [
+      "شرير لعبة Mario المعروف",
+      "مصارع من لعبة قتال",
+      "شبح Pac-Man ويدير الجلسة"
+    ],
+    "readings": [
+      {
+        "source": "Disney Fandom",
+        "url": "https://disney.fandom.com/wiki/Bad-Anon",
+        "quote": "Clyde from Pac-Man (group leader)"
+      },
+      {
+        "source": "Disney Fandom",
+        "url": "https://disney.fandom.com/wiki/Bad-Anon",
+        "quote": "Zangief from Street Fighter II"
+      },
+      {
+        "source": "Disney Fandom",
+        "url": "https://disney.fandom.com/wiki/Bad-Anon",
+        "quote": "Bowser from Super Mario Bros."
+      },
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Wreck-It_Ralph",
+        "quote": "including Bowser, Clyde, Doctor Eggman, M. Bison and Zangief"
+      }
+    ]
+  },
+  {
+    "key": "dp-absent-beast-beourguest",
+    "variant": "not-there",
+    "difficulty": "medium",
+    "brief": "The Beast is not at the Be Our Guest dinner.",
+    "subject": [
+      "الجميلة والوحش",
+      "Beauty and the Beast"
+    ],
+    "prompt": "مين ما حضر عشاء «Be Our Guest»؟",
+    "options": [
+      "Beast",
+      "Lumiere",
+      "Mrs. Potts",
+      "Cogsworth"
+    ],
+    "reasons": [
+      "الشمعدان اللي يقود الأغنية",
+      "إبريق الشاي ويقدم الأكل",
+      "الساعة وكان يبي يوقفها"
+    ],
+    "readings": [
+      {
+        "source": "Disney Fandom",
+        "url": "https://disney.fandom.com/wiki/Be_Our_Guest",
+        "quote": "by the castle's staff of enchanted servants to Belle"
+      },
+      {
+        "source": "Disney Fandom",
+        "url": "https://disney.fandom.com/wiki/Be_Our_Guest",
+        "quote": "This was against the Beast's orders, prompting Cogsworth to try and put an end to the spectacle"
+      },
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Beauty_and_the_Beast_(1991_film)",
+        "quote": "sung to Belle by the objects"
+      }
+    ]
+  },
+  {
+    "key": "dp-absent-barbie-dump",
+    "variant": "not-there",
+    "difficulty": "medium",
+    "brief": "Barbie is not at the trash center with the other toys.",
+    "subject": [
+      "حكاية لعبة 3",
+      "Toy Story 3"
+    ],
+    "prompt": "مين ما وصل المحرقة في «Toy Story 3»؟",
+    "options": [
+      "Barbie",
+      "Rex",
+      "Jessie",
+      "Hamm"
+    ],
+    "reasons": [
+      "ديناصور يخاف من كل شي",
+      "راعية البقر صاحبة Woody",
+      "الحصالة اللي يعلّق دايم"
+    ],
+    "readings": [
+      {
+        "source": "Pixar Fandom",
+        "url": "https://pixar.fandom.com/wiki/Toy_Story_3",
+        "quote": "Barbie and Ken are forced to remain behind"
+      },
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Toy_Story_3",
+        "quote": "The toys are brought to a local trash center"
+      },
+      {
+        "source": "Pixar Fandom",
+        "url": "https://pixar.fandom.com/wiki/Toy_Story_3",
+        "quote": "Lotso drags Woody into the dumpster with him, and the rest of Andy's toys refuse to abandon him and also jump in"
+      }
+    ]
+  },
+  {
+    "key": "dp-absent-embarrassment-vault",
+    "variant": "not-there",
+    "difficulty": "hard",
+    "brief": "Embarrassment is not one of the emotions locked in the vault.",
+    "subject": [
+      "Inside Out 2",
+      "قلباً وقالباً 2"
+    ],
+    "prompt": "مين ما انحبس في «Inside Out 2»؟",
+    "options": [
+      "Embarrassment",
+      "Joy",
+      "Anger",
+      "Disgust"
+    ],
+    "reasons": [
+      "قائدة الفريق القديم",
+      "عصبي وما يعجبه الوضع",
+      "من المشاعر الأصلية"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Inside_Out_2",
+        "quote": "has the old emotions bottled up and thrown into a vault"
+      },
+      {
+        "source": "Wikiquote",
+        "url": "https://en.wikiquote.org/wiki/Inside_Out_2",
+        "quote": "Anxiety and the other new emotions sent the original emotions to the Vault inside a jar."
+      }
+    ]
+  },
+  {
+    "key": "dp-absent-kristoff-coronation",
+    "variant": "not-there",
+    "difficulty": "medium",
+    "brief": "Kristoff is not at the coronation.",
+    "subject": [
+      "فروزن",
+      "Frozen"
+    ],
+    "prompt": "مين ما حضر تتويج Elsa في «Frozen»؟",
+    "options": [
+      "Kristoff",
+      "Anna",
+      "Hans",
+      "Duke"
+    ],
+    "reasons": [
+      "أختها وكانت متحمسة",
+      "أمير جاي من برا",
+      "ضيف وشكله مريب"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Frozen_(2013_film)",
+        "quote": "Visiting dignitaries include the handsome Prince Hans"
+      },
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Frozen_(2013_film)",
+        "quote": "She meets an ice courier named Kristoff"
+      },
+      {
+        "source": "Disney Fandom",
+        "url": "https://disney.fandom.com/wiki/Duke_of_Weselton",
+        "quote": "the Duke attends Elsa's crowning coronation"
+      }
+    ]
+  },
+  {
+    "key": "dp-absent-abuelita-deadland",
+    "variant": "not-there",
+    "difficulty": "easy",
+    "brief": "Abuelita never goes to the Land of the Dead.",
+    "subject": [
+      "كوكو",
+      "Coco"
+    ],
+    "prompt": "مين ما راح عالم الأموات في «Coco»؟",
+    "options": [
+      "Abuelita",
+      "Miguel",
+      "Dante",
+      "Mama Imelda"
+    ],
+    "reasons": [
+      "الولد اللي أخذ القيتار",
+      "الكلب اللي يلحقه",
+      "جدة العايلة الكبيرة"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Coco_(2017_film)",
+        "quote": "accidentally transported to the Land of the Dead"
+      },
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Coco_(2017_film)",
+        "quote": "they realize Imelda cannot visit since Miguel removed her photo"
+      },
+      {
+        "source": "IMSDb",
+        "url": "https://imsdb.com/scripts/Coco.html",
+        "quote": "Dante"
+      }
+    ]
+  }
+]

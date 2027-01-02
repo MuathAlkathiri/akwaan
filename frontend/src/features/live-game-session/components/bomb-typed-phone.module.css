@@ -116,7 +116,9 @@
   color: var(--look-lavender);
 }
 
-.mute {
+/* Doubled: the button's own `display` is in another file, which may load last,
+   and its empty place would push the two buttons beside it apart. */
+.mute.mute {
   display: none;
 }
 

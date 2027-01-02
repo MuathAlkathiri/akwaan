@@ -1,0 +1,2067 @@
+{
+  "scope": "movies/disney-pixar",
+  "note": "Checked films for القطها (five-clue-movie-ladder). A scene's level is how much it gives away: 1 hardest, 5 easiest.",
+  "films": [
+    {
+      "key": "toy-story",
+      "titleEn": "Toy Story",
+      "titleAr": "حكاية لعبة",
+      "article": "https://en.wikipedia.org/wiki/Toy_Story",
+      "accepted": [
+        "Toy Story",
+        "حكاية لعبة",
+        "توي ستوري",
+        "تويستوري",
+        "قصة لعبة",
+        "Toy Story 1",
+        "حكاية لعبة 1",
+        "توي ستوري 1",
+        "حكاية لعبة الجزء الأول"
+      ],
+      "giveaways": [
+        "Toy Story",
+        "حكاية لعبة",
+        "توي ستوري",
+        "قصة لعبة"
+      ],
+      "people": [
+        "John Lasseter",
+        "جون لاسيتر",
+        "Tom Hanks",
+        "توم هانكس",
+        "Tim Allen",
+        "تيم ألين",
+        "Don Rickles",
+        "دون ريكلز"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "A birthday party scares everyone.",
+          "source": "https://en.wikipedia.org/wiki/Toy_Story",
+          "quote": "During the party for Andy's sixth birthday, the toys become concerned that Andy might receive a new toy that will replace them."
+        },
+        {
+          "level": 1,
+          "fact": "He tries to hide his rival and knocks him out the window.",
+          "source": "https://en.wikipedia.org/wiki/Toy_Story",
+          "quote": "Woody attempts to trap Buzz behind Andy's desk, but accidentally knocks him out the window instead."
+        },
+        {
+          "level": 2,
+          "fact": "Little soldiers spy on the party guests.",
+          "source": "https://disney.fandom.com/wiki/Toy_Story",
+          "quote": "Woody sends the Green Army Men led by Sarge downstairs to spy on the party guests."
+        },
+        {
+          "level": 2,
+          "fact": "He ends up at a tea party with headless dolls.",
+          "source": "https://disney.fandom.com/wiki/Toy_Story",
+          "quote": "dressed as \"Mrs. Nesbitt\" and attending a tea party with a few of Hannah's headless dolls"
+        },
+        {
+          "level": 3,
+          "fact": "The neighbour's kid destroys toys just for fun.",
+          "source": "https://disney.fandom.com/wiki/Toy_Story",
+          "quote": "Sid Phillips, a boy who lives next door to Andy and is known to torture and destroy toys just for fun."
+        },
+        {
+          "level": 3,
+          "fact": "He climbs into a claw machine, thinking it is a spaceship.",
+          "source": "https://disney.fandom.com/wiki/Toy_Story",
+          "quote": "climbs into a toy crane game, thinking that it is a spaceship"
+        },
+        {
+          "level": 4,
+          "fact": "One of them is sure he is a real space ranger.",
+          "source": "https://en.wikipedia.org/wiki/Toy_Story",
+          "quote": "a Buzz Lightyear action figure, who believes that he is an actual Space Ranger and does not know that he is a toy."
+        },
+        {
+          "level": 5,
+          "fact": "Toys come alive when Andy leaves the room.",
+          "source": "https://disney.fandom.com/wiki/Toy_Story",
+          "quote": "While he is away, all of the toys come to life, including Woody."
+        }
+      ]
+    },
+    {
+      "key": "toy-story-2",
+      "titleEn": "Toy Story 2",
+      "titleAr": "حكاية لعبة 2",
+      "article": "https://en.wikipedia.org/wiki/Toy_Story_2",
+      "accepted": [
+        "Toy Story 2",
+        "حكاية لعبة 2",
+        "توي ستوري 2",
+        "تويستوري 2",
+        "قصة لعبة 2",
+        "حكاية لعبة الجزء الثاني"
+      ],
+      "series": {
+        "names": [
+          "Toy Story",
+          "حكاية لعبة",
+          "توي ستوري",
+          "قصة لعبة"
+        ],
+        "part": 2
+      },
+      "giveaways": [
+        "Toy Story",
+        "حكاية لعبة",
+        "توي ستوري",
+        "قصة لعبة"
+      ],
+      "people": [
+        "John Lasseter",
+        "جون لاسيتر",
+        "Tom Hanks",
+        "توم هانكس",
+        "Tim Allen",
+        "تيم ألين",
+        "Joan Cusack",
+        "جوان كيوزاك",
+        "Kelsey Grammer",
+        "كيلسي غرامر"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "The opening space battle turns out to be a video game.",
+          "source": "https://disney.fandom.com/wiki/Toy_Story_2",
+          "quote": "it turns out this was all a video game that Rex has been playing."
+        },
+        {
+          "level": 1,
+          "fact": "They work out the kidnapper's shop from his licence plate.",
+          "source": "https://disney.fandom.com/wiki/Toy_Story_2",
+          "quote": "the word \"toy\" causes Buzz to decipher what the license plate actually means: \"Al's Toy Barn\"."
+        },
+        {
+          "level": 2,
+          "fact": "They cross a busy road hiding under traffic cones.",
+          "source": "https://pixar.fandom.com/wiki/Toy_Story_2",
+          "quote": "They cross the road by walking while underneath traffic cones, dropping when cars come near."
+        },
+        {
+          "level": 2,
+          "fact": "The thief is the man in the chicken suit from TV.",
+          "source": "https://disney.fandom.com/wiki/Toy_Story_2",
+          "quote": "He then orders Etch to draw the man in a chicken suit (which Al wears in the commercials he films for his store). The toys realize that the man in the commercial was the kidnapper."
+        },
+        {
+          "level": 3,
+          "fact": "He discovers he was the star of an old TV show.",
+          "source": "https://disney.fandom.com/wiki/Toy_Story_2",
+          "quote": "They reveal to Woody that he is a vintage Sheriff Woody collectible doll and the star of a forgotten children's TV show"
+        },
+        {
+          "level": 3,
+          "fact": "He finds a whole aisle of his own copies and fights one.",
+          "source": "https://disney.fandom.com/wiki/Toy_Story_2",
+          "quote": "he discovers an aisle full of newer Buzz Lightyears and gets in a scuffle with a new Buzz Lightyear"
+        },
+        {
+          "level": 4,
+          "fact": "Jessie the cowgirl panics about going back into storage.",
+          "source": "https://disney.fandom.com/wiki/Toy_Story_2",
+          "quote": "This shocks the others, and Jessie starts to panic about going back into storage."
+        },
+        {
+          "level": 4,
+          "fact": "The collector wants to sell them to a museum in Japan.",
+          "source": "https://disney.fandom.com/wiki/Toy_Story_2",
+          "quote": "Al intends to sell the whole collection to a museum in Tokyo, Japan."
+        },
+        {
+          "level": 5,
+          "fact": "Woody is stolen, and Buzz goes out to rescue him.",
+          "source": "https://pixar.fandom.com/wiki/Toy_Story_2",
+          "quote": "Woody is stolen by a greedy toy collector named Al McWhiggin who wants to sell him to a museum in Japan, and Buzz, Rex, Hamm, Mr. Potato Head, and Slinky Dog embark on a journey across the Tri-County Area to rescue him."
+        }
+      ]
+    },
+    {
+      "key": "toy-story-3",
+      "titleEn": "Toy Story 3",
+      "titleAr": "حكاية لعبة 3",
+      "article": "https://en.wikipedia.org/wiki/Toy_Story_3",
+      "accepted": [
+        "Toy Story 3",
+        "حكاية لعبة 3",
+        "توي ستوري 3",
+        "تويستوري 3",
+        "قصة لعبة 3",
+        "حكاية لعبة الجزء الثالث"
+      ],
+      "series": {
+        "names": [
+          "Toy Story",
+          "حكاية لعبة",
+          "توي ستوري",
+          "قصة لعبة"
+        ],
+        "part": 3
+      },
+      "giveaways": [
+        "Toy Story",
+        "حكاية لعبة",
+        "توي ستوري",
+        "قصة لعبة"
+      ],
+      "people": [
+        "Lee Unkrich",
+        "لي أنكريتش",
+        "Tom Hanks",
+        "توم هانكس",
+        "Tim Allen",
+        "تيم ألين",
+        "Joan Cusack",
+        "جوان كيوزاك",
+        "Ned Beatty",
+        "نيد بيتي"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "The mother puts the wrong bag out with the garbage.",
+          "source": "https://en.wikipedia.org/wiki/Toy_Story_3",
+          "quote": "Andy's mother mistakenly takes the bag to the curb for garbage pickup."
+        },
+        {
+          "level": 1,
+          "fact": "He escapes with a kite and gets stuck in a tree.",
+          "source": "https://disney.fandom.com/wiki/Toy_Story_3",
+          "quote": "He manages to escape from Sunnyside using a kite, but ends getting stuck in a tree and losing his hat."
+        },
+        {
+          "level": 2,
+          "fact": "A cymbal-banging monkey watches so that nobody escapes.",
+          "source": "https://pixar.fandom.com/wiki/Toy_Story_3",
+          "quote": "a cymbal-banging monkey known as \"The Monkey\" monitors the security system throughout the entire daycare to prevent toys from escaping."
+        },
+        {
+          "level": 2,
+          "fact": "He uses a tortilla as his body and a bird eats it.",
+          "source": "https://disney.fandom.com/wiki/Mr._Potato_Head",
+          "quote": "He uses a tortilla to replace his body, but it is eaten by a bird."
+        },
+        {
+          "level": 3,
+          "fact": "Wild toddlers play with them very roughly.",
+          "source": "https://disney.fandom.com/wiki/Toy_Story_3",
+          "quote": "filled with young toddlers who have no sense of good behavior and play with the toys very roughly"
+        },
+        {
+          "level": 3,
+          "fact": "Ken falls in love with Barbie at first sight.",
+          "source": "https://disney.fandom.com/wiki/Toy_Story_3",
+          "quote": "a smooth-talking Ken doll, who instantly falls in love with Barbie, who returns his feelings."
+        },
+        {
+          "level": 4,
+          "fact": "A strawberry-smelling bear hugs Buzz at the daycare.",
+          "source": "https://disney.fandom.com/wiki/Lotso",
+          "quote": "his strawberry aroma and his hugging of Buzz Lightyear (hence his name Lots-o'-Huggin' Bear) when the toys first arrived at Sunnyside Daycare."
+        },
+        {
+          "level": 4,
+          "fact": "They try to fix Buzz and he switches to Spanish.",
+          "source": "https://disney.fandom.com/wiki/Buzz_Lightyear",
+          "quote": "Unfortunately, their tampering only switches Buzz to Spanish mode"
+        },
+        {
+          "level": 5,
+          "fact": "Andy has grown up and is leaving for college.",
+          "source": "https://en.wikipedia.org/wiki/Toy_Story_3",
+          "quote": "Andy Davis is 17 years old and preparing to leave for college."
+        }
+      ]
+    },
+    {
+      "key": "monsters-inc",
+      "titleEn": "Monsters, Inc.",
+      "titleAr": "شركة المرعبين المحدودة",
+      "article": "https://en.wikipedia.org/wiki/Monsters,_Inc.",
+      "accepted": [
+        "Monsters, Inc.",
+        "Monsters Incorporated",
+        "شركة المرعبين المحدودة",
+        "شركة المرعبين",
+        "المرعبين المحدودة",
+        "مونسترز انك",
+        "مونستر انك"
+      ],
+      "giveaways": [
+        "Monsters Inc",
+        "monsters",
+        "شركة المرعبين",
+        "مرعبين",
+        "مونسترز",
+        "وحوش"
+      ],
+      "people": [
+        "Pete Docter",
+        "بيت دوكتر",
+        "John Goodman",
+        "جون غودمان",
+        "Billy Crystal",
+        "بيلي كريستال",
+        "Steve Buscemi",
+        "ستيف بوشيمي"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "His friend ruins his girlfriend's birthday dinner.",
+          "source": "https://pixar.fandom.com/wiki/Mike_Wazowski",
+          "quote": "While at Harryhausen's for Celia's birthday, Sulley interrupted the date"
+        },
+        {
+          "level": 1,
+          "fact": "A sock on his back makes his colleague shout in alarm.",
+          "source": "https://disney.fandom.com/wiki/George_Sanderson",
+          "quote": "he has a child's sock on his back and when his assistant, Charlie sees the sock on his back, he gasps and shouts"
+        },
+        {
+          "level": 2,
+          "fact": "Caught shouting at work, he claims it is a play.",
+          "source": "https://disney.fandom.com/wiki/Mike_Wazowski",
+          "quote": "drawing attention from both their co-workers and the CDA, so he claimed it was for a company play"
+        },
+        {
+          "level": 2,
+          "fact": "They go through a door and land in the Himalayas.",
+          "source": "https://disney.fandom.com/wiki/Monsters,_Inc.",
+          "quote": "he pushes the two through a door that leads them to the snowy peaks of the Himalayas."
+        },
+        {
+          "level": 3,
+          "fact": "The little girl laughs and the building's power goes out.",
+          "source": "https://disney.fandom.com/wiki/Monsters,_Inc.",
+          "quote": "In fact, she laughs so hard once that she blows the fuse to the building."
+        },
+        {
+          "level": 3,
+          "fact": "They disguise a little girl with a mop for hair.",
+          "source": "https://disney.fandom.com/wiki/Boo",
+          "quote": "make a homemade monster costume (using chair-fabric for skin, desk lamps for eyes, and a mop for hair) to disguise her."
+        },
+        {
+          "level": 4,
+          "fact": "The whole city runs on the power of screams.",
+          "source": "https://disney.fandom.com/wiki/Monsters,_Inc.",
+          "quote": "It seems that Monstropolis gets all its power from screams"
+        },
+        {
+          "level": 5,
+          "fact": "Boo enters the world of Sulley and Mike Wazowski.",
+          "source": "https://pixar.fandom.com/wiki/Monsters,_Inc.",
+          "quote": "when a human girl named Boo enters their world, top scarer James P. Sullivan and his assistant, Mike Wazowski, must return her."
+        }
+      ]
+    },
+    {
+      "key": "cars",
+      "titleEn": "Cars",
+      "titleAr": "سيارات",
+      "article": "https://en.wikipedia.org/wiki/Cars_(film)",
+      "accepted": [
+        "Cars",
+        "سيارات",
+        "كارز",
+        "كارس",
+        "Cars 1",
+        "سيارات 1",
+        "كارز 1",
+        "سيارات الجزء الأول"
+      ],
+      "giveaways": [
+        "cars",
+        "car",
+        "سيارات",
+        "سيارة",
+        "كارز"
+      ],
+      "people": [
+        "John Lasseter",
+        "جون لاسيتر",
+        "Owen Wilson",
+        "أوين ويلسون",
+        "Paul Newman",
+        "بول نيومان",
+        "Bonnie Hunt",
+        "بوني هانت",
+        "Larry the Cable Guy",
+        "لاري ذا كيبل غاي"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "He loses his truck on the road and gets lost.",
+          "source": "https://disney.fandom.com/wiki/Cars",
+          "quote": "Lightning becomes separated from Mack, his transport truck, and becomes lost on U.S. Route 66"
+        },
+        {
+          "level": 1,
+          "fact": "He leads the race, then crashes into a cactus patch.",
+          "source": "https://disney.fandom.com/wiki/Cars",
+          "quote": "He leaves Doc in the dust at the starting line, but loses control on the loose dirt turn and crashes into a cactus patch."
+        },
+        {
+          "level": 2,
+          "fact": "He sticks out his tongue at the finish line.",
+          "source": "https://disney.fandom.com/wiki/Cars",
+          "quote": "barely managing to tie the King and Chick in a photo finish by sticking his tongue out at the finish line."
+        },
+        {
+          "level": 2,
+          "fact": "The court sentences him to repave the town's road.",
+          "source": "https://disney.fandom.com/wiki/Cars",
+          "quote": "He is sentenced to repave the road using \"Bessie\", an asphalt-laying machine."
+        },
+        {
+          "level": 3,
+          "fact": "They sneak up on sleeping tractors and tip them over.",
+          "source": "https://disney.fandom.com/wiki/Mater",
+          "quote": "They have to sneak up on the sleeping tractors and honk their horn or rev their engine near them so that they can get spooked and tip over on their back"
+        },
+        {
+          "level": 3,
+          "fact": "An Italian forklift dreams of doing a pit stop.",
+          "source": "https://disney.fandom.com/wiki/Cars",
+          "quote": "Guido, a blue Italian forklift and Luigi's best friend who dreams to give a race car a pit stop."
+        },
+        {
+          "level": 4,
+          "fact": "Mater loves to drive backwards.",
+          "source": "https://disney.fandom.com/wiki/Mater",
+          "quote": "He also likes to do tractor tipping in the fields and loves to drive backwards."
+        },
+        {
+          "level": 5,
+          "fact": "Lightning McQueen discovers a forgotten town before his biggest race.",
+          "source": "https://pixar.fandom.com/wiki/Cars",
+          "quote": "a rookie race car named Lightning McQueen who discovers the lost town of Radiator Springs on his way to the biggest race of his life."
+        }
+      ]
+    },
+    {
+      "key": "mulan",
+      "titleEn": "Mulan",
+      "titleAr": "مولان",
+      "article": "https://en.wikipedia.org/wiki/Mulan_(1998_film)",
+      "accepted": [
+        "Mulan",
+        "مولان",
+        "مولان 1",
+        "Mulan 1"
+      ],
+      "giveaways": [
+        "Mulan",
+        "مولان"
+      ],
+      "people": [
+        "Tony Bancroft",
+        "توني بانكروفت",
+        "Barry Cook",
+        "باري كوك",
+        "Ming-Na Wen",
+        "مينغ نا وين",
+        "Eddie Murphy",
+        "إيدي ميرفي",
+        "BD Wong",
+        "بي دي وونغ"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "He sends two messengers off, then has one shot.",
+          "source": "https://disney.fandom.com/wiki/Mulan_(1998_film)",
+          "quote": "they locate two spies. Shan Yu asks them to send a message to the Emperor telling him that the Huns are coming and are ready to engage the Imperial Armies. However, as they run off, Shan Yu orders his archer to murder one."
+        },
+        {
+          "level": 1,
+          "fact": "The weakest trainee solves the puzzle first and amazes the captain.",
+          "source": "https://disney.fandom.com/wiki/Mulan_(1998_film)",
+          "quote": "uses her intelligence and determination to solve a puzzle that Shang had set up, becoming the first soldier to do so, surprising Shang in the process."
+        },
+        {
+          "level": 2,
+          "fact": "She sets the matchmaker's behind on fire.",
+          "source": "https://disney.fandom.com/wiki/The_Matchmaker",
+          "quote": "Mulan attempts to fan the flames but just ends up setting the Matchmaker's rear end on fire."
+        },
+        {
+          "level": 2,
+          "fact": "He goes to wake a stone dragon and breaks it.",
+          "source": "https://disney.fandom.com/wiki/Mulan_(1998_film)",
+          "quote": "he is asked to awaken the \"Great Stone Dragon\". Mushu, however, accidentally breaks the Dragon"
+        },
+        {
+          "level": 3,
+          "fact": "One rocket brings the snow down on a whole army.",
+          "source": "https://disney.fandom.com/wiki/Mulan_(1998_film)",
+          "quote": "she fires the rocket at the snow mound on the mountainside. It hits the mound near the summit and triggers a large avalanche, spreading all over and swallowing the now fleeing Huns"
+        },
+        {
+          "level": 3,
+          "fact": "A forged letter sends the trainees to war.",
+          "source": "https://disney.fandom.com/wiki/Mulan_(1998_film)",
+          "quote": "Mushu forges an urgent letter from Shang's father, General Li, ordering his son to take his men to battle."
+        },
+        {
+          "level": 4,
+          "fact": "She cuts her hair with her father's sword.",
+          "source": "https://disney.fandom.com/wiki/Fa_Mulan",
+          "quote": "when she leaves to join the army in disguise, she cuts her hair with her father's sword into shoulder-length and ties it up in a bun."
+        },
+        {
+          "level": 5,
+          "fact": "A girl dresses as a man to save her father from war.",
+          "source": "https://disney.fandom.com/wiki/Mulan_(1998_film)",
+          "quote": "Mulan secretly disguises herself as a man, then takes her father's conscription notice, armor, and sword so that he will not have to go."
+        }
+      ]
+    },
+    {
+      "key": "tarzan",
+      "titleEn": "Tarzan",
+      "titleAr": "طرزان",
+      "article": "https://en.wikipedia.org/wiki/Tarzan_(1999_film)",
+      "accepted": [
+        "Tarzan",
+        "طرزان",
+        "ترزان",
+        "تارزان"
+      ],
+      "giveaways": [
+        "Tarzan",
+        "طرزان",
+        "تارزان"
+      ],
+      "people": [
+        "Kevin Lima",
+        "كيفن ليما",
+        "Chris Buck",
+        "كريس باك",
+        "Tony Goldwyn",
+        "توني غولدوين",
+        "Minnie Driver",
+        "ميني درايفر",
+        "Glenn Close",
+        "غلين كلوز",
+        "Rosie O'Donnell",
+        "روزي أودونيل"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "A couple and their baby escape a burning ship.",
+          "source": "https://disney.fandom.com/wiki/Tarzan_(film)",
+          "quote": "a young British couple and their infant son escape a burning ship in a storm on a small rowboat"
+        },
+        {
+          "level": 1,
+          "fact": "A hurt boy covers himself in mud to look like the others.",
+          "source": "https://disney.fandom.com/wiki/Tarzan_(film)",
+          "quote": "an upset Tarzan covering himself with mud, wanting to fit in with the other gorillas"
+        },
+        {
+          "level": 2,
+          "fact": "To join the gang, he must bring an elephant's hair.",
+          "source": "https://disney.fandom.com/wiki/Tarzan_(film)",
+          "quote": "she tells Tarzan he can hang out with the three young gorillas if he gets a hair from an elephant"
+        },
+        {
+          "level": 2,
+          "fact": "A little elephant fears the water because of bacteria.",
+          "source": "https://disney.fandom.com/wiki/Tantor",
+          "quote": "Tantor is first seen as a calf, accompanying his mother at a watering hole at the waterfalls. There, he is reluctant to enter the water out of fears of bacteria"
+        },
+        {
+          "level": 3,
+          "fact": "Angry baboons chase her because of a drawing.",
+          "source": "https://disney.fandom.com/wiki/Tarzan_(film)",
+          "quote": "she has an encounter with a horde of baboons, who chase after her for upsetting a baby baboon that wants a drawing she drew of him."
+        },
+        {
+          "level": 3,
+          "fact": "They wreck the camp by making music with everything in it.",
+          "source": "https://disney.fandom.com/wiki/Tarzan_(film)",
+          "quote": "arrive at the human trio's campsite and proceed to destroy it by playing music on various human objects they find in the camp"
+        },
+        {
+          "level": 4,
+          "fact": "He puts his hand on hers and learns they are alike.",
+          "source": "https://disney.fandom.com/wiki/Tarzan_(film)",
+          "quote": "compares himself to her by placing his hand against hers, and listens to her heartbeat where he realizes that he and Jane are similar, as in the same species."
+        },
+        {
+          "level": 5,
+          "fact": "Gorillas raise a human boy in the jungle.",
+          "source": "https://disney.fandom.com/wiki/Tarzan_(character)",
+          "quote": "Tarzan was raised by a troop of gorillas after his parents were killed by the bloodthirsty leopardess Sabor."
+        }
+      ]
+    },
+    {
+      "key": "tangled",
+      "titleEn": "Tangled",
+      "titleAr": "ربانزل",
+      "article": "https://en.wikipedia.org/wiki/Tangled",
+      "accepted": [
+        "Tangled",
+        "ربانزل",
+        "رابونزل",
+        "رابنزل",
+        "روبانزل",
+        "Rapunzel",
+        "تانجلد",
+        "تانقلد",
+        "متشابكة"
+      ],
+      "giveaways": [
+        "Tangled",
+        "Rapunzel",
+        "ربانزل",
+        "رابونزل",
+        "متشابكة"
+      ],
+      "people": [
+        "Nathan Greno",
+        "ناثان غرينو",
+        "Byron Howard",
+        "بايرون هوارد",
+        "Mandy Moore",
+        "ماندي مور",
+        "Zachary Levi",
+        "زاكاري ليفاي",
+        "Donna Murphy",
+        "دونا ميرفي"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "He ditches his two partners and runs with the loot.",
+          "source": "https://disney.fandom.com/wiki/Tangled",
+          "quote": "Flynn abandons the brothers and takes the satchel with the crown with him."
+        },
+        {
+          "level": 1,
+          "fact": "She touches grass for the first time and goes crazy.",
+          "source": "https://disney.fandom.com/wiki/Rapunzel",
+          "quote": "nervously digs her toes into the grass for the first time and runs about the forest in bursts of elation and panic"
+        },
+        {
+          "level": 2,
+          "fact": "Every wanted poster draws his nose differently.",
+          "source": "https://disney.fandom.com/wiki/Flynn_Rider",
+          "quote": "every time a wanted poster of Flynn is shown in the movie, his nose is drawn differently."
+        },
+        {
+          "level": 2,
+          "fact": "Scary thugs in a pub tell her about their dreams.",
+          "source": "https://disney.fandom.com/wiki/Flynn_Rider",
+          "quote": "Rapunzel is able to tame the thugs, as she explains Flynn is a key factor in her experiencing a lifelong dream, to which they sympathize with, revealing to have dreams of their own."
+        },
+        {
+          "level": 3,
+          "fact": "He loses a sword fight to a horse.",
+          "source": "https://disney.fandom.com/wiki/Flynn_Rider",
+          "quote": "is bested in a sword duel with Maximus the horse."
+        },
+        {
+          "level": 3,
+          "fact": "She hits a thief with a frying pan and hides him.",
+          "source": "https://disney.fandom.com/wiki/Tangled",
+          "quote": "Rapunzel knocks him out with a frying pan and hides him in a closet."
+        },
+        {
+          "level": 4,
+          "fact": "Every birthday she sees floating lights in the sky.",
+          "source": "https://disney.fandom.com/wiki/Tangled",
+          "quote": "to take her to the \"floating lights\" that she sees in the sky every year on her birthday"
+        },
+        {
+          "level": 5,
+          "fact": "A girl with seventy-foot hair is tired of her tower.",
+          "source": "https://disney.fandom.com/wiki/Tangled",
+          "quote": "grows into a free-spirited young woman with seventy-foot-long hair. Although she finds a friend in a chameleon named Pascal and tries to occupy herself with various activities (such as art and wall painting), Rapunzel gets bored of living in the tower"
+        }
+      ]
+    },
+    {
+      "key": "moana",
+      "titleEn": "Moana",
+      "titleAr": "موانا",
+      "article": "https://en.wikipedia.org/wiki/Moana_(2016_film)",
+      "accepted": [
+        "Moana",
+        "موانا",
+        "Moana 1",
+        "موانا 1",
+        "Vaiana",
+        "فايانا"
+      ],
+      "giveaways": [
+        "Moana",
+        "موانا"
+      ],
+      "people": [
+        "Ron Clements",
+        "رون كليمنتس",
+        "John Musker",
+        "جون ماسكر",
+        "Auli'i Cravalho",
+        "أولي كرافالو",
+        "Dwayne Johnson",
+        "دواين جونسون",
+        "The Rock",
+        "ذا روك"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "A little girl helps a baby turtle reach the water.",
+          "source": "https://disney.fandom.com/wiki/Moana_(character)",
+          "quote": "she helps a struggling newborn sea turtle make its way to the ocean against predators."
+        },
+        {
+          "level": 1,
+          "fact": "The island's fish disappear and its coconuts go bad.",
+          "source": "https://disney.fandom.com/wiki/Moana_(film)",
+          "quote": "all the fish have disappeared from the shores of the village, and the coconuts have spoiled."
+        },
+        {
+          "level": 2,
+          "fact": "Her grandmother shows her old boats hidden behind a waterfall.",
+          "source": "https://disney.fandom.com/wiki/Moana_(film)",
+          "quote": "shows Moana a secret cave hidden behind a waterfall. Inside are the sailboats that her ancestors stowed away."
+        },
+        {
+          "level": 2,
+          "fact": "A silly rooster hides on her boat.",
+          "source": "https://disney.fandom.com/wiki/Moana_(film)",
+          "quote": "departs with Heihei, a dumb rooster who has accidentally stowed away on the sailboat."
+        },
+        {
+          "level": 3,
+          "fact": "They meet little pirates who are coconuts.",
+          "source": "https://disney.fandom.com/wiki/Kakamora",
+          "quote": "by Maui, the Kakamora are a tribe of coconuts who sail the seas on fleets of flotsam and jetsam."
+        },
+        {
+          "level": 3,
+          "fact": "A giant crab covers his shell with treasure.",
+          "source": "https://disney.fandom.com/wiki/Tamatoa",
+          "quote": "He is a villainous giant crab who covets all things shiny and valuable. In an effort to exude beauty and superiority, Tamatoa displays his collected treasures atop his golden shell."
+        },
+        {
+          "level": 4,
+          "fact": "His tattoos move by themselves on his body.",
+          "source": "https://disney.fandom.com/wiki/Maui",
+          "quote": "All of the tattoos are animated, but one stands out from the rest: Mini Maui."
+        },
+        {
+          "level": 5,
+          "fact": "She must find Maui and return the stolen heart.",
+          "source": "https://disney.fandom.com/wiki/Moana_(character)",
+          "quote": "who must journey to find Maui and have him return the heart to its rightful place."
+        }
+      ]
+    },
+    {
+      "key": "zootopia",
+      "titleEn": "Zootopia",
+      "titleAr": "زوتوبيا",
+      "article": "https://en.wikipedia.org/wiki/Zootopia",
+      "accepted": [
+        "Zootopia",
+        "زوتوبيا",
+        "زوتوبيا 1",
+        "Zootopia 1",
+        "زوتروبوليس",
+        "Zootropolis"
+      ],
+      "giveaways": [
+        "Zootopia",
+        "زوتوبيا",
+        "Zootropolis"
+      ],
+      "people": [
+        "Byron Howard",
+        "بايرون هوارد",
+        "Rich Moore",
+        "ريتش مور",
+        "Ginnifer Goodwin",
+        "جينيفر غودوين",
+        "Jason Bateman",
+        "جيسون بيتمان",
+        "Idris Elba",
+        "إدريس إلبا",
+        "Shakira",
+        "شاكيرا"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "She gives parking tickets to everyone, even herself.",
+          "source": "https://disney.fandom.com/wiki/Judy_Hopps",
+          "quote": "to anyone whose cars had been in a parking meter too long (including herself) before noon"
+        },
+        {
+          "level": 1,
+          "fact": "They melt one big ice pop and sell it as dozens.",
+          "source": "https://disney.fandom.com/wiki/Nick_Wilde",
+          "quote": "he and Finnick meltdown the Jumbo-pop to create dozens of miniature pops (pawpsicles), selling them"
+        },
+        {
+          "level": 2,
+          "fact": "Her carrot pen secretly records his tax confession.",
+          "source": "https://disney.fandom.com/wiki/Zootopia",
+          "quote": "lest he be charged with tax evasion, which he openly admitted and Judy recorded with her carrot pen"
+        },
+        {
+          "level": 2,
+          "fact": "She must resign if the case takes over 48 hours.",
+          "source": "https://disney.fandom.com/wiki/Zootopia",
+          "quote": "Bogo gets Judy to agree to resign if she cannot solve the case within 48 hours."
+        },
+        {
+          "level": 3,
+          "fact": "The big crime boss turns out to be a shrew.",
+          "source": "https://disney.fandom.com/wiki/Zootopia",
+          "quote": "Mr. Big, an arctic shrew crime boss in Tundratown."
+        },
+        {
+          "level": 3,
+          "fact": "Polar bears nearly throw them into freezing water.",
+          "source": "https://disney.fandom.com/wiki/Judy_Hopps",
+          "quote": "before the polar bears can drop them into a pool of freezing ice water"
+        },
+        {
+          "level": 4,
+          "fact": "A sloth employee takes ages to react to a joke.",
+          "source": "https://disney.fandom.com/wiki/Flash",
+          "quote": "Nick takes her to Flash and sadistically prolongs the meeting by telling a joke, to which Flash takes a while to react"
+        },
+        {
+          "level": 5,
+          "fact": "Judy becomes the first rabbit in the police.",
+          "source": "https://disney.fandom.com/wiki/Zootopia",
+          "quote": "Judy Hopps, a bunny rabbit from rural Bunnyburrow, fulfills her dream of joining the Zootopia Police Department as the first rabbit officer"
+        }
+      ]
+    },
+    {
+      "key": "inside-out",
+      "titleEn": "Inside Out",
+      "titleAr": "قلبا وقالبا",
+      "article": "https://en.wikipedia.org/wiki/Inside_Out_(2015_film)",
+      "accepted": [
+        "Inside Out",
+        "قلبا وقالبا",
+        "انسايد اوت",
+        "ان سايد اوت",
+        "انسايداوت",
+        "Inside Out 1",
+        "انسايد اوت 1",
+        "قلبا وقالبا 1"
+      ],
+      "giveaways": [
+        "Inside Out",
+        "قلبا وقالبا",
+        "انسايد اوت"
+      ],
+      "people": [
+        "Pete Docter",
+        "بيت دوكتر",
+        "Amy Poehler",
+        "إيمي بولر",
+        "Phyllis Smith",
+        "فيليس سميث",
+        "Bill Hader",
+        "بيل هيدر",
+        "Lewis Black",
+        "لويس بلاك",
+        "Mindy Kaling",
+        "ميندي كالينغ"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "She cries in front of her new class.",
+          "source": "https://disney.fandom.com/wiki/Inside_Out",
+          "quote": "makes Riley cry in front of her new class"
+        },
+        {
+          "level": 1,
+          "fact": "She snaps at her father at dinner and is sent to her room.",
+          "source": "https://disney.fandom.com/wiki/Inside_Out",
+          "quote": "navigate Riley through dinner, but struggle to do so. Anger eventually has an outburst at Riley's father, who punishes her by sending her to her room"
+        },
+        {
+          "level": 2,
+          "fact": "The only pizza in the new city has broccoli on it.",
+          "source": "https://disney.fandom.com/wiki/Inside_Out",
+          "quote": "the only pizza they serve is California pizza (which is a pizza topped with broccoli)"
+        },
+        {
+          "level": 2,
+          "fact": "An annoying gum jingle plays at the worst moments.",
+          "source": "https://disney.fandom.com/wiki/Inside_Out",
+          "quote": "Another running gag is the \"TripleDent Gum\" jingle playing at rather inappropriate moments."
+        },
+        {
+          "level": 3,
+          "fact": "They meet her old imaginary friend, a cotton-candy elephant.",
+          "source": "https://disney.fandom.com/wiki/Inside_Out",
+          "quote": "Riley's childhood imaginary friend, Bing Bong, a scrappily-dressed pink cotton candy-elephant-cat-dolphin creature."
+        },
+        {
+          "level": 3,
+          "fact": "They wake a scary clown to give her a nightmare.",
+          "source": "https://disney.fandom.com/wiki/Inside_Out",
+          "quote": "They give Riley a nightmare by awakening a monstrous clown named Jangles, from her Subconscious"
+        },
+        {
+          "level": 4,
+          "fact": "Her memories are kept in glass balls.",
+          "source": "https://disney.fandom.com/wiki/Inside_Out",
+          "quote": "Riley's memories are housed in glass spheres known as Memory Orbs."
+        },
+        {
+          "level": 5,
+          "fact": "Joy and Sadness get lost, leaving Anger with Riley.",
+          "source": "https://disney.fandom.com/wiki/Inside_Out",
+          "quote": "she and Sadness are carried off with the core memories, leaving Disgust, Fear, and Anger to deal with Riley."
+        }
+      ]
+    },
+    {
+      "key": "inside-out-2",
+      "titleEn": "Inside Out 2",
+      "titleAr": "قلبا وقالبا 2",
+      "article": "https://en.wikipedia.org/wiki/Inside_Out_2",
+      "accepted": [
+        "Inside Out 2",
+        "قلبا وقالبا 2",
+        "انسايد اوت 2",
+        "ان سايد اوت 2",
+        "انسايداوت 2"
+      ],
+      "series": {
+        "names": [
+          "Inside Out",
+          "انسايد اوت",
+          "قلبا وقالبا"
+        ],
+        "part": 2
+      },
+      "giveaways": [
+        "Inside Out",
+        "قلبا وقالبا",
+        "انسايد اوت"
+      ],
+      "people": [
+        "Kelsey Mann",
+        "كيلسي مان",
+        "Amy Poehler",
+        "إيمي بولر",
+        "Maya Hawke",
+        "مايا هوك",
+        "Phyllis Smith",
+        "فيليس سميث",
+        "Lewis Black",
+        "لويس بلاك"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "She goofs off and the coach takes everyone's phones.",
+          "source": "https://disney.fandom.com/wiki/Inside_Out_2",
+          "quote": "Joy gets Riley to goof off with Grace and Bree. However, Coach Roberts catches them and orders everyone to give up their phones"
+        },
+        {
+          "level": 1,
+          "fact": "Her two best friends are going to another school.",
+          "source": "https://disney.fandom.com/wiki/Inside_Out_2",
+          "quote": "Grace reveals that she and Bree are actually going to another high school, much to Riley's worry."
+        },
+        {
+          "level": 2,
+          "fact": "She mocks a band she likes around the older girls.",
+          "source": "https://disney.fandom.com/wiki/Inside_Out_2",
+          "quote": "cause Riley to alienate her friends in favor of Val and her group. During this time, she has her sarcastically quip about a band she likes"
+        },
+        {
+          "level": 2,
+          "fact": "She leaves bed for the coach's office to check her standing.",
+          "source": "https://disney.fandom.com/wiki/Riley_Andersen",
+          "quote": "get out of bed and head to Coach Roberts' office so that she can see how well she is doing at camp."
+        },
+        {
+          "level": 3,
+          "fact": "Workers suddenly storm headquarters and tear it apart.",
+          "source": "https://disney.fandom.com/wiki/Inside_Out_2",
+          "quote": "Headquarters is suddenly swarmed with workers who take apart the place and make additions to the control board."
+        },
+        {
+          "level": 3,
+          "fact": "Out of shyness he closes his hoodie over his face.",
+          "source": "https://disney.fandom.com/wiki/Embarrassment",
+          "quote": "he hides himself by closing his hoodie around his head, leaving only his big nose out."
+        },
+        {
+          "level": 4,
+          "fact": "Boredom controls everything by phone from the couch.",
+          "source": "https://disney.fandom.com/wiki/Inside_Out_2",
+          "quote": "Ennui, who chills out on her couch and alters the control board with her phone"
+        },
+        {
+          "level": 5,
+          "fact": "Anxiety arrives, always expecting the worst for Riley.",
+          "source": "https://disney.fandom.com/wiki/Inside_Out_2",
+          "quote": "Anxiety, a new emotion who constantly concerns herself with the worst-case scenario in Riley's future."
+        }
+      ]
+    },
+    {
+      "key": "coco",
+      "titleEn": "Coco",
+      "titleAr": "كوكو",
+      "article": "https://en.wikipedia.org/wiki/Coco_(2017_film)",
+      "accepted": [
+        "Coco",
+        "كوكو"
+      ],
+      "giveaways": [
+        "Coco",
+        "كوكو"
+      ],
+      "people": [
+        "Lee Unkrich",
+        "لي أنكريتش",
+        "Anthony Gonzalez",
+        "أنتوني غونزاليس",
+        "Gael García Bernal",
+        "غايل غارسيا برنال",
+        "Benjamin Bratt",
+        "بنجامين برات"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "The grandmother smashes the boy's guitar in anger.",
+          "source": "https://disney.fandom.com/wiki/Coco_(film)",
+          "quote": "his Abuelita furiously destroys his guitar when he tried to convince her to see him play."
+        },
+        {
+          "level": 1,
+          "fact": "In the old family picture, the husband's head is missing.",
+          "source": "https://disney.fandom.com/wiki/Coco_(film)",
+          "quote": "Miguel notices a picture of Imelda and her husband whose head is missing."
+        },
+        {
+          "level": 2,
+          "fact": "A giant bell falls on a famous singer on stage.",
+          "source": "https://disney.fandom.com/wiki/Coco_(film)",
+          "quote": "a popular singer and film star who died in a performance when a stage worker accidentally dropped a giant bell on him."
+        },
+        {
+          "level": 2,
+          "fact": "A family of shoemakers bans music completely.",
+          "source": "https://disney.fandom.com/wiki/Coco_(film)",
+          "quote": "she turned to shoemaking which became the family business, and began a tradition which to this day bans music to the Riveras."
+        },
+        {
+          "level": 3,
+          "fact": "He dresses as Frida Kahlo to sneak across a bridge.",
+          "source": "https://pixar.fandom.com/wiki/H%C3%A9ctor_Rivera",
+          "quote": "Hector is first seen disguised as Frida Kahlo in an attempt to go through the marigold bridge"
+        },
+        {
+          "level": 3,
+          "fact": "They paint the boy's face like a skeleton.",
+          "source": "https://disney.fandom.com/wiki/Coco_(film)",
+          "quote": "Héctor paints Miguel's face to disguise as a skeleton"
+        },
+        {
+          "level": 4,
+          "fact": "He plays a stolen guitar and living people can't see him.",
+          "source": "https://disney.fandom.com/wiki/Coco_(film)",
+          "quote": "to steal the musician's guitar from his mausoleum to use in the show, but in doing so, he plays a magic chord and finds that he is no longer visible or tangible to living people"
+        },
+        {
+          "level": 5,
+          "fact": "Miguel is taken to the Land of the Dead.",
+          "source": "https://disney.fandom.com/wiki/Coco_(film)",
+          "quote": "and take Miguel to the Land of the Dead to solve the puzzle."
+        }
+      ]
+    },
+    {
+      "key": "big-hero-6",
+      "titleEn": "Big Hero 6",
+      "titleAr": "الأبطال الستة",
+      "article": "https://en.wikipedia.org/wiki/Big_Hero_6_(film)",
+      "accepted": [
+        "Big Hero 6",
+        "الأبطال الستة",
+        "بيق هيرو 6",
+        "بيج هيرو 6",
+        "بيغ هيرو 6",
+        "بيق هيرو",
+        "بيج هيرو",
+        "بيغ هيرو",
+        "Big Hero",
+        "Big Hero Six",
+        "بيق هيرو سكس",
+        "بيج هيرو سكس",
+        "6 أبطال",
+        "ستة أبطال"
+      ],
+      "giveaways": [
+        "Big Hero 6",
+        "الأبطال الستة",
+        "بيج هيرو",
+        "بيق هيرو",
+        "أبطال"
+      ],
+      "people": [
+        "Don Hall",
+        "دون هول",
+        "Chris Williams",
+        "كريس ويليامز",
+        "Scott Adsit",
+        "سكوت أدسيت",
+        "Ryan Potter",
+        "رايان بوتر",
+        "T.J. Miller",
+        "تي جي ميلر"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "He tricks gangsters out of their money in illegal fights.",
+          "source": "https://disney.fandom.com/wiki/Hiro_Hamada",
+          "quote": "participating in illegal bot-fights across the city, where he'd con local gangsters for their money."
+        },
+        {
+          "level": 1,
+          "fact": "His brother hurts him with tape on purpose.",
+          "source": "https://disney.fandom.com/wiki/Baymax",
+          "quote": "Using duct tape, Tadashi purposely causes Hiro physical pain on his right arm"
+        },
+        {
+          "level": 2,
+          "fact": "The battery of his only witness dies at the police station.",
+          "source": "https://disney.fandom.com/wiki/Baymax",
+          "quote": "At the police station, Baymax confirms to Sergeant Gerson that Hiro was telling the truth when he explained what happened with them and Yokai. Before the robot can share his experiences, however, his battery begins to drain"
+        },
+        {
+          "level": 2,
+          "fact": "Their goofy friend turns out to own a huge mansion.",
+          "source": "https://disney.fandom.com/wiki/Big_Hero_6",
+          "quote": "Fred suggests that they rest in an enormous mansion that he reveals to be his casa."
+        },
+        {
+          "level": 3,
+          "fact": "He invents tiny robots that he controls with his mind.",
+          "source": "https://disney.fandom.com/wiki/Big_Hero_6",
+          "quote": "Microbots, a type of nanorobotics which he can control telepathically through a neural-cranial transmitter"
+        },
+        {
+          "level": 3,
+          "fact": "A boy teaches his robot the fist bump.",
+          "source": "https://disney.fandom.com/wiki/Baymax",
+          "quote": "Hiro teaches Baymax how to fist bump and Baymax adds fist bump to his caregiving matrix."
+        },
+        {
+          "level": 4,
+          "fact": "He stays on until you say you're satisfied with your care.",
+          "source": "https://disney.fandom.com/wiki/Baymax",
+          "quote": "can only deactivate once his current patient states, \"I am satisfied with my care.\""
+        },
+        {
+          "level": 5,
+          "fact": "Hiro's robot Baymax looks like a big marshmallow.",
+          "source": "https://disney.fandom.com/wiki/Baymax",
+          "quote": "Baymax's external structure resembles the appearance of a cute, fluffy snowman, or, as Hiro calls him, a big marshmallow."
+        }
+      ]
+    },
+    {
+      "key": "cinderella",
+      "titleEn": "Cinderella",
+      "titleAr": "سندريلا",
+      "article": "https://en.wikipedia.org/wiki/Cinderella_(1950_film)",
+      "accepted": [
+        "Cinderella",
+        "سندريلا",
+        "سندرلا",
+        "سيندريلا",
+        "ساندريلا"
+      ],
+      "giveaways": [
+        "Cinderella",
+        "سندريلا"
+      ],
+      "people": [
+        "Clyde Geronimi",
+        "كلايد جيرونيمي",
+        "Wilfred Jackson",
+        "ويلفريد جاكسون",
+        "Hamilton Luske",
+        "هاميلتون لوسك",
+        "Ilene Woods",
+        "إيلين وودز",
+        "Eleanor Audley",
+        "إليانور أودلي",
+        "Verna Felton",
+        "فيرنا فيلتون"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "She lifts her teacup, finds a mouse and screams.",
+          "source": "https://disney.fandom.com/wiki/Cinderella_(1950_film)",
+          "quote": "When Anastasia opens her teacup and finds Gus, she screams to her mother about it"
+        },
+        {
+          "level": 1,
+          "fact": "The king wants grandchildren, so he throws a ball.",
+          "source": "https://disney.fandom.com/wiki/Cinderella_(1950_film)",
+          "quote": "organize a ball in an effort to find a suitable wife for Prince Charming, considering the fact that the King wants to see grandchildren before his death."
+        },
+        {
+          "level": 2,
+          "fact": "Her punishment is extra chores and bathing the cat.",
+          "source": "https://disney.fandom.com/wiki/Cinderella_(1950_film)",
+          "quote": "punishes Cinderella with extra chores (along with telling her to give Lucifer a bath, much to his annoyance)."
+        },
+        {
+          "level": 2,
+          "fact": "Her animal friends fix up her late mother's dress.",
+          "source": "https://disney.fandom.com/wiki/Cinderella_(1950_film)",
+          "quote": "her animal friends, led by Mary, Jaq, and Gus, fix up a gown that belonged to Cinderella's late mother."
+        },
+        {
+          "level": 3,
+          "fact": "Her stepsisters tear her dress before the ball.",
+          "source": "https://disney.fandom.com/wiki/Cinderella_(1950_film)",
+          "quote": "the stepsisters viciously rip the gown into rags before snootily leaving for the ball"
+        },
+        {
+          "level": 3,
+          "fact": "An old fairy keeps forgetting her magic words.",
+          "source": "https://disney.fandom.com/wiki/Fairy_Godmother",
+          "quote": "has a habit of both losing her wand and forgetting her magic words"
+        },
+        {
+          "level": 4,
+          "fact": "A pumpkin turns into a carriage and mice into horses.",
+          "source": "https://disney.fandom.com/wiki/Cinderella_(1950_film)",
+          "quote": "transforms a pumpkin into a carriage, four of the mice into horses"
+        },
+        {
+          "level": 5,
+          "fact": "She flees at midnight and loses a glass slipper.",
+          "source": "https://disney.fandom.com/wiki/Cinderella_(1950_film)",
+          "quote": "As the clock starts to chime midnight, Cinderella flees the ball and her carriage, losing one of her glass slippers in her rush."
+        }
+      ]
+    },
+    {
+      "key": "encanto",
+      "titleEn": "Encanto",
+      "titleAr": "إنكانتو",
+      "article": "https://en.wikipedia.org/wiki/Encanto_(film)",
+      "accepted": [
+        "Encanto",
+        "انكانتو",
+        "انكنتو"
+      ],
+      "giveaways": [
+        "Encanto",
+        "إنكانتو"
+      ],
+      "people": [
+        "Jared Bush",
+        "جاريد بوش",
+        "Byron Howard",
+        "بايرون هوارد",
+        "Stephanie Beatriz",
+        "ستيفاني بياتريز",
+        "John Leguizamo",
+        "جون ليغويزامو",
+        "María Cecilia Botero",
+        "ماريا سيسيليا بوتيرو"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "A secret slips out and ruins the engagement dinner.",
+          "source": "https://disney.fandom.com/wiki/Encanto",
+          "quote": "The dinner and the proposal are soon ruined as Dolores is unable to keep Bruno's vision a secret"
+        },
+        {
+          "level": 1,
+          "fact": "The perfect sister never really wanted to marry her groom.",
+          "source": "https://disney.fandom.com/wiki/Encanto",
+          "quote": "Isabela confess that she felt burdened by being perfect all the time and that she never wanted to marry Mariano"
+        },
+        {
+          "level": 2,
+          "fact": "The bride panics and marries in a hurricane.",
+          "source": "https://disney.fandom.com/wiki/Pepa_Madrigal",
+          "quote": "she freaked out so much that her gift went crazy and made her and Félix get married in a hurricane."
+        },
+        {
+          "level": 2,
+          "fact": "The strong sister carries the town's donkeys.",
+          "source": "https://disney.fandom.com/wiki/Luisa_Madrigal",
+          "quote": "She helps the town in any way that she can, even picking up and parking donkeys."
+        },
+        {
+          "level": 3,
+          "fact": "The mother's cooking heals people.",
+          "source": "https://disney.fandom.com/wiki/Julieta_Madrigal",
+          "quote": "A nurturing caretaker, Julieta was gifted with the power to cook healing foods."
+        },
+        {
+          "level": 3,
+          "fact": "Her magic door fades away and she gets no gift.",
+          "source": "https://disney.fandom.com/wiki/Mirabel_Madrigal",
+          "quote": "But her door suddenly faded away, and she didn't get a gift like the rest of her family."
+        },
+        {
+          "level": 4,
+          "fact": "The family sings that they don't talk about Bruno.",
+          "source": "https://disney.fandom.com/wiki/Encanto",
+          "quote": "explains to her how his predictions often caused trouble (\"We Don't Talk About Bruno\")"
+        },
+        {
+          "level": 5,
+          "fact": "Everyone in the family has a power except Mirabel.",
+          "source": "https://disney.fandom.com/wiki/Encanto",
+          "quote": "has blessed every child in the family with a unique gift from super strength to the power to heal—every child except one, Mirabel."
+        }
+      ]
+    },
+    {
+      "key": "hercules",
+      "titleEn": "Hercules",
+      "titleAr": "هرقل",
+      "article": "https://en.wikipedia.org/wiki/Hercules_(1997_film)",
+      "accepted": [
+        "Hercules",
+        "هرقل",
+        "هيركليز",
+        "هركليز",
+        "هيركوليز",
+        "هركوليز",
+        "هيركيوليز"
+      ],
+      "giveaways": [
+        "Hercules",
+        "هرقل",
+        "هركليز",
+        "Herc"
+      ],
+      "people": [
+        "Ron Clements",
+        "رون كليمنتس",
+        "John Musker",
+        "جون ماسكر",
+        "Tate Donovan",
+        "تيت دونوفان",
+        "Danny DeVito",
+        "داني ديفيتو",
+        "James Woods",
+        "جيمس وودز",
+        "Susan Egan",
+        "سوزان إيغان"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "He catches a flying disc and wrecks the whole market.",
+          "source": "https://disney.fandom.com/wiki/Hercules_(character)",
+          "quote": "When a group of boys throw a discus into the marketplace, Hercules catches it, but stumbles back and causes the destruction of the entire marketplace."
+        },
+        {
+          "level": 1,
+          "fact": "His parents tell him he is adopted and show a medal.",
+          "source": "https://disney.fandom.com/wiki/Hercules_(1997_film)",
+          "quote": "his adoptive parents finally tell Hercules that he is adopted, and they found a medal with his name on it when they found him."
+        },
+        {
+          "level": 2,
+          "fact": "Two snakes attack a baby and he beats them.",
+          "source": "https://disney.fandom.com/wiki/Hercules_(character)",
+          "quote": "Pain and Panic nevertheless try to attack baby Hercules in the guise of snakes. But before the snakes can strike, they discover that because Hercules did not drink the last drop, he has retained his god-like superhuman strength after they are beaten back by him."
+        },
+        {
+          "level": 2,
+          "fact": "Three sisters share a single eye.",
+          "source": "https://disney.fandom.com/wiki/The_Fates",
+          "quote": "These three sisters are deities who share one eye, which they use to see the past, present and future."
+        },
+        {
+          "level": 3,
+          "fact": "He cuts off a monster's head and more grow back.",
+          "source": "https://disney.fandom.com/wiki/Hercules_(1997_film)",
+          "quote": "Hercules cuts his way out by decapitation, only for more heads to grow back and gang up to attack him."
+        },
+        {
+          "level": 3,
+          "fact": "The villain catches his servant wearing the hero's sandals.",
+          "source": "https://disney.fandom.com/wiki/Hercules_(1997_film)",
+          "quote": "he notices Pain wearing his Air-Herc sandals and gets furiously enraged that he is wearing Hercules' merchandise"
+        },
+        {
+          "level": 4,
+          "fact": "The villain's blue fire hair turns red in anger.",
+          "source": "https://disney.fandom.com/wiki/Hades",
+          "quote": "his flaming hair and skin retain a calming blue color. When he gets angry, his hair and face become a passionate red/orange."
+        },
+        {
+          "level": 5,
+          "fact": "Zeus tells his son he must become a true hero.",
+          "source": "https://disney.fandom.com/wiki/Hercules_(1997_film)",
+          "quote": "tells Hercules that he is his father and someone stole him from his parents (Hera and Zeus). Zeus tells him that he must prove himself a true hero before he can join the other gods on Mount Olympus."
+        }
+      ]
+    },
+    {
+      "key": "incredibles-2",
+      "titleEn": "Incredibles 2",
+      "titleAr": "الخارقون 2",
+      "article": "https://en.wikipedia.org/wiki/Incredibles_2",
+      "accepted": [
+        "Incredibles 2",
+        "الخارقون 2",
+        "الخارقين 2",
+        "عائلة الخارقين 2",
+        "انكريدبلز 2",
+        "ذا انكريدبلز 2",
+        "انكرديبلز 2",
+        "الأبطال الخارقون 2",
+        "الخارقون الجزء الثاني"
+      ],
+      "series": {
+        "names": [
+          "The Incredibles",
+          "Incredibles",
+          "الخارقون",
+          "الخارقين",
+          "انكريدبلز"
+        ],
+        "part": 2
+      },
+      "giveaways": [
+        "Incredibles",
+        "Mr. Incredible",
+        "الخارقون",
+        "الخارقين",
+        "خارق",
+        "انكريدبلز"
+      ],
+      "people": [
+        "Brad Bird",
+        "براد بيرد",
+        "Craig T. Nelson",
+        "كريغ نيلسون",
+        "Holly Hunter",
+        "هولي هنتر",
+        "Samuel L. Jackson",
+        "صامويل جاكسون",
+        "Sarah Vowell",
+        "سارة فاول"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "The father learns his son's math to teach him overnight.",
+          "source": "https://disney.fandom.com/wiki/Mr._Incredible",
+          "quote": "he was able to understand and resolve Dash's math homework and successfully teach him in the span of a night."
+        },
+        {
+          "level": 1,
+          "fact": "Her crush is the waiter, and water shoots from her nose.",
+          "source": "https://disney.fandom.com/wiki/Violet_Parr",
+          "quote": "is astonished that Tony is serving them, spraying the water she was drinking out of her nose."
+        },
+        {
+          "level": 2,
+          "fact": "They save the city and the police arrest them.",
+          "source": "https://disney.fandom.com/wiki/Incredibles_2",
+          "quote": "They are then arrested for intervening in such an incident and for destruction of property, they insists that they were only saving the city"
+        },
+        {
+          "level": 2,
+          "fact": "She stops a new train speeding backwards.",
+          "source": "https://disney.fandom.com/wiki/Incredibles_2",
+          "quote": "stops a newly built monorail train from crashing after it unexpectedly goes backwards at high speeds."
+        },
+        {
+          "level": 3,
+          "fact": "The villain hypnotizes people through screens.",
+          "source": "https://disney.fandom.com/wiki/Incredibles_2",
+          "quote": "the Screenslaver, a villain who hypnotizes people through any monitor he hacks into."
+        },
+        {
+          "level": 3,
+          "fact": "The baby gets into a fight with a raccoon.",
+          "source": "https://disney.fandom.com/wiki/Incredibles_2",
+          "quote": "Bob discovers Jack-Jack's powers upon seeing him fighting a raccoon"
+        },
+        {
+          "level": 4,
+          "fact": "Only cookies bring the baby back from another dimension.",
+          "source": "https://disney.fandom.com/wiki/Jack-Jack_Parr",
+          "quote": "whenever he uses his dimensional travel power, Bob has to use cookies to bring him back."
+        },
+        {
+          "level": 5,
+          "fact": "Elastigirl goes to work; dad stays with Jack-Jack.",
+          "source": "https://disney.fandom.com/wiki/Incredibles_2",
+          "quote": "giving Elastigirl a new suit and a new bike, leaving Mr. Incredible with the kids, Violet, Dash, and Jack-Jack."
+        }
+      ]
+    },
+    {
+      "key": "lilo-stitch",
+      "titleEn": "Lilo & Stitch",
+      "titleAr": "ليلو وستيتش",
+      "article": "https://en.wikipedia.org/wiki/Lilo_%26_Stitch",
+      "accepted": [
+        "Lilo & Stitch",
+        "Lilo and Stitch",
+        "ليلو وستيتش",
+        "ليلو و ستيتش",
+        "ليلو ستيتش",
+        "ليلو اند ستيتش",
+        "ستيتش",
+        "Stitch"
+      ],
+      "giveaways": [
+        "Lilo",
+        "Stitch",
+        "ليلو",
+        "ستيتش"
+      ],
+      "people": [
+        "Chris Sanders",
+        "كريس ساندرز",
+        "Dean DeBlois",
+        "دين ديبلوا",
+        "Daveigh Chase",
+        "دافي تشيس",
+        "Tia Carrere",
+        "تيا كاريري",
+        "Ving Rhames",
+        "فينغ ريمز"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "She is late because she feeds a fish controlling the weather.",
+          "source": "https://disney.fandom.com/wiki/Lilo_Pelekai",
+          "quote": "explains her strange reasons for being late (feeding Pudge the fish because the fish \"controls the weather\")."
+        },
+        {
+          "level": 1,
+          "fact": "The older sister gets three days to prove herself.",
+          "source": "https://disney.fandom.com/wiki/Lilo_%26_Stitch",
+          "quote": "giving Nani three days to change his mind and told her to find a job"
+        },
+        {
+          "level": 2,
+          "fact": "He sees a postcard and builds a model of San Francisco.",
+          "source": "https://disney.fandom.com/wiki/Stitch",
+          "quote": "builds a model of San Francisco after only glancing at a postcard"
+        },
+        {
+          "level": 2,
+          "fact": "He throws a fit when he learns he's on an island.",
+          "source": "https://disney.fandom.com/wiki/Lilo_%26_Stitch",
+          "quote": "throws a temper tantrum when he realizes he's trapped on an island with no big cities."
+        },
+        {
+          "level": 3,
+          "fact": "His claw plays a record and music comes from his mouth.",
+          "source": "https://disney.fandom.com/wiki/Stitch",
+          "quote": "he uses his claw as the needle on a record player and plays music through his open mouth"
+        },
+        {
+          "level": 3,
+          "fact": "She teaches him good manners through Elvis Presley.",
+          "source": "https://disney.fandom.com/wiki/Lilo_%26_Stitch",
+          "quote": "tries educating Stitch about Elvis Presley, whom she calls a \"model citizen\"."
+        },
+        {
+          "level": 4,
+          "fact": "At the shelter, an alien pretends to be a dog.",
+          "source": "https://disney.fandom.com/wiki/Lilo_%26_Stitch",
+          "quote": "At the shelter, Lilo immediately takes a keen interest in Experiment 626, who is impersonating a dog, in order to escape captivity."
+        },
+        {
+          "level": 5,
+          "fact": "Experiment 626 flees in a spaceship heading to Earth.",
+          "source": "https://disney.fandom.com/wiki/Lilo_%26_Stitch",
+          "quote": "626 then manages to lift a blast door, disrupt the power grid, and flee in a spaceship and activates the hyperdrive, causing its guidance systems to malfunction and randomly set a course for Earth."
+        }
+      ]
+    },
+    {
+      "key": "one-hundred-and-one-dalmatians",
+      "titleEn": "One Hundred and One Dalmatians",
+      "titleAr": "101 مرقش",
+      "article": "https://en.wikipedia.org/wiki/One_Hundred_and_One_Dalmatians",
+      "accepted": [
+        "One Hundred and One Dalmatians",
+        "101 Dalmatians",
+        "101 Dalmatian",
+        "One Hundred and One Dalmatian",
+        "Hundred and One Dalmatians",
+        "101 مرقش",
+        "مئة مرقش ومرقش",
+        "مئة مرقش و مرقش",
+        "مية مرقش ومرقش",
+        "101 كلب",
+        "101 كلب مرقط",
+        "101 كلب منقط",
+        "مئة كلب وكلب",
+        "مية كلب وكلب",
+        "101 دالميشن",
+        "101 دلميشن",
+        "101 دالماشن",
+        "101 دالميشنز",
+        "101 دلماسي"
+      ],
+      "giveaways": [
+        "Dalmatians",
+        "Dalmatian",
+        "101",
+        "مرقش",
+        "دالميشن",
+        "دلماسي"
+      ],
+      "people": [
+        "Wolfgang Reitherman",
+        "وولفغانغ رايثرمان",
+        "Clyde Geronimi",
+        "كلايد جيرونيمي",
+        "Rod Taylor",
+        "رود تايلور",
+        "Betty Lou Gerson",
+        "بيتي لو غيرسون",
+        "Cate Bauer",
+        "كيت باور"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "Their first meeting ends with both falling in a pond.",
+          "source": "https://disney.fandom.com/wiki/Roger_Radcliffe",
+          "quote": "Roger and Anita end up in the pond of the park, entangled by the leashes of their dogs."
+        },
+        {
+          "level": 1,
+          "fact": "The newborn looks dead until he rubs it with a towel.",
+          "source": "https://disney.fandom.com/wiki/One_Hundred_and_One_Dalmatians",
+          "quote": "One appears to be stillborn, but Roger is able to revive it by rubbing it in a towel"
+        },
+        {
+          "level": 2,
+          "fact": "A dog decides to find his owner a wife.",
+          "source": "https://disney.fandom.com/wiki/One_Hundred_and_One_Dalmatians",
+          "quote": "Bored with bachelor life, Pongo decides to find a wife for Roger and a mate for himself."
+        },
+        {
+          "level": 2,
+          "fact": "The prisoners' rescue starts while two thieves watch TV.",
+          "source": "https://disney.fandom.com/wiki/One_Hundred_and_One_Dalmatians",
+          "quote": "Tibbs attempts to rescue them himself while Jasper and Horace are watching the television"
+        },
+        {
+          "level": 3,
+          "fact": "Dogs spread the kidnapping news by barking across the city.",
+          "source": "https://disney.fandom.com/wiki/Pongo",
+          "quote": "Pongo uses the Twilight Bark, normally a gossip chain, to spread the news of their kidnapped puppies to the dogs of London."
+        },
+        {
+          "level": 3,
+          "fact": "They roll in soot so that nobody recognizes them.",
+          "source": "https://disney.fandom.com/wiki/Pongo",
+          "quote": "Pongo is inspired to disguise everyone as Labradors by rolling in the soot."
+        },
+        {
+          "level": 4,
+          "fact": "He writes a song about his wife's schoolmate Cruella.",
+          "source": "https://disney.fandom.com/wiki/Anita_Radcliffe",
+          "quote": "he begins to write a song about Anita's schoolmate Cruella DeVil"
+        },
+        {
+          "level": 5,
+          "fact": "Cruella wants a fur coat made from puppies.",
+          "source": "https://disney.fandom.com/wiki/Cruella_De_Vil",
+          "quote": "wished to use the skins of 99 Dalmatian puppies to create a spotted fur coat."
+        }
+      ]
+    },
+    {
+      "key": "snow-white",
+      "titleEn": "Snow White and the Seven Dwarfs",
+      "titleAr": "سنو وايت والأقزام السبعة",
+      "article": "https://en.wikipedia.org/wiki/Snow_White_and_the_Seven_Dwarfs_(1937_film)",
+      "accepted": [
+        "Snow White and the Seven Dwarfs",
+        "Snow White",
+        "Snow White and the 7 Dwarfs",
+        "Snow White and the Seven Dwarves",
+        "سنو وايت والأقزام السبعة",
+        "سنو وايت و الأقزام السبعة",
+        "سنو وايت",
+        "سنووايت",
+        "بياض الثلج",
+        "بياض الثلج والأقزام السبعة",
+        "بياض الثلج و الأقزام السبعة",
+        "الأقزام السبعة",
+        "فلة والأقزام السبعة"
+      ],
+      "giveaways": [
+        "Snow White",
+        "dwarfs",
+        "سنو وايت",
+        "بياض الثلج",
+        "فلة",
+        "أقزام",
+        "قزم"
+      ],
+      "people": [
+        "David Hand",
+        "ديفيد هاند",
+        "Adriana Caselotti",
+        "أدريانا كاسيلوتي",
+        "Lucille La Verne",
+        "لوسيل لا فيرن",
+        "Harry Stockwell",
+        "هاري ستوكويل"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "She sings into a well and a passing stranger hears.",
+          "source": "https://disney.fandom.com/wiki/Snow_White_and_the_Seven_Dwarfs",
+          "quote": "sings her wishes to find love into the well, attracting the prince, who is riding nearby."
+        },
+        {
+          "level": 1,
+          "fact": "Running through the forest, she sees faces in the trees.",
+          "source": "https://disney.fandom.com/wiki/Snow_White",
+          "quote": "bare tree limbs resembling claw-like hands snatching at her dress, trees resembling scary faces"
+        },
+        {
+          "level": 2,
+          "fact": "The hunter brings a pig's heart instead of hers.",
+          "source": "https://disney.fandom.com/wiki/Snow_White_and_the_Seven_Dwarfs",
+          "quote": "the Huntsman has deceived her by bringing her a pig's heart."
+        },
+        {
+          "level": 2,
+          "fact": "She cleans strangers' house with the forest animals.",
+          "source": "https://disney.fandom.com/wiki/Snow_White_and_the_Seven_Dwarfs",
+          "quote": "With the help of the animals, Snow White proceeds to clean up the cottage, hoping to persuade its tenants to let her stay."
+        },
+        {
+          "level": 3,
+          "fact": "She won't serve them food until they wash.",
+          "source": "https://disney.fandom.com/wiki/Snow_White",
+          "quote": "insists them to march straight outside and wash; otherwise, she won't be able to give them anything to eat."
+        },
+        {
+          "level": 3,
+          "fact": "They dig for diamonds, then head home together.",
+          "source": "https://disney.fandom.com/wiki/Snow_White_and_the_Seven_Dwarfs",
+          "quote": "dig for diamonds in a distant mine until it is time for them to go home."
+        },
+        {
+          "level": 4,
+          "fact": "The queen asks her mirror daily who is the fairest.",
+          "source": "https://disney.fandom.com/wiki/Evil_Queen",
+          "quote": "The Queen also consulted her magic mirror every day, ordering the slave within to name the one who was the fairest of all"
+        },
+        {
+          "level": 5,
+          "fact": "The queen becomes an old woman with a poisoned apple.",
+          "source": "https://disney.fandom.com/wiki/Snow_White_and_the_Seven_Dwarfs",
+          "quote": "concocts a potion to disguise herself as an old peddler, and prepares a poisoned apple"
+        }
+      ]
+    },
+    {
+      "key": "little-mermaid",
+      "titleEn": "The Little Mermaid",
+      "titleAr": "حورية البحر الصغيرة",
+      "article": "https://en.wikipedia.org/wiki/The_Little_Mermaid_(1989_film)",
+      "accepted": [
+        "The Little Mermaid",
+        "حورية البحر الصغيرة",
+        "حورية البحر",
+        "الحورية الصغيرة",
+        "عروسة البحر",
+        "عروس البحر",
+        "عروسة البحر الصغيرة",
+        "عروس البحر الصغيرة",
+        "ليتل ميرميد",
+        "ذا ليتل ميرميد",
+        "ليتل مرميد"
+      ],
+      "giveaways": [
+        "Little Mermaid",
+        "mermaid",
+        "حورية",
+        "عروسة البحر",
+        "عروس البحر"
+      ],
+      "people": [
+        "Ron Clements",
+        "رون كليمنتس",
+        "John Musker",
+        "جون ماسكر",
+        "Jodi Benson",
+        "جودي بنسون",
+        "Pat Carroll",
+        "بات كارول",
+        "Samuel E. Wright",
+        "صامويل رايت"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "He gets a huge statue of himself for his birthday.",
+          "source": "https://disney.fandom.com/wiki/The_Little_Mermaid_(1989_film)",
+          "quote": "receives a large and gaudy statue of himself as a birthday present"
+        },
+        {
+          "level": 1,
+          "fact": "He goes back into the burning ship for his dog.",
+          "source": "https://disney.fandom.com/wiki/The_Little_Mermaid_(1989_film)",
+          "quote": "Eric discovers that Max is still on the burning vessel and goes off to rescue him."
+        },
+        {
+          "level": 2,
+          "fact": "A seafood-mad chef tries to cook their friend.",
+          "source": "https://disney.fandom.com/wiki/The_Little_Mermaid_(1989_film)",
+          "quote": "Sebastian encounters a seafood-obsessed chef named Louis who attempts to cook him."
+        },
+        {
+          "level": 2,
+          "fact": "A shark chases them out of a sunken ship.",
+          "source": "https://disney.fandom.com/wiki/Ariel",
+          "quote": "they are chased out of the sunken ship by a shark, but Ariel manages to outwit him."
+        },
+        {
+          "level": 3,
+          "fact": "She combs her hair with a fork at dinner.",
+          "source": "https://disney.fandom.com/wiki/Ariel",
+          "quote": "At dinner, Ariel notices a fork and uses it to comb her hair, leaving Eric and his servants dumbfounded."
+        },
+        {
+          "level": 3,
+          "fact": "Her angry father blasts her secret collection to pieces.",
+          "source": "https://disney.fandom.com/wiki/The_Little_Mermaid_(1989_film)",
+          "quote": "the enraged Triton blasts all of the secret treasures in her grotto with his trident"
+        },
+        {
+          "level": 4,
+          "fact": "She gives up her voice to get legs.",
+          "source": "https://disney.fandom.com/wiki/The_Little_Mermaid_(1989_film)",
+          "quote": "In exchange for legs, though, she must give away her voice."
+        },
+        {
+          "level": 5,
+          "fact": "Ariel has three days to get Eric's kiss.",
+          "source": "https://disney.fandom.com/wiki/The_Little_Mermaid_(1989_film)",
+          "quote": "she can grant Ariel's wish to be human for three days, but she must give Eric the kiss of true love before the sunset on the third day"
+        }
+      ]
+    },
+    {
+      "key": "wreck-it-ralph",
+      "titleEn": "Wreck-It Ralph",
+      "titleAr": "رالف المدمر",
+      "article": "https://en.wikipedia.org/wiki/Wreck-It_Ralph",
+      "accepted": [
+        "Wreck-It Ralph",
+        "رالف المدمر",
+        "رالف",
+        "Ralph",
+        "Wreck It Ralph 1",
+        "ريك ات رالف",
+        "ريكت رالف",
+        "رالف المخرب",
+        "رالف المدمر 1"
+      ],
+      "giveaways": [
+        "Wreck-It Ralph",
+        "Ralph",
+        "رالف",
+        "المدمر",
+        "المخرب"
+      ],
+      "people": [
+        "Rich Moore",
+        "ريتش مور",
+        "John C. Reilly",
+        "جون سي رايلي",
+        "Sarah Silverman",
+        "سارة سيلفرمان",
+        "Jack McBrayer",
+        "جاك ماكبراير",
+        "Jane Lynch",
+        "جين لينش"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "He smashes the party's cake by accident.",
+          "source": "https://disney.fandom.com/wiki/Wreck-It_Ralph_(film)",
+          "quote": "causing Ralph to smash their cake by accident."
+        },
+        {
+          "level": 1,
+          "fact": "A giant bug ate her groom on their wedding day.",
+          "source": "https://disney.fandom.com/wiki/Wreck-It_Ralph_(film)",
+          "quote": "her fiancé, who was eaten by a Cy-Bug on their wedding day"
+        },
+        {
+          "level": 2,
+          "fact": "The games' bad guys have their own support group.",
+          "source": "https://disney.fandom.com/wiki/Bad-Anon",
+          "quote": "Bad-Anon is a support group for the bad guys of the arcade games"
+        },
+        {
+          "level": 2,
+          "fact": "He hangs her on a lollipop tree and breaks her kart.",
+          "source": "https://disney.fandom.com/wiki/Wreck-It_Ralph_(film)",
+          "quote": "hangs her by her jacket on a nearby lollipop tree, yelling, \"I'm doing this for your own good!\" He then reluctantly proceeds to destroy her kart into pieces."
+        },
+        {
+          "level": 3,
+          "fact": "He licks a piece of candy to make him talk.",
+          "source": "https://disney.fandom.com/wiki/Sour_Bill",
+          "quote": "When he refuses to cooperate, Ralph licks Sour Bill, threatening to eat him to his center."
+        },
+        {
+          "level": 3,
+          "fact": "She steals his medal to enter a race.",
+          "source": "https://disney.fandom.com/wiki/Wreck-It_Ralph_(film)",
+          "quote": "makes off with the medal, planning to use it to buy entry into an after-hours race."
+        },
+        {
+          "level": 4,
+          "fact": "When the arcade closes, game characters meet through the cables.",
+          "source": "https://disney.fandom.com/wiki/Wreck-It_Ralph_(film)",
+          "quote": "when Litwak's Arcade closes, the various video game characters congregate in Game Central Station, through the power cables."
+        },
+        {
+          "level": 5,
+          "fact": "A video game villain is tired of being the bad guy.",
+          "source": "https://disney.fandom.com/wiki/Wreck-It_Ralph_(film)",
+          "quote": "At a support group for video game villains, Ralph reveals he doesn't want to be a bad guy anymore."
+        }
+      ]
+    },
+    {
+      "key": "finding-dory",
+      "titleEn": "Finding Dory",
+      "titleAr": "البحث عن دوري",
+      "article": "https://en.wikipedia.org/wiki/Finding_Dory",
+      "accepted": [
+        "Finding Dory",
+        "البحث عن دوري",
+        "فايندنق دوري",
+        "فايندنج دوري",
+        "فايندينغ دوري",
+        "دوري",
+        "Dory"
+      ],
+      "giveaways": [
+        "Finding Dory",
+        "Dory",
+        "دوري",
+        "Finding Nemo",
+        "البحث عن نيمو",
+        "البحث عن"
+      ],
+      "people": [
+        "Andrew Stanton",
+        "أندرو ستانتون",
+        "Ellen DeGeneres",
+        "إلين ديجينيريس",
+        "Albert Brooks",
+        "ألبرت بروكس",
+        "Ed O'Neill",
+        "إد أونيل",
+        "Diane Keaton",
+        "ديان كيتون"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "A school trip goes out to watch a migration.",
+          "source": "https://disney.fandom.com/wiki/Finding_Dory",
+          "quote": "joins Nemo on a class field trip: a stingray migration."
+        },
+        {
+          "level": 1,
+          "fact": "She keeps shouting until she wakes a giant squid.",
+          "source": "https://pixar.fandom.com/wiki/Dory",
+          "quote": "She now shouts these until she awakens a giant squid."
+        },
+        {
+          "level": 2,
+          "fact": "Two lazy sea lions bark at whoever climbs their rock.",
+          "source": "https://disney.fandom.com/wiki/Fluke_and_Rudder",
+          "quote": "A running gag is when Gerald comes up on their rock, both of them bark, \"Off! Off! Off!\" at him"
+        },
+        {
+          "level": 2,
+          "fact": "They cross the place in a baby stroller.",
+          "source": "https://disney.fandom.com/wiki/Hank",
+          "quote": "use a baby stroller to find the Open Ocean Exhibit"
+        },
+        {
+          "level": 3,
+          "fact": "Children's hands poke at them in the touch pool.",
+          "source": "https://disney.fandom.com/wiki/Hank",
+          "quote": "several children attempt to touch Dory and Hank at the touch pool exhibit"
+        },
+        {
+          "level": 3,
+          "fact": "A grumpy seven-legged octopus makes a deal for her tag.",
+          "source": "https://disney.fandom.com/wiki/Finding_Dory",
+          "quote": "Dory meets Hank, an ill-tempered, seven-legged octopus (or septopus). Noticing the tag, he makes a deal with Dory"
+        },
+        {
+          "level": 4,
+          "fact": "She learned to speak whale from a childhood friend.",
+          "source": "https://pixar.fandom.com/wiki/Dory",
+          "quote": "she was Dory's pipe pal during childhood and that's how she could speak whale"
+        },
+        {
+          "level": 5,
+          "fact": "A blue fish with no memory searches for her parents.",
+          "source": "https://disney.fandom.com/wiki/Finding_Dory",
+          "quote": "Dory is a very young blue tang who suffers from short-term memory loss. While she finds this as a weakness, her parents constantly tell her that it is all right, but they warn her to stay away from the undertow. Later, young Dory has been separated from her parents and is trying to find them."
+        }
+      ]
+    }
+  ]
+}

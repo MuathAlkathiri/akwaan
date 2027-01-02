@@ -1,0 +1,2085 @@
+{
+  "scope": "movies/fantasy",
+  "note": "Checked films for القطها (five-clue-movie-ladder). A scene's level is how much it gives away: 1 hardest, 5 easiest.",
+  "films": [
+    {
+      "key": "harry-potter-chamber-of-secrets",
+      "titleEn": "Harry Potter and the Chamber of Secrets",
+      "titleAr": "هاري بوتر وحجرة الأسرار",
+      "article": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Chamber_of_Secrets_(film)",
+      "accepted": [
+        "Harry Potter and the Chamber of Secrets",
+        "Chamber of Secrets",
+        "Harry Potter Chamber of Secrets",
+        "هاري بوتر وحجرة الأسرار",
+        "هاري بوتر حجرة الأسرار",
+        "حجرة الأسرار",
+        "هاري بوتر وغرفة الأسرار",
+        "هاري بوتر غرفة الأسرار",
+        "غرفة الأسرار",
+        "هاري بوتر وتشامبر اوف سيكرتس",
+        "هاري بوتر تشامبر اوف سيكرتس",
+        "تشامبر اوف سيكرتس",
+        "هاري بوتر وتشيمبر اوف سيكريتس",
+        "هاري بوتر تشيمبر اوف سيكريتس",
+        "تشيمبر اوف سيكريتس"
+      ],
+      "series": {
+        "names": [
+          "Harry Potter",
+          "هاري بوتر",
+          "هاري بوتير"
+        ],
+        "part": 2
+      },
+      "giveaways": [
+        "Harry Potter",
+        "هاري بوتر",
+        "Potter",
+        "بوتر",
+        "Chamber of Secrets",
+        "حجرة الأسرار",
+        "غرفة الأسرار"
+      ],
+      "people": [
+        "Chris Columbus",
+        "كريس كولومبوس",
+        "Daniel Radcliffe",
+        "دانيال رادكليف",
+        "Rupert Grint",
+        "روبرت غرينت",
+        "Emma Watson",
+        "إيما واتسون",
+        "Kenneth Branagh",
+        "كينيث براناه"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "A big cake floats in the air and drops on a dinner guest's head.",
+          "source": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Chamber_of_Secrets_(film)",
+          "quote": "destroys a large cake that Petunia has baked for an important dinner party which Vernon is holding downstairs for the family of his client Mr Mason (Jim Norton) by the use of a Hover Charm, dropping it on Mrs Mason's (Veronica Clifford) head"
+        },
+        {
+          "level": 1,
+          "fact": "A student faints because he did not cover his ears from screaming plants.",
+          "source": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Chamber_of_Secrets_(film)",
+          "quote": "Neville Longbottom faints when the Mandrakes are shrieking, and Professor Sprout remarks that he has been \"neglecting his earmuffs\""
+        },
+        {
+          "level": 2,
+          "fact": "His broken wand backfires and he keeps spitting slugs.",
+          "source": "https://harrypotter.fandom.com/wiki/Slug-vomiting_Charm",
+          "quote": "a jet of green light shot out of the wrong end of Ron's wand, hitting him in the stomach and sending him reeling backwards onto the grass... Ron opened his mouth to speak, but no words came out. Instead he gave an almighty belch and several slugs dribbled out of his mouth"
+        },
+        {
+          "level": 2,
+          "fact": "The teacher loses control of pixies, and they hang a student from the ceiling.",
+          "source": "https://harrypotter.fandom.com/wiki/Cornish_Pixie",
+          "quote": "The pixies picked up Neville Longbottom by the ears and attacked other classmates, who tried to beat them back with their books, before hanging Neville from the ceiling"
+        },
+        {
+          "level": 3,
+          "fact": "Two friends fly a car to school and crash into an angry tree.",
+          "source": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Chamber_of_Secrets_(film)",
+          "quote": "Harry and Ron fly the car to Hogwarts, where they crash into the Whomping Willow"
+        },
+        {
+          "level": 3,
+          "fact": "Her potion goes wrong and she grows a cat's face.",
+          "source": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Chamber_of_Secrets_(film)",
+          "quote": "as the Polyjuice Potion was only intended for human transformations, she partially assumes a feline appearance"
+        },
+        {
+          "level": 3,
+          "fact": "Hagrid tells the boys to follow the spiders, and they meet a giant one.",
+          "source": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Chamber_of_Secrets_(film)",
+          "quote": "Hagrid discreetly tells the boys to \"follow the spiders\"; they venture into the Forbidden Forest and meet Hagrid's spider, Aragog"
+        },
+        {
+          "level": 4,
+          "fact": "A frozen cat hangs beside a warning written in blood on the school wall.",
+          "source": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Chamber_of_Secrets_(film)",
+          "quote": "finds caretaker Argus Filch's cat, Mrs Norris, petrified with a message written in blood"
+        },
+        {
+          "level": 4,
+          "fact": "He talks to a snake, and the whole school becomes afraid of him.",
+          "source": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Chamber_of_Secrets_(film)",
+          "quote": "After students are found petrified, Harry is suspected of being the heir of Slytherin after communicating with a snake"
+        },
+        {
+          "level": 5,
+          "fact": "Dobby the elf comes to his room and warns him not to return to Hogwarts.",
+          "source": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Chamber_of_Secrets_(film)",
+          "quote": "a house-elf named Dobby (Toby Jones) visits him and warns of mortal danger if he returns to Hogwarts"
+        }
+      ]
+    },
+    {
+      "key": "harry-potter-goblet-of-fire",
+      "titleEn": "Harry Potter and the Goblet of Fire",
+      "titleAr": "هاري بوتر وكأس النار",
+      "article": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Goblet_of_Fire_(film)",
+      "accepted": [
+        "Harry Potter and the Goblet of Fire",
+        "Goblet of Fire",
+        "Harry Potter Goblet of Fire",
+        "هاري بوتر وكأس النار",
+        "هاري بوتر كأس النار",
+        "كأس النار",
+        "هاري بوتر وغوبلت اوف فاير",
+        "هاري بوتر غوبلت اوف فاير",
+        "غوبلت اوف فاير",
+        "هاري بوتر وقوبلت اوف فاير",
+        "هاري بوتر قوبلت اوف فاير",
+        "قوبلت اوف فاير",
+        "هاري بوتر وجوبلت اوف فاير",
+        "هاري بوتر جوبلت اوف فاير",
+        "جوبلت اوف فاير"
+      ],
+      "series": {
+        "names": [
+          "Harry Potter",
+          "هاري بوتر",
+          "هاري بوتير"
+        ],
+        "part": 4
+      },
+      "giveaways": [
+        "Harry Potter",
+        "هاري بوتر",
+        "Potter",
+        "بوتر",
+        "Goblet of Fire",
+        "goblet",
+        "كأس النار",
+        "كأس",
+        "النار"
+      ],
+      "people": [
+        "Mike Newell",
+        "مايك نيويل",
+        "Daniel Radcliffe",
+        "دانيال رادكليف",
+        "Rupert Grint",
+        "روبرت غرينت",
+        "Emma Watson",
+        "إيما واتسون",
+        "Robert Pattinson",
+        "روبرت باتينسون"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "Twins try to cheat an age limit and end up with long white beards.",
+          "source": "https://harrypotter.fandom.com/wiki/Age_Line",
+          "quote": "as proven by Fred and George Weasley, Summers and S. Fawcett; subjects who were not at the preset age and attempted to breach the spell regardless were thrown backwards and sprouted long white beards"
+        },
+        {
+          "level": 1,
+          "fact": "After the big match, a gang spreads terror in the fans' camp.",
+          "source": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Goblet_of_Fire_(film)",
+          "quote": "After the match, a gang of Death Eaters sparks terror among the campsite"
+        },
+        {
+          "level": 2,
+          "fact": "A teacher turns a student into a ferret.",
+          "source": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Goblet_of_Fire_(film)",
+          "quote": "Moody transfigures Draco into a ferret indoors."
+        },
+        {
+          "level": 2,
+          "fact": "He takes a golden egg into the bath to hear its secret.",
+          "source": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Goblet_of_Fire_(film)",
+          "quote": "Harry listens to the Golden Egg in the Prefect's Bathroom and correctly deduces that the second task involves a trip into the Black Lake"
+        },
+        {
+          "level": 2,
+          "fact": "He is jealous because his friend went to the ball with another boy.",
+          "source": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Goblet_of_Fire_(film)",
+          "quote": "Hermione goes with Viktor, provoking Ron's jealousy"
+        },
+        {
+          "level": 3,
+          "fact": "A dragon breaks loose and chases him all over the school.",
+          "source": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Goblet_of_Fire_(film)",
+          "quote": "in the film, the dragon escapes the safety of the arena and chases Harry all over Hogwarts"
+        },
+        {
+          "level": 3,
+          "fact": "He dives into a lake to free his friend from the merpeople.",
+          "source": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Goblet_of_Fire_(film)",
+          "quote": "he uses it to swim under the lake for an hour and rescues Ron from the Merpeople"
+        },
+        {
+          "level": 4,
+          "fact": "The last challenge is a maze whose hedges move and grab the players.",
+          "source": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Goblet_of_Fire_(film)",
+          "quote": "the hedges themselves are the obstacle, which are bewitched to frequently change the routes available to the champions, blow large winds down pathways if certain spells are used and to tie up the champions"
+        },
+        {
+          "level": 4,
+          "fact": "Three magic schools meet in one dangerous tournament.",
+          "source": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Goblet_of_Fire_(film)",
+          "quote": "the school will host the Triwizard Tournament along with the Durmstrang Institute and the Beauxbatons Academy"
+        },
+        {
+          "level": 5,
+          "fact": "His name comes out as a fourth champion at Hogwarts, and they call him a cheat.",
+          "source": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Goblet_of_Fire_(film)",
+          "quote": "It then chooses Harry as a fourth Champion, leading to much confusion. Many students believe Harry cheated"
+        }
+      ]
+    },
+    {
+      "key": "harry-potter-half-blood-prince",
+      "titleEn": "Harry Potter and the Half-Blood Prince",
+      "titleAr": "هاري بوتر والأمير الهجين",
+      "article": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Half-Blood_Prince_(film)",
+      "accepted": [
+        "Harry Potter and the Half-Blood Prince",
+        "Half-Blood Prince",
+        "Harry Potter Half-Blood Prince",
+        "هاري بوتر والأمير الهجين",
+        "هاري بوتر الأمير الهجين",
+        "الأمير الهجين",
+        "هاري بوتر والأمير خليط الدم",
+        "هاري بوتر الأمير خليط الدم",
+        "الأمير خليط الدم",
+        "هاري بوتر والأمير نصف الدم",
+        "هاري بوتر الأمير نصف الدم",
+        "الأمير نصف الدم",
+        "هاري بوتر والأمير مختلط الدم",
+        "هاري بوتر الأمير مختلط الدم",
+        "الأمير مختلط الدم",
+        "هاري بوتر وهاف بلود برنس",
+        "هاري بوتر هاف بلود برنس",
+        "هاف بلود برنس",
+        "هاري بوتر وهالف بلود برنس",
+        "هاري بوتر هالف بلود برنس",
+        "هالف بلود برنس"
+      ],
+      "series": {
+        "names": [
+          "Harry Potter",
+          "هاري بوتر",
+          "هاري بوتير"
+        ],
+        "part": 6
+      },
+      "giveaways": [
+        "Harry Potter",
+        "هاري بوتر",
+        "Potter",
+        "بوتر",
+        "Half-Blood Prince",
+        "prince",
+        "الأمير الهجين",
+        "الأمير"
+      ],
+      "people": [
+        "David Yates",
+        "ديفيد ييتس",
+        "Daniel Radcliffe",
+        "دانيال رادكليف",
+        "Rupert Grint",
+        "روبرت غرينت",
+        "Emma Watson",
+        "إيما واتسون",
+        "Jim Broadbent",
+        "جيم برودبنت"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "An old man hides from his visitors by turning into an armchair.",
+          "source": "https://en.wikiquote.org/wiki/Harry_Potter_and_the_Half-Blood_Prince_(film)",
+          "quote": "Dumbledore has just exposed Slughorn, disguised as an armchair"
+        },
+        {
+          "level": 1,
+          "fact": "A famous London bridge collapses just after everyone runs off it.",
+          "source": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Half-Blood_Prince_(film)",
+          "quote": "it is the Millennium Bridge that the Death Eaters are shown to have destroyed, though all of the Muggles escape before it collapses"
+        },
+        {
+          "level": 2,
+          "fact": "He hides on the train to spy, and his enemy breaks his nose.",
+          "source": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Half-Blood_Prince_(film)",
+          "quote": "Harry eavesdrops on Draco using the Invisibility Cloak. He lies on the baggage shelf, hoping Draco did not notice. Once the train arrives and the students (including Ron and Hermione) exit, Draco uses Petrificus Totalus on the invisible Harry. He pulls off the cloak and stomps on Harry's nose"
+        },
+        {
+          "level": 2,
+          "fact": "His friend eats love-potion chocolates meant for him and goes mad with love.",
+          "source": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Half-Blood_Prince_(film)",
+          "quote": "When Ron eats the chocolates, which had the love potion and was intended for Harry, becoming lovestruck"
+        },
+        {
+          "level": 2,
+          "fact": "A girl touches a cursed necklace and nearly dies.",
+          "source": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Half-Blood_Prince_(film)",
+          "quote": "a cursed necklace that nearly killed Katie Bell"
+        },
+        {
+          "level": 3,
+          "fact": "He drinks a luck potion to get a hidden memory from his teacher.",
+          "source": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Half-Blood_Prince_(film)",
+          "quote": "Harry uses his luck potion to convince the reluctant Slughorn to surrender the memory Dumbledore needs"
+        },
+        {
+          "level": 3,
+          "fact": "A girl fogs up the glass and draws a heart for Ron.",
+          "source": "https://en.wikiquote.org/wiki/Harry_Potter_and_the_Half-Blood_Prince_(film)",
+          "quote": "Fogging the glass with her breath, she etches “Ron + Lav,” encircles it with a heart"
+        },
+        {
+          "level": 4,
+          "fact": "A used book full of notes makes him a star in potions class.",
+          "source": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Half-Blood_Prince_(film)",
+          "quote": "his used Potions textbook is filled with notes and spells, added by the Half-Blood Prince. Using it, Harry excels in class"
+        },
+        {
+          "level": 4,
+          "fact": "Draco gets a secret mission from Voldemort inside the school.",
+          "source": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Half-Blood_Prince_(film)",
+          "quote": "Voldemort chooses his son, Draco Malfoy, to carry out a secret mission at Hogwarts"
+        },
+        {
+          "level": 5,
+          "fact": "Dumbledore shows him memories of Voldemort as a boy in an orphanage.",
+          "source": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Half-Blood_Prince_(film)",
+          "quote": "Dumbledore shows Harry memories of a young Tom Riddle in the orphanage he was raised in"
+        }
+      ]
+    },
+    {
+      "key": "harry-potter-deathly-hallows-part-2",
+      "titleEn": "Harry Potter and the Deathly Hallows – Part 2",
+      "titleAr": "هاري بوتر ومقدسات الموت – الجزء الثاني",
+      "article": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Deathly_Hallows_%E2%80%93_Part_2",
+      "accepted": [
+        "Harry Potter and the Deathly Hallows – Part 2",
+        "Harry Potter and the Deathly Hallows 2",
+        "Deathly Hallows 2",
+        "Harry Potter Deathly Hallows 2",
+        "Harry Potter and the Deathly Hallows Part 2",
+        "Deathly Hallows Part 2",
+        "Harry Potter Deathly Hallows Part 2",
+        "Harry Potter and the Deathly Hallows Part Two",
+        "Deathly Hallows Part Two",
+        "Harry Potter Deathly Hallows Part Two",
+        "Harry Potter and the Deathly Hallows Part II",
+        "Deathly Hallows Part II",
+        "Harry Potter Deathly Hallows Part II",
+        "هاري بوتر ومقدسات الموت 2",
+        "هاري بوتر مقدسات الموت 2",
+        "مقدسات الموت 2",
+        "هاري بوتر ومقدسات الموت الجزء الثاني",
+        "هاري بوتر مقدسات الموت الجزء الثاني",
+        "مقدسات الموت الجزء الثاني",
+        "هاري بوتر ومقدسات الموت الجزء 2",
+        "هاري بوتر مقدسات الموت الجزء 2",
+        "مقدسات الموت الجزء 2",
+        "هاري بوتر ومقدسات الموت بارت 2",
+        "هاري بوتر مقدسات الموت بارت 2",
+        "مقدسات الموت بارت 2",
+        "هاري بوتر وديثلي هالوز 2",
+        "هاري بوتر ديثلي هالوز 2",
+        "ديثلي هالوز 2",
+        "هاري بوتر وديثلي هالوز الجزء الثاني",
+        "هاري بوتر ديثلي هالوز الجزء الثاني",
+        "ديثلي هالوز الجزء الثاني",
+        "هاري بوتر وديثلي هالوز الجزء 2",
+        "هاري بوتر ديثلي هالوز الجزء 2",
+        "ديثلي هالوز الجزء 2",
+        "هاري بوتر وديثلي هالوز بارت 2",
+        "هاري بوتر ديثلي هالوز بارت 2",
+        "ديثلي هالوز بارت 2",
+        "هاري بوتر وديثلي هالوس 2",
+        "هاري بوتر ديثلي هالوس 2",
+        "ديثلي هالوس 2",
+        "هاري بوتر وديثلي هالوس الجزء الثاني",
+        "هاري بوتر ديثلي هالوس الجزء الثاني",
+        "ديثلي هالوس الجزء الثاني",
+        "هاري بوتر وديثلي هالوس الجزء 2",
+        "هاري بوتر ديثلي هالوس الجزء 2",
+        "ديثلي هالوس الجزء 2",
+        "هاري بوتر وديثلي هالوس بارت 2",
+        "هاري بوتر ديثلي هالوس بارت 2",
+        "ديثلي هالوس بارت 2"
+      ],
+      "series": {
+        "names": [
+          "Harry Potter",
+          "هاري بوتر",
+          "هاري بوتير"
+        ],
+        "part": 8
+      },
+      "giveaways": [
+        "Harry Potter",
+        "هاري بوتر",
+        "Potter",
+        "بوتر",
+        "Deathly Hallows",
+        "مقدسات الموت",
+        "ديثلي هالوز"
+      ],
+      "people": [
+        "David Yates",
+        "ديفيد ييتس",
+        "Daniel Radcliffe",
+        "دانيال رادكليف",
+        "Rupert Grint",
+        "روبرت غرينت",
+        "Emma Watson",
+        "إيما واتسون",
+        "Ralph Fiennes",
+        "رالف فاينز",
+        "Alan Rickman",
+        "آلان ريكمان"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "She takes her enemy's face to get into a bank vault.",
+          "source": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Deathly_Hallows:_Part_2",
+          "quote": "Hermione disguised as Bellatrix and Ron as a foreign wizard with bushy facial hair, the trio and Griphook Apparate to Gringotts"
+        },
+        {
+          "level": 1,
+          "fact": "Attackers chase a boy over a wooden bridge and he brings it down under them.",
+          "source": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Deathly_Hallows:_Part_2",
+          "quote": "all pursue Neville over the Wooden Bridge to get into Hogwarts; however, Neville causes the bridge to collapse"
+        },
+        {
+          "level": 2,
+          "fact": "Everything they touch multiplies until the gold nearly crushes them.",
+          "source": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Deathly_Hallows:_Part_2",
+          "quote": "causing everything they touch to multiply exponentially. Griphook takes the sword from them after they get the cup, saying that he never said he would help them get out, but only in. He flees the vault and calls security; the trio are almost crushed by the gold"
+        },
+        {
+          "level": 2,
+          "fact": "A teacher wakes the stone statues to fight for the school.",
+          "source": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Deathly_Hallows:_Part_2",
+          "quote": "McGonagall brings the knight statues of Hogwarts to life to aid them in battle"
+        },
+        {
+          "level": 3,
+          "fact": "They escape the bank on the back of a dragon that breaks the roof.",
+          "source": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Deathly_Hallows:_Part_2",
+          "quote": "The dragon crashes through the roof and flies off with the trio on its back"
+        },
+        {
+          "level": 3,
+          "fact": "Fire shaped like beasts hunts them between piles of lost things.",
+          "source": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Deathly_Hallows:_Part_2",
+          "quote": "the spreading flames, which take the form of a various creatures including a Dragon, Chimaera and Serpent, but wind up trapped between the piles of lost items"
+        },
+        {
+          "level": 3,
+          "fact": "The teachers cover the whole castle with a magic shield.",
+          "source": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Deathly_Hallows:_Part_2",
+          "quote": "Filius Flitwick, Horace Slughorn, and Molly Weasley cast a shield around the castle"
+        },
+        {
+          "level": 4,
+          "fact": "Snape is the headmaster now, watching the students being marched.",
+          "source": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Deathly_Hallows:_Part_2",
+          "quote": "the students being marched through the Entrance Courtyard. Severus Snape, now Headmaster, stands in the top of the Quad Battlements and watches the students with a blank expression"
+        },
+        {
+          "level": 5,
+          "fact": "Voldemort's voice fills Hogwarts: hand him over and you will live.",
+          "source": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Deathly_Hallows:_Part_2",
+          "quote": "Voldemort then amplifies his voice so everyone inside the castle can hear him and tells them to give Harry up in exchange for their lives"
+        }
+      ]
+    },
+    {
+      "key": "lotr-fellowship-of-the-ring",
+      "titleEn": "The Lord of the Rings: The Fellowship of the Ring",
+      "titleAr": "سيد الخواتم: رفقة الخاتم",
+      "article": "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings:_The_Fellowship_of_the_Ring",
+      "accepted": [
+        "The Lord of the Rings: The Fellowship of the Ring",
+        "The Fellowship of the Ring",
+        "LOTR The Fellowship of the Ring",
+        "The Lord of the Rings: Fellowship",
+        "Fellowship",
+        "LOTR Fellowship",
+        "سيد الخواتم: رفقة الخاتم",
+        "رفقة الخاتم",
+        "سيد الخواتم: صحبة الخاتم",
+        "صحبة الخاتم",
+        "سيد الخواتم: زمالة الخاتم",
+        "زمالة الخاتم",
+        "سيد الخواتم: جماعة الخاتم",
+        "جماعة الخاتم",
+        "سيد الخواتم: فيلوشيب اوف ذا رينق",
+        "فيلوشيب اوف ذا رينق",
+        "سيد الخواتم: فيلوشيب اوف ذا رينغ",
+        "فيلوشيب اوف ذا رينغ",
+        "سيد الخواتم: ذا فيلوشيب",
+        "ذا فيلوشيب"
+      ],
+      "series": {
+        "names": [
+          "The Lord of the Rings",
+          "سيد الخواتم",
+          "لورد اوف ذا رينقز",
+          "لورد اوف ذا رينغز",
+          "لورد اوف ذا رينجز",
+          "ملك الخواتم"
+        ],
+        "part": 1
+      },
+      "giveaways": [
+        "Lord of the Rings",
+        "سيد الخواتم",
+        "ملك الخواتم",
+        "ring",
+        "خاتم",
+        "خواتم",
+        "Fellowship",
+        "رفقة",
+        "صحبة"
+      ],
+      "people": [
+        "Peter Jackson",
+        "بيتر جاكسون",
+        "Elijah Wood",
+        "إيلايجا وود",
+        "Ian McKellen",
+        "إيان ماكيلين",
+        "Viggo Mortensen",
+        "فيغو مورتنسن",
+        "Orlando Bloom",
+        "أورلاندو بلوم"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "An old man vanishes in front of his guests during his birthday speech.",
+          "source": "https://lotr.fandom.com/wiki/Farewell_Party",
+          "quote": "Bilbo made a Speech, slipped on the One Ring, and vanished, shocking the 144 Hobbits in attendance"
+        },
+        {
+          "level": 1,
+          "fact": "A mountain door opens only when you say the word \"friend\".",
+          "source": "https://lotr.fandom.com/wiki/Doors_of_Durin",
+          "quote": "Gandalf eventually solved the riddle, remembering the Elvish word for friend, mellon"
+        },
+        {
+          "level": 2,
+          "fact": "On the road they complain: what about second breakfast?",
+          "source": "https://lotr.fandom.com/wiki/The_Lord_of_the_Rings:_The_Fellowship_of_the_Ring_(film)",
+          "quote": "We've had one yes. What about second breakfast?"
+        },
+        {
+          "level": 2,
+          "fact": "A wizard locks up his old friend on top of a tall tower.",
+          "source": "https://lotr.fandom.com/wiki/The_Lord_of_the_Rings:_The_Fellowship_of_the_Ring_(film)",
+          "quote": "Saruman defeats Gandalf and imprisons him atop his tower Orthanc"
+        },
+        {
+          "level": 2,
+          "fact": "A river flood sweeps away the black riders chasing them.",
+          "source": "https://lotr.fandom.com/wiki/The_Lord_of_the_Rings:_The_Fellowship_of_the_Ring_(film)",
+          "quote": "summoning a surge of water that sweeps the Ringwraiths away"
+        },
+        {
+          "level": 3,
+          "fact": "Snow closes the mountain, so they pass through the dark mines.",
+          "source": "https://lotr.fandom.com/wiki/The_Lord_of_the_Rings:_The_Fellowship_of_the_Ring_(film)",
+          "quote": "they decide to seek safety and travel under the mountain through the Mines of Moria"
+        },
+        {
+          "level": 3,
+          "fact": "A warrior warns them: one does not simply walk into Mordor.",
+          "source": "https://lotr.fandom.com/wiki/The_Lord_of_the_Rings:_The_Fellowship_of_the_Ring_(film)",
+          "quote": "One does not simply walk into Mordor."
+        },
+        {
+          "level": 4,
+          "fact": "The wizard stands on a bridge and shouts: you shall not pass.",
+          "source": "https://lotr.fandom.com/wiki/The_Lord_of_the_Rings:_The_Fellowship_of_the_Ring_(film)",
+          "quote": "YOU, SHALL NOT PASS!\" - Gandalf's most iconic quote"
+        },
+        {
+          "level": 4,
+          "fact": "A stranger called Strider leads Frodo's friends to the elves' refuge.",
+          "source": "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings:_The_Fellowship_of_the_Ring",
+          "quote": "A Ranger named Strider helps them reach Rivendell"
+        },
+        {
+          "level": 5,
+          "fact": "At Elrond's council, Frodo volunteers to go to Mount Doom.",
+          "source": "https://lotr.fandom.com/wiki/The_Lord_of_the_Rings:_The_Fellowship_of_the_Ring_(film)",
+          "quote": "Frodo volunteers to take the Ring to Mount Doom and is accompanied by his hobbit friends and Gandalf"
+        }
+      ]
+    },
+    {
+      "key": "lotr-return-of-the-king",
+      "titleEn": "The Lord of the Rings: The Return of the King",
+      "titleAr": "سيد الخواتم: عودة الملك",
+      "article": "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings:_The_Return_of_the_King",
+      "accepted": [
+        "The Lord of the Rings: The Return of the King",
+        "The Return of the King",
+        "LOTR The Return of the King",
+        "سيد الخواتم: عودة الملك",
+        "عودة الملك",
+        "سيد الخواتم: رجوع الملك",
+        "رجوع الملك",
+        "سيد الخواتم: ريتيرن اوف ذا كينق",
+        "ريتيرن اوف ذا كينق",
+        "سيد الخواتم: ريترن اوف ذا كينج",
+        "ريترن اوف ذا كينج",
+        "سيد الخواتم: ريترن اوف ذا كينغ",
+        "ريترن اوف ذا كينغ"
+      ],
+      "series": {
+        "names": [
+          "The Lord of the Rings",
+          "سيد الخواتم",
+          "لورد اوف ذا رينقز",
+          "لورد اوف ذا رينغز",
+          "لورد اوف ذا رينجز",
+          "ملك الخواتم"
+        ],
+        "part": 3
+      },
+      "giveaways": [
+        "Lord of the Rings",
+        "سيد الخواتم",
+        "ملك الخواتم",
+        "ring",
+        "خاتم",
+        "خواتم",
+        "Return of the King",
+        "عودة الملك",
+        "king",
+        "الملك"
+      ],
+      "people": [
+        "Peter Jackson",
+        "بيتر جاكسون",
+        "Elijah Wood",
+        "إيلايجا وود",
+        "Ian McKellen",
+        "إيان ماكيلين",
+        "Viggo Mortensen",
+        "فيغو مورتنسن",
+        "Orlando Bloom",
+        "أورلاندو بلوم",
+        "Andy Serkis",
+        "آندي سيركيس"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "On a fishing trip, he kills his cousin for a piece of gold.",
+          "source": "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings:_The_Return_of_the_King",
+          "quote": "While fishing with his cousin Sméagol, the hobbit Déagol discovers the One Ring in a river. The Ring immediately ensnares Sméagol's mind, and he kills his cousin for it"
+        },
+        {
+          "level": 1,
+          "fact": "He throws the food off a cliff and blames the loyal friend.",
+          "source": "https://lotr.fandom.com/wiki/The_Lord_of_the_Rings:_The_Return_of_the_King_(film)",
+          "quote": "dropping the Hobbit's Lembas bread down the cliff. Awakening, Sam discovers what has happened and instantly blames Gollum. Once Frodo awakens, Gollum starts stirring up events, such as lying to him that Sam stole the Lembas bread"
+        },
+        {
+          "level": 1,
+          "fact": "A father keeps eating after sending his son to his death.",
+          "source": "https://lotr.fandom.com/wiki/The_Lord_of_the_Rings:_The_Return_of_the_King_(film)",
+          "quote": "Denethor's indifference to the fact he has sent his son to his death while pigging out"
+        },
+        {
+          "level": 2,
+          "fact": "Curious, he grabs a crystal ball at night and the enemy sees him.",
+          "source": "https://lotr.fandom.com/wiki/The_Lord_of_the_Rings:_The_Return_of_the_King_(film)",
+          "quote": "Whilst gazing into the crystal ball, Pippin is suddenly spied by the Eye of Sauron"
+        },
+        {
+          "level": 2,
+          "fact": "Fires light up from mountain to mountain, calling for help.",
+          "source": "https://lotr.fandom.com/wiki/The_Lord_of_the_Rings:_The_Return_of_the_King_(film)",
+          "quote": "The signal passes along Gondor's chain of beacons in the White Mountains, swiftly reaching Edoras"
+        },
+        {
+          "level": 3,
+          "fact": "An elf climbs a giant war elephant and brings it down alone.",
+          "source": "https://lotr.fandom.com/wiki/Legolas",
+          "quote": "Legolas mounts a stampeding Mûmak, climbing up the great beast to cut the war tower loose, sending the Haradrim archers into the path of the oncoming Oathbreakers. Legolas then shoots the Mûmak in the head with three arrows and slides down its trunk as it collapses"
+        },
+        {
+          "level": 3,
+          "fact": "A giant spider stings him and wraps him in its web.",
+          "source": "https://lotr.fandom.com/wiki/The_Lord_of_the_Rings:_The_Return_of_the_King_(film)",
+          "quote": "Shelob sneakily stings Frodo and wraps him in webbing"
+        },
+        {
+          "level": 4,
+          "fact": "A woman takes off her helmet and says: I am no man.",
+          "source": "https://en.wikiquote.org/wiki/The_Lord_of_the_Rings:_The_Return_of_the_King",
+          "quote": "Éowyn takes off her helmet, revealing herself] Éowyn: I am no Man."
+        },
+        {
+          "level": 4,
+          "fact": "Aragorn brings an army of ghosts to save the white city.",
+          "source": "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings:_The_Return_of_the_King",
+          "quote": "Aragorn arrives with his Army of the Dead, who overcome Sauron's forces"
+        },
+        {
+          "level": 5,
+          "fact": "Frodo and Sam follow Gollum to Mordor, and he plans to betray them.",
+          "source": "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings:_The_Return_of_the_King",
+          "quote": "Sam continue their journey towards Mordor, unaware that Gollum, now their guide, plans to betray them"
+        }
+      ]
+    },
+    {
+      "key": "hobbit-desolation-of-smaug",
+      "titleEn": "The Hobbit: The Desolation of Smaug",
+      "titleAr": "الهوبيت: خراب سموغ",
+      "article": "https://en.wikipedia.org/wiki/The_Hobbit:_The_Desolation_of_Smaug",
+      "accepted": [
+        "The Hobbit: The Desolation of Smaug",
+        "The Desolation of Smaug",
+        "الهوبيت: خراب سموغ",
+        "الهوبيت: خراب سماوغ",
+        "الهوبيت: خراب سماوق",
+        "الهوبيت: خراب سموج",
+        "الهوبيت: دمار سموغ",
+        "الهوبيت: دمار سماوغ",
+        "الهوبيت: قفر سموغ",
+        "الهوبيت: ديسوليشن اوف سموغ",
+        "الهوبيت: ديسوليشن اوف سماوق",
+        "هوبيت خراب سموغ",
+        "هوبيت خراب سماوغ",
+        "هوبيت خراب سماوق",
+        "هوبيت خراب سموج",
+        "هوبيت دمار سموغ",
+        "هوبيت دمار سماوغ",
+        "هوبيت قفر سموغ",
+        "هوبيت ديسوليشن اوف سموغ",
+        "هوبيت ديسوليشن اوف سماوق",
+        "خراب سموغ",
+        "خراب سماوغ",
+        "خراب سماوق",
+        "خراب سموج",
+        "دمار سموغ",
+        "دمار سماوغ",
+        "قفر سموغ",
+        "ديسوليشن اوف سموغ",
+        "ديسوليشن اوف سماوق"
+      ],
+      "series": {
+        "names": [
+          "The Hobbit",
+          "الهوبيت",
+          "ذا هوبيت",
+          "هوبت"
+        ],
+        "part": 2
+      },
+      "giveaways": [
+        "Hobbit",
+        "هوبيت",
+        "Smaug",
+        "سموغ",
+        "سماوغ",
+        "سماوق",
+        "سموج",
+        "Desolation",
+        "خراب"
+      ],
+      "people": [
+        "Peter Jackson",
+        "بيتر جاكسون",
+        "Martin Freeman",
+        "مارتن فريمان",
+        "Ian McKellen",
+        "إيان ماكيلين",
+        "Richard Armitage",
+        "ريتشارد أرميتاج",
+        "Orlando Bloom",
+        "أورلاندو بلوم",
+        "Benedict Cumberbatch",
+        "بينديكت كامبرباتش"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "They are smuggled into a town in barrels covered with fish.",
+          "source": "https://lotr.fandom.com/wiki/The_Hobbit:_The_Desolation_of_Smaug",
+          "quote": "Bard has them slip back into their barrels and then covered with fish"
+        },
+        {
+          "level": 1,
+          "fact": "Lost in a dark forest, he climbs a tree to find the way.",
+          "source": "https://lotr.fandom.com/wiki/The_Hobbit:_The_Desolation_of_Smaug",
+          "quote": "upon realizing they have lost their way. Bilbo climbs a tree to try and get their bearings"
+        },
+        {
+          "level": 2,
+          "fact": "A bear chases them to a house, and the bear is its owner.",
+          "source": "https://lotr.fandom.com/wiki/The_Hobbit:_The_Desolation_of_Smaug",
+          "quote": "Gandalf reveals that it is the home of Beorn, a skin-changer who is in fact the bear they have been fleeing from"
+        },
+        {
+          "level": 2,
+          "fact": "Giant spiders in the forest wrap the whole group to eat them.",
+          "source": "https://en.wikipedia.org/wiki/The_Hobbit:_The_Desolation_of_Smaug",
+          "quote": "They lose their way in the forest and are ensnared by giant spiders"
+        },
+        {
+          "level": 2,
+          "fact": "An elf jumps across the river on the heads of dwarves.",
+          "source": "https://lotr.fandom.com/wiki/Legolas",
+          "quote": "jumping from one side of the creek to the other, using the Dwarves' heads as stepping stones"
+        },
+        {
+          "level": 3,
+          "fact": "They escape the elves' prison down a river in wine barrels.",
+          "source": "https://en.wikipedia.org/wiki/The_Hobbit:_The_Desolation_of_Smaug",
+          "quote": "Bilbo helps them escape in empty wine barrels sent downstream"
+        },
+        {
+          "level": 3,
+          "fact": "The secret door shows its keyhole only under the moonlight.",
+          "source": "https://lotr.fandom.com/wiki/The_Hobbit:_The_Desolation_of_Smaug",
+          "quote": "Suddenly, the moon appears and illuminates the secret door"
+        },
+        {
+          "level": 4,
+          "fact": "A sea of gold moves, and a huge dragon wakes up under it.",
+          "source": "https://lotr.fandom.com/wiki/The_Hobbit:_The_Desolation_of_Smaug",
+          "quote": "unwittingly causing a landslide that unveils Smaug, who is sleeping underneath the mountains treasure"
+        },
+        {
+          "level": 5,
+          "fact": "The dragon tells Bilbo he knows he came to steal the Arkenstone.",
+          "source": "https://lotr.fandom.com/wiki/The_Hobbit:_The_Desolation_of_Smaug",
+          "quote": "Smaug then discerns the Hobbit's true intentions to steal the Arkenstone from him"
+        }
+      ]
+    },
+    {
+      "key": "hobbit-battle-of-the-five-armies",
+      "titleEn": "The Hobbit: The Battle of the Five Armies",
+      "titleAr": "الهوبيت: معركة الجيوش الخمسة",
+      "article": "https://en.wikipedia.org/wiki/The_Hobbit:_The_Battle_of_the_Five_Armies",
+      "accepted": [
+        "The Hobbit: The Battle of the Five Armies",
+        "The Hobbit: Battle of Five Armies",
+        "The Hobbit: Five Armies",
+        "The Battle of the Five Armies",
+        "Battle of Five Armies",
+        "Five Armies",
+        "الهوبيت: معركة الجيوش الخمسة",
+        "الهوبيت: معركة الخمسة جيوش",
+        "الهوبيت: معركة الخمس جيوش",
+        "الهوبيت: الجيوش الخمسة",
+        "الهوبيت: باتل اوف ذا فايف ارميز",
+        "الهوبيت: فايف ارميز",
+        "هوبيت معركة الجيوش الخمسة",
+        "هوبيت معركة الخمسة جيوش",
+        "هوبيت معركة الخمس جيوش",
+        "هوبيت الجيوش الخمسة",
+        "هوبيت باتل اوف ذا فايف ارميز",
+        "هوبيت فايف ارميز",
+        "معركة الجيوش الخمسة",
+        "معركة الخمسة جيوش",
+        "معركة الخمس جيوش",
+        "الجيوش الخمسة",
+        "باتل اوف ذا فايف ارميز",
+        "فايف ارميز"
+      ],
+      "series": {
+        "names": [
+          "The Hobbit",
+          "الهوبيت",
+          "ذا هوبيت",
+          "هوبت"
+        ],
+        "part": 3
+      },
+      "giveaways": [
+        "Hobbit",
+        "هوبيت",
+        "Five Armies",
+        "الجيوش الخمسة",
+        "خمسة جيوش"
+      ],
+      "people": [
+        "Peter Jackson",
+        "بيتر جاكسون",
+        "Martin Freeman",
+        "مارتن فريمان",
+        "Ian McKellen",
+        "إيان ماكيلين",
+        "Richard Armitage",
+        "ريتشارد أرميتاج",
+        "Orlando Bloom",
+        "أورلاندو بلوم",
+        "Luke Evans",
+        "لوك إيفانز"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "A father rests his last arrow on his son's shoulder and shoots.",
+          "source": "https://lotr.fandom.com/wiki/Bard",
+          "quote": "he ties the bow string to the posts on the tower and rests the Black Arrow on Bain's shoulder"
+        },
+        {
+          "level": 1,
+          "fact": "A greedy ruler flees by boat with the burning town's gold.",
+          "source": "https://en.wikipedia.org/wiki/The_Hobbit:_The_Battle_of_the_Five_Armies",
+          "quote": "crushes the Master of Laketown and his cronies, who were escaping on a boat with the town's gold"
+        },
+        {
+          "level": 2,
+          "fact": "The elf ruler arrives in armour, riding a giant elk.",
+          "source": "https://lotr.fandom.com/wiki/Thranduil",
+          "quote": "an armoured Thranduil arrives in Dale upon a magnificent large elk"
+        },
+        {
+          "level": 2,
+          "fact": "An elf runs up stones while the bridge falls under him.",
+          "source": "https://lotr.fandom.com/wiki/Legolas",
+          "quote": "Legolas uses his light feet to step on the falling rocks and run back up"
+        },
+        {
+          "level": 2,
+          "fact": "Gold makes him so sick he will not give up one coin.",
+          "source": "https://lotr.fandom.com/wiki/The_Hobbit:_The_Battle_of_the_Five_Armies",
+          "quote": "he will never share the treasure with Bard and Thranduil, not wanting to part with a single coin"
+        },
+        {
+          "level": 3,
+          "fact": "He sneaks out and gives the other side his friend's precious jewel.",
+          "source": "https://en.wikipedia.org/wiki/The_Hobbit:_The_Battle_of_the_Five_Armies",
+          "quote": "Bilbo sneaks the Arkenstone out of Erebor and gives it to Thranduil and Bard to trade for treasures and prevent war"
+        },
+        {
+          "level": 3,
+          "fact": "Galadriel rescues Gandalf and drives Sauron out of his fortress.",
+          "source": "https://en.wikipedia.org/wiki/The_Hobbit:_The_Battle_of_the_Five_Armies",
+          "quote": "then face a formless Sauron, whom Galadriel banishes from the fortress"
+        },
+        {
+          "level": 4,
+          "fact": "Elves and dwarves are about to fight, then the orcs appear.",
+          "source": "https://lotr.fandom.com/wiki/The_Hobbit:_The_Battle_of_the_Five_Armies",
+          "quote": "is about to attack the Elves on Thorin's call, but Azog sends one branch of his army to attack Dáin's force"
+        },
+        {
+          "level": 4,
+          "fact": "Thorin orders his friend thrown off the wall for giving up the jewel.",
+          "source": "https://lotr.fandom.com/wiki/The_Hobbit:_The_Battle_of_the_Five_Armies",
+          "quote": "Enraged, Thorin orders the Dwarves to throw Bilbo from the Rampart, which they refuse"
+        },
+        {
+          "level": 5,
+          "fact": "Bilbo watches from the mountain as the dragon burns Lake-town.",
+          "source": "https://lotr.fandom.com/wiki/The_Hobbit:_The_Battle_of_the_Five_Armies",
+          "quote": "Bilbo and the Dwarves watch from the Lonely Mountain as the dragon Smaug destroys Lake-town"
+        }
+      ]
+    },
+    {
+      "key": "narnia-lion-witch-wardrobe",
+      "titleEn": "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe",
+      "titleAr": "سجلات نارنيا: الأسد والساحرة وخزانة الملابس",
+      "article": "https://en.wikipedia.org/wiki/The_Chronicles_of_Narnia:_The_Lion,_the_Witch_and_the_Wardrobe",
+      "accepted": [
+        "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe",
+        "Narnia: The Lion, the Witch and the Wardrobe",
+        "The Lion, the Witch and the Wardrobe",
+        "سجلات نارنيا: الأسد والساحرة وخزانة الملابس",
+        "سجلات نارنيا: الأسد والساحرة والخزانة",
+        "سجلات نارنيا: الأسد والساحرة والدولاب",
+        "سجلات نارنيا: الأسد الساحرة وخزانة الملابس",
+        "سجلات نارنيا: الأسد والساحرة ودولاب الملابس",
+        "سجلات نارنيا: ذا ليون ذا ويتش اند ذا واردروب",
+        "نارنيا: الأسد والساحرة وخزانة الملابس",
+        "نارنيا: الأسد والساحرة والخزانة",
+        "نارنيا: الأسد والساحرة والدولاب",
+        "نارنيا: الأسد الساحرة وخزانة الملابس",
+        "نارنيا: الأسد والساحرة ودولاب الملابس",
+        "نارنيا: ذا ليون ذا ويتش اند ذا واردروب",
+        "الأسد والساحرة وخزانة الملابس",
+        "الأسد والساحرة والخزانة",
+        "الأسد والساحرة والدولاب",
+        "الأسد الساحرة وخزانة الملابس",
+        "الأسد والساحرة ودولاب الملابس",
+        "ذا ليون ذا ويتش اند ذا واردروب"
+      ],
+      "series": {
+        "names": [
+          "The Chronicles of Narnia",
+          "Narnia",
+          "نارنيا",
+          "سجلات نارنيا"
+        ],
+        "part": 1
+      },
+      "giveaways": [
+        "Narnia",
+        "نارنيا",
+        "Chronicles",
+        "سجلات",
+        "Lion",
+        "Witch",
+        "Wardrobe",
+        "أسد",
+        "ساحرة",
+        "خزانة",
+        "دولاب"
+      ],
+      "people": [
+        "Andrew Adamson",
+        "أندرو آدمسون",
+        "Georgie Henley",
+        "جورجي هينلي",
+        "Skandar Keynes",
+        "سكندر كينز",
+        "William Moseley",
+        "ويليام موزلي",
+        "Anna Popplewell",
+        "آنا بوبلويل",
+        "Liam Neeson",
+        "ليام نيسون",
+        "Tilda Swinton",
+        "تيلدا سوينتن"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "After bombs hit their home, the children are sent to the countryside by train.",
+          "source": "https://narnia.fandom.com/wiki/The_Chronicles_of_Narnia:_The_Lion,_the_Witch_and_the_Wardrobe",
+          "quote": "German bombers almost destroyed their house. The children are sent by train into the English countryside"
+        },
+        {
+          "level": 1,
+          "fact": "A kind host plays the flute until his little guest falls asleep.",
+          "source": "https://en.wikipedia.org/wiki/The_Chronicles_of_Narnia:_The_Lion,_the_Witch_and_the_Wardrobe",
+          "quote": "Tumnus lulls Lucy to sleep by playing a flute lullaby"
+        },
+        {
+          "level": 2,
+          "fact": "She offers a boy sweets and a throne if he brings his siblings.",
+          "source": "https://en.wikipedia.org/wiki/The_Chronicles_of_Narnia:_The_Lion,_the_Witch_and_the_Wardrobe",
+          "quote": "Jadis offers him Turkish delight and kingship if he brings his siblings to her"
+        },
+        {
+          "level": 2,
+          "fact": "They cross a melting river with wolves behind them.",
+          "source": "https://narnia.fandom.com/wiki/The_Chronicles_of_Narnia:_The_Lion,_the_Witch_and_the_Wardrobe",
+          "quote": "this meant that the rivers were thawing, and the arrival of Maugrim and several other wolves made the passage even more perilous"
+        },
+        {
+          "level": 3,
+          "fact": "Two talking beavers tell the children about a prophecy.",
+          "source": "https://en.wikipedia.org/wiki/The_Chronicles_of_Narnia:_The_Lion,_the_Witch_and_the_Wardrobe",
+          "quote": "They meet a pair of talking beavers, who say Aslan, the true King of Narnia, plans to return and regain control of Narnia, and that there is a prophecy"
+        },
+        {
+          "level": 3,
+          "fact": "A land where winter lasts for ever.",
+          "source": "https://en.wikipedia.org/wiki/The_Chronicles_of_Narnia:_The_Lion,_the_Witch_and_the_Wardrobe",
+          "quote": "who has cursed Narnia to an eternal winter with no Christmas"
+        },
+        {
+          "level": 4,
+          "fact": "A girl hides during hide-and-seek and steps out into snow.",
+          "source": "https://en.wikipedia.org/wiki/The_Chronicles_of_Narnia:_The_Lion,_the_Witch_and_the_Wardrobe",
+          "quote": "During a game of hide-and-seek, Lucy discovers a wardrobe and hides inside, only to find that she has entered a magical winter world"
+        },
+        {
+          "level": 4,
+          "fact": "The white queen turns those who disobey her into stone.",
+          "source": "https://narnia.fandom.com/wiki/The_Chronicles_of_Narnia:_The_Lion,_the_Witch_and_the_Wardrobe",
+          "quote": "Mr. Tumnus was dragged upstairs and turned into stone, as Edmund saw with horror"
+        },
+        {
+          "level": 5,
+          "fact": "Lucy meets the faun Mr Tumnus in a snowy forest.",
+          "source": "https://en.wikipedia.org/wiki/The_Chronicles_of_Narnia:_The_Lion,_the_Witch_and_the_Wardrobe",
+          "quote": "she has entered a magical winter world. She encounters a faun named Mr. Tumnus"
+        }
+      ]
+    },
+    {
+      "key": "narnia-prince-caspian",
+      "titleEn": "The Chronicles of Narnia: Prince Caspian",
+      "titleAr": "سجلات نارنيا: الأمير كاسبيان",
+      "article": "https://en.wikipedia.org/wiki/The_Chronicles_of_Narnia:_Prince_Caspian",
+      "accepted": [
+        "The Chronicles of Narnia: Prince Caspian",
+        "Narnia: Prince Caspian",
+        "Prince Caspian",
+        "سجلات نارنيا: الأمير كاسبيان",
+        "سجلات نارنيا: الأمير قزوين",
+        "سجلات نارنيا: الأمير كاسبين",
+        "سجلات نارنيا: برنس كاسبيان",
+        "نارنيا: الأمير كاسبيان",
+        "نارنيا: الأمير قزوين",
+        "نارنيا: الأمير كاسبين",
+        "نارنيا: برنس كاسبيان",
+        "الأمير كاسبيان",
+        "الأمير قزوين",
+        "الأمير كاسبين",
+        "برنس كاسبيان"
+      ],
+      "series": {
+        "names": [
+          "The Chronicles of Narnia",
+          "Narnia",
+          "نارنيا",
+          "سجلات نارنيا"
+        ],
+        "part": 2
+      },
+      "giveaways": [
+        "Narnia",
+        "نارنيا",
+        "Chronicles",
+        "سجلات",
+        "Prince Caspian",
+        "Caspian",
+        "كاسبيان",
+        "كاسبين",
+        "قزوين",
+        "الأمير"
+      ],
+      "people": [
+        "Andrew Adamson",
+        "أندرو آدمسون",
+        "Georgie Henley",
+        "جورجي هينلي",
+        "Skandar Keynes",
+        "سكندر كينز",
+        "William Moseley",
+        "ويليام موزلي",
+        "Anna Popplewell",
+        "آنا بوبلويل",
+        "Liam Neeson",
+        "ليام نيسون",
+        "Ben Barnes",
+        "بن بارنز"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "A baby is born, so the uncle sends guards to kill his nephew.",
+          "source": "https://narnia.fandom.com/wiki/The_Chronicles_of_Narnia:_Prince_Caspian",
+          "quote": "Because his uncle Miraz now has an heir, he can get rid of his nephew.\n\nCaspian flees into the woods, followed by a number of guards led by Glozelle sent to kill him"
+        },
+        {
+          "level": 1,
+          "fact": "They walk through old ruins and discover it was their own castle.",
+          "source": "https://narnia.fandom.com/wiki/The_Chronicles_of_Narnia:_Prince_Caspian",
+          "quote": "The Pevensies soon recognize the location as Cair Paravel, their old castle"
+        },
+        {
+          "level": 2,
+          "fact": "A train station tears apart around them and takes them to another world.",
+          "source": "https://en.wikipedia.org/wiki/The_Chronicles_of_Narnia:_Prince_Caspian",
+          "quote": "Just as the train pulls into the station, the station tears apart"
+        },
+        {
+          "level": 2,
+          "fact": "In danger, he blows an ancient horn to call for help.",
+          "source": "https://en.wikipedia.org/wiki/The_Chronicles_of_Narnia:_Prince_Caspian",
+          "quote": "Caspian blows the magical horn, trying to summon help"
+        },
+        {
+          "level": 2,
+          "fact": "The ground collapses under the enemy's charging horsemen.",
+          "source": "https://narnia.fandom.com/wiki/The_Chronicles_of_Narnia:_Prince_Caspian",
+          "quote": "The Telmarine forces bombard the How, then charge with horsemen. But Caspian and his troops cause the earth beneath the enemy to collapse"
+        },
+        {
+          "level": 3,
+          "fact": "They attack the uncle's castle, but it fails and many are killed.",
+          "source": "https://en.wikipedia.org/wiki/The_Chronicles_of_Narnia:_Prince_Caspian",
+          "quote": "The attack fails because of Caspian's actions and many Narnians are killed due to Peter's recklessness"
+        },
+        {
+          "level": 3,
+          "fact": "Behind a wall of ice, she asks for one drop of blood.",
+          "source": "https://en.wikipedia.org/wiki/The_Chronicles_of_Narnia:_Prince_Caspian",
+          "quote": "From inside a wall of ice, the spirit of the Witch tries to convince Caspian to give her a drop of his blood to resurrect her"
+        },
+        {
+          "level": 3,
+          "fact": "The elder brother duels the enemy ruler just to buy time.",
+          "source": "https://en.wikipedia.org/wiki/The_Chronicles_of_Narnia:_Prince_Caspian",
+          "quote": "Peter challenges Miraz to a one-on-one duel to buy Lucy time to find Aslan"
+        },
+        {
+          "level": 4,
+          "fact": "One year passed for the four siblings, but centuries in the magic land.",
+          "source": "https://narnia.fandom.com/wiki/The_Chronicles_of_Narnia:_Prince_Caspian",
+          "quote": "One year has passed in Peter, Susan, Edmund, and Lucy Pevensie's world, but unknown to them, hundreds of years have passed in Narnia"
+        },
+        {
+          "level": 5,
+          "fact": "Peter, Susan, Edmund and Lucy join a young heir who wants his throne.",
+          "source": "https://en.wikipedia.org/wiki/The_Chronicles_of_Narnia:_Prince_Caspian",
+          "quote": "Caspian convinces them to help him win his throne. Caspian and his troops encounter the Pevensies and Trumpkin, and they journey together"
+        }
+      ]
+    },
+    {
+      "key": "narnia-voyage-of-the-dawn-treader",
+      "titleEn": "The Chronicles of Narnia: The Voyage of the Dawn Treader",
+      "titleAr": "سجلات نارنيا: رحلة جوابة الفجر",
+      "article": "https://en.wikipedia.org/wiki/The_Chronicles_of_Narnia:_The_Voyage_of_the_Dawn_Treader",
+      "accepted": [
+        "The Chronicles of Narnia: The Voyage of the Dawn Treader",
+        "The Chronicles of Narnia: Dawn Treader",
+        "Narnia: The Voyage of the Dawn Treader",
+        "Narnia: Dawn Treader",
+        "The Voyage of the Dawn Treader",
+        "Dawn Treader",
+        "سجلات نارنيا: رحلة جوابة الفجر",
+        "سجلات نارنيا: رحلة جواب الفجر",
+        "سجلات نارنيا: جوابة الفجر",
+        "سجلات نارنيا: رحلة داون تريدر",
+        "سجلات نارنيا: رحلة سفينة الفجر",
+        "سجلات نارنيا: داون تريدر",
+        "سجلات نارنيا: دون تريدر",
+        "نارنيا: رحلة جوابة الفجر",
+        "نارنيا: رحلة جواب الفجر",
+        "نارنيا: جوابة الفجر",
+        "نارنيا: رحلة داون تريدر",
+        "نارنيا: رحلة سفينة الفجر",
+        "نارنيا: داون تريدر",
+        "نارنيا: دون تريدر",
+        "رحلة جوابة الفجر",
+        "رحلة جواب الفجر",
+        "جوابة الفجر",
+        "رحلة داون تريدر",
+        "رحلة سفينة الفجر",
+        "داون تريدر",
+        "دون تريدر"
+      ],
+      "series": {
+        "names": [
+          "The Chronicles of Narnia",
+          "Narnia",
+          "نارنيا",
+          "سجلات نارنيا"
+        ],
+        "part": 3
+      },
+      "giveaways": [
+        "Narnia",
+        "نارنيا",
+        "Chronicles",
+        "سجلات",
+        "Dawn Treader",
+        "Voyage",
+        "الفجر",
+        "داون تريدر",
+        "رحلة"
+      ],
+      "people": [
+        "Michael Apted",
+        "مايكل أبتد",
+        "Georgie Henley",
+        "جورجي هينلي",
+        "Skandar Keynes",
+        "سكندر كينز",
+        "Ben Barnes",
+        "بن بارنز",
+        "Will Poulter",
+        "ويل بولتر"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "They land on an island and are captured to be sold as slaves.",
+          "source": "https://narnia.fandom.com/wiki/The_Chronicles_of_Narnia:_The_Voyage_of_the_Dawn_Treader",
+          "quote": "Caspian, Lucy, Edmund and Eustace are captured by the slave traders as merchandise"
+        },
+        {
+          "level": 1,
+          "fact": "A girl wishes for her sister's beauty and wakes up as her.",
+          "source": "https://en.wikipedia.org/wiki/The_Chronicles_of_Narnia:_The_Voyage_of_the_Dawn_Treader",
+          "quote": "Lucy recites a beauty incantation she finds and enters a dream in which she is Susan"
+        },
+        {
+          "level": 2,
+          "fact": "Invisible creatures kidnap a girl to read them a spell.",
+          "source": "https://narnia.fandom.com/wiki/The_Chronicles_of_Narnia:_The_Voyage_of_the_Dawn_Treader",
+          "quote": "Lucy is abducted by invisible Dufflepuds, who force her to enter their oppressor's manor to recite a spell of visibility"
+        },
+        {
+          "level": 2,
+          "fact": "A pool turns everything it touches into gold, even a man.",
+          "source": "https://narnia.fandom.com/wiki/The_Chronicles_of_Narnia:_The_Voyage_of_the_Dawn_Treader",
+          "quote": "find a pool of water that turns anything it touches to gold, along with Lord Restimar, who fell into the pool and was turned to gold himself"
+        },
+        {
+          "level": 2,
+          "fact": "He grabs a talking mouse's tail, and it challenges him to a duel.",
+          "source": "https://narnia.fandom.com/wiki/Reepicheep",
+          "quote": "he did become angry when Eustace grabbed his tail, thus challenging him to a duel, he seemed to use this as a way to teach Eustace sword-fighting"
+        },
+        {
+          "level": 3,
+          "fact": "A sea painting on the wall floods the children's bedroom.",
+          "source": "https://narnia.fandom.com/wiki/The_Chronicles_of_Narnia:_The_Voyage_of_the_Dawn_Treader",
+          "quote": "the painting comes to life and the water spills out into the room"
+        },
+        {
+          "level": 3,
+          "fact": "The greedy cousin steals treasure and turns into a dragon.",
+          "source": "https://en.wikipedia.org/wiki/The_Chronicles_of_Narnia:_The_Voyage_of_the_Dawn_Treader",
+          "quote": "They encounter a dragon, which turns out to be Eustace transformed by the treasure's curse"
+        },
+        {
+          "level": 4,
+          "fact": "The dragon writes its name in fire so they know him.",
+          "source": "https://narnia.fandom.com/wiki/The_Chronicles_of_Narnia:_The_Voyage_of_the_Dawn_Treader",
+          "quote": "showing him giant words it made with fire that say \"I AM EUSTACE\""
+        },
+        {
+          "level": 4,
+          "fact": "They sail to find seven lords exiled by a cruel uncle.",
+          "source": "https://en.wikipedia.org/wiki/The_Chronicles_of_Narnia:_The_Voyage_of_the_Dawn_Treader",
+          "quote": "Caspian invites them on a voyage to rescue the seven Lords of Narnia whom his uncle Miraz exiled"
+        },
+        {
+          "level": 5,
+          "fact": "Edmund, Lucy and cousin Eustace are rescued at sea by Caspian's ship.",
+          "source": "https://en.wikipedia.org/wiki/The_Chronicles_of_Narnia:_The_Voyage_of_the_Dawn_Treader",
+          "quote": "transports Edmund, Lucy, and Eustace into an ocean in Narnia. They are rescued by the Dawn Treader. Caspian invites them on a voyage"
+        }
+      ]
+    },
+    {
+      "key": "jumanji",
+      "titleEn": "Jumanji",
+      "titleAr": "جومانجي",
+      "article": "https://en.wikipedia.org/wiki/Jumanji_(film)",
+      "accepted": [
+        "Jumanji",
+        "جومانجي",
+        "جمانجي",
+        "جومنجي",
+        "جومانجي 1",
+        "جمانجي 1",
+        "Jumanji 1",
+        "Jumanji 1995"
+      ],
+      "giveaways": [
+        "Jumanji",
+        "جومانجي",
+        "جمانجي"
+      ],
+      "people": [
+        "Joe Johnston",
+        "جو جونستون",
+        "Robin Williams",
+        "روبن ويليامز",
+        "Kirsten Dunst",
+        "كريستين دانست",
+        "Bonnie Hunt",
+        "بوني هانت",
+        "Bradley Pierce",
+        "برادلي بيرس"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "Two frightened boys bury a chest in the forest and hope nobody finds it.",
+          "source": "https://jumanji.fandom.com/wiki/Jumanji_(film)/Plot",
+          "quote": "Terrified of the foreboding contents of the chest, the two boys ride back to town after finishing burying it deep, and hope that no-one ever finds it"
+        },
+        {
+          "level": 1,
+          "fact": "A new sneaker ruins a factory machine, and the wrong man is fired.",
+          "source": "https://jumanji.fandom.com/wiki/Jumanji_(film)/Plot",
+          "quote": "When Alan accidentally damages a machine with the prototype sneaker Carl hoped to present, Carl takes the blame and loses his job"
+        },
+        {
+          "level": 2,
+          "fact": "A gang of monkeys wrecks the kitchen for fun.",
+          "source": "https://jumanji.fandom.com/wiki/Jumanji_(film)/Plot",
+          "quote": "triggers a party of Monkeys to wreck kitchen in fun"
+        },
+        {
+          "level": 2,
+          "fact": "The attic floor swallows a man like sand, then freezes around him.",
+          "source": "https://jumanji.fandom.com/wiki/Jumanji_(film)/Plot",
+          "quote": "is sucked into the floor by Quicksand which is created from the floor itself"
+        },
+        {
+          "level": 2,
+          "fact": "The house floods, and two crocodiles attack them inside it.",
+          "source": "https://jumanji.fandom.com/wiki/Jumanji_(film)/Plot",
+          "quote": "a Monsoon erupts from inside the Mansion, starting to flood the house and triggers the appearance of two Crocodiles that attack the group"
+        },
+        {
+          "level": 3,
+          "fact": "Rhinos and elephants burst through the house in a stampede.",
+          "source": "https://jumanji.fandom.com/wiki/Jumanji_(film)/Plot",
+          "quote": "an overwhelming, large animal stampede of Rhinoceroses, Elephants, Zebras and Pelicans tear up the house in their rampage"
+        },
+        {
+          "level": 3,
+          "fact": "The boy cheats, so he slowly turns into a monkey.",
+          "source": "https://jumanji.fandom.com/wiki/Jumanji_(film)/Plot",
+          "quote": "Peter is slowly being transformed into a Monkey, as an act of \"JUMANJI\" punishing him for trying to deliberately land a 12, which The Game counts for cheating"
+        },
+        {
+          "level": 4,
+          "fact": "A hunter with a rifle comes out of the game to chase him.",
+          "source": "https://jumanji.fandom.com/wiki/Jumanji_(film)/Plot",
+          "quote": "a big-game hunter named Van Pelt who is intent on hunting and killing Alan"
+        },
+        {
+          "level": 4,
+          "fact": "He comes back a grown man after 26 years in the jungle.",
+          "source": "https://jumanji.fandom.com/wiki/Jumanji_(film)/Plot",
+          "quote": "calculates that he has been in \"JUMANJI\" for 26 years"
+        },
+        {
+          "level": 5,
+          "fact": "Every roll of the dice brings a jungle disaster into the house.",
+          "source": "https://jumanji.fandom.com/wiki/Jumanji_(film)",
+          "quote": "upon players rolls of the dice, sends wild animals and other jungle hazards to manifest into their world"
+        }
+      ]
+    },
+    {
+      "key": "jumanji-welcome-to-the-jungle",
+      "titleEn": "Jumanji: Welcome to the Jungle",
+      "titleAr": "جومانجي: مرحباً بكم في الأدغال",
+      "article": "https://en.wikipedia.org/wiki/Jumanji:_Welcome_to_the_Jungle",
+      "accepted": [
+        "Jumanji: Welcome to the Jungle",
+        "Welcome to the Jungle",
+        "جومانجي: مرحبا بكم في الأدغال",
+        "جومانجي: مرحبا بك في الأدغال",
+        "جومانجي: مرحبا بكم في الغابة",
+        "جومانجي: مرحبا بك في الغابة",
+        "جومانجي: اهلا بكم في الأدغال",
+        "جومانجي: اهلا بك في الغابة",
+        "جومانجي: ويلكم تو ذا جنقل",
+        "جومانجي: ويلكم تو ذا جنغل",
+        "جومانجي: ويلكم تو ذا جانجل",
+        "مرحبا بكم في الأدغال",
+        "مرحبا بك في الأدغال",
+        "مرحبا بكم في الغابة",
+        "مرحبا بك في الغابة",
+        "اهلا بكم في الأدغال",
+        "اهلا بك في الغابة",
+        "ويلكم تو ذا جنقل",
+        "ويلكم تو ذا جنغل",
+        "ويلكم تو ذا جانجل"
+      ],
+      "series": {
+        "names": [
+          "Jumanji",
+          "جومانجي",
+          "جومانجى",
+          "جمانجي"
+        ],
+        "part": 2
+      },
+      "giveaways": [
+        "Jumanji",
+        "جومانجي",
+        "جمانجي",
+        "Welcome to the Jungle",
+        "مرحبا بكم في الأدغال"
+      ],
+      "people": [
+        "Jake Kasdan",
+        "جيك كاسدان",
+        "Dwayne Johnson",
+        "دواين جونسون",
+        "The Rock",
+        "ذا روك",
+        "Kevin Hart",
+        "كيفن هارت",
+        "Jack Black",
+        "جاك بلاك",
+        "Karen Gillan",
+        "كارين غيلان"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "Four students in detention are sent to clean the school basement.",
+          "source": "https://jumanji.fandom.com/wiki/Jumanji:_Welcome_to_the_Jungle/Plot",
+          "quote": "the four are assigned to clear out the school's basement"
+        },
+        {
+          "level": 1,
+          "fact": "He thinks he was stuck for months, but twenty years passed.",
+          "source": "https://en.wikipedia.org/wiki/Jumanji:_Welcome_to_the_Jungle",
+          "quote": "Alex thinks he has only been stuck in the game for a couple of months; everyone, including him, is shocked to realize he has been there for two decades"
+        },
+        {
+          "level": 2,
+          "fact": "He eats a bite of cake in the market and explodes.",
+          "source": "https://jumanji.fandom.com/wiki/Jumanji:_Welcome_to_the_Jungle/Plot",
+          "quote": "Finbar (Fridge) ate some of his pound cake which then cost him to lose a life through explosion"
+        },
+        {
+          "level": 2,
+          "fact": "A hippo kills her, and a moment later she is back.",
+          "source": "https://jumanji.fandom.com/wiki/Jumanji:_Welcome_to_the_Jungle/Plot",
+          "quote": "Shelly (Bethany) is attacked and seemingly killed by a Hippopotamus, but is quickly regenerated back"
+        },
+        {
+          "level": 2,
+          "fact": "She beats the guards with dance moves.",
+          "source": "https://jumanji.fandom.com/wiki/Jumanji:_Welcome_to_the_Jungle/Plot",
+          "quote": "she defeats them easily with her dance fighting skills"
+        },
+        {
+          "level": 3,
+          "fact": "He pushes his friend out of the helicopter as bait for rhinos.",
+          "source": "https://jumanji.fandom.com/wiki/Jumanji:_Welcome_to_the_Jungle/Plot",
+          "quote": "pushing Finbar (Fridge) out the chopper and making a distraction for the Rhinos"
+        },
+        {
+          "level": 3,
+          "fact": "The girl chooses a character and finds herself a fat man.",
+          "source": "https://jumanji.fandom.com/wiki/Jumanji:_Welcome_to_the_Jungle/Plot",
+          "quote": "Bethany is an overweight, male cartographer named Professor Sheldon \"Shelly\" Oberon, (she too was misled)"
+        },
+        {
+          "level": 4,
+          "fact": "Each has three lives drawn on the arm, and then real death.",
+          "source": "https://en.wikipedia.org/wiki/Jumanji:_Welcome_to_the_Jungle",
+          "quote": "Three marks on their arms denote their lives in the game, making them realise that if they lose all three, they will actually die"
+        },
+        {
+          "level": 4,
+          "fact": "An old video game sucks in four teenagers.",
+          "source": "https://jumanji.fandom.com/wiki/Jumanji:_Welcome_to_the_Jungle/Plot",
+          "quote": "the teens select the others, and are sucked into the game"
+        },
+        {
+          "level": 5,
+          "fact": "Shy Spencer becomes the muscular hero Dr. Bravestone.",
+          "source": "https://en.wikipedia.org/wiki/Jumanji:_Welcome_to_the_Jungle",
+          "quote": "Spencer as muscular archaeologist Dr. Xander \"Smolder\" Bravestone"
+        }
+      ]
+    },
+    {
+      "key": "jumanji-the-next-level",
+      "titleEn": "Jumanji: The Next Level",
+      "titleAr": "جومانجي: المستوى التالي",
+      "article": "https://en.wikipedia.org/wiki/Jumanji:_The_Next_Level",
+      "accepted": [
+        "Jumanji: The Next Level",
+        "The Next Level",
+        "جومانجي: المستوى التالي",
+        "جومانجي: المرحلة التالية",
+        "جومانجي: المستوى القادم",
+        "جومانجي: المرحلة القادمة",
+        "جومانجي: ذا نكست ليفل",
+        "جومانجي: نيكست ليفل",
+        "المستوى التالي",
+        "المرحلة التالية",
+        "المستوى القادم",
+        "المرحلة القادمة",
+        "ذا نكست ليفل",
+        "نيكست ليفل"
+      ],
+      "series": {
+        "names": [
+          "Jumanji",
+          "جومانجي",
+          "جومانجى",
+          "جمانجي"
+        ],
+        "part": 3
+      },
+      "giveaways": [
+        "Jumanji",
+        "جومانجي",
+        "جمانجي",
+        "Next Level",
+        "المستوى التالي",
+        "المرحلة التالية"
+      ],
+      "people": [
+        "Jake Kasdan",
+        "جيك كاسدان",
+        "Dwayne Johnson",
+        "دواين جونسون",
+        "The Rock",
+        "ذا روك",
+        "Kevin Hart",
+        "كيفن هارت",
+        "Jack Black",
+        "جاك بلاك",
+        "Karen Gillan",
+        "كارين غيلان",
+        "Danny DeVito",
+        "داني ديفيتو",
+        "Danny Glover",
+        "داني غلوفر",
+        "Awkwafina",
+        "أوكوافينا"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "Two old friends fall out because one sold their restaurant.",
+          "source": "https://jumanji.fandom.com/wiki/Jumanji:_The_Next_Level/Plot",
+          "quote": "Eddie blames Milo for selling their diner behind his back, forcing him into unwanted retirement"
+        },
+        {
+          "level": 1,
+          "fact": "He finds his life dull beside his friends', so he goes back to danger.",
+          "source": "https://en.wikipedia.org/wiki/Jumanji:_The_Next_Level",
+          "quote": "Spencer, feeling despondent that his life is not as glamorous as his friends', decides to go back to Jumanji"
+        },
+        {
+          "level": 2,
+          "fact": "A huge herd of ostriches chases their buggies across the desert.",
+          "source": "https://jumanji.fandom.com/wiki/Ostrich",
+          "quote": "The Ostrich then returned with it's massive herd to chase after Eddie, Finbar (Milo), Roundhouse (Martha) and Oberon (Fridge) who fled in dune buggies"
+        },
+        {
+          "level": 2,
+          "fact": "Angry monkeys attack them on hanging bridges that keep turning.",
+          "source": "https://jumanji.fandom.com/wiki/Jumanji:_The_Next_Level/Plot",
+          "quote": "after barely surviving a horde of Mandrills at a series of revolving bridges"
+        },
+        {
+          "level": 2,
+          "fact": "He talks so slowly that his warnings come too late.",
+          "source": "https://en.wikipedia.org/wiki/Jumanji:_The_Next_Level",
+          "quote": "have trouble with Milo not being able to relay information quickly"
+        },
+        {
+          "level": 3,
+          "fact": "Their friend Bethany comes back this time as a black horse.",
+          "source": "https://en.wikipedia.org/wiki/Jumanji:_The_Next_Level",
+          "quote": "Bethany, who has become a black stallion named Cyclone"
+        },
+        {
+          "level": 3,
+          "fact": "They enter a glowing river and swap bodies.",
+          "source": "https://en.wikipedia.org/wiki/Jumanji:_The_Next_Level",
+          "quote": "The group finds a river with magical water that allows them to switch avatars"
+        },
+        {
+          "level": 4,
+          "fact": "He secretly keeps the smashed video game and plans to repair it.",
+          "source": "https://jumanji.fandom.com/wiki/Jumanji:_The_Next_Level/Plot",
+          "quote": "Spencer salvaged the shattered video game console and cartridge and planned on fixing it"
+        },
+        {
+          "level": 4,
+          "fact": "A grumpy grandfather with a bad hip is pulled into a video game.",
+          "source": "https://jumanji.fandom.com/wiki/Jumanji:_The_Next_Level/Plot",
+          "quote": "they meet Spencer's cranky grandfather Eddie, who's staying at the house while recovering from hip surgery"
+        },
+        {
+          "level": 5,
+          "fact": "Spencer's grandfather gets the body of the hero Bravestone.",
+          "source": "https://en.wikipedia.org/wiki/Jumanji:_The_Next_Level",
+          "quote": "Eddie and Milo become Spencer and Fridge's old avatars, Dr. Smolder Bravestone and Franklin \"Mouse\" Finbar"
+        }
+      ]
+    },
+    {
+      "key": "pirates-at-worlds-end",
+      "titleEn": "Pirates of the Caribbean: At World's End",
+      "titleAr": "قراصنة الكاريبي: في نهاية العالم",
+      "article": "https://en.wikipedia.org/wiki/Pirates_of_the_Caribbean:_At_World's_End",
+      "accepted": [
+        "Pirates of the Caribbean: At World's End",
+        "Pirates of the Caribbean: At Worlds End",
+        "At World's End",
+        "At Worlds End",
+        "قراصنة الكاريبي: في نهاية العالم",
+        "قراصنة الكاريبي: عند نهاية العالم",
+        "قراصنة الكاريبي: ات ورلدز اند",
+        "قراصنة الكاريبي: آت وورلدز اند",
+        "في نهاية العالم",
+        "عند نهاية العالم",
+        "ات ورلدز اند",
+        "آت وورلدز اند"
+      ],
+      "series": {
+        "names": [
+          "Pirates of the Caribbean",
+          "قراصنة الكاريبي",
+          "بايرتس اوف ذا كاريبيان",
+          "بايريتس اوف ذا كاريبيان"
+        ],
+        "part": 3
+      },
+      "giveaways": [
+        "Pirates of the Caribbean",
+        "قراصنة الكاريبي",
+        "pirate",
+        "pirates",
+        "قراصنة",
+        "قرصان",
+        "Caribbean",
+        "الكاريبي",
+        "World's End",
+        "نهاية العالم"
+      ],
+      "people": [
+        "Gore Verbinski",
+        "غور فيربينسكي",
+        "Johnny Depp",
+        "جوني ديب",
+        "Geoffrey Rush",
+        "جيفري راش",
+        "Orlando Bloom",
+        "أورلاندو بلوم",
+        "Keira Knightley",
+        "كيرا نايتلي"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "A boy sings at the gallows, and everyone waiting to hang sings along.",
+          "source": "https://pirates.fandom.com/wiki/Pirates_of_the_Caribbean:_At_World's_End",
+          "quote": "begins singing a pirate shanty, Hoist the Colours. The song is picked up by the entire assembly"
+        },
+        {
+          "level": 1,
+          "fact": "Thrown swords come up through the floor and expose the hidden crew.",
+          "source": "https://pirates.fandom.com/wiki/Pirates_of_the_Caribbean:_At_World's_End",
+          "quote": "The crew, hidden below the floorboards, do not help matters by throwing Barbossa and Elizabeth swords at the mention of the word \"weapons\""
+        },
+        {
+          "level": 2,
+          "fact": "Alone on his ship, he gives orders to many copies of himself.",
+          "source": "https://pirates.fandom.com/wiki/Pirates_of_the_Caribbean:_At_World's_End",
+          "quote": "He sees multiple versions of himself crewing the ship, but cannot command any of them"
+        },
+        {
+          "level": 2,
+          "fact": "Thousands of crabs carry a ship across the desert.",
+          "source": "https://pirates.fandom.com/wiki/Pirates_of_the_Caribbean:_At_World's_End",
+          "quote": "the crabs lift the Black Pearl and begin rolling it across the dunes, with Jack in pursuit"
+        },
+        {
+          "level": 3,
+          "fact": "The crew rocks their ship until it flips upside down at sunset.",
+          "source": "https://pirates.fandom.com/wiki/Pirates_of_the_Caribbean:_At_World's_End",
+          "quote": "He lures the crew into rocking the ship, tipping it upside down in the water just as the sun sets"
+        },
+        {
+          "level": 3,
+          "fact": "The ship falls over a giant waterfall into the dark.",
+          "source": "https://pirates.fandom.com/wiki/Pirates_of_the_Caribbean:_At_World's_End",
+          "quote": "The crew attempts to slow the ship, which plunges over the edge and into darkness"
+        },
+        {
+          "level": 3,
+          "fact": "They get married in the middle of a sword fight.",
+          "source": "https://pirates.fandom.com/wiki/Pirates_of_the_Caribbean:_At_World's_End",
+          "quote": "Elizabeth and Will are joined in matrimony by Captain Barbossa while fighting the crew of the Flying Dutchman"
+        },
+        {
+          "level": 4,
+          "fact": "Nine sea lords vote for a leader, and each votes for himself.",
+          "source": "https://pirates.fandom.com/wiki/Pirates_of_the_Caribbean:_At_World's_End",
+          "quote": "Jack calls for a vote, upon which each Pirate Lord votes for him or herself"
+        },
+        {
+          "level": 4,
+          "fact": "The Black Pearl and the Flying Dutchman fight inside a whirlpool.",
+          "source": "https://en.wikipedia.org/wiki/Pirates_of_the_Caribbean:_At_World's_End",
+          "quote": "The Pearl and Dutchman battle in the maelstrom"
+        },
+        {
+          "level": 5,
+          "fact": "His crew sails to bring Jack Sparrow back from Davy Jones' Locker.",
+          "source": "https://pirates.fandom.com/wiki/Pirates_of_the_Caribbean:_At_World's_End",
+          "quote": "descend into Davy Jones' Locker to rescue the Pirate Lord, Captain Jack Sparrow"
+        }
+      ]
+    },
+    {
+      "key": "pirates-on-stranger-tides",
+      "titleEn": "Pirates of the Caribbean: On Stranger Tides",
+      "titleAr": "قراصنة الكاريبي: في بحار غريبة",
+      "article": "https://en.wikipedia.org/wiki/Pirates_of_the_Caribbean:_On_Stranger_Tides",
+      "accepted": [
+        "Pirates of the Caribbean: On Stranger Tides",
+        "Pirates of the Caribbean: Stranger Tides",
+        "On Stranger Tides",
+        "Stranger Tides",
+        "قراصنة الكاريبي: في بحار غريبة",
+        "قراصنة الكاريبي: بحار غريبة",
+        "قراصنة الكاريبي: في المد الغريب",
+        "قراصنة الكاريبي: على مد غريب",
+        "قراصنة الكاريبي: المد الغريب",
+        "قراصنة الكاريبي: الأمواج الغريبة",
+        "قراصنة الكاريبي: اون سترينجر تايدز",
+        "قراصنة الكاريبي: اون سترينجر تايدس",
+        "قراصنة الكاريبي: سترينجر تايدز",
+        "في بحار غريبة",
+        "بحار غريبة",
+        "في المد الغريب",
+        "على مد غريب",
+        "المد الغريب",
+        "الأمواج الغريبة",
+        "اون سترينجر تايدز",
+        "اون سترينجر تايدس",
+        "سترينجر تايدز"
+      ],
+      "series": {
+        "names": [
+          "Pirates of the Caribbean",
+          "قراصنة الكاريبي",
+          "بايرتس اوف ذا كاريبيان",
+          "بايريتس اوف ذا كاريبيان"
+        ],
+        "part": 4
+      },
+      "giveaways": [
+        "Pirates of the Caribbean",
+        "قراصنة الكاريبي",
+        "pirate",
+        "pirates",
+        "قراصنة",
+        "قرصان",
+        "Caribbean",
+        "الكاريبي",
+        "Stranger Tides",
+        "بحار غريبة"
+      ],
+      "people": [
+        "Rob Marshall",
+        "روب مارشال",
+        "Johnny Depp",
+        "جوني ديب",
+        "Geoffrey Rush",
+        "جيفري راش",
+        "Penelope Cruz",
+        "بينيلوبي كروز",
+        "Ian McShane",
+        "إيان ماكشين"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "He disguises himself as the judge in his own friend's trial.",
+          "source": "https://pirates.fandom.com/wiki/Pirates_of_the_Caribbean:_On_Stranger_Tides",
+          "quote": "A mysterious Justice Smith appears before the court, Jack Sparrow himself in disguise"
+        },
+        {
+          "level": 1,
+          "fact": "He memorises the map, then burns it so they cannot hang him.",
+          "source": "https://en.wikipedia.org/wiki/Pirates_of_the_Caribbean:_On_Stranger_Tides",
+          "quote": "who memorizes Jack's map before burning it to save his life"
+        },
+        {
+          "level": 2,
+          "fact": "Escaping the palace, he grabs a cream puff stuck on the chandelier.",
+          "source": "https://pirates.fandom.com/wiki/Jack_Sparrow",
+          "quote": "Jack grabbed the creme puff that was stuck on the chandelier and ate it as he left"
+        },
+        {
+          "level": 2,
+          "fact": "He duels someone pretending to be him, and it is his old love.",
+          "source": "https://pirates.fandom.com/wiki/Pirates_of_the_Caribbean:_On_Stranger_Tides",
+          "quote": "The two Jacks draw their swords and engage in a stalemate duel. Jack soon realizes who the imposter is. . . his former love, Angelica"
+        },
+        {
+          "level": 2,
+          "fact": "They throw his doll off the cliff first to see if he will survive.",
+          "source": "https://pirates.fandom.com/wiki/Pirates_of_the_Caribbean:_On_Stranger_Tides",
+          "quote": "the Quartermaster assures him of his survival by throwing the Jack voodoo doll over the cliff"
+        },
+        {
+          "level": 3,
+          "fact": "Sailors sing in small boats as bait, and mermaids attack them.",
+          "source": "https://pirates.fandom.com/wiki/Pirates_of_the_Caribbean:_On_Stranger_Tides",
+          "quote": "After being forced to sing by Gunner, Scrum sings My Jolly Sailor Bold to attract the mermaids along with the rest of the sailors"
+        },
+        {
+          "level": 3,
+          "fact": "The captain keeps the ships he captured inside bottles.",
+          "source": "https://en.wikipedia.org/wiki/Pirates_of_the_Caribbean:_On_Stranger_Tides",
+          "quote": "Blackbeard's collection of captured, miniaturized ships in bottles, including the Black Pearl"
+        },
+        {
+          "level": 4,
+          "fact": "They need one tear from a captured mermaid.",
+          "source": "https://pirates.fandom.com/wiki/Pirates_of_the_Caribbean:_On_Stranger_Tides",
+          "quote": "One of the items needed for the ritual is a mermaid's tear, so Blackbeard's crew arrives to Whitecap Bay to hunt a mermaid"
+        },
+        {
+          "level": 4,
+          "fact": "Blackbeard hangs the rebels with the ropes of his own ship.",
+          "source": "https://pirates.fandom.com/wiki/Pirates_of_the_Caribbean:_On_Stranger_Tides",
+          "quote": "Blackbeard himself appears and uses his sword to hang the crewmen with the ship's rigging"
+        },
+        {
+          "level": 5,
+          "fact": "Jack Sparrow is taken aboard Blackbeard's ship on the way to the Fountain of Youth.",
+          "source": "https://pirates.fandom.com/wiki/Jack_Sparrow",
+          "quote": "a journey for the fabled Fountain of Youth, where he was shanghaied aboard the Queen Anne's Revenge, forced to contend with the nefarious Edward \"Blackbeard\" Teach"
+        }
+      ]
+    },
+    {
+      "key": "pirates-dead-men-tell-no-tales",
+      "titleEn": "Pirates of the Caribbean: Dead Men Tell No Tales",
+      "titleAr": "قراصنة الكاريبي: الموتى لا يروون الحكايات",
+      "article": "https://en.wikipedia.org/wiki/Pirates_of_the_Caribbean:_Dead_Men_Tell_No_Tales",
+      "accepted": [
+        "Pirates of the Caribbean: Dead Men Tell No Tales",
+        "Pirates of the Caribbean: Dead Men Tell No Tale",
+        "Pirates of the Caribbean: Salazar's Revenge",
+        "Pirates of the Caribbean: Salazars Revenge",
+        "Dead Men Tell No Tales",
+        "Dead Men Tell No Tale",
+        "Salazar's Revenge",
+        "Salazars Revenge",
+        "قراصنة الكاريبي: الموتى لا يروون الحكايات",
+        "قراصنة الكاريبي: الموتى لا يروون القصص",
+        "قراصنة الكاريبي: الأموات لا يروون الحكايات",
+        "قراصنة الكاريبي: الأموات لا يروون القصص",
+        "قراصنة الكاريبي: الرجال الأموات لا يروون الحكايات",
+        "قراصنة الكاريبي: الرجال الموتى لا يروون الحكايات",
+        "قراصنة الكاريبي: الموتى لا يحكون",
+        "قراصنة الكاريبي: الأموات لا يحكون",
+        "قراصنة الكاريبي: انتقام سالازار",
+        "قراصنة الكاريبي: ديد من تيل نو تيلز",
+        "قراصنة الكاريبي: ديد مين تيل نو تيلز",
+        "الموتى لا يروون الحكايات",
+        "الموتى لا يروون القصص",
+        "الأموات لا يروون الحكايات",
+        "الأموات لا يروون القصص",
+        "الرجال الأموات لا يروون الحكايات",
+        "الرجال الموتى لا يروون الحكايات",
+        "الموتى لا يحكون",
+        "الأموات لا يحكون",
+        "انتقام سالازار",
+        "ديد من تيل نو تيلز",
+        "ديد مين تيل نو تيلز"
+      ],
+      "series": {
+        "names": [
+          "Pirates of the Caribbean",
+          "قراصنة الكاريبي",
+          "بايرتس اوف ذا كاريبيان",
+          "بايريتس اوف ذا كاريبيان"
+        ],
+        "part": 5
+      },
+      "giveaways": [
+        "Pirates of the Caribbean",
+        "قراصنة الكاريبي",
+        "pirate",
+        "pirates",
+        "قراصنة",
+        "قرصان",
+        "Caribbean",
+        "الكاريبي",
+        "Dead Men Tell No Tales",
+        "الموتى لا يروون الحكايات",
+        "Salazar's Revenge",
+        "انتقام سالازار"
+      ],
+      "people": [
+        "Joachim Ronning",
+        "يواكيم رونينغ",
+        "Espen Sandberg",
+        "إسبن ساندبرغ",
+        "Johnny Depp",
+        "جوني ديب",
+        "Geoffrey Rush",
+        "جيفري راش",
+        "Javier Bardem",
+        "خافيير بارديم",
+        "Brenton Thwaites",
+        "برينتون ثوايتس",
+        "Kaya Scodelario",
+        "كايا سكوديلاريو"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "They call her a witch because she studies the stars.",
+          "source": "https://pirates.fandom.com/wiki/Pirates_of_the_Caribbean:_Dead_Men_Tell_No_Tales",
+          "quote": "a woman named Carina Smyth is accused of being a witch due to her occupation as an astronomer"
+        },
+        {
+          "level": 1,
+          "fact": "A boy sinks himself to the sea floor to meet his father.",
+          "source": "https://pirates.fandom.com/wiki/Pirates_of_the_Caribbean:_Dead_Men_Tell_No_Tales",
+          "quote": "using a makeshift anchor to take himself to the ocean floor to reach to the Flying Dutchman. The ship then bursts out of the water, with Will approaching Henry. Will admonishes his son's decision as Henry tries to convince his father"
+        },
+        {
+          "level": 2,
+          "fact": "They try to steal the safe and drag the whole bank through town.",
+          "source": "https://pirates.fandom.com/wiki/Royal_Bank_of_Saint_Martin",
+          "quote": "attempt to steal the vault. However, with the immense weight of the vault, the entire bank ended up being pulled across the town of Saint Martin"
+        },
+        {
+          "level": 2,
+          "fact": "He chooses the guillotine because its name sounds French and nice.",
+          "source": "https://pirates.fandom.com/wiki/Jack_Sparrow",
+          "quote": "Believing that something that sounded French couldn't be so dangerous, he picked the guillotine"
+        },
+        {
+          "level": 2,
+          "fact": "To pay his debt, he is forced to marry a man's sister.",
+          "source": "https://pirates.fandom.com/wiki/Jack_Sparrow",
+          "quote": "he owed him a large debt. Kelly declared Jack would repay him by marrying his sister"
+        },
+        {
+          "level": 3,
+          "fact": "Dead sharks attack their little rowboat.",
+          "source": "https://pirates.fandom.com/wiki/Pirates_of_the_Caribbean:_Dead_Men_Tell_No_Tales",
+          "quote": "Salazar orders his crew to unleash deadly ghost sharks to attack Jack and Henry"
+        },
+        {
+          "level": 3,
+          "fact": "A ship trapped in a bottle grows back to full size at sea.",
+          "source": "https://pirates.fandom.com/wiki/Pirates_of_the_Caribbean:_Dead_Men_Tell_No_Tales",
+          "quote": "Although Jack notices the Black Pearl beginning to grow larger than before, its size wasn't quite large enough. Barbossa soon threw the ship into the water as it properly returns to original size"
+        },
+        {
+          "level": 4,
+          "fact": "He sells his compass for a drink, and it frees his dead enemy.",
+          "source": "https://en.wikipedia.org/wiki/Pirates_of_the_Caribbean:_Dead_Men_Tell_No_Tales",
+          "quote": "Jack later trades his compass for a drink, an act that destroys the Devil's Triangle and frees Salazar's ghostly crew to seek revenge"
+        },
+        {
+          "level": 4,
+          "fact": "Ghost sailors chase him but cannot set foot on land.",
+          "source": "https://pirates.fandom.com/wiki/Pirates_of_the_Caribbean:_Dead_Men_Tell_No_Tales",
+          "quote": "Salazar and his men are unable to step foot on land"
+        },
+        {
+          "level": 5,
+          "fact": "Will Turner's son looks for Jack Sparrow to find Poseidon's Trident.",
+          "source": "https://en.wikipedia.org/wiki/Pirates_of_the_Caribbean:_Dead_Men_Tell_No_Tales",
+          "quote": "Henry intends to recruit pirate Captain Jack Sparrow to help find the Trident"
+        }
+      ]
+    }
+  ]
+}

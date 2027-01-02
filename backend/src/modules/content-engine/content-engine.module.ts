@@ -86,6 +86,7 @@ import { RecipeCompositor } from './application/recipe-compositor.service';
 import { RecipeQuestionService } from './application/recipe-question.service';
 import { SourcedNumberQuestionService } from './application/sourced-number-question.service';
 import { LaTahriqhaDishService } from './application/la-tahriqha-dish.service';
+import { LaqathaFilmService } from './application/laqatha-film.service';
 import { TravelCallPlaceService } from './application/travel-call-place.service';
 import { WikipediaArticleReader } from './infrastructure/wikipedia-article.reader';
 import { BombPictureService } from './application/bomb-picture.service';
@@ -466,6 +467,7 @@ import {
     SourcedNumberQuestionService,
     LaTahriqhaDishService,
     TravelCallPlaceService,
+    LaqathaFilmService,
     {
       provide: WikipediaArticleReader,
       useFactory: () => new WikipediaArticleReader(),

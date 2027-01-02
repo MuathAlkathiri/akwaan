@@ -10,17 +10,34 @@ import { SvgRasterizer } from '../infrastructure/svg-rasterizer';
 import { parseFamilyBlock } from '../domain/canonical-families';
 import { evaluateFamilyCompliance } from '../domain/family-compliance.policy';
 import type { FamilyBankEntry } from '../domain/family-bank';
-import { BOMB_SLUG } from '../../world-content/domain/world-content.constants';
+import {
+  BOMB_SLUG,
+  READ_YOUR_OPPONENT_SLUG,
+} from '../../world-content/domain/world-content.constants';
 
 /**
- * Every Movies Scope's القنبلة quote cards («وش الكلمة الناقصة؟», «من أي فيلم
- * هالمقولة؟», banked 2026-12-14) through the generator and the screen as the
- * orchestrator runs them: one slot per entry, written by the engine with no
- * model call, a PNG card drawn for each, no blocker.
+ * Every Movies Scope's القنبلة quote card («وش الكلمة الناقصة؟», banked
+ * 2026-12-14) and its اقرأ خصمك questions about a line or a scene (owner,
+ * 2027-01-02), through the generator and the screen as the orchestrator runs
+ * them: one slot per entry, written by the engine with no model call, no
+ * blocker, and a PNG card drawn for each القنبلة entry.
  */
 const SCOPES = ['superheroes', 'fantasy', 'disney-pixar', 'movies-mix'];
+/** One family at a time: together they are more than one batch may hold. */
+const ASKED = [
+  { mechanicKey: BOMB_SLUG, keys: ['quote-missing-word'], drawn: true },
+  ...['not-there', 'quote-to-movie', 'who-did', 'who-said'].map((key) => ({
+    mechanicKey: READ_YOUR_OPPONENT_SLUG,
+    keys: [key],
+    drawn: false,
+  })),
+];
+const CASES = SCOPES.flatMap((scope) =>
+  ASKED.map((asked) => ({ scope, ...asked })),
+);
 
-describe.each(SCOPES)('the القنبلة quote cards of %s, end to end', (scope) => {
+describe.each(CASES)('$keys of $scope, end to end', (asked) => {
+  const { scope, mechanicKey, keys, drawn } = asked;
   const config = { get: () => undefined } as unknown as ConfigService;
   const families = parseFamilyBlock(
     readFileSync(
@@ -39,11 +56,12 @@ describe.each(SCOPES)('the القنبلة quote cards of %s, end to end', (scope
     variants?: Array<{ key: string; prompt?: string }>;
     bank?: FamilyBankEntry[];
   }>;
-  const cardFamilies = families.filter(
-    (family) =>
-      family.evidenceType === 'none' &&
-      family.answerModes?.includes('match') &&
-      family.bank?.length,
+  const cardFamilies = families.filter((family) =>
+    drawn
+      ? family.evidenceType === 'none' &&
+        family.answerModes?.includes('match') &&
+        family.bank?.length
+      : keys.includes(family.familyKey),
   );
   const planned = cardFamilies.flatMap((family) =>
     family.bank!.map((entry) => ({
@@ -53,20 +71,18 @@ describe.each(SCOPES)('the القنبلة quote cards of %s, end to end', (scope
     })),
   );
 
-  it('holds both quote families with at least five entries each', () => {
-    expect(cardFamilies.map((family) => family.familyKey).sort()).toEqual([
-      'quote-missing-word',
-      'quote-to-movie',
-    ]);
+  it('holds the family with at least five entries', () => {
+    expect(cardFamilies.map((family) => family.familyKey).sort()).toEqual(keys);
     for (const family of cardFamilies)
       expect([family.familyKey, family.bank!.length >= 5]).toEqual([
         family.familyKey,
         true,
       ]);
-    for (const { variant } of planned) expect(variant?.prompt).toBeTruthy();
+    for (const { variant, entry } of planned)
+      expect(variant?.prompt ?? entry.prompt).toBeTruthy();
   });
 
-  it('writes every entry with 0 LLM calls, draws its card, and passes the screen', async () => {
+  it('writes every entry with 0 LLM calls, draws a القنبلة card, and passes the screen', async () => {
     const slots = planned.map(({ family, entry, variant }, slotIndex) => ({
       slotIndex,
       familyKey: family.familyKey,
@@ -108,7 +124,7 @@ describe.each(SCOPES)('the القنبلة quote cards of %s, end to end', (scope
       } as never),
     );
     const context = {
-      mechanicKey: BOMB_SLUG,
+      mechanicKey,
       worldKey: 'movies',
       scopeKey: scope,
       global: 'G',
@@ -141,7 +157,7 @@ describe.each(SCOPES)('the القنبلة quote cards of %s, end to end', (scope
         ...new GenerationPlannerService().plan({
           worldKey: 'movies',
           scopeKey: scope,
-          mechanicKey: BOMB_SLUG,
+          mechanicKey,
           count: slots.length,
         }),
         slots,
@@ -149,7 +165,7 @@ describe.each(SCOPES)('the القنبلة quote cards of %s, end to end', (scope
     } as never);
     expect(generateText).not.toHaveBeenCalled();
     expect(reserve).not.toHaveBeenCalled();
-    expect(ingestBytes).toHaveBeenCalledTimes(planned.length);
+    expect(ingestBytes).toHaveBeenCalledTimes(drawn ? planned.length : 0);
     const stored = (
       updateOne.mock.calls as unknown as Array<
         [
@@ -189,7 +205,7 @@ describe.each(SCOPES)('the القنبلة quote cards of %s, end to end', (scope
             candidateId: `c${index}`,
             scopeKey: scope,
             worldKey: 'movies',
-            mechanicKey: BOMB_SLUG,
+            mechanicKey,
           },
         )
         .findings.filter((finding) => finding.severity === 'blocking')

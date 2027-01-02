@@ -59,6 +59,7 @@ import {
   MARHALA_OPTION_COUNT,
   MARHALA_SLUG,
   MOVING_XO_SLUG,
+  LAQATHA_SLUG,
   QASSA_ATHAR_SLUG,
   TRAVEL_CALL_SLUG,
 } from '../../world-content/domain/world-content.constants';
@@ -130,6 +131,16 @@ import {
   TravelCallPlaceService,
   TravelCallPlaceUnavailableError,
 } from './travel-call-place.service';
+import type { LaqathaFilmRecord } from '../domain/laqatha-films';
+import {
+  LAQATHA_CANDIDATE_SCHEMA,
+  LAQATHA_TASK_GUIDANCE,
+  formatLaqathaFilms,
+} from '../domain/laqatha-writing';
+import {
+  LaqathaFilmService,
+  LaqathaFilmsExhaustedError,
+} from './laqatha-film.service';
 import { MinecraftCraftingQuestionService } from './minecraft-crafting-question.service';
 import {
   isRecipeSlot,
@@ -1847,6 +1858,8 @@ export interface BuildPromptOptions {
   themes?: ThemeBatch | null;
   /** رسالة من المسافر only: the places drawn for the slots, in order. */
   travelPlans?: readonly TravelCallPlan[] | null;
+  /** القطها only: the films drawn for the slots, in order. */
+  laqathaFilms?: readonly LaqathaFilmRecord[] | null;
   /** Odd piece only: cars the owner's photo library can supply. */
   vehiclePhotoLibrary?: readonly VehiclePhotoHostSummary[];
   /** Combo only: the Scope's answer-library names; see `formatAnswerLibrary`. */
@@ -1926,6 +1939,12 @@ function taskGuidanceOf(
     if (context.mechanicKey === BOMB_SLUG) return always(BOMB_TASK_GUIDANCE);
     if (context.mechanicKey === QASSA_ATHAR_SLUG) {
       return always(QASSA_ATHAR_TASK_GUIDANCE);
+    }
+    if (context.mechanicKey === LAQATHA_SLUG) {
+      return {
+        stable: [LAQATHA_TASK_GUIDANCE],
+        batch: [formatLaqathaFilms(options?.laqathaFilms ?? [])],
+      };
     }
     if (context.mechanicKey !== FIRST_NOTE_SLUG) {
       return always(COMBO_TASK_GUIDANCE);
@@ -2013,7 +2032,8 @@ export function composeGenerationPromptParts(
         ? // Match mechanics have separate authoring difficulty contracts.
           resolveRequestedDifficulty(
             context.mechanicKey === BOMB_SLUG ||
-              context.mechanicKey === FIRST_NOTE_SLUG
+              context.mechanicKey === FIRST_NOTE_SLUG ||
+              context.mechanicKey === LAQATHA_SLUG
               ? context.mechanicKey
               : 'combo',
             options?.difficulty,
@@ -2084,8 +2104,11 @@ export function composeGenerationPromptParts(
     context.world ?? '',
     `## 4. SCOPE (${context.scopeKey})`,
     context.scope ?? '',
-    '## 5. SCOPE KNOWLEDGE',
-    prose,
+    // القطها: its films and their scenes come whole from the checked list. The
+    // Scope's knowledge is other challenges' banks, some 280 KB a batch.
+    ...(context.mechanicKey === LAQATHA_SLUG
+      ? []
+      : ['## 5. SCOPE KNOWLEDGE', prose]),
     ...(context.exemplars ? ['## 6. EXEMPLARS', context.exemplars] : []),
     '## TASK',
     answerMode === 'odd_piece'
@@ -2104,6 +2127,7 @@ export function composeGenerationPromptParts(
     context.mechanicKey !== MARHALA_SLUG &&
     context.mechanicKey !== MOVING_XO_SLUG &&
     context.mechanicKey !== QASSA_ATHAR_SLUG &&
+    context.mechanicKey !== LAQATHA_SLUG &&
     formatAnswerLibrary(options?.answerLibrary)
       ? [formatAnswerLibrary(options?.answerLibrary) as string]
       : []),
@@ -2428,6 +2452,7 @@ export class CandidateGeneratorService {
     @Optional() private readonly bombClips?: BombClipQuestionService,
     @Optional() private readonly songSounds?: SongSoundQuestionService,
     @Optional() private readonly songFinder?: SongFinderService,
+    @Optional() private readonly laqathaFilms?: LaqathaFilmService,
   ) {}
   maxBatchSize(): number {
     return resolveMaxBatchSize(this.config);
@@ -3091,6 +3116,30 @@ export class CandidateGeneratorService {
         throw error;
       }
     }
+    // القطها: the same, for its films.
+    let laqathaFilms: LaqathaFilmRecord[] | null = null;
+    if (input.context.mechanicKey === LAQATHA_SLUG) {
+      if (!this.laqathaFilms) {
+        throw new CandidateParseError(
+          'LAQATHA_NOT_CONFIGURED',
+          'a laqatha batch was asked for and no films service is bound',
+        );
+      }
+      try {
+        laqathaFilms = this.laqathaFilms.planBatch({
+          seed: seedId,
+          scopeKey: input.context.scopeKey,
+          count,
+          usedEntityIds: input.existingEntityIds,
+          triedEntityIds: input.triedEntityIds,
+        });
+      } catch (error) {
+        if (error instanceof LaqathaFilmsExhaustedError) {
+          throw new CandidateParseError(error.code, error.message);
+        }
+        throw error;
+      }
+    }
     // Every place of the batch is ready: the list holds all of its words.
     const allPlacesReady =
       travelPlans !== null && travelPlans.every(({ article }) => !article);
@@ -3299,6 +3348,7 @@ export class CandidateGeneratorService {
       songCatalog,
       themes,
       travelPlans,
+      laqathaFilms,
     };
     const { prompt, stable, cacheablePrefixLengths } =
       composeGenerationPromptParts(
@@ -3375,7 +3425,9 @@ export class CandidateGeneratorService {
             ? BOMB_CANDIDATE_SCHEMA
             : input.context.mechanicKey === QASSA_ATHAR_SLUG
               ? QASSA_ATHAR_CANDIDATE_SCHEMA
-            : input.context.mechanicKey === FIRST_NOTE_SLUG
+              : input.context.mechanicKey === LAQATHA_SLUG
+                ? LAQATHA_CANDIDATE_SCHEMA
+                : input.context.mechanicKey === FIRST_NOTE_SLUG
               ? themes
                 ? FIRST_NOTE_THEME_CANDIDATE_SCHEMA
                 : FIRST_NOTE_CATALOG_CANDIDATE_SCHEMA
@@ -3582,7 +3634,7 @@ export class CandidateGeneratorService {
                     .concat([...songSound.plans.keys()])
                     .concat([...bankSongs.keys()])
                     .concat([...pinnedVoice.plans.keys()])
-                    .concat([...(travelPlans ?? []).keys()]),
+                    .concat([...(travelPlans ?? laqathaFilms ?? []).keys()]),
                 ),
                 rawOrdinals: new Set([
                   ...fc.plans.keys(),
@@ -3592,30 +3644,39 @@ export class CandidateGeneratorService {
                   ...bombClip.plans.keys(),
                   ...songSound.plans.keys(),
                   ...bankSongs.keys(),
-                  ...(travelPlans ?? []).keys(),
+                  ...(travelPlans ?? laqathaFilms ?? []).keys(),
                 ]),
                 bombTextCardOrdinals: bombTextCards,
                 providerDiagnostics,
                 providerUsage,
               });
+    // What a checked list's own service needs to write some of it again.
+    const listWriter = {
+      model,
+      provider: providerName,
+      maxOutputTokens: (items: number) =>
+        generationMaxOutputTokens(items, perCandidateTokens, reasoningEffort),
+      omitTemperature,
+      temperature,
+      reasoningEffort,
+    };
+    const laqathaWritten =
+      laqathaFilms && this.laqathaFilms
+        ? await this.laqathaFilms.write({
+            jobId: input.jobId,
+            reservationKey: reservationId,
+            writer: listWriter,
+            scopeKey: input.context.scopeKey,
+            films: laqathaFilms,
+            raws: parsed.map((candidate) => candidate.raw),
+          })
+        : null;
     const travelPlacesWritten =
       travelPlans && this.travelPlaces
         ? await this.travelPlaces.write({
             jobId: input.jobId,
             reservationKey: reservationId,
-            writer: {
-              model,
-              provider: providerName,
-              maxOutputTokens: (places) =>
-                generationMaxOutputTokens(
-                  places,
-                  perCandidateTokens,
-                  reasoningEffort,
-                ),
-              omitTemperature,
-              temperature,
-              reasoningEffort,
-            },
+            writer: listWriter,
             scopeKey: input.context.scopeKey,
             plans: travelPlans,
             raws: parsed.map((candidate) => candidate.raw),
@@ -3623,7 +3684,7 @@ export class CandidateGeneratorService {
         : null;
     // The checks above are calls of their own, and may outlive the lease.
     if (
-      travelPlacesWritten &&
+      (travelPlacesWritten || laqathaWritten) &&
       !(await this.jobs.holdsLease(input.jobId, input.leaseEpoch))
     ) {
       throw new LeaseLostError(input.jobId, input.leaseEpoch);
@@ -3887,11 +3948,12 @@ export class CandidateGeneratorService {
           };
         }
       }
-      const travelPlace = travelPlacesWritten?.[ordinal];
-      if (travelPlace) {
-        draft = travelPlace.draft;
-        factualClaims = travelPlace.factualClaims;
-        authoring = travelPlace.authoring as unknown as CandidateAuthoring;
+      const listed =
+        travelPlacesWritten?.[ordinal] ?? laqathaWritten?.[ordinal];
+      if (listed) {
+        draft = listed.draft;
+        factualClaims = listed.factualClaims;
+        authoring = listed.authoring as unknown as CandidateAuthoring;
       }
       const fcPlan = fc.plans.get(ordinal);
       if (fcPlan && this.fcCards) {

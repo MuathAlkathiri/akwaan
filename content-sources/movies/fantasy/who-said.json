@@ -3,13 +3,13 @@
     "key": "fan-said-leviosa",
     "variant": "who-said",
     "difficulty": "easy",
-    "brief": "Hermione قال «It's Leviosa, not Leviosar» في «Harry Potter and the Philosopher's Stone».",
+    "brief": "Hermione قال «It's Leviosa, not Leviosar» في «Harry Potter 1».",
     "subject": [
       "Hermione",
       "هيرمايوني",
       "Hermione Granger"
     ],
-    "prompt": "مين قال «It's Leviosa, not Leviosar»؟",
+    "prompt": "مين قال «It's Leviosa, not Leviosar» في «Harry Potter 1»؟",
     "options": [
       "Hermione",
       "Professor Flitwick",
@@ -38,13 +38,13 @@
     "key": "fan-said-expelled",
     "variant": "who-said",
     "difficulty": "medium",
-    "brief": "Hermione قال «Or worse, expelled» في «Harry Potter and the Philosopher's Stone».",
+    "brief": "Hermione قال «Or worse, expelled» في «Harry Potter 1».",
     "subject": [
       "Hermione",
       "هيرمايوني",
       "Hermione Granger"
     ],
-    "prompt": "مين قال «Or worse, expelled»؟",
+    "prompt": "مين قال «Or worse, expelled» في «Harry Potter 1»؟",
     "options": [
       "Hermione",
       "Ron",
@@ -68,23 +68,23 @@
     "key": "fan-said-shouldnt-have",
     "variant": "who-said",
     "difficulty": "easy",
-    "brief": "Hagrid قال «I shouldn't have said that» في «Harry Potter and the Philosopher's Stone».",
+    "brief": "Hagrid قال «I shouldn't have said that» في «Harry Potter 1».",
     "subject": [
       "Hagrid",
       "هاغريد",
       "Rubeus Hagrid"
     ],
-    "prompt": "مين قال «I shouldn't have said that»؟",
+    "prompt": "مين قال «I shouldn't have said that» في «Harry Potter 1»؟",
     "options": [
       "Hagrid",
-      "Ron",
-      "Dobby",
+      "Quirrell",
+      "Dumbledore",
       "Neville"
     ],
     "reasons": [
-      "لسانه يسبقه",
-      "يندم كل ما تكلم",
-      "دايم متوتر"
+      "مرتبك ويتلعثم دايم",
+      "يعرف أسرار المدرسة",
+      "لسانه يخونه من الخوف"
     ],
     "readings": [
       {
@@ -98,13 +98,13 @@
     "key": "fan-said-page-394",
     "variant": "who-said",
     "difficulty": "easy",
-    "brief": "Snape قال «Turn to page 394» في «Harry Potter and the Prisoner of Azkaban».",
+    "brief": "Snape قال «Turn to page 394» في «Harry Potter 3».",
     "subject": [
       "Snape",
       "سنيب",
       "Severus Snape"
     ],
-    "prompt": "مين قال «Turn to page 394»؟",
+    "prompt": "مين قال «Turn to page 394» في «Harry Potter 3»؟",
     "options": [
       "Snape",
       "Lupin",
@@ -128,13 +128,13 @@
     "key": "fan-said-name-in-goblet",
     "variant": "who-said",
     "difficulty": "easy",
-    "brief": "Dumbledore قال «Did you put your name in the Goblet?» في «Harry Potter and the Goblet of Fire».",
+    "brief": "Dumbledore قال «Did you put your name» في «Harry Potter 4».",
     "subject": [
       "Dumbledore",
       "دمبلدور",
       "Albus Dumbledore"
     ],
-    "prompt": "مين سأل Harry: «Did you put your name»؟",
+    "prompt": "مين سأل Harry «Did you put your name» في «Harry Potter 4»؟",
     "options": [
       "Dumbledore",
       "Snape",
@@ -158,13 +158,13 @@
     "key": "fan-said-not-my-daughter",
     "variant": "who-said",
     "difficulty": "medium",
-    "brief": "Molly Weasley قال «Not my daughter» في «Harry Potter and the Deathly Hallows – Part 2».",
+    "brief": "Molly Weasley قال «Not my daughter» في «Harry Potter 8».",
     "subject": [
       "Molly Weasley",
       "مولي ويزلي",
       "أم Ron"
     ],
-    "prompt": "مين قال «Not my daughter»؟",
+    "prompt": "مين قال «Not my daughter» في «Harry Potter 8»؟",
     "options": [
       "Molly Weasley",
       "Narcissa Malfoy",
@@ -178,9 +178,9 @@
     ],
     "readings": [
       {
-        "source": "harrypotter Fandom",
+        "source": "Harry Potter Wiki",
         "url": "https://harrypotter.fandom.com/wiki/Molly_Weasley",
-        "quote": "favourite line in the films is \"Not my daughter, you bitch!\" from Deathly Hallows: Part 2"
+        "quote": "favourite line in the films is \"Not my daughter"
       }
     ]
   },
@@ -188,12 +188,12 @@
     "key": "fan-said-mordor",
     "variant": "who-said",
     "difficulty": "easy",
-    "brief": "Boromir قال «One does not simply walk into Mordor» في «The Lord of the Rings: The Fellowship of the Ring».",
+    "brief": "Boromir قال «One does not simply walk into Mordor» في «The Fellowship of the Ring».",
     "subject": [
       "Boromir",
       "بورومير"
     ],
-    "prompt": "مين قال «One does not simply walk into Mordor»؟",
+    "prompt": "مين قال «One does not simply walk into Mordor» في «The Fellowship of the Ring»؟",
     "options": [
       "Boromir",
       "Aragorn",
@@ -217,12 +217,12 @@
     "key": "fan-said-isengard",
     "variant": "who-said",
     "difficulty": "easy",
-    "brief": "Legolas قال «They're taking the Hobbits to Isengard» في «The Lord of the Rings: The Two Towers».",
+    "brief": "Legolas قال «They're taking the Hobbits to Isengard» في «The Two Towers».",
     "subject": [
       "Legolas",
       "ليغولاس"
     ],
-    "prompt": "مين قال «They're taking the Hobbits to Isengard»؟",
+    "prompt": "مين قال «They're taking the Hobbits to Isengard» في «The Two Towers»؟",
     "options": [
       "Legolas",
       "Aragorn",
@@ -246,12 +246,12 @@
     "key": "fan-said-only-counts-one",
     "variant": "who-said",
     "difficulty": "medium",
-    "brief": "Gimli قال «That still only counts as one» في «The Lord of the Rings: The Return of the King».",
+    "brief": "Gimli قال «That still only counts as one» في «The Return of the King».",
     "subject": [
       "Gimli",
       "غيملي"
     ],
-    "prompt": "مين قال «That still only counts as one»؟",
+    "prompt": "مين قال «That still only counts as one» في «The Return of the King»؟",
     "options": [
       "Gimli",
       "Legolas",
@@ -275,13 +275,13 @@
     "key": "fan-said-potatoes",
     "variant": "who-said",
     "difficulty": "medium",
-    "brief": "Sam قال «Po-ta-toes!» في «The Lord of the Rings: The Two Towers».",
+    "brief": "Sam قال «Po-ta-toes» في «The Two Towers».",
     "subject": [
       "Sam",
       "سام",
       "Samwise Gamgee"
     ],
-    "prompt": "مين قال «Po-ta-toes»؟",
+    "prompt": "مين قال «Po-ta-toes» في «The Two Towers»؟",
     "options": [
       "Sam",
       "Gollum",
@@ -305,13 +305,13 @@
     "key": "fan-said-second-breakfast",
     "variant": "who-said",
     "difficulty": "medium",
-    "brief": "Pippin قال «What about second breakfast?» في «The Lord of the Rings: The Fellowship of the Ring».",
+    "brief": "Pippin قال «What about second breakfast?» في «The Fellowship of the Ring».",
     "subject": [
       "Pippin",
       "بيبين",
       "Peregrin Took"
     ],
-    "prompt": "مين قال «What about second breakfast?»؟",
+    "prompt": "مين قال «What about second breakfast?» في «The Fellowship of the Ring»؟",
     "options": [
       "Pippin",
       "Merry",
@@ -335,13 +335,13 @@
     "key": "fan-said-carry-you",
     "variant": "who-said",
     "difficulty": "easy",
-    "brief": "Sam قال «I can carry you» في «The Lord of the Rings: The Return of the King».",
+    "brief": "Sam قال «I can carry you» في «The Return of the King».",
     "subject": [
       "Sam",
       "سام",
       "Samwise Gamgee"
     ],
-    "prompt": "مين قال لـFrodo «I can carry you»؟",
+    "prompt": "مين قال لـFrodo «I can carry you» في «The Return of the King»؟",
     "options": [
       "Sam",
       "Aragorn",
@@ -365,22 +365,22 @@
     "key": "fan-said-no-man",
     "variant": "who-said",
     "difficulty": "medium",
-    "brief": "Éowyn قال «I am no man» في «The Lord of the Rings: The Return of the King».",
+    "brief": "Éowyn قال «I am no man» في «The Return of the King».",
     "subject": [
       "Éowyn",
       "إيوين"
     ],
-    "prompt": "مين قال «I am no man»؟",
+    "prompt": "مين قال «I am no man» في «The Return of the King»؟",
     "options": [
       "Éowyn",
       "Arwen",
       "Galadriel",
-      "Tauriel"
+      "Merry"
     ],
     "reasons": [
-      "أشهر حبيبة Aragorn",
-      "ملكة قوية",
-      "محاربة من أفلام The Hobbit"
+      "محاربة وحبيبة Aragorn",
+      "ملكة قوية ومهيبة",
+      "كان جنبها بالمعركة"
     ],
     "readings": [
       {
@@ -394,12 +394,12 @@
     "key": "fan-said-bow-to-no-one",
     "variant": "who-said",
     "difficulty": "medium",
-    "brief": "Aragorn قال «You bow to no one» في «The Lord of the Rings: The Return of the King».",
+    "brief": "Aragorn قال «You bow to no one» في «The Return of the King».",
     "subject": [
       "Aragorn",
       "أراغورن"
     ],
-    "prompt": "مين قال «You bow to no one»؟",
+    "prompt": "مين قال «You bow to no one» في «The Return of the King»؟",
     "options": [
       "Aragorn",
       "Gandalf",
@@ -420,55 +420,26 @@
     ]
   },
   {
-    "key": "fan-said-rum-gone",
-    "variant": "who-said",
-    "difficulty": "easy",
-    "brief": "Jack Sparrow قال «Why is the rum gone?» في «Pirates of the Caribbean: The Curse of the Black Pearl».",
-    "subject": [
-      "Jack Sparrow",
-      "جاك سبارو"
-    ],
-    "prompt": "مين قال «Why is the rum gone?»؟",
-    "options": [
-      "Jack Sparrow",
-      "Barbossa",
-      "Will Turner",
-      "Joshamee Gibbs"
-    ],
-    "reasons": [
-      "قبطان ثاني",
-      "بطل نفس الأفلام",
-      "صاحبه اللي يحب الشرب"
-    ],
-    "readings": [
-      {
-        "source": "pirates Fandom",
-        "url": "https://pirates.fandom.com/wiki/Rum",
-        "quote": "But why is the rum gone?\" ―Elizabeth Swann and Jack Sparrow"
-      }
-    ]
-  },
-  {
     "key": "fan-said-ghost-stories",
     "variant": "who-said",
     "difficulty": "medium",
-    "brief": "Barbossa قال «You best start believing in ghost stories» في «Pirates of the Caribbean: The Curse of the Black Pearl».",
+    "brief": "Barbossa قال «You best start believing in ghost stories» في «Pirates of the Caribbean 1».",
     "subject": [
       "Barbossa",
       "باربوسا",
       "Hector Barbossa"
     ],
-    "prompt": "مين قال «You best start believing in ghost stories»؟",
+    "prompt": "مين قال «You best start believing in ghost stories» في «Pirates of the Caribbean 1»؟",
     "options": [
       "Barbossa",
-      "Davy Jones",
       "Jack Sparrow",
-      "Blackbeard"
+      "Joshamee Gibbs",
+      "Pintel"
     ],
     "reasons": [
-      "قبطان سفينة أشباح",
-      "قبطان ويحب التخويف",
-      "قرصان مرعب"
+      "يحب يستعرض بالكلام",
+      "يحكي قصص القراصنة المخيفة",
+      "من طاقم السفينة الملعونة"
     ],
     "readings": [
       {
@@ -482,22 +453,22 @@
     "key": "fan-said-fear-death",
     "variant": "who-said",
     "difficulty": "easy",
-    "brief": "Davy Jones قال «Do you fear death?» في «Pirates of the Caribbean: Dead Man's Chest».",
+    "brief": "Davy Jones قال «Do you fear death?» في «Pirates of the Caribbean 2».",
     "subject": [
       "Davy Jones",
       "ديفي جونز"
     ],
-    "prompt": "مين قال «Do you fear death?»؟",
+    "prompt": "مين قال «Do you fear death?» في «Pirates of the Caribbean 2»؟",
     "options": [
       "Davy Jones",
-      "Barbossa",
-      "Blackbeard",
-      "Salazar"
+      "Jack Sparrow",
+      "Bootstrap Bill",
+      "Tia Dalma"
     ],
     "reasons": [
-      "كان هو نفسه ملعون",
-      "قرصان مرعب",
-      "قبطان أشباح"
+      "يخوف الناس بأسئلته",
+      "بحار من طاقم Jones",
+      "تتكلم بغموض عن الموت"
     ],
     "readings": [
       {

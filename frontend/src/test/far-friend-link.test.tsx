@@ -18,7 +18,10 @@ import apiClient, { watchOnlyClient } from "@/lib/api/client";
 import { authStorage } from "@/features/auth/storage/auth-storage";
 
 const push = vi.hoisted(() => vi.fn());
-vi.mock("next/navigation", () => ({ useRouter: () => ({ push }) }));
+const replace = vi.hoisted(() => vi.fn());
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ push, replace }),
+}));
 const api = vi.hoisted(() => ({
   getViewerLink: vi.fn(),
   openViewerLink: vi.fn(),
@@ -112,6 +115,18 @@ describe("the link's own page", () => {
     expect(screen.getByTestId("far-this-device")).toHaveTextContent("YQ6WBTN");
     fireEvent.click(screen.getByTestId("far-open-screen"));
     expect(push).toHaveBeenCalledWith(`/far/${TOKEN}/screen`);
+  });
+
+  it("knows the phone that read the second screen's barcode as the far one", async () => {
+    show(<FarPage token={TOKEN} plays />);
+    await waitFor(() =>
+      expect(replace).toHaveBeenCalledWith("/join/live-session/YQ6WBTN"),
+    );
+    expect(JSON.parse(localStorage.getItem("akwaan:far-seat")!)).toMatchObject({
+      sessionId: "s1",
+      token: TOKEN,
+      way: "screen",
+    });
   });
 
   it("on a phone: how to open it on the other device, and the way in", async () => {

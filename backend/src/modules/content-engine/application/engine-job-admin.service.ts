@@ -14,6 +14,7 @@ import {
   type SongSoundFamilyKey,
 } from '../domain/song-sound';
 import { SongSoundQuestionService } from './song-sound-question.service';
+import { LaqathaFilmService } from './laqatha-film.service';
 import { SongFinderService } from './song-finder.service';
 import {
   BadRequestException,
@@ -35,6 +36,7 @@ import {
   ANSWER_MODE_COMPATIBLE_ITEM_MODES,
   ChallengeAnswerMode,
   FIRST_NOTE_SLUG,
+  LAQATHA_SLUG,
   MARHALA_CONSUMABLE_ITEM_MODES,
   MARHALA_SLUG,
   WorldContentStatus,
@@ -47,6 +49,7 @@ import {
   BudgetExceededError,
   CONTENT_ENGINE_ENABLED,
   ENGINE_AI_PROVIDER,
+  ENGINE_FACT_ASSESSMENT_MODEL,
   ENGINE_LIVE_PROVIDER_ENABLED,
   microsToSar,
   PricingUnavailableError,
@@ -247,6 +250,34 @@ const allFamiliesPaused = (details?: Record<string, unknown>) =>
     `كل العوائل المناسبة لهذه الآلية في هذا السكوب موقوفة بقرار منتج، فما يمكن توليد أسئلة لها الحين: ${describeUnavailableFamilies(details, 'pausedFamilies', 'pausedFamilyKeys')}. اختر آلية أو سكوب ثاني، أو افتح الإيقاف من قرار المنتج.`,
   );
 
+/**
+ * Why none of the families a person chose can be drawn: each is full or paused
+ * (`null` when neither). The planner lists every paused family of the Scope,
+ * so only the chosen ones are named.
+ */
+function chosenFamiliesUnavailable(
+  details: Record<string, unknown> | undefined,
+  chosen: readonly string[],
+): AllFamiliesUnavailableError | null {
+  const among = (rich: 'fullFamilies' | 'pausedFamilies') =>
+    (
+      (details?.[rich] ?? []) as Array<{ familyKey: string; name?: string }>
+    ).filter((family) => chosen.includes(family.familyKey));
+  const full = among('fullFamilies');
+  if (full.length)
+    return new AllFamiliesUnavailableError(
+      ALL_FAMILIES_FULL,
+      `العائلة اللي اخترتها ممتلئة، فكل أسئلتها معتمدة من قبل وما بقى لها مكان: ${describeUnavailableFamilies({ fullFamilies: full }, 'fullFamilies', 'fullFamilyKeys')}. أضف لها أسئلة أو اختر عائلة ثانية.`,
+    );
+  const paused = among('pausedFamilies');
+  if (paused.length)
+    return new AllFamiliesUnavailableError(
+      ALL_FAMILIES_PAUSED,
+      `العائلة اللي اخترتها موقوفة بقرار منتج، فما يمكن توليد أسئلة لها الحين: ${describeUnavailableFamilies({ pausedFamilies: paused }, 'pausedFamilies', 'pausedFamilyKeys')}. اختر عائلة ثانية، أو افتح الإيقاف من قرار المنتج.`,
+    );
+  return null;
+}
+
 /** Why an automatic batch has no family to draw from, read from the planner's error. */
 function noFamilyForAutomaticBatch(details?: Record<string, unknown>) {
   const some = (key: string) =>
@@ -393,6 +424,7 @@ export class EngineJobAdminService {
     @Optional() private readonly ownerTaste?: OwnerTasteService,
     @Optional() private readonly songSounds?: SongSoundQuestionService,
     @Optional() private readonly songFinder?: SongFinderService,
+    @Optional() private readonly laqathaFilms?: LaqathaFilmService,
   ) {}
 
   /**
@@ -733,12 +765,18 @@ export class EngineJobAdminService {
       }
       // A named family the Scope does not carry is a mistake worth naming.
       // Left to the fallback it becomes an empty plan or a 500, and the owner
-      // is told nothing about which of their choices was wrong.
+      // is told nothing about which of their choices was wrong. One that is
+      // there but full or paused is no mistake, and is not called missing.
       if (
         generationSpec.familyKeys?.length &&
         error instanceof CreativePlannerError &&
         error.code === 'NO_COMPATIBLE_FAMILIES_FOR_MECHANIC'
       ) {
+        const unavailable = chosenFamiliesUnavailable(
+          error.details,
+          generationSpec.familyKeys,
+        );
+        if (unavailable) throw unavailable;
         throw new BadRequestException({
           code: 'FAMILY_KEYS_NOT_IN_SCOPE',
           message: `none of the chosen families are available for ${generationSpec.mechanicKey} in ${generationSpec.scopeKey}: ${generationSpec.familyKeys.join(', ')}`,
@@ -805,6 +843,14 @@ export class EngineJobAdminService {
     judgePromptTokensPerCall: number;
     judgeMaxOutputTokensPerCall: number;
   } {
+    // القطها: any films of the list price the batch; which ones are drawn is
+    // the job's to decide.
+    const films =
+      generationSpec.mechanicKey === LAQATHA_SLUG
+        ? (this.laqathaFilms
+            ?.records(generationSpec.scopeKey)
+            .slice(0, generationSpec.targetCount) ?? [])
+        : null;
     const { prompt: generationPrompt, stable } = composeGenerationPromptParts(
       context,
       generationSpec.targetCount,
@@ -816,6 +862,7 @@ export class EngineJobAdminService {
         generationPlan,
         ownerTaste: taste?.taste,
         existingPrompts: taste?.avoid,
+        laqathaFilms: films,
       },
       () => resolveRyoMixedDifficultyTargets(this.config),
     );
@@ -889,19 +936,33 @@ export class EngineJobAdminService {
       0,
       generationSpec.targetCount - composedCount,
     );
-    const maxJudgeEstimatedMicros = this.budget.estimate({
-      provider: generationSpec.provider,
-      model: qualityModel,
-      callsExpected: authoredCount,
-      expected: {
-        promptTokens: judgePromptTokensPerCall,
-        cacheablePromptTokens: estimateQualityJudgePromptTokens(
-          context.mechanic ?? '',
-          '',
-        ),
-        maxOutputTokens: judgeMaxOutputTokensPerCall,
-      },
-    });
+    const filmChecksMicros =
+      films && this.laqathaFilms
+        ? this.laqathaFilms.checksEstimateMicros({
+            provider: generationSpec.provider,
+            writerModel: generationSpec.generationModel,
+            checkModel:
+              this.config.get<string>(ENGINE_FACT_ASSESSMENT_MODEL)?.trim() ||
+              qualityModel,
+            films,
+            writerOutputTokens: generationMaxOutputTokens,
+          })
+        : null;
+    const maxJudgeEstimatedMicros =
+      filmChecksMicros ??
+      this.budget.estimate({
+        provider: generationSpec.provider,
+        model: qualityModel,
+        callsExpected: authoredCount,
+        expected: {
+          promptTokens: judgePromptTokensPerCall,
+          cacheablePromptTokens: estimateQualityJudgePromptTokens(
+            context.mechanic ?? '',
+            '',
+          ),
+          maxOutputTokens: judgeMaxOutputTokensPerCall,
+        },
+      });
 
     // With retrieval switched off, claims stay UNRESOLVED and the orchestrator
     // still judges them (§30 Track B), so every candidate can reach the judge

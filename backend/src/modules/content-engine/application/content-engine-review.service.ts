@@ -1,3 +1,4 @@
+import { laqathaPayloadProblems } from '../domain/laqatha-films';
 import { travelCallContractProblems } from '../domain/travel-call-places';
 import type { TravelCallPayload } from '../../world-content/domain/world-content.types';
 import { top5PayloadProblems } from '../../live-game-sessions/domain/top5-content';
@@ -4907,6 +4908,9 @@ export class ContentEngineReviewService {
         // رسالة من المسافر: the batch card shows the photo, the point or the
         // whole country on the game's map, the forbidden words and the clues.
         'travel-call',
+        // القطها: the batch card shows the five clues in order, the page
+        // behind each, the film and every accepted answer.
+        'laqatha',
       ].includes(job.mechanicKey)
     )
       reasons.push('تتطلب الميكانيكية مراجعة تفصيلية.');
@@ -4922,6 +4926,11 @@ export class ContentEngineReviewService {
       reasons.push(
         'بطاقات أفضل 5 غير مكتملة: عشر، خمس مرتبة من 1 إلى 5 وخمس فخ.',
       );
+    if (
+      job?.mechanicKey === 'laqatha' &&
+      laqathaPayloadProblems(candidate.draft?.mechanicPayload).length
+    )
+      reasons.push('الأدلة ناقصة: خمسة بالترتيب، من 5 نقاط إلى نقطة.');
     if (job?.mechanicKey === 'travel-call') {
       const place = candidate.draft?.mechanicPayload as
         Partial<TravelCallPayload> | undefined;
@@ -4943,7 +4952,8 @@ export class ContentEngineReviewService {
       job?.mechanicKey === 'bomb' ||
       job?.mechanicKey === 'combo' ||
       job?.mechanicKey === 'first-note' ||
-      job?.mechanicKey === 'qassa-athar'
+      job?.mechanicKey === 'qassa-athar' ||
+      job?.mechanicKey === 'laqatha'
     ) {
       const accepted = draft?.answerPayload as
         { mode?: string; acceptedAnswers?: unknown } | undefined;
