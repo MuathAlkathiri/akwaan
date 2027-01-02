@@ -49,6 +49,7 @@ import {
 } from "../match/components/stage/challenge-count-screens";
 import { useStageRayColor } from "../match/components/stage/stage-context";
 import { usePhonesOnly } from "../hooks/use-phones-only";
+import { useRoomVoice } from "../voice/use-voice-call";
 import { useShowsQuestion } from "../far/far-view";
 import {
   BOMB_ALONE,
@@ -223,6 +224,10 @@ export function BombGameplayPanel({
   // page through the other side's turn, so a keyboard once open stays open;
   // the mic waits for a tap.
   const typedFirst = phone && Boolean(phonesOnly);
+  // In the room's call, or on its way back to it, this phone only types: an
+  // iPhone hears nothing in the recognitions after its first, and each of them
+  // takes the microphone from the call.
+  const typesOnly = Boolean(useRoomVoice()) && typedFirst;
   const [answer, setAnswer] = useState("");
   // One guard for every answer path. Typing, Enter and a final voice transcript
   // all converge on `submitAnswer`, so closing the window there closes it for
@@ -860,7 +865,7 @@ export function BombGameplayPanel({
   const voice = useBombVoiceInput({
     // On through the beat, hearing nothing, so the new question's first word is
     // not lost to a mic still opening. The key changes with what is on screen.
-    enabled: turnOpen,
+    enabled: turnOpen && !typesOnly,
     connection,
     holding: Boolean(beat) || clipWaiting,
     lifecycleKey: `${roundId}:${shownTeamId ?? ""}:${beat?.itemIndex ?? itemIndex}:${phase}${clipWaiting ? ":clip" : ""}`,
@@ -873,6 +878,11 @@ export function BombGameplayPanel({
   });
   voiceMetaRef.current = voice.meta ?? (() => undefined);
   micStatusRef.current = voice.micStatus ?? (() => undefined);
+  const stopListening = voice.stop;
+  useEffect(() => {
+    // The call came while this phone was listening: it gets the microphone now.
+    if (typesOnly) stopListening("idle");
+  }, [stopListening, typesOnly]);
 
   function submit(event: FormEvent) {
     event.preventDefault();
@@ -1109,7 +1119,7 @@ export function BombGameplayPanel({
                     !sending &&
                     connection === "connected",
                   mic:
-                    voice.state === "unsupported"
+                    typesOnly || voice.state === "unsupported"
                       ? "none"
                       : voice.state === "permission-denied"
                         ? "blocked"

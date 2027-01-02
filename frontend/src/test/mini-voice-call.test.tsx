@@ -1,6 +1,13 @@
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+} from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { BombGameplayPanel } from "@/features/live-game-session/components/bomb-gameplay-panel";
 import { BombTypedPhone } from "@/features/live-game-session/components/bomb-typed-phone";
 import { LiveSessionContext } from "@/features/live-game-session/hooks/live-session-context";
 import { MobileGameplayShell } from "@/features/live-game-session/match/components/mobile-gameplay-shell";
@@ -15,6 +22,7 @@ import {
 import { CLIP_STUCK_MS } from "@/features/live-game-session/voice/call-quiet";
 import { MIC_SETTLE_MS } from "@/features/live-game-session/voice/use-voice-call";
 import { savesSilence } from "@/features/live-game-session/voice/voice-call";
+import type { GameplayRuntimeSnapshot } from "@/features/live-game-session/model";
 import type {
   HeardVoices,
   VoiceChannel,
@@ -51,7 +59,10 @@ class FakeLine {
   localDescription: { sdp: string } | null = null;
   ontrack?: (event: unknown) => void;
   onconnectionstatechange?: () => void;
-  sent: { sender: { track: FakeTrack; replaceTrack: (t: FakeTrack) => Promise<void> }; mid: string }[] = [];
+  sent: {
+    sender: { track: FakeTrack; replaceTrack: (t: FakeTrack) => Promise<void> };
+    mid: string;
+  }[] = [];
   level = 0;
   closed = false;
   constructor() {
@@ -161,6 +172,26 @@ function phone(
 }
 
 const mute = () => screen.getByTestId("voice-mute");
+/** The bomb with this phone («t1») or with the other side. */
+const bomb = (team: "t1" | "t2", itemIndex = 1) =>
+  ({
+    runtimeId: "r1",
+    mode: { key: "bomb", version: 1 },
+    status: "round-active",
+    revision: itemIndex,
+    availableActions: team === "t1" ? ["mode:submit-answer", "mode:skip"] : [],
+    transitions: [],
+    activeTeamId: team,
+    prompt: `سؤال ${itemIndex}`,
+    currentItem: { id: `i${itemIndex}`, index: itemIndex, totalItems: 10 },
+    modeState: {},
+    activeRound: {
+      id: "round",
+      activeTeamId: team,
+      activeParticipantId: team === "t1" ? "p1" : "p2",
+      modeState: { phase: "presenting", itemIndex },
+    },
+  }) as unknown as GameplayRuntimeSnapshot;
 const hushed = () =>
   [...document.querySelectorAll("audio")].map(({ muted }) => muted);
 
@@ -236,7 +267,9 @@ describe("the call of a game on phones", () => {
   }
 
   it("is not there while it is switched off, and asks for nothing", async () => {
-    const { channel } = wire({ join: () => ({ ok: false, code: "VOICE_OFF" }) });
+    const { channel } = wire({
+      join: () => ({ ok: false, code: "VOICE_OFF" }),
+    });
     render(phone(channel, TEAMS));
     await wait(60_000);
     expect(channel.join).toHaveBeenCalledTimes(1);
@@ -564,6 +597,124 @@ describe("the call of a game on phones", () => {
     await wait(10_000);
     expect(mics[0]!.readyState).toBe("ended");
     expect(document.querySelectorAll("audio")).toHaveLength(0);
+  });
+
+  describe("with the bomb in hand", () => {
+    const engines: object[] = [];
+    beforeEach(() => {
+      engines.length = 0;
+      vi.stubGlobal(
+        "SpeechRecognition",
+        class {
+          onend?: () => void;
+          constructor() {
+            engines.push(this);
+          }
+          start() {}
+          stop() {}
+          abort() {
+            this.onend?.();
+          }
+        },
+      );
+    });
+    const holding = (
+      channel: VoiceChannel,
+      { team = "t1" as "t1" | "t2", item = 1, epoch = 1 } = {},
+    ) =>
+      phone(
+        channel,
+        {},
+        epoch,
+        <BombGameplayPanel runtime={bomb(team, item)} />,
+      );
+    const answerMic = () => screen.queryByTestId("bomb-phone-voice");
+
+    it("is typed only, turn after turn, and never takes the call's microphone", async () => {
+      const { channel } = wire();
+      const { rerender } = render(holding(channel));
+      await wait(50);
+      for (const [item, team] of (
+        ["t1", "t2", "t1", "t2", "t1"] as const
+      ).entries()) {
+        rerender(holding(channel, { team, item: item + 1 }));
+        await wait(2_000);
+        expect(answerMic()).toBeNull();
+        expect(speaking()).toBe("all");
+        expect(hushed()).toEqual([false]);
+      }
+      expect(engines).toHaveLength(0);
+      expect(getUserMedia).toHaveBeenCalledTimes(1);
+      expect(screen.getAllByTestId("voice-mute").length).toBeGreaterThan(0);
+      expect(screen.getByTestId("bomb-phone-answer")).toBeInTheDocument();
+    });
+
+    it("stays typed only while the line drops and comes back", async () => {
+      const { channel, tell } = wire();
+      const { rerender } = render(holding(channel));
+      await wait(50);
+      const seen: boolean[] = [];
+      const look = () => seen.push(answerMic() !== null);
+      const watching = new MutationObserver(look);
+      watching.observe(document.body, { childList: true, subtree: true });
+      act(() => line().become("disconnected"));
+      look();
+      act(() => line().become("failed"));
+      await wait(1_500);
+      // The phone's own connection is new, and the server asks it to wait.
+      channel.join.mockResolvedValueOnce({ ok: false, code: "NO_ANSWER" });
+      channel.join.mockResolvedValueOnce({
+        ok: false,
+        code: "VOICE_NOT_SEATED",
+      });
+      rerender(holding(channel, { epoch: 2 }));
+      await wait(4_000);
+      act(() => tell("again"));
+      await wait(100);
+      watching.disconnect();
+      expect(screen.getAllByTestId("voice-mute")[0]).toHaveTextContent("اكتم");
+      expect(seen).not.toContain(true);
+      expect(engines).toHaveLength(0);
+    });
+
+    it("gives the answer microphone back when the call is over", async () => {
+      const { channel, tell } = wire();
+      render(holding(channel));
+      await wait(50);
+      act(() => tell("over"));
+      await wait(50);
+      expect(answerMic()).toBeInTheDocument();
+      fireEvent.click(answerMic()!);
+      expect(engines).toHaveLength(1);
+    });
+
+    it("lets go of the answer microphone when the call comes late", async () => {
+      const { channel } = wire();
+      let answer = (_: VoiceReply) => {};
+      channel.join.mockImplementationOnce(
+        () => new Promise<VoiceReply>((resolve) => (answer = resolve)),
+      );
+      render(holding(channel));
+      await wait(50);
+      fireEvent.click(answerMic()!);
+      expect(engines).toHaveLength(1);
+      answer({ ok: true });
+      await wait(3_000);
+      expect(answerMic()).toBeNull();
+      expect(engines).toHaveLength(1);
+      expect(speaking()).toBe("all");
+    });
+
+    it("keeps its answer microphone where the call is switched off", async () => {
+      const { channel } = wire({
+        join: () => ({ ok: false, code: "VOICE_OFF" }),
+      });
+      render(holding(channel));
+      await wait(3_000);
+      expect(answerMic()).toHaveTextContent("قلها بصوتك");
+      fireEvent.click(answerMic()!);
+      expect(engines).toHaveLength(1);
+    });
   });
 
   it("has its mute beside the bomb's own buttons, and leaves the field its focus", async () => {
