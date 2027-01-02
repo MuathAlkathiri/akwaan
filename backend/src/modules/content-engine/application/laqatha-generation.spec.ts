@@ -263,6 +263,41 @@ describe('a batch of films', () => {
   });
 });
 
+describe('the films of a batch', () => {
+  it('come from different series, the replacement too', () => {
+    const shared = { a: 'Saga', b: 'Saga', c: 'Other' } as const;
+    writeFileSync(
+      join(root, laqathaFilmsPath(SCOPE)),
+      JSON.stringify({
+        films: (['a', 'b', 'c'] as const).map((key) => ({
+          ...film(key),
+          giveaways: [shared[key]],
+        })),
+      }),
+    );
+    const { service: films } = setup([]);
+    // Any seed: the draw order alone would pair the two in some of these.
+    for (const seed of ['1', '2', '3', '4', '5', '6', '7', '8']) {
+      expect(
+        films
+          .planBatch({ seed, scopeKey: SCOPE, count: 2 })
+          .map(({ key }) => key),
+      ).toContain('c');
+      expect(
+        films
+          .planBatch({
+            seed,
+            scopeKey: SCOPE,
+            count: 1,
+            usedEntityIds: [filmEntityId('a')],
+            batchEntityIds: [filmEntityId('a')],
+          })
+          .map(({ key }) => key),
+      ).toEqual(['c']);
+    }
+  });
+});
+
 describe('what the checks find', () => {
   const better = ['هدية تخوّف الكل', ...TOY_STORY_CLUES.slice(1)];
 

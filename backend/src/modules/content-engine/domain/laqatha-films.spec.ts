@@ -16,6 +16,7 @@ import {
   laqathaTextProblems,
   readClues,
   readFilmRecords,
+  spreadSeries,
   type LaqathaFilmRecord,
 } from './laqatha-films';
 import { blindFindings, unsupportedParts } from './laqatha-writing';
@@ -266,6 +267,37 @@ describe('which films are left', () => {
         ({ key }) => key,
       ),
     ).toEqual(keys);
+  });
+});
+
+describe('two films of one series in a batch', () => {
+  const named = (key: string, ...giveaways: string[]) => ({
+    ...TOY_STORY,
+    key,
+    giveaways,
+  });
+  const dawn = named('dawn', 'Narnia');
+  const caspian = named('caspian', 'narnia ', 'Caspian');
+  const rings = named('rings', 'Lord of the Rings');
+  const keys = (films: LaqathaFilmRecord[]) => films.map(({ key }) => key);
+
+  it('gives way to a film of another series', () => {
+    expect(keys(spreadSeries([dawn, caspian, rings], 2))).toEqual([
+      'dawn',
+      'rings',
+    ]);
+  });
+
+  it('counts a film the batch already holds', () => {
+    expect(keys(spreadSeries([caspian, rings], 1, [dawn]))).toEqual(['rings']);
+  });
+
+  it('is still drawn when no other series is left', () => {
+    expect(keys(spreadSeries([dawn, caspian, rings], 3))).toEqual([
+      'dawn',
+      'rings',
+      'caspian',
+    ]);
   });
 });
 

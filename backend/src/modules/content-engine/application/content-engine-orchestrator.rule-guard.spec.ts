@@ -1,3 +1,5 @@
+import { TOY_STORY } from '../domain/laqatha-film.fixture';
+import { filmEntityId } from '../domain/laqatha-films';
 import { ContentEngineOrchestratorService } from './content-engine-orchestrator.service';
 import { CandidateParseError } from './candidate-generator.service';
 import { GenerationPlannerService } from './generation-planner.service';
@@ -1156,5 +1158,43 @@ describe('places an earlier رسالة من المسافر batch refused', () =>
     const asked = await ask('read-your-opponent');
     expect(asked.existingEntityIds).toEqual(['shown', 'refused', 'unchecked']);
     expect(asked).not.toHaveProperty('triedEntityIds');
+  });
+});
+
+describe('films a «القطها» batch already holds', () => {
+  it('are named to the round that replaces a refused one', async () => {
+    const { service, generate } = build([]);
+    const record = (key: string, jobId: string, engineDropped = false) => ({
+      jobId,
+      engineDropped,
+      draft: { metadata: { entityId: filmEntityId(key) } },
+      mechanicKeys: ['laqatha'],
+    });
+    (service as any).laqathaFilms = {
+      records: () =>
+        ['kept', 'refused', 'older'].map((key) => ({
+          ...TOY_STORY,
+          key,
+          titleEn: key,
+          accepted: [],
+          series: undefined,
+        })),
+    };
+    (service as any).screen = {
+      createSession: () => ({
+        historicalRecords: [
+          record('kept', job.jobId),
+          record('refused', job.jobId, true),
+          record('older', 'another-job'),
+        ],
+      }),
+      loadHistoricalScope: async () => ({ status: 'COMPLETE' }),
+    };
+    generate.mockRejectedValue(new Error('stop here'));
+    await service.run({ ...job, mechanicKey: 'laqatha' } as never);
+    expect(generate.mock.calls[0][0]).toMatchObject({
+      existingEntityIds: [filmEntityId('kept'), filmEntityId('older')],
+      batchEntityIds: [filmEntityId('kept')],
+    });
   });
 });
