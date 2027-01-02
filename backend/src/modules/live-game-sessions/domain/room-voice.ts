@@ -45,6 +45,11 @@ export function linesFor(listener: Seat, speaker: Seat): VoiceLine[] {
   return speaker.teamId === listener.teamId ? ['all', 'team'] : ['all'];
 }
 
+/** With a friend who is far away there is one call for everybody, and no sides. */
+export function farLinesFor(listener: Seat, speaker: Seat): VoiceLine[] {
+  return listener.participantId === speaker.participantId ? [] : ['all'];
+}
+
 const SDP_LONGEST = 64_000;
 
 /**

@@ -20,6 +20,9 @@ function phone(subscribed: Record<string, string> = { s1: 'noura' }) {
 describe('RoomVoiceGateway', () => {
   const service = {
     enabled: true,
+    farEnabled: false,
+    onFarCall: jest.fn(),
+    farCall: jest.fn(async () => ({ ok: true, open: true, far: true })),
     join: jest.fn(async () => ({ ok: true })),
     publish: jest.fn(async () => ({ ok: true, sdp: 'v=0' })),
     hear: jest.fn(async () => ({ ok: true, voices: [], more: false })),
@@ -32,6 +35,7 @@ describe('RoomVoiceGateway', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     service.enabled = true;
+    service.farEnabled = false;
   });
   afterEach(() => jest.restoreAllMocks());
 
@@ -49,6 +53,7 @@ describe('RoomVoiceGateway', () => {
         connectionId: 'socket-1',
       }),
       expect.any(Function),
+      false,
     );
     client.drop();
     expect(service.leave.mock.calls).toEqual([['s1', 'socket-1']]);
@@ -74,6 +79,33 @@ describe('RoomVoiceGateway', () => {
       code: 'VOICE_OFF',
     });
     expect(service.join).not.toHaveBeenCalled();
+  });
+
+  it('says whether a match with a TV has a far friend, to its players', async () => {
+    const ask = (client = phone()) =>
+      gateway.room(client as never, {
+        sessionId: 's1',
+        participantId: 'fahd',
+        token: 'view_x',
+      });
+    expect(await ask()).toEqual({ ok: false, code: 'VOICE_OFF' });
+    service.farEnabled = true;
+    expect(await ask()).toMatchObject({ ok: true, open: true });
+    expect(service.farCall.mock.calls).toEqual([['s1', 'noura', 'view_x']]);
+    expect(await ask(phone({ s1: '' }))).toEqual({
+      ok: false,
+      code: 'VOICE_NOT_SEATED',
+    });
+  });
+
+  it('takes the room’s place only for a phone that asked to', async () => {
+    service.enabled = false;
+    service.farEnabled = true;
+    await gateway.join(phone() as never, { sessionId: 's1', take: 'yes' });
+    await gateway.join(phone() as never, { sessionId: 's1', take: true });
+    expect(
+      (service.join.mock.calls as unknown[][]).map((call) => call[3]),
+    ).toEqual([false, true]);
   });
 
   it('opens one line at a time for one socket', async () => {

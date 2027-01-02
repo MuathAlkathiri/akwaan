@@ -27,6 +27,8 @@ import { ViewerConnectionRegistry } from './viewer-connection.registry';
 /** The link for a friend who is far away: the host's side and the viewer's. */
 @Injectable()
 export class LiveSessionViewerLinks {
+  private readonly offListeners: ((sessionId: string) => void)[] = [];
+
   constructor(
     @Inject(LIVE_SESSION_VIEWER_LINK_REPOSITORY)
     private readonly links: LiveSessionViewerLinkRepository,
@@ -65,6 +67,12 @@ export class LiveSessionViewerLinks {
     await this.assertHost(sessionId, actorId);
     await this.links.disable(sessionId);
     this.connections.closeAll(sessionId);
+    for (const listener of this.offListeners) listener(sessionId);
+  }
+
+  /** Told after a room's link was turned off. */
+  onTurnedOff(listener: (sessionId: string) => void): void {
+    this.offListeners.push(listener);
   }
 
   async authenticate(token: string): Promise<ViewerActor> {
