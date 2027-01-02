@@ -338,6 +338,38 @@ describe('what the checks find', () => {
     );
   });
 
+  it('gives a check room to think about every film of the batch', async () => {
+    const limits = async (count: number, existingEntityIds: string[]) => {
+      const { generate, generateText, budget } = setup([
+        says({
+          candidates: Array.from({ length: count }, (_, index) => reply(index)),
+        }),
+      ]);
+      // Neither check answers: what they were sent is all this reads.
+      generateText.mockResolvedValue({ text: 'not json', usage });
+      await generate(count, { existingEntityIds });
+      const sent = generateText.mock.calls
+        .map(([call]) => call)
+        .filter(({ model }) => model === 'reader');
+      const held = (
+        budget.reserve.mock.calls as unknown as Array<
+          [{ model: string; expected: { maxOutputTokens: number } }]
+        >
+      )
+        .map(([call]) => call)
+        .filter(({ model }) => model === 'reader');
+      expect(sent).toHaveLength(2);
+      expect(held.map(({ expected }) => expected.maxOutputTokens)).toEqual(
+        sent.map(({ maxOutputTokens }) => maxOutputTokens),
+      );
+      return sent[0].maxOutputTokens as number;
+    };
+    // Job 6b395592c5a639725372ced6: 3000 ran out on the ten clues of two films.
+    const two = await limits(2, [filmEntityId('c')]);
+    expect(two).toBeGreaterThanOrEqual(12_000);
+    expect(await limits(3, [])).toBeGreaterThan(two);
+  });
+
   it('blames the service, not the film, when a check never answers', async () => {
     const { generate, generateText } = setup([
       says({ candidates: [reply(0)] }),
