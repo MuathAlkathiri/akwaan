@@ -78,4 +78,10 @@ describe('the film lists', () => {
       );
     }
   });
+
+  it('reaches production: the image copies the folder', () => {
+    expect(readFileSync(join(ROOT, 'backend/Dockerfile'), 'utf8')).toContain(
+      '/app/content-sources/movies ./content-sources/movies',
+    );
+  });
 });
