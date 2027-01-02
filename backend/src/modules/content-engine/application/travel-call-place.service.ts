@@ -10,7 +10,6 @@ import {
   ENGINE_FACT_ASSESSMENT_MODEL,
   GENERATION_REQUEST_TIMEOUT_MS,
 } from '../domain/content-engine.constants';
-import type { TokenUsage } from '../domain/engine-pricing.service';
 import type {
   ClaimVerificationResult,
   FactEvidenceState,
@@ -40,10 +39,14 @@ import {
   type TravelCallPlan,
 } from '../domain/travel-call-writing';
 import { WikipediaArticleReader } from '../infrastructure/wikipedia-article.reader';
+import {
+  askWithinBudget,
+  type BudgetedCall,
+  type WriterSettings,
+} from './budgeted-ask';
 import { EngineBudgetService } from './engine-budget.service';
 
 const SOURCE_CHECK_OUTPUT_TOKENS = 3_000;
-const CALL_TIMEOUT_MS = 120_000;
 
 /** Why a Scope cannot give a batch of places, named for the job's failure. */
 export class TravelCallPlaceUnavailableError extends Error {
@@ -76,15 +79,6 @@ export interface BuiltTravelCallPlace {
     mediaIntent: CandidateMediaIntent;
     travelCallPlace: TravelCallPlaceStamp;
   };
-}
-
-interface WriterSettings {
-  model: string;
-  provider: string;
-  maxOutputTokens: (count: number) => number;
-  omitTemperature?: boolean;
-  temperature?: number;
-  reasoningEffort?: 'minimal' | 'low' | 'medium' | 'high' | null;
 }
 
 interface Written {
@@ -445,86 +439,11 @@ export class TravelCallPlaceService {
       : [];
   }
 
-  /** One budgeted call, or null: a failure here never costs the batch. */
-  private async ask(call: {
-    reservationId: string;
-    jobId: string;
-    stage: string;
-    provider: string;
-    model: string;
-    prompt: string;
-    schema: unknown;
-    maxOutputTokens: number;
-    omitTemperature?: boolean;
-    temperature?: number;
-    reasoningEffort?: WriterSettings['reasoningEffort'];
-    timeoutMs?: number;
-  }): Promise<Record<string, unknown> | null> {
-    if (!this.provider) return null;
-    const { reservationId } = call;
-    try {
-      await this.budget.reserve({
-        reservationId,
-        jobId: call.jobId,
-        stage: call.stage,
-        provider: call.provider,
-        model: call.model,
-        expected: {
-          promptTokens: Math.ceil(call.prompt.length / 2),
-          maxOutputTokens: call.maxOutputTokens,
-        },
-      });
-    } catch (error) {
-      this.logger.warn(`${reservationId} not reserved: ${String(error)}`);
-      return null;
-    }
-    let response: Awaited<ReturnType<AiProvider['generateText']>>;
-    try {
-      response = await this.provider.generateText({
-        model: call.model,
-        prompt: call.prompt,
-        responseSchema: call.schema as Record<string, unknown>,
-        omitTemperature: call.omitTemperature,
-        ...(call.temperature !== undefined
-          ? { temperature: call.temperature }
-          : {}),
-        reasoningEffort: call.reasoningEffort ?? null,
-        maxOutputTokens: call.maxOutputTokens,
-        timeoutMs: call.timeoutMs ?? CALL_TIMEOUT_MS,
-      });
-    } catch (error) {
-      const failure = error as {
-        definitelyNotBilled?: unknown;
-        billableUsage?: TokenUsage;
-      };
-      this.logger.warn(`${reservationId} failed: ${String(error)}`);
-      await this.budget
-        .settle({
-          reservationId,
-          ...(failure?.definitelyNotBilled === true
-            ? { providerRejected: true }
-            : failure?.billableUsage
-              ? { usage: failure.billableUsage }
-              : { timedOut: true }),
-        })
-        .catch(() => undefined);
-      return null;
-    }
-    await this.budget.settle({
-      reservationId,
-      usage: response.usage,
-      ...(response.diagnostics
-        ? { diagnostics: { ...response.diagnostics } }
-        : {}),
-    });
-    try {
-      const parsed = JSON.parse(response.text) as unknown;
-      return parsed && typeof parsed === 'object'
-        ? (parsed as Record<string, unknown>)
-        : null;
-    } catch {
-      return null;
-    }
+  private ask(call: BudgetedCall): Promise<Record<string, unknown> | null> {
+    return askWithinBudget(
+      { provider: this.provider, budget: this.budget, logger: this.logger },
+      call,
+    );
   }
 
   private authoringRoot(): string {

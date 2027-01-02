@@ -3,6 +3,7 @@ import { ConfigService } from '@nestjs/config';
 import {
   FIRST_NOTE_SLUG,
   LA_TAHRIQHA_SLUG,
+  LAQATHA_SLUG,
   TRAVEL_CALL_SLUG,
 } from '../../world-content/domain/world-content.constants';
 import { isComposedFamily } from '../domain/composed-visuals';
@@ -105,6 +106,10 @@ function searchesForFacts(slot: BatchSlot, batch: CreditCheckBatch): boolean {
   );
 }
 
+/** Written from a checked list: no fact to look up, no picture to search for. */
+const searchesNothing = ({ mechanicKey }: CreditCheckBatch): boolean =>
+  mechanicKey === TRAVEL_CALL_SLUG || mechanicKey === LAQATHA_SLUG;
+
 /** Measured 2026-12-24: 0.17 a question on average, 1.63 in the worst batch. */
 export const SEARCHES_PER_SLOT = 2;
 
@@ -113,7 +118,7 @@ export const SEARCHES_PER_SLOT = 2;
  * facts of every slot that looks them up, and as many for its picture.
  */
 export function estimatedSearches(batch: CreditCheckBatch): number {
-  if (batch.mechanicKey === TRAVEL_CALL_SLUG) return 0;
+  if (searchesNothing(batch)) return 0;
   const slots = batch.slots ?? [];
   return (
     SEARCHES_PER_SLOT *
@@ -149,7 +154,7 @@ export class EngineCreditCheckService {
     { preview = false }: { preview?: boolean } = {},
   ): Promise<'serper' | 'brave' | null> {
     // Its clues come from the place's article and its photo from open sources.
-    if (batch.mechanicKey === TRAVEL_CALL_SLUG) return null;
+    if (searchesNothing(batch)) return null;
     const slots = batch.slots?.length ? batch.slots : null;
     const facts = slots?.some((slot) => searchesForFacts(slot, batch)) ?? true;
     const pictures = slots?.some(searchesForPicture) ?? true;
@@ -189,7 +194,7 @@ export class EngineCreditCheckService {
     batch: CreditCheckBatch,
     { preview = false }: { preview?: boolean } = {},
   ): Promise<boolean> {
-    if (batch.mechanicKey === TRAVEL_CALL_SLUG) return false;
+    if (searchesNothing(batch)) return false;
     const pictures = batch.slots?.length
       ? batch.slots.some(searchesForPicture)
       : expectsGameplayPicture(batch);

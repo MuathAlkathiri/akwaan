@@ -191,6 +191,7 @@ export const CANONICAL_CHALLENGE_TYPE_ALIASES: Record<
   'top-5': ['top-5', 'أفضل 5', 'افضل 5'],
   first_note: ['first_note', 'first-note', 'من أول نغمة', 'من اول نغمة'],
   'travel-call': ['travel-call', 'travel_call', 'رسالة من المسافر'],
+  laqatha: ['laqatha', 'القطها'],
   'qassa-athar': [
     'qassa-athar',
     'qassa_athar',

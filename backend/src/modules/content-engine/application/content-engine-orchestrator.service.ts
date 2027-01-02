@@ -40,6 +40,7 @@ import {
   BOMB_SLUG,
   ODD_PIECE_SLUG,
   QASSA_ATHAR_SLUG,
+  LAQATHA_SLUG,
   TRAVEL_CALL_SLUG,
 } from '../../world-content/domain/world-content.constants';
 import { QASSA_ATHAR_PAYLOAD_VARIANT } from '../../live-game-sessions/domain/qassa-athar-content';
@@ -72,8 +73,10 @@ import {
   type CreditCheckBatch,
 } from './engine-credit-check.service';
 import { FactVerificationService } from './fact-verification.service';
+import { LaqathaFilmService } from './laqatha-film.service';
 import { TravelCallPlaceService } from './travel-call-place.service';
 import { OwnerTasteService, type BatchTaste } from './owner-taste.service';
+import { filmHistory } from '../domain/laqatha-films';
 import { placeHistory, travelCallAnswers } from '../domain/travel-call-places';
 import { LaTahriqhaDishService } from './la-tahriqha-dish.service';
 import {
@@ -208,6 +211,8 @@ export class ContentEngineOrchestratorService {
     private readonly travelPlaces?: TravelCallPlaceService,
     @Optional()
     private readonly ownerTaste?: OwnerTasteService,
+    @Optional()
+    private readonly laqathaFilms?: LaqathaFilmService,
   ) {}
 
   /** The dish records a composed لا تحرقها item is checked against. */
@@ -561,6 +566,12 @@ export class ContentEngineOrchestratorService {
             if (job.mechanicKey === TRAVEL_CALL_SLUG)
               ({ used: existingEntityIds, tried: triedEntityIds } =
                 placeHistory(records));
+            // القطها: a film the Scope's Bomb already asks is spent too.
+            if (job.mechanicKey === LAQATHA_SLUG && this.laqathaFilms)
+              ({ used: existingEntityIds, tried: triedEntityIds } = filmHistory(
+                this.laqathaFilms.records(job.scopeKey),
+                session?.historicalRecords ?? [],
+              ));
             answerLibrary = (session?.answerLibrary ?? []).map((entry) => ({
               key: entry.canonicalKey,
               label: answerChoiceLabel(entry.forms),
@@ -1294,6 +1305,7 @@ export class ContentEngineOrchestratorService {
         this.dishRecords().verify(row) ??
         // Each clue was read against the place's own article when written.
         this.travelPlaces?.verify(row) ??
+        this.laqathaFilms?.verify(row) ??
         verifyComposedVisualCandidate(row) ??
         verifyBankDirectCandidate({
           authoring: row.authoring,
@@ -1533,6 +1545,10 @@ export class ContentEngineOrchestratorService {
       } | null
     )?.mechanicPayload?.closestSlider?.mode;
     if (closestMode === 'colour-hue' || closestMode === 'voice-mimic') {
+      return false;
+    }
+    // القطها: two calls of its own read its clues, one of them as a player.
+    if ((row.authoring as { laqathaFilm?: unknown } | null)?.laqathaFilm) {
       return false;
     }
     // رسالة من المسافر: a photo to describe and a point on a map. Every place
