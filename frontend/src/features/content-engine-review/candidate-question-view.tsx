@@ -690,7 +690,7 @@ export function CandidateQuestionView({
             <ol className="space-y-1">
               {film.clues.map((clue, index) => (
                 <li key={index} className="flex items-baseline gap-2">
-                  <span className="shrink-0 font-bold tabular-nums" data-testid="laqatha-points">
+                  <span className="akwaan-numeral shrink-0 font-bold" data-testid="laqatha-points">
                     {clue.points}
                   </span>
                   <span className="min-w-0">
