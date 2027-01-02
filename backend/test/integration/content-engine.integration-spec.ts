@@ -604,6 +604,33 @@ describe('Content Engine foundation (roadmap §30, Phase 1a)', () => {
       );
     }, 60_000);
 
+    it('loses none when a batch reads facts, looks and judges together', async () => {
+      // Eight looks, four fact reads and four judgements on one job's ledger.
+      let next = 0;
+      const callers = Array.from({ length: 16 }, async () => {
+        while (next < 64) {
+          const reservationId = `together-${next++}`;
+          await budget.reserve({
+            reservationId,
+            jobId: 'job-together',
+            stage: 'fact_assessment',
+            provider: 'fake',
+            model: 'fake-model',
+            expected: { promptTokens: 1_000, maxOutputTokens: 0 },
+          });
+          await budget.settle({
+            reservationId,
+            usage: { promptTokens: 500, completionTokens: 0 },
+          });
+        }
+      });
+      await Promise.all(callers);
+      const job = await budget.jobBudgetSnapshot('job-together');
+      expect(job.reservedMicros).toBe(0);
+      expect(job.spentMicros).toBe(64 * 500);
+      expect((await budget.spentForJob('job-together')).calls).toBe(64);
+    });
+
     it('never admits more than the per-job cap under concurrent reservations', async () => {
       // 25 SAR job cap, 40 parallel reservations of 1 SAR each on one job.
       const attempts = await Promise.allSettled(

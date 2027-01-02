@@ -152,11 +152,14 @@ describe('fact stage for sourced-number items', () => {
     // Only the model-written item went to the web.
     expect(facts.verify).toHaveBeenCalledTimes(1);
     // With the candidate it is for, so reading the sources is charged to it.
-    expect(facts.verify).toHaveBeenCalledWith(['a model-written claim'], {
-      jobId: 'job-1',
-      candidateId: 'm1',
-      question: expect.any(Object),
-    });
+    expect(facts.verify).toHaveBeenCalledWith(
+      ['a model-written claim'],
+      expect.objectContaining({
+        jobId: 'job-1',
+        candidateId: 'm1',
+        question: expect.any(Object),
+      }),
+    );
   });
 
   it('blocks a sourced item whose answer the record contradicts', async () => {

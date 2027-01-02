@@ -220,7 +220,7 @@ describe('a travel-call batch through the later stages', () => {
         holdsLease: async () => true,
         isCancellationRequested: async () => false,
       } as never,
-      {} as never,
+      { reservationIds: async () => [] } as never,
       {} as never,
       {} as never,
       {} as never,

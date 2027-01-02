@@ -89,6 +89,8 @@ export interface FactAssessmentInput {
   evidence: RetrievedFactEvidence[];
   /** Without it no claim can be called a side detail. */
   question?: FactQuestion;
+  /** Ledger ids of reads an earlier run of this job already sent. */
+  startedReads?: ReadonlySet<string>;
 }
 
 /**
@@ -142,6 +144,10 @@ export class FactEvidenceAssessorService {
       return input.evidence;
     }
     const reservationId = `${input.jobId}:fact-assessment:${input.reservationKey}`;
+    // Sent by a run that stopped before its answer was stored: it may have
+    // been paid for, so it is not sent again. The sources stay unread, and
+    // the claim's next search has a read of its own.
+    if (input.startedReads?.has(reservationId)) return input.evidence;
     try {
       await this.budget.reserve({
         reservationId,

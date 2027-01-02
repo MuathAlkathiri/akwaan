@@ -102,6 +102,10 @@ import {
   noteCreditsSpent,
   searchRequestBudget,
 } from '../domain/search-request-budget';
+import {
+  splitOrdinaryLegs,
+  withRuleSettledClaims,
+} from '../domain/ordinary-legs';
 import { candidateConcurrency, runPool } from '../domain/run-pool';
 import { braveCreditsExhausted } from '../infrastructure/brave-rate-gate';
 import { serperCreditsExhausted } from '../infrastructure/serper-http';
@@ -1250,14 +1254,24 @@ export class ContentEngineOrchestratorService {
     );
   }
 
-  /** Checks each question's claims. A contradicted one is blocked. */
+  /**
+   * Checks each question's claims, several questions at a time. A
+   * contradicted one is blocked. Each row is one task's alone to write.
+   */
   private async verifyFacts(
     job: LeasedJob,
     context: ReturnType<AuthoringContextService['resolve']>,
     rows: CandidateRow[],
   ): Promise<void> {
-    for (const row of rows) {
-      if (row.status !== 'screened_pass' || row.factVerification) continue;
+    const unchecked = rows.filter(
+      (row) => row.status === 'screened_pass' && !row.factVerification,
+    );
+    if (!unchecked.length) return;
+    const startedReads = new Set(
+      await this.budget.reservationIds(job.jobId, 'fact_assessment'),
+    );
+    const startedAt = Date.now();
+    const checkOne = async (row: CandidateRow) => {
       if (await this.jobs.isCancellationRequested(job.jobId)) return;
       // An answer taken from a dataset record is checked against that record,
       // not searched for again: its two sources are the evidence. So is an
@@ -1271,6 +1285,8 @@ export class ContentEngineOrchestratorService {
       const claims = splitPictureIdentityClaims(row, {
         worldKey: job.worldKey,
       });
+      // «خمّن المخفي»: the legs of a bird or a horse follow from its class.
+      const legs = splitOrdinaryLegs(row.draft, claims.web);
       const result =
         this.sourcedNumbers?.verify(row) ??
         (await this.songLengths?.verify(row)) ??
@@ -1285,19 +1301,32 @@ export class ContentEngineOrchestratorService {
           families: context.canonicalFamilies?.families,
         }) ??
         withPictureSettledClaims(
-          await this.facts.verify(claims.web, {
-            jobId: job.jobId,
-            candidateId: row.candidateId ?? String(row._id),
-            question: factQuestionOf(row.draft),
-          }),
+          withRuleSettledClaims(
+            await this.facts.verify(legs.web, {
+              jobId: job.jobId,
+              candidateId: row.candidateId ?? String(row._id),
+              question: factQuestionOf(row.draft),
+              startedReads,
+              checked: row.factProgress,
+              onChecked: (factProgress) =>
+                this.updateCandidate(job, String(row._id), { factProgress }),
+            }),
+            legs.settled,
+          ),
           claims.settled,
-          claims.web.length,
+          legs.web.length,
         );
       await this.updateCandidate(job, String(row._id), {
         factVerification: result,
+        ...(legs.web.length ? { factProgress: [] } : {}),
         ...(result.state === 'CONTRADICTED' ? { status: 'fact_blocked' } : {}),
       });
-    }
+    };
+    await runPool(
+      unchecked.map((row) => () => checkOne(row)),
+      candidateConcurrency(this.config),
+    );
+    this.logStage(job, 'facts', startedAt, { questions: unchecked.length });
   }
 
   /**
@@ -1368,12 +1397,14 @@ export class ContentEngineOrchestratorService {
     };
     const [first, ...rest] = rows.filter((row) => this.mayJudge(row));
     if (!first) return;
+    const startedAt = Date.now();
     // The first judgement writes the prompt cache the others read.
     await judgeOne(first);
     await runPool(
       rest.map((row) => () => judgeOne(row)),
       candidateConcurrency(this.config),
     );
+    this.logStage(job, 'judge', startedAt, { questions: rest.length + 1 });
   }
 
   private judgementFailure(
@@ -1575,6 +1606,8 @@ export class ContentEngineOrchestratorService {
     const subjectsSeen = new Set<string>();
     const filesSeen = new Set<string>();
     const sourcesSeen: string[] = [];
+    // The addresses questions are taking right now: address → question.
+    const sourcesHeld = new Map<string, string>();
     // Only once the engine could have looked: with enrichment off the
     // misconfiguration is what needs fixing, not every question.
     const enrichmentLive =
@@ -1587,14 +1620,14 @@ export class ContentEngineOrchestratorService {
         flags.enrichment &&
         job.mechanicKey === ODD_PIECE_SLUG &&
         Boolean(this.oddPieceMedia));
+    // An earlier batch of this job is settled, and only counts: its clips
+    // on their way and its suggestions must not be planned over. So does a
+    // question the early pass has nothing to find for.
+    const onlyCounts = (row: CandidateRow) =>
+      row.ordinal < firstOrdinal ||
+      (beforeFacts && !this.awaitsPicture(job, row));
     const planRow = async (row: CandidateRow): Promise<void> => {
-      // An earlier batch of this job is settled, and only counts: its clips
-      // on their way and its suggestions must not be planned over. So does a
-      // question the early pass has nothing to find for.
-      if (
-        row.ordinal < firstOrdinal ||
-        (beforeFacts && !this.awaitsPicture(job, row))
-      ) {
+      if (onlyCounts(row)) {
         const earlier = isDropped(row)
           ? null
           : (realPhotoPictureOf(row.authoring) ??
@@ -1744,6 +1777,20 @@ export class ContentEngineOrchestratorService {
           sourcesSeen.length
             ? { excludeSourceUrls: [...sourcesSeen] }
             : {}),
+          ...(realPhoto || isRealPictureQuestion(row.authoring)
+            ? {
+                claimSources: (urls: readonly string[]) => {
+                  const id = String(row._id);
+                  if (urls.some((url) => (sourcesHeld.get(url) ?? id) !== id))
+                    return false;
+                  for (const url of urls) sourcesHeld.set(url, id);
+                  return true;
+                },
+                releaseSources: (urls: readonly string[]) => {
+                  for (const url of urls) sourcesHeld.delete(url);
+                },
+              }
+            : {}),
           check: {
             jobId: job.jobId,
             candidateId: String(row.candidateId ?? row._id),
@@ -1842,27 +1889,53 @@ export class ContentEngineOrchestratorService {
       await this.updateCandidate(job, String(row._id), changes);
     };
     const rows = await this.rows(job.jobId);
-    // Real-photo questions share which subjects and files the batch has used,
-    // so they take their turn in order, as one task. The rest are independent.
-    const inOrder = rows.filter((row) => realPhotoPictureOf(row.authoring));
-    const independent = rows.filter(
-      (row) => !realPhotoPictureOf(row.authoring),
-    );
+    // What is settled already is counted first: it costs nothing, and the
+    // others must know of it before they look.
+    const settled = rows.filter((row) => onlyCounts(row));
+    for (const row of settled) await planRow(row);
+    // Questions of one family about the same animal take their turn in order,
+    // as one task: the second is looked for only when the first found nothing.
+    // No other two share more than a file, and each file is claimed by one.
+    const turns = new Map<string, CandidateRow[]>();
+    for (const row of rows) {
+      if (onlyCounts(row)) continue;
+      const turn =
+        realPhotoPictureOf(row.authoring)?.subjectKey || `row:${row._id}`;
+      turns.set(turn, [...(turns.get(turn) ?? []), row]);
+    }
+    const startedAt = Date.now();
     await runPool(
-      [
-        async () => {
-          for (const row of inOrder) await planRow(row);
-        },
-        ...independent.map((row) => () => planRow(row)),
-      ],
+      [...turns.values()].map((turn) => async () => {
+        for (const row of turn) await planRow(row);
+      }),
       candidateConcurrency(this.config),
     );
+    this.logStage(job, beforeFacts ? 'pictures-first' : 'media', startedAt, {
+      questions: rows.length - settled.length,
+    });
     // A plan-only pass is not the media stage, and must not mark it done.
     if (!enrich || beforeFacts) return;
     await this.jobs.checkpoint({
       jobId: job.jobId,
       leaseEpoch: job.leaseEpoch,
       stage: 'media_enriched',
+    });
+  }
+
+  /** One line per stage, so a slow batch can be read from the logs. */
+  private logStage(
+    job: LeasedJob,
+    stage: string,
+    startedAt: number,
+    counts: Record<string, number>,
+  ): void {
+    this.logger.log({
+      event: 'engine_stage_timing',
+      jobId: job.jobId,
+      mechanicKey: job.mechanicKey,
+      stage,
+      ms: Date.now() - startedAt,
+      ...counts,
     });
   }
 

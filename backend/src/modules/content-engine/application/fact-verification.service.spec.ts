@@ -1,4 +1,5 @@
 import { FactEvidenceRetriever } from '../domain/fact-verification.types';
+import { FactEvidenceAssessorService } from './fact-evidence-assessor.service';
 import { FactVerificationService } from './fact-verification.service';
 
 describe('FactVerificationService', () => {
@@ -167,6 +168,95 @@ describe('FactVerificationService', () => {
   });
 
   // The real questions of the kashkool trial of 2026-12-29.
+  describe('a check that goes on after a restart', () => {
+    const parts = () => {
+      const retrieve = jest.fn(async () => [evidence('mentions')]);
+      const generateText = jest.fn(async () => ({
+        text: JSON.stringify({ sources: [] }),
+        usage: {},
+      }));
+      const budget = {
+        reserve: jest.fn(async () => ({ reservedMicros: 1 })),
+        settle: jest.fn(async () => null),
+      };
+      const assessor = new FactEvidenceAssessorService(
+        budget as never,
+        { get: () => 'model' } as never,
+        { generateText } as never,
+      );
+      const service = new FactVerificationService(
+        config,
+        { retrieve } as never,
+        assessor,
+      );
+      return { service, retrieve, generateText, budget };
+    };
+    const base = { jobId: 'job-1', candidateId: 'cand-1' };
+
+    it('neither searches nor pays again for a claim it had checked', async () => {
+      const { service, retrieve } = parts();
+      const first = {
+        claim: 'first',
+        state: 'SUPPORTED' as const,
+        evidence: [],
+        attempts: 1,
+        reason: 'known',
+      };
+      const told: string[][] = [];
+      const result = await service.verify(['first', 'second'], {
+        ...base,
+        checked: [first],
+        onChecked: async (results) => {
+          told.push(results.map((row) => row.claim));
+        },
+      });
+      expect(result.claims.map((row) => row.claim)).toEqual([
+        'first',
+        'second',
+      ]);
+      expect(result.claims[0]).toBe(first);
+      for (const [asked] of retrieve.mock.calls as unknown as Array<
+        [{ claim: string }]
+      >)
+        expect(asked.claim).toBe('second');
+      expect(told).toEqual([['first', 'second']]);
+    });
+
+    it('never sends a paid read twice, and reads the next search', async () => {
+      const { service, retrieve, generateText, budget } = parts();
+      let page = 0;
+      retrieve.mockImplementation(async () => [
+        { ...evidence('mentions'), url: `https://source.test/${++page}` },
+      ]);
+      await service.verify(['claim'], {
+        ...base,
+        startedReads: new Set(['job-1:fact-assessment:cand-1:0:1']),
+      });
+      expect(generateText).toHaveBeenCalledTimes(1);
+      expect(budget.reserve).toHaveBeenCalledWith(
+        expect.objectContaining({
+          reservationId: 'job-1:fact-assessment:cand-1:0:2',
+        }),
+      );
+    });
+
+    it('ends when a result cannot be stored', async () => {
+      const { service, retrieve } = parts();
+      await expect(
+        service.verify(['first', 'second'], {
+          ...base,
+          onChecked: async () => {
+            throw new Error('lease lost');
+          },
+        }),
+      ).rejects.toThrow('lease lost');
+      for (const [asked] of retrieve.mock.calls as unknown as Array<
+        [{ claim: string }]
+      >)
+        expect(asked.claim).toBe('first');
+    });
+  });
+
   describe('what the answer rests on', () => {
     const run = async (input: {
       question: {

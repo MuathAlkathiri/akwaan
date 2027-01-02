@@ -7,6 +7,7 @@ import {
   candidateConcurrency,
   ENGINE_CANDIDATE_CONCURRENCY,
   runPool,
+  runTogether,
 } from '../domain/run-pool';
 import { ContentEngineOrchestratorService } from './content-engine-orchestrator.service';
 
@@ -57,6 +58,8 @@ function engine(
     enrich?: jest.Mock;
     families?: unknown[];
     env?: Record<string, string>;
+    cancelled?: () => boolean;
+    holdsLease?: () => boolean;
   } = {},
 ) {
   const verify = parts.verify ?? jest.fn(async () => supported);
@@ -93,8 +96,9 @@ function engine(
       awaitReview,
       releaseForRetry,
       renew: async () => undefined,
-      isCancellationRequested: async () => false,
-      holdsLease: async () => true,
+      isCancellationRequested: async () => parts.cancelled?.() ?? false,
+      cancelLeased: async () => undefined,
+      holdsLease: async () => parts.holdsLease?.() ?? true,
     } as never,
     {
       hasLedgerEntry: async () => false,
@@ -146,16 +150,21 @@ function engine(
       scopeKey: 's',
       targetCount: rows.length,
     } as never);
-  const planMedia = () =>
+  const planMedia = (options?: { firstOrdinal: number }) =>
     (
-      service as unknown as { planMedia: (job: unknown) => Promise<void> }
-    ).planMedia({
-      jobId: 'job-1',
-      leaseEpoch: 1,
-      mechanicKey: 'read-your-opponent',
-      worldKey: 'w',
-      scopeKey: 's',
-    });
+      service as unknown as {
+        planMedia: (job: unknown, options?: unknown) => Promise<void>;
+      }
+    ).planMedia(
+      {
+        jobId: 'job-1',
+        leaseEpoch: 1,
+        mechanicKey: 'read-your-opponent',
+        worldKey: 'w',
+        scopeKey: 's',
+      },
+      options,
+    );
   return {
     run,
     planMedia,
@@ -288,6 +297,102 @@ describe('the judge beside the fact check', () => {
   });
 });
 
+describe('the fact check of several questions', () => {
+  const watched = (result: (id: string) => unknown = () => supported) => {
+    let now = 0;
+    const seen = { most: 0, ids: [] as string[] };
+    const verify = jest.fn(
+      async (_claims: string[], { candidateId }: { candidateId: string }) => {
+        seen.ids.push(candidateId);
+        seen.most = Math.max(seen.most, ++now);
+        // The later question finishes first.
+        await new Promise((done) =>
+          setTimeout(done, 12 - Number(candidateId.slice(1))),
+        );
+        now -= 1;
+        return result(candidateId);
+      },
+    );
+    return { verify, seen };
+  };
+  const ten = () => Array.from({ length: 10 }, (_, n) => question(`q${n + 1}`));
+
+  it.each([
+    [{}, 4],
+    [{ [ENGINE_CANDIDATE_CONCURRENCY]: '1' }, 1],
+  ])('runs up to the setting together (%o)', async (env, most) => {
+    const { verify, seen } = watched((id) =>
+      id === 'q3'
+        ? { state: 'CONTRADICTED', claims: [], of: id }
+        : { ...supported, of: id },
+    );
+    const rows = ten();
+    await engine(rows, { verify, env }).run();
+    expect(seen.most).toBe(most);
+    expect(verify).toHaveBeenCalledTimes(10);
+    // Each verdict is on its own question, and only the wrong one is blocked.
+    for (const row of rows) {
+      expect(row.factVerification).toMatchObject({ of: row._id });
+      expect(row.status).toBe(
+        row._id === 'q3' ? 'fact_blocked' : 'awaiting_review',
+      );
+    }
+  });
+
+  it('starts no new question once the job is cancelled', async () => {
+    let cancelled = false;
+    const { verify, seen } = watched((id) => {
+      if (id === 'q4') cancelled = true;
+      return supported;
+    });
+    await engine(ten(), { verify, cancelled: () => cancelled }).run();
+    expect(seen.ids.sort()).toEqual(['q1', 'q2', 'q3', 'q4']);
+  });
+
+  it('writes nothing and starts nothing after the lease is lost', async () => {
+    let held = true;
+    const { verify, seen } = watched((id) => {
+      if (id === 'q4') held = false;
+      return supported;
+    });
+    const rows = ten();
+    await engine(rows, { verify, holdsLease: () => held })
+      .run()
+      .catch(() => undefined);
+    expect(seen.ids.length).toBe(4);
+    expect(rows.filter((row) => row.factVerification)).toEqual([]);
+  });
+
+  it('goes on from the claims a stopped run had checked', async () => {
+    const known = { claim: 'claim', state: 'SUPPORTED', evidence: [] };
+    const rows = [
+      question('q1', { status: 'screened_pass', factProgress: [known] }),
+      question('q2', {
+        status: 'screened_pass',
+        factVerification: { ...supported, before: true },
+      }),
+    ];
+    const verify = jest.fn(
+      async (
+        _claims: string[],
+        context: { onChecked: (r: unknown[]) => Promise<void> },
+      ) => {
+        await context.onChecked([known, known]);
+        expect(rows[0].factProgress).toEqual([known, known]);
+        return supported;
+      },
+    );
+    await engine(rows, { verify: verify as never }).run();
+    expect(verify).toHaveBeenCalledTimes(1);
+    expect(verify.mock.calls[0][1]).toMatchObject({ checked: [known] });
+    expect(rows[0]).toMatchObject({
+      factVerification: supported,
+      factProgress: [],
+    });
+    expect(rows[1].factVerification).toMatchObject({ before: true });
+  });
+});
+
 describe('facts a bank already holds', () => {
   const bank = (readings?: unknown[]) => [
     {
@@ -395,14 +500,155 @@ describe('media lookups', () => {
     );
   });
 
-  it('take turns where a batch may not repeat a photograph', async () => {
+  /** A real-photo question about this animal, in one family. */
+  const animal = (
+    id: string,
+    name: string,
+    over: Record<string, unknown> = {},
+  ) =>
+    question(id, {
+      status: 'awaiting_review',
+      authoring: {
+        ...picture(true),
+        catalogAnswer: { status: 'matched', answer: name },
+      },
+      ...over,
+    });
+  const holding = (url: string, sha256 = url) => ({
+    set: {
+      mediaPlan: [
+        {
+          slotKey: 'item-image',
+          purpose: 'gameplay',
+          required: true,
+          status: 'resolved',
+          asset: { url, sha256 },
+          provenance: { sourceUrl: url },
+        },
+      ],
+    },
+    resolved: ['item-image'],
+    unresolved: [],
+  });
+
+  it('run together for the real photos of different animals', async () => {
     const { enrich, seen } = inFlight();
-    await engine(rowsOf(3, true), { enrich }).planMedia();
+    const rows = ['أسد', 'نمر', 'فيل', 'زرافة', 'دب'].map((name, n) =>
+      animal(`q${n + 1}`, name),
+    );
+    await engine(rows, { enrich }).planMedia();
+    expect(seen.most).toBe(4);
+    expect(rows.map((row) => row.status)).toEqual(
+      rows.map(() => 'awaiting_review'),
+    );
+  });
+
+  it('take turns for one animal, and spend nothing on its second picture', async () => {
+    const { enrich, seen } = inFlight();
+    const rows = [animal('q1', 'أسد'), animal('q2', 'أسد')];
+    await engine(rows, { enrich }).planMedia();
     expect(seen.most).toBe(1);
-    expect(enrich.mock.calls.map(([{ check }]) => check.candidateId)).toEqual([
-      'q1',
-      'q2',
-      'q3',
+    expect(enrich).toHaveBeenCalledTimes(1);
+    expect(rows[1]).toMatchObject({ status: 'screened_reject' });
+    expect(String(rows[1].failureReason)).toContain('REPEATED_IN_BATCH');
+  });
+
+  it('still look for the second of one animal when the first found nothing', async () => {
+    const enrich = jest
+      .fn()
+      .mockResolvedValueOnce({
+        set: {},
+        resolved: [],
+        unresolved: ['item-image'],
+      })
+      .mockResolvedValue(holding('/second.jpg'));
+    const rows = [animal('q1', 'أسد'), animal('q2', 'أسد')];
+    await engine(rows, { enrich }).planMedia();
+    expect(rows[0].status).toBe('screened_reject');
+    expect(rows[1].status).toBe('awaiting_review');
+  });
+
+  it('let one question take a file, and give it back when it is not used', async () => {
+    type Given = {
+      claimSources: (urls: string[]) => boolean;
+      releaseSources: (urls: string[]) => void;
+    };
+    const said: Record<string, boolean[]> = {};
+    const enrich = jest.fn(
+      async (given: Given & { check: { candidateId: string } }) => {
+        const { candidateId: id } = given.check;
+        if (id === 'q1') {
+          said[id] = [given.claimSources(['/same.jpg'])];
+          await new Promise((done) => setTimeout(done, 15));
+          given.releaseSources(['/same.jpg']);
+          return holding('/one.jpg');
+        }
+        await tick();
+        said[id] = [given.claimSources(['/other.jpg', '/same.jpg'])];
+        await new Promise((done) => setTimeout(done, 30));
+        said[id].push(given.claimSources(['/same.jpg']));
+        return holding('/same.jpg');
+      },
+    );
+    await engine([animal('q1', 'أسد'), animal('q2', 'نمر')], {
+      enrich: enrich as never,
+    }).planMedia();
+    expect(said).toEqual({ q1: [true], q2: [false, true] });
+  });
+
+  it('park the second of two animals that ended with one file', async () => {
+    const enrich = jest.fn(
+      async ({ check }: { check: { candidateId: string } }) =>
+        holding(`/${check.candidateId}.jpg`, 'same-bytes'),
+    );
+    const rows = [animal('q1', 'أسد'), animal('q2', 'نمر')];
+    await engine(rows, { enrich }).planMedia();
+    expect(rows.map((row) => row.status).sort()).toEqual([
+      'awaiting_review',
+      'screened_reject',
+    ]);
+  });
+
+  it('know every picture an earlier round attached before they look', async () => {
+    const enrich = jest.fn(async () => holding('/new.jpg'));
+    const settled = animal('q2', 'أسد', {
+      status: 'awaiting_review',
+      mediaPlan: holding('/old.jpg').set.mediaPlan,
+      draft: { prompt: { ar: '؟' } },
+    });
+    const rows = [animal('q3', 'أسد'), animal('q4', 'نمر'), settled];
+    await engine(rows, { enrich }).planMedia({ firstOrdinal: 3 });
+    expect(enrich).toHaveBeenCalledTimes(1);
+    expect(enrich).toHaveBeenCalledWith(
+      expect.objectContaining({ excludeSourceUrls: ['/old.jpg'] }),
+    );
+    expect(rows[0].status).toBe('screened_reject');
+  });
+});
+
+describe('runTogether', () => {
+  it('never lets more than the limit in, and lets the next in after a failure', async () => {
+    const inTurn = runTogether(2);
+    let now = 0;
+    let most = 0;
+    const results = await Promise.allSettled(
+      [1, 2, 3, 4, 5].map((n) =>
+        inTurn(async () => {
+          most = Math.max(most, ++now);
+          await tick();
+          now -= 1;
+          if (n === 2) throw new Error('two');
+          return n;
+        }),
+      ),
+    );
+    expect(most).toBe(2);
+    expect(results.map((result) => result.status)).toEqual([
+      'fulfilled',
+      'rejected',
+      'fulfilled',
+      'fulfilled',
+      'fulfilled',
     ]);
   });
 });

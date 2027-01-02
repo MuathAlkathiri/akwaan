@@ -1,3 +1,4 @@
+import type { ClaimVerificationResult } from '../domain/fact-verification.types';
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { HydratedDocument, SchemaTypes } from 'mongoose';
 import type { PublishFailure } from '../domain/review-inbox';
@@ -145,6 +146,13 @@ export class EngineCandidateDocument {
 
   @Prop({ type: Object, default: null })
   factVerification!: Record<string, unknown> | null;
+
+  /**
+   * The claims already checked while the fact check of this question runs, so
+   * a restart pays for none of them again. Cleared with the final verdict.
+   */
+  @Prop({ type: [Object], default: undefined })
+  factProgress?: ClaimVerificationResult[];
 
   @Prop({ type: Object, default: null })
   qualityEvaluation!: Record<string, unknown> | null;
