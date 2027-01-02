@@ -26,6 +26,7 @@ import {
 } from './candidate-generator.service';
 import {
   BOMB_SLUG,
+  LAQATHA_SLUG,
   FIRST_NOTE_SLUG,
   MARHALA_SLUG,
   MOVING_XO_SLUG,
@@ -100,6 +101,10 @@ import {
   travelCallContractProblems,
   type TravelCallProblem,
 } from '../domain/travel-call-places';
+import {
+  laqathaPayloadProblems,
+  type LaqathaProblem,
+} from '../domain/laqatha-films';
 import { dropReasonOf } from '../domain/replacement-rounds';
 import {
   CATALOG_ANSWER_AMBIGUOUS,
@@ -1765,12 +1770,17 @@ export class DeterministicScreenService {
                   ...this.screenFirstNoteClue(draft, payload.acceptedAnswers),
                   ...this.screenFirstNoteYear(authoring),
                 ]
-            : screenOptions?.mechanicKey === MOVING_XO_SLUG
-              ? // إكس أو takes a typed answer as it is: one text input on the
-                // phone, graded against the accepted answers. Nothing of
-                // الكومبو's stages applies.
-                [
-                  ...this.screenMatchAnswers(prompt, payload.acceptedAnswers),
+              : screenOptions?.mechanicKey === LAQATHA_SLUG
+                ? this.screenLaqatha(draft, authoring)
+                : screenOptions?.mechanicKey === MOVING_XO_SLUG
+                  ? // إكس أو takes a typed answer as it is: one text input on the
+                    // phone, graded against the accepted answers. Nothing of
+                    // الكومبو's stages applies.
+                    [
+                      ...this.screenMatchAnswers(
+                        prompt,
+                        payload.acceptedAnswers,
+                      ),
                   ...this.screenPromptHygiene(prompt),
                 ]
               : this.screenCombo(
@@ -2833,6 +2843,34 @@ export class DeterministicScreenService {
       ).map((entry) => blocking(entry.code, entry.message)),
     );
     return findings;
+  }
+
+  /**
+   * القطها: checked when it was written, against the list and by a player who
+   * did not know the film (`laqatha-film.service.ts`). A film with no such
+   * record was checked by nobody.
+   */
+  private screenLaqatha(
+    draft: Record<string, unknown>,
+    authoring?: Record<string, unknown> | null,
+  ): ScreenFinding[] {
+    const stamp = authoring?.laqathaFilm as
+      { problems?: LaqathaProblem[]; notes?: LaqathaProblem[] } | undefined;
+    if (!Array.isArray(stamp?.problems)) {
+      return [
+        blocking(
+          'LAQATHA_FILM_UNCHECKED',
+          'the film was not drawn from the Scope list and checked by the engine',
+        ),
+      ];
+    }
+    return [
+      ...[
+        ...stamp.problems,
+        ...laqathaPayloadProblems(draft.mechanicPayload),
+      ].map(({ code, detail }) => blocking(code, detail)),
+      ...(stamp.notes ?? []).map(({ code, detail }) => warning(code, detail)),
+    ];
   }
 
   private screenTravelCall(

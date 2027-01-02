@@ -74,6 +74,9 @@ COPY --from=build --chown=node:node /app/content-sources/anime ./content-sources
 # The places of «عالم الدول». Without them «رسالة من المسافر» refuses every
 # batch with TRAVEL_CALL_PLACES_EXHAUSTED.
 COPY --from=build --chown=node:node /app/content-sources/world ./content-sources/world
+# The Movies World's film lists. Without them «القطها» refuses every batch
+# with no film left.
+COPY --from=build --chown=node:node /app/content-sources/movies ./content-sources/movies
 
 ENV ENGINE_AUTHORING_ROOT=/app
 

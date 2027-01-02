@@ -307,6 +307,47 @@ function travelCallPlaceOf(candidate: ReviewCandidate): PlaceView | null {
   };
 }
 
+interface FilmView {
+  clues: { points: number; text: string; source: string | null; quote: string | null }[];
+  /** What else is right, after the title. */
+  others: string[];
+  weak: string[];
+}
+
+/** What the engine's blind player found weak; the question still passed. */
+const FILM_NOTES: Record<string, string> = {
+  LAQATHA_LATE: "ما انعرف الفيلم إلا بعد الدليل الأخير",
+  LAQATHA_ORDER: "فيه دليل أسهل من اللي بعده",
+  LAQATHA_UNCLEAR: "فيه دليل مو واضح",
+};
+
+/** القطها: the five clues as they come up, and every title that is right. */
+function laqathaFilmOf(candidate: ReviewCandidate): FilmView | null {
+  const payload = candidate.draft?.mechanicPayload as
+    | { variant?: string; clues?: Array<{ order?: number; value?: number; text?: { ar?: string } }> }
+    | undefined;
+  if (payload?.variant !== "laqatha") return null;
+  const stamp = candidate.authoring?.laqathaFilm;
+  return {
+    clues: [...(payload.clues ?? [])]
+      .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+      .map((clue, index) => {
+        const text = clue.text?.ar?.trim() || "—";
+        const proof = stamp?.clues?.[index];
+        // A clue rewritten by hand is no longer what the page was read for.
+        const proved = proof?.text === text;
+        return {
+          points: clue.value ?? 0,
+          text,
+          source: (proved && httpsOnly(proof.source)) || null,
+          quote: (proved && proof.quote) || null,
+        };
+      }),
+    others: candidate.draft?.answerPayload?.acceptedAnswers?.slice(1) ?? [],
+    weak: (stamp?.notes ?? []).map(({ code }) => FILM_NOTES[code] ?? code),
+  };
+}
+
 export function answerOf(candidate: ReviewCandidate): string {
   const payload = candidate.draft?.answerPayload;
   if (!payload) return "—";
@@ -318,6 +359,7 @@ export function answerOf(candidate: ReviewCandidate): string {
   }
   const place = travelCallPlaceOf(candidate);
   if (place) return place.name;
+  if (laqathaFilmOf(candidate)) return payload.acceptedAnswers?.[0] ?? "—";
   const top5 = top5CardOf(candidate);
   if (top5) return `${top5.ranked.length} مرتبة · ${top5.traps.length} فخ`;
   if (payload.acceptedAnswers?.length) return payload.acceptedAnswers.join(" · ");
@@ -628,6 +670,60 @@ export function CandidateQuestionView({
                 </span>
               )}
             </p>
+          </div>
+        );
+      })()}
+      {(() => {
+        const film = laqathaFilmOf(candidate);
+        if (!film) return null;
+        return (
+          <div className="space-y-2 text-small" data-testid="batch-card-laqatha">
+            {film.weak.length > 0 && (
+              <p
+                className="rounded bg-brand-gold-tint px-2 py-1 font-semibold text-brand-bronze"
+                data-testid="laqatha-weak"
+              >
+                {film.weak.join("، ")}
+              </p>
+            )}
+            <p className="text-caption text-muted-foreground">الأدلة، من الأصعب إلى الأسهل</p>
+            <ol className="space-y-1">
+              {film.clues.map((clue, index) => (
+                <li key={index} className="flex items-baseline gap-2">
+                  <span className="akwaan-numeral shrink-0 font-bold" data-testid="laqatha-points">
+                    {clue.points}
+                  </span>
+                  <span className="min-w-0">
+                    <bdi data-testid="laqatha-clue">{clue.text}</bdi>
+                    {clue.source && (
+                      <a
+                        href={clue.source}
+                        target="_blank"
+                        rel="noreferrer noopener"
+                        title={clue.quote ?? undefined}
+                        className="ms-2 text-caption text-muted-foreground underline"
+                        data-testid="laqatha-clue-source"
+                      >
+                        المصدر
+                      </a>
+                    )}
+                  </span>
+                </li>
+              ))}
+            </ol>
+            {film.others.length > 0 && (
+              <details className="text-caption text-muted-foreground">
+                <summary>ينحسب صح كذلك ({film.others.length})</summary>
+                <p data-testid="laqatha-accepted">
+                  {film.others.map((answer, index) => (
+                    <span key={answer}>
+                      {index > 0 && " · "}
+                      <bdi>{answer}</bdi>
+                    </span>
+                  ))}
+                </p>
+              </details>
+            )}
           </div>
         );
       })()}

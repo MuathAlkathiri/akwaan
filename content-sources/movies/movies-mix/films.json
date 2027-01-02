@@ -1,0 +1,2402 @@
+{
+  "scope": "movies/movies-mix",
+  "note": "Checked films for القطها (five-clue-movie-ladder). A scene's level is how much it gives away: 1 hardest, 5 easiest.",
+  "films": [
+    {
+      "key": "the-matrix",
+      "titleEn": "The Matrix",
+      "titleAr": "ماتركس",
+      "article": "https://en.wikipedia.org/wiki/The_Matrix",
+      "accepted": [
+        "The Matrix",
+        "ماتركس",
+        "ذا ماتركس",
+        "ماتريكس",
+        "ذا ماتريكس",
+        "المصفوفة",
+        "Matrix 1",
+        "ماتركس 1",
+        "ماتريكس 1"
+      ],
+      "giveaways": [
+        "Matrix",
+        "ماتركس",
+        "ماتريكس",
+        "المصفوفة",
+        "مصفوفة"
+      ],
+      "people": [
+        "Lana Wachowski",
+        "لانا واتشوسكي",
+        "Lilly Wachowski",
+        "ليلي واتشوسكي",
+        "Keanu Reeves",
+        "كيانو ريفز",
+        "Laurence Fishburne",
+        "لورنس فيشبورن",
+        "Carrie-Anne Moss",
+        "كاري آن موس",
+        "Hugo Weaving",
+        "هوغو ويفينغ"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "A traitor enjoys a steak he knows is not real.",
+          "source": "https://movies.fandom.com/wiki/The_Matrix/Transcript",
+          "quote": "I know this steak doesn't exist. I know that when I put it in my mouth..."
+        },
+        {
+          "level": 1,
+          "fact": "A voice on the phone guides him past the men hunting him at work.",
+          "source": "https://en.wikipedia.org/wiki/The_Matrix",
+          "quote": "At his workplace, Neo is pursued by Agents led by Agent Smith, while Morpheus, able to somehow observe their movements, guides him by phone"
+        },
+        {
+          "level": 2,
+          "fact": "The same black cat walks past twice in a row.",
+          "source": "https://movies.fandom.com/wiki/The_Matrix/Transcript",
+          "quote": "A black cat went past us... ...then another just like it."
+        },
+        {
+          "level": 2,
+          "fact": "A man's mouth seals shut while he is being questioned.",
+          "source": "https://en.wikipedia.org/wiki/The_Matrix",
+          "quote": "The Agents interrogate Neo about Morpheus, but he refuses to cooperate. In response, they seal his mouth shut"
+        },
+        {
+          "level": 2,
+          "fact": "A woman in a red dress distracts him during a training lesson.",
+          "source": "https://movies.fandom.com/wiki/The_Matrix/Transcript",
+          "quote": "Were you listening to me or looking at the woman in the red dress? - I was-- - Look again. Freeze it. NEO: This isn't the Matrix? MORPHEUS: No. It's another training program"
+        },
+        {
+          "level": 3,
+          "fact": "A boy bends a spoon and says there is no spoon.",
+          "source": "https://matrix.fandom.com/wiki/Spoon_Boy",
+          "quote": "Do not try and bend the spoon, that's impossible. Instead, only try to realize the truth... There is no spoon..."
+        },
+        {
+          "level": 3,
+          "fact": "After hours of computer training he says: I know kung fu.",
+          "source": "https://movies.fandom.com/wiki/The_Matrix/Transcript",
+          "quote": "Ten hours straight. He's a machine. I know kung fu. Show me."
+        },
+        {
+          "level": 4,
+          "fact": "People sleep in pods while machines tend to them.",
+          "source": "https://en.wikipedia.org/wiki/The_Matrix",
+          "quote": "He sees countless humans similarly encased and tended by machines before he is ejected from the building"
+        },
+        {
+          "level": 4,
+          "fact": "He dodges bullets on a rooftop.",
+          "source": "https://en.wikipedia.org/wiki/The_Matrix",
+          "quote": "During the scene set on a government building rooftop, the team filmed extra footage of Neo dodging bullets"
+        },
+        {
+          "level": 5,
+          "fact": "Morpheus offers Neo a red pill or a blue pill.",
+          "source": "https://en.wikipedia.org/wiki/The_Matrix",
+          "quote": "Morpheus offers Neo a choice: a red pill to uncover the truth about the Matrix or a blue pill to return to his normal life."
+        }
+      ]
+    },
+    {
+      "key": "forrest-gump",
+      "titleEn": "Forrest Gump",
+      "titleAr": "فورست غامب",
+      "article": "https://en.wikipedia.org/wiki/Forrest_Gump",
+      "accepted": [
+        "Forrest Gump",
+        "فورست غامب",
+        "فورست جامب",
+        "فورست قامب",
+        "فوريست غامب",
+        "فوريست جامب",
+        "فورست غمب"
+      ],
+      "giveaways": [
+        "Forrest",
+        "Gump",
+        "فورست",
+        "فوريست",
+        "غامب",
+        "جامب",
+        "قامب"
+      ],
+      "people": [
+        "Robert Zemeckis",
+        "روبرت زيميكس",
+        "Tom Hanks",
+        "توم هانكس",
+        "Robin Wright",
+        "روبن رايت",
+        "Gary Sinise",
+        "غاري سينيز",
+        "Sally Field",
+        "سالي فيلد"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "He tells the president that he needs to pee.",
+          "source": "https://hero.fandom.com/wiki/Forrest_Gump",
+          "quote": "When asked by the president how he felt, Forrest (having drank fifteen bottles of {{w|Dr Pepper}}) gave an honest answer: \"I gotta pee.\""
+        },
+        {
+          "level": 1,
+          "fact": "A runner wipes his muddy face on a shirt and the smiley appears.",
+          "source": "https://hero.fandom.com/wiki/Forrest_Gump",
+          "quote": "He also uses a yellow T-shirt provided to him by a shirt designer to wipe off his face after being splattered by mud from a {{w|Semi-trailer truck|big rig}}. In the process, he forms the iconic {{w|Smiley|smiley face}} logo"
+        },
+        {
+          "level": 2,
+          "fact": "Elvis copies his dance from a boy in leg braces.",
+          "source": "https://en.wikipedia.org/wiki/Forrest_Gump",
+          "quote": "Forrest is fitted with leg braces to correct a curved spine. His mother runs a boarding house out of their home. Among their tenants is Elvis Presley, who incorporates Forrest's jerky dance movements into his performances."
+        },
+        {
+          "level": 2,
+          "fact": "A bullet in the backside gets him all the ice cream he wants.",
+          "source": "https://movies.fandom.com/wiki/Forrest_Gump/Transcript",
+          "quote": "The only good thing about being wounded in the buttocks is the ice cream. They gave me all the ice cream I could eat."
+        },
+        {
+          "level": 3,
+          "fact": "His soldier friend lists every kind of shrimp dish.",
+          "source": "https://movies.fandom.com/wiki/Forrest_Gump/Transcript",
+          "quote": "shrimp is the fruit of the sea. You can barbecue it, boil it, broil it, bake it"
+        },
+        {
+          "level": 3,
+          "fact": "An army man becomes a ping-pong star and plays against China.",
+          "source": "https://en.wikipedia.org/wiki/Forrest_Gump",
+          "quote": "develops a talent for ping-pong, and becomes a sports celebrity as he competes against Chinese teams in ping-pong diplomacy"
+        },
+        {
+          "level": 4,
+          "fact": "His leg braces break off as he runs from bullies.",
+          "source": "https://en.wikipedia.org/wiki/Forrest_Gump",
+          "quote": "While fleeing from several bullies, his leg braces break off, revealing Forrest to be a very fast runner."
+        },
+        {
+          "level": 4,
+          "fact": "He runs across America for three years and people follow him.",
+          "source": "https://en.wikipedia.org/wiki/Forrest_Gump",
+          "quote": "Forrest spends the next three years in a relentless cross-country run, gathering many followers along the way."
+        },
+        {
+          "level": 5,
+          "fact": "On a bus bench he says life is like a box of chocolates.",
+          "source": "https://movies.fandom.com/wiki/Forrest_Gump/Transcript",
+          "quote": "My mama always said life was like a box of chocolates. You never know what you're gonna get."
+        }
+      ]
+    },
+    {
+      "key": "cast-away",
+      "titleEn": "Cast Away",
+      "titleAr": "كاست أواي",
+      "article": "https://en.wikipedia.org/wiki/Cast_Away",
+      "accepted": [
+        "Cast Away",
+        "كاست اواي",
+        "كاست أوي",
+        "كاست اويه",
+        "المنبوذ",
+        "Castaway",
+        "كاستاواي"
+      ],
+      "giveaways": [
+        "Cast Away",
+        "Castaway",
+        "كاست اواي",
+        "كاستاواي",
+        "المنبوذ",
+        "منبوذ"
+      ],
+      "people": [
+        "Robert Zemeckis",
+        "روبرت زيميكس",
+        "Tom Hanks",
+        "توم هانكس",
+        "Helen Hunt",
+        "هيلين هنت",
+        "Nick Searcy",
+        "نك سيرسي"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "His girlfriend gives him an old watch with her photo before he flies.",
+          "source": "https://en.wikipedia.org/wiki/Cast_Away",
+          "quote": "Before Chuck leaves, Kelly gives him her grandfather's pocket watch with a photo of her in it."
+        },
+        {
+          "level": 1,
+          "fact": "A wall from a portable toilet becomes the sail of his raft.",
+          "source": "https://en.wikipedia.org/wiki/Cast_Away",
+          "quote": "After a plastic section of a portable toilet enclosure washes up, he begins constructing a raft. He waits for the prevailing wind to make its annual shift to a favorable direction, then uses the panels as a makeshift sail"
+        },
+        {
+          "level": 2,
+          "fact": "He pulls out his own tooth with an ice skate.",
+          "source": "https://en.wikipedia.org/wiki/Cast_Away",
+          "quote": "Because of the severe toothache, he performs his own extraction using a rock and the blade of an ice skate."
+        },
+        {
+          "level": 2,
+          "fact": "He opens every parcel except the one with wings on it.",
+          "source": "https://en.wikipedia.org/wiki/Cast_Away",
+          "quote": "Chuck opens most of the FedEx packages, finding items he uses to improve his living conditions. However, he does not open a package with golden wings painted on it"
+        },
+        {
+          "level": 3,
+          "fact": "He shouts proudly: I have made fire!",
+          "source": "https://movies.fandom.com/wiki/Cast_Away/Transcript",
+          "quote": "Look what I have created! I have made fire!"
+        },
+        {
+          "level": 3,
+          "fact": "A cargo plane falls into the ocean in a storm and one man survives.",
+          "source": "https://en.wikipedia.org/wiki/Cast_Away",
+          "quote": "The FedEx cargo plane Chuck boards is off-course and out of radio contact due to a severe storm, and it crashes into the Pacific Ocean, leaving Chuck as the only survivor."
+        },
+        {
+          "level": 4,
+          "fact": "Four years later he is still alone on the island with a long beard.",
+          "source": "https://en.wikipedia.org/wiki/Cast_Away",
+          "quote": "Four years later, Chuck, now bearded and disheveled, has adapted to life alone on the island."
+        },
+        {
+          "level": 4,
+          "fact": "A FedEx man washes up on a deserted island with the parcels.",
+          "source": "https://en.wikipedia.org/wiki/Cast_Away",
+          "quote": "After Chuck washes ashore on a deserted island, he discovers several FedEx packages washing up on shore as well"
+        },
+        {
+          "level": 5,
+          "fact": "He draws a face on a ball and names his friend Wilson.",
+          "source": "https://en.wikipedia.org/wiki/Cast_Away",
+          "quote": "He draws a face in the blood, names the ball Wilson, and adopts it as a surrogate companion."
+        }
+      ]
+    },
+    {
+      "key": "the-truman-show",
+      "titleEn": "The Truman Show",
+      "titleAr": "ذا ترومان شو",
+      "article": "https://en.wikipedia.org/wiki/The_Truman_Show",
+      "accepted": [
+        "The Truman Show",
+        "ذا ترومان شو",
+        "ترومان شو",
+        "عرض ترومان",
+        "برنامج ترومان",
+        "استعراض ترومان",
+        "Truman"
+      ],
+      "giveaways": [
+        "Truman",
+        "ترومان",
+        "Truman Show",
+        "عرض ترومان"
+      ],
+      "people": [
+        "Peter Weir",
+        "بيتر وير",
+        "Jim Carrey",
+        "جيم كاري",
+        "Laura Linney",
+        "لورا ليني",
+        "Ed Harris",
+        "إد هاريس",
+        "Noah Emmerich",
+        "نوا إيمريش",
+        "Natascha McElhone",
+        "ناتاشا ماكلهون"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "He guesses who will pass next: a lady, then flowers, then a Beetle.",
+          "source": "https://movies.fandom.com/wiki/The_Truman_Show/Transcript",
+          "quote": "We will see a lady On a red bike, Followed by a man With flowers And a volkswagen beetle With a dented fender."
+        },
+        {
+          "level": 1,
+          "fact": "In the middle of a fight, his wife starts advertising a cocoa drink.",
+          "source": "https://movies.fandom.com/wiki/The_Truman_Show/Transcript",
+          "quote": "You can't stand me. That's not true. [scoffs] Why don't you let me fix you Some of this new mococoa drink? All natural cocoa beans"
+        },
+        {
+          "level": 2,
+          "fact": "The rain falls on him alone and nobody else.",
+          "source": "https://en.wikipedia.org/wiki/The_Truman_Show",
+          "quote": "an isolated patch of rain that falls only over him"
+        },
+        {
+          "level": 2,
+          "fact": "His car radio describes every move he makes.",
+          "source": "https://hero.fandom.com/wiki/Truman_Burbank",
+          "quote": "a radio frequency that describes his movements in his car"
+        },
+        {
+          "level": 3,
+          "fact": "A studio light falls from the sky in front of his house.",
+          "source": "https://en.wikiquote.org/wiki/The_Truman_Show",
+          "quote": "a studio light falls from the sky just outside his house"
+        },
+        {
+          "level": 3,
+          "fact": "They fake his father drowning so he fears the sea.",
+          "source": "https://hero.fandom.com/wiki/Truman_Burbank",
+          "quote": "Christof engineered the \"death\" of Truman's father, Kirk in the sea in order to give Truman aquaphobia."
+        },
+        {
+          "level": 4,
+          "fact": "He greets everyone: good afternoon, good evening, and good night.",
+          "source": "https://en.wikiquote.org/wiki/The_Truman_Show",
+          "quote": "Good morning, and in case I don't see ya: Good afternoon, good evening, and good night!"
+        },
+        {
+          "level": 4,
+          "fact": "Everyone in his town is an actor and only he does not know.",
+          "source": "https://en.wikipedia.org/wiki/The_Truman_Show",
+          "quote": "Truman's world is populated by actors and crew members who serve as his community while keeping him from discovering the truth."
+        },
+        {
+          "level": 5,
+          "fact": "Hidden cameras show one man's whole life to the world, day and night.",
+          "source": "https://en.wikipedia.org/wiki/The_Truman_Show",
+          "quote": "a reality television program filmed and broadcast worldwide, 24/7, through hidden cameras"
+        }
+      ]
+    },
+    {
+      "key": "catch-me-if-you-can",
+      "titleEn": "Catch Me If You Can",
+      "titleAr": "امسكني إن استطعت",
+      "article": "https://en.wikipedia.org/wiki/Catch_Me_If_You_Can",
+      "accepted": [
+        "Catch Me If You Can",
+        "امسكني إن استطعت",
+        "امسكني لو تقدر",
+        "امسكني إذا استطعت",
+        "امسكني ان قدرت",
+        "كاتش مي إف يو كان",
+        "كاتش مي ايف يو كان",
+        "كاتش مي",
+        "Catch Me"
+      ],
+      "giveaways": [
+        "Catch me",
+        "if you can",
+        "امسكني",
+        "إن استطعت",
+        "كاتش مي"
+      ],
+      "people": [
+        "Steven Spielberg",
+        "ستيفن سبيلبرغ",
+        "Leonardo DiCaprio",
+        "ليوناردو دي كابريو",
+        "Tom Hanks",
+        "توم هانكس",
+        "Christopher Walken",
+        "كريستوفر واكن",
+        "Amy Adams",
+        "إيمي آدامز"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "Two mice fall in cream, and one churns it into butter.",
+          "source": "https://en.wikiquote.org/wiki/Catch_Me_If_You_Can",
+          "quote": "Two little mice fell in a bucket of cream. The first mouse quickly gave up and drowned. The second mouse, wouldn't quit. He struggled so hard that eventually he churned that cream into butter and crawled out."
+        },
+        {
+          "level": 1,
+          "fact": "He escapes through the window from his own engagement party.",
+          "source": "https://en.wikipedia.org/wiki/Catch_Me_If_You_Can",
+          "quote": "Carl tracks Frank to his and Brenda's engagement party, but Frank escapes through a bedroom window"
+        },
+        {
+          "level": 2,
+          "fact": "A bullied student pretends to be the teacher.",
+          "source": "https://tropedia.fandom.com/wiki/Catch_Me_If_You_Can",
+          "quote": "Goes from pretending to be a teacher to get back at some bullies at his school, to conning millions of dollars."
+        },
+        {
+          "level": 2,
+          "fact": "The wanted man convinces the officer that he is an agent too.",
+          "source": "https://en.wikipedia.org/wiki/Catch_Me_If_You_Can",
+          "quote": "He finds him at a motel, but Frank tricks Carl into believing he is a Secret Service agent named Barry Allen."
+        },
+        {
+          "level": 3,
+          "fact": "He works as a fake doctor and falls for a hospital worker.",
+          "source": "https://movies.fandom.com/wiki/Catch_Me_If_You_Can",
+          "quote": "Frank begins to impersonate a doctor. As Dr. Frank Conners, he falls in love with Brenda, a naive young hospital worker."
+        },
+        {
+          "level": 3,
+          "fact": "He slips past the police surrounded by eight flight attendants.",
+          "source": "https://en.wikipedia.org/wiki/Catch_Me_If_You_Can",
+          "quote": "Surrounded by eight young women dressed as stewardesses, which distracts the agents at the airport, Frank escapes on a flight to Madrid."
+        },
+        {
+          "level": 4,
+          "fact": "He wears a pilot uniform and forges airline cheques.",
+          "source": "https://en.wikipedia.org/wiki/Catch_Me_If_You_Can",
+          "quote": "He poses as a Pan Am pilot named Frank Taylor and forges payroll checks from Pan Am."
+        },
+        {
+          "level": 4,
+          "fact": "An FBI agent hunts a forger who turns out to be a kid.",
+          "source": "https://en.wikiquote.org/wiki/Catch_Me_If_You_Can",
+          "quote": "He's a kid. Our unsub is a kid. That's why we couldn't match his prints."
+        },
+        {
+          "level": 5,
+          "fact": "Frank Abagnale is a pilot, a doctor and a lawyer while still a teenager.",
+          "source": "https://tropedia.fandom.com/wiki/Catch_Me_If_You_Can",
+          "quote": "the teenage con artist Frank Abagnale Jr. who managed to pass himself off as an airline pilot, a doctor and a lawyer while he was still too young to drink"
+        }
+      ]
+    },
+    {
+      "key": "men-in-black",
+      "titleEn": "Men in Black",
+      "titleAr": "مين إن بلاك",
+      "article": "https://en.wikipedia.org/wiki/Men_in_Black_(1997_film)",
+      "accepted": [
+        "Men in Black",
+        "مين ان بلاك",
+        "من ان بلاك",
+        "رجال في ملابس سوداء",
+        "رجال في ثياب سوداء",
+        "الرجال ذوو الملابس السوداء",
+        "رجال بالأسود",
+        "MIB",
+        "Men in Black 1",
+        "مين ان بلاك 1",
+        "رجال في ملابس سوداء 1",
+        "MIB 1"
+      ],
+      "giveaways": [
+        "Men in Black",
+        "MIB",
+        "مين ان بلاك",
+        "رجال بالأسود",
+        "الرجال بالأسود",
+        "ملابس سوداء",
+        "ثياب سوداء",
+        "بدلات سوداء"
+      ],
+      "people": [
+        "Barry Sonnenfeld",
+        "باري سوننفيلد",
+        "Will Smith",
+        "ويل سميث",
+        "Tommy Lee Jones",
+        "تومي لي جونز",
+        "Linda Fiorentino",
+        "ليندا فيورنتينو",
+        "Vincent D'Onofrio",
+        "فنسنت دونوفريو",
+        "Rip Torn",
+        "ريب تورن"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "In a written exam he drags a table over to himself.",
+          "source": "https://meninblack.fandom.com/wiki/Men_in_Black_(film)",
+          "quote": "First is a written exam, where Edwards, unable to write in the chair, drags a table over."
+        },
+        {
+          "level": 1,
+          "fact": "A policeman chases a runner whose weapon evaporates.",
+          "source": "https://meninblack.fandom.com/wiki/Men_in_Black_(film)",
+          "quote": "chases after a man who he does not know is a Cephalapoid. Edwards almost catches the man, but he gets away by drawing a weapon that evaporates."
+        },
+        {
+          "level": 2,
+          "fact": "In a shooting test he shoots the little girl and explains why.",
+          "source": "https://meninblack.fandom.com/wiki/Men_in_Black_(film)",
+          "quote": "asks Edwards why he thought his target, a cardboard cutout of a small girl, \"Little Tiffany\", deserved to die."
+        },
+        {
+          "level": 2,
+          "fact": "Something wearing a farmer's skin asks his wife for sugar water.",
+          "source": "https://meninblack.fandom.com/wiki/Men_in_Black_(film)",
+          "quote": "The alien steals his skin and uses it as a disguise, and then goes back into the house with Beatrice asking Edgar what happened. He asks for sugar water"
+        },
+        {
+          "level": 2,
+          "fact": "An agent blows a man's head off, and it grows back.",
+          "source": "https://meninblack.fandom.com/wiki/Men_in_Black_(film)",
+          "quote": "Kay blowing off Jeebs' head (Jeebs then regrows a new head)"
+        },
+        {
+          "level": 3,
+          "fact": "Two agents question a talking dog.",
+          "source": "https://meninblack.fandom.com/wiki/Men_in_Black_(film)",
+          "quote": "K and J talk to an alien dog named Frank and they are told that the Galaxy is on Earth"
+        },
+        {
+          "level": 3,
+          "fact": "A tiny gun throws the man who fires it backwards.",
+          "source": "https://meninblack.fandom.com/wiki/Noisy_Cricket",
+          "quote": "firing the Noisy Cricket and, with the powerful recoil, gets thrown backward every time"
+        },
+        {
+          "level": 4,
+          "fact": "They wipe the memory of anyone who sees an alien.",
+          "source": "https://en.wikipedia.org/wiki/Men_in_Black_(1997_film)",
+          "quote": "Agents monitor alien activity and use \"neuralyzer\" devices, which erase their human targets' memories, to maintain secrecy."
+        },
+        {
+          "level": 4,
+          "fact": "Aliens live among us in secret and an agency watches them.",
+          "source": "https://en.wikipedia.org/wiki/Men_in_Black_(1997_film)",
+          "quote": "The MIB designates Earth as a neutral zone for space alien refugees who live in secret among humans. Agents monitor alien activity"
+        },
+        {
+          "level": 5,
+          "fact": "Agent K turns a policeman into Agent J.",
+          "source": "https://en.wikipedia.org/wiki/Men_in_Black_(1997_film)",
+          "quote": "K, impressed by James's performance, recruits him into the MIB. After completing a series of tests, James becomes Agent J"
+        }
+      ]
+    },
+    {
+      "key": "the-martian",
+      "titleEn": "The Martian",
+      "titleAr": "المريخي",
+      "article": "https://en.wikipedia.org/wiki/The_Martian_(film)",
+      "accepted": [
+        "The Martian",
+        "المريخي",
+        "ذا مارشن",
+        "ذا مارشان",
+        "مارشن",
+        "رجل المريخ"
+      ],
+      "giveaways": [
+        "Martian",
+        "Mars",
+        "المريخي",
+        "مريخ",
+        "المريخ",
+        "مارشن"
+      ],
+      "people": [
+        "Ridley Scott",
+        "ريدلي سكوت",
+        "Matt Damon",
+        "مات ديمون",
+        "Jessica Chastain",
+        "جيسيكا شاستين",
+        "Jeff Daniels",
+        "جيف دانيالز",
+        "Chiwetel Ejiofor",
+        "شيواتال إيجيفور"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "A man pulls a piece of antenna out of his own stomach.",
+          "source": "https://hero.fandom.com/wiki/Mark_Watney",
+          "quote": "He removes a piece of antenna from his stomach and suit's biomonitor"
+        },
+        {
+          "level": 1,
+          "fact": "He counts his food and finds it lasts only 300 days.",
+          "source": "https://hero.fandom.com/wiki/Mark_Watney",
+          "quote": "he has calculated that he has enough food to last only 300 sols (roughly 309 days)"
+        },
+        {
+          "level": 2,
+          "fact": "His team leaves him in a storm because they think he is dead.",
+          "source": "https://hero.fandom.com/wiki/Mark_Watney",
+          "quote": "a storm strikes and the crew thinks he is dead. They then flee Mars to escape the storm"
+        },
+        {
+          "level": 2,
+          "fact": "He jokes that he is now a space pirate.",
+          "source": "https://hero.fandom.com/wiki/Mark_Watney",
+          "quote": "which by definition... makes me a pirate. Mark Watney: Space Pirate."
+        },
+        {
+          "level": 3,
+          "fact": "He burns rocket fuel to make water.",
+          "source": "https://hero.fandom.com/wiki/Mark_Watney",
+          "quote": "water produced by extracting hydrogen from leftover rocket fuel then oxidized by burning"
+        },
+        {
+          "level": 3,
+          "fact": "He digs out an old dead probe to talk to Earth.",
+          "source": "https://hero.fandom.com/wiki/Mark_Watney",
+          "quote": "Watney takes the rover to retrieve the Pathfinder probe, which fell silent in 1997. Using the lander's camera, he establishes rudimentary communication with the JPL team."
+        },
+        {
+          "level": 4,
+          "fact": "Satellite photos show that the dead astronaut is alive.",
+          "source": "https://hero.fandom.com/wiki/Mark_Watney",
+          "quote": "Reviewing satellite photos of Mars, mission director Vincent Kapoor and satellite planner Mindy Park realize Watney has survived."
+        },
+        {
+          "level": 4,
+          "fact": "He grows potatoes in the crew's toilet waste.",
+          "source": "https://hero.fandom.com/wiki/Mark_Watney",
+          "quote": "Watney improvises a farm with Martian soil fertilized with vacuum-packed toilet waste, water produced by extracting hydrogen from leftover rocket fuel then oxidized by burning, and potatoes saved for a Thanksgiving meal."
+        },
+        {
+          "level": 5,
+          "fact": "Astronaut Mark Watney is left alone on the red planet.",
+          "source": "https://hero.fandom.com/wiki/Mark_Watney",
+          "quote": "when Watney wakes up, he realizes that he is alone on the desolate red planet 50 million miles away from home"
+        }
+      ]
+    },
+    {
+      "key": "night-at-the-museum",
+      "titleEn": "Night at the Museum",
+      "titleAr": "ليلة في المتحف",
+      "article": "https://en.wikipedia.org/wiki/Night_at_the_Museum",
+      "accepted": [
+        "Night at the Museum",
+        "ليلة في المتحف",
+        "ليلة بالمتحف",
+        "نايت ات ذا ميوزيم",
+        "نايت آت ذا ميوزيوم",
+        "نايت ات ميوزيم",
+        "Night at the Museum 1",
+        "ليلة في المتحف 1",
+        "نايت ات ذا ميوزيم 1"
+      ],
+      "giveaways": [
+        "Night at the Museum",
+        "museum",
+        "متحف",
+        "المتحف",
+        "ليلة في المتحف",
+        "ميوزيم"
+      ],
+      "people": [
+        "Shawn Levy",
+        "شون ليفي",
+        "Ben Stiller",
+        "بن ستيلر",
+        "Robin Williams",
+        "روبن ويليامز",
+        "Owen Wilson",
+        "أوين ويلسون",
+        "Dick Van Dyke",
+        "ديك فان دايك",
+        "Rami Malek",
+        "رامي مالك"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "An old guard warns him: let nothing in or out.",
+          "source": "https://movies.fandom.com/wiki/Night_at_the_Museum",
+          "quote": "advises Larry to leave some of the lights on and warns him not to let anything \"in...or out\"."
+        },
+        {
+          "level": 1,
+          "fact": "A man and a monkey slap each other in turns.",
+          "source": "https://movies.fandom.com/wiki/Night_at_the_Museum/Transcript",
+          "quote": "[The monkey slapped him, Completely in shock and anger, Larry started to slap Dexter."
+        },
+        {
+          "level": 2,
+          "fact": "A tiny cowboy attacks his head with a toy train.",
+          "source": "https://hero.fandom.com/wiki/Jedediah_(Night_at_the_Museum)",
+          "quote": "Jedediah tries to split his head with a train, but fails as the train is only a miniature."
+        },
+        {
+          "level": 2,
+          "fact": "A monkey steals his keys and tears up the instructions.",
+          "source": "https://movies.fandom.com/wiki/Night_at_the_Museum",
+          "quote": "a mischievous capuchin monkey named Dexter which steals Larry's keys and tears up his instruction booklet"
+        },
+        {
+          "level": 3,
+          "fact": "A stone head calls him Dum-Dum and wants gum.",
+          "source": "https://movies.fandom.com/wiki/Night_at_the_Museum",
+          "quote": "an Easter Island Moai obsessed with \"gum-gum\" who addresses Larry as Dum-Dum"
+        },
+        {
+          "level": 3,
+          "fact": "Cavemen set the displays on fire.",
+          "source": "https://movies.fandom.com/wiki/Night_at_the_Museum",
+          "quote": "four Neanderthals set fire to a display and some other things"
+        },
+        {
+          "level": 4,
+          "fact": "A dinosaur skeleton plays with him like a dog.",
+          "source": "https://movies.fandom.com/wiki/Night_at_the_Museum",
+          "quote": "a playful Tyrannosaurus skeleton nicknamed \"Rexy\" who behaves like a dog"
+        },
+        {
+          "level": 4,
+          "fact": "President Roosevelt on his horse saves him from the tiny people.",
+          "source": "https://movies.fandom.com/wiki/Night_at_the_Museum/Transcript",
+          "quote": "Theodore: Climb aboard, boy. Take the hand, son. On board. Jed: That's right! You better run, boy! You hear Jedidiah? That mustachioed horseman ain't always gonna be there to protect you!"
+        },
+        {
+          "level": 5,
+          "fact": "Larry the guard finds that all the exhibits come alive after dark.",
+          "source": "https://movies.fandom.com/wiki/Night_at_the_Museum",
+          "quote": "Once night falls, Larry discovers that the exhibits come to life"
+        }
+      ]
+    },
+    {
+      "key": "the-terminal",
+      "titleEn": "The Terminal",
+      "titleAr": "ذا تيرمينال",
+      "article": "https://en.wikipedia.org/wiki/The_Terminal",
+      "accepted": [
+        "The Terminal",
+        "ذا تيرمينال",
+        "تيرمينال",
+        "ذا ترمنال",
+        "ترمنال",
+        "صالة المطار",
+        "المحطة",
+        "مبنى المطار"
+      ],
+      "giveaways": [
+        "Terminal",
+        "تيرمينال",
+        "ترمنال",
+        "صالة المطار",
+        "المحطة",
+        "مبنى المطار"
+      ],
+      "people": [
+        "Steven Spielberg",
+        "ستيفن سبيلبرغ",
+        "Tom Hanks",
+        "توم هانكس",
+        "Catherine Zeta-Jones",
+        "كاثرين زيتا جونز",
+        "Stanley Tucci",
+        "ستانلي توتشي",
+        "Diego Luna",
+        "دييغو لونا"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "He has nothing with him but his bag and a peanut can.",
+          "source": "https://hero.fandom.com/wiki/Viktor_Navorski",
+          "quote": "he settles in at the terminal with only his luggage and a peanut can"
+        },
+        {
+          "level": 1,
+          "fact": "He teaches himself English by reading a New York guidebook.",
+          "source": "https://movies.fandom.com/wiki/The_Terminal",
+          "quote": "Viktor begins reading an English version of his New York guidebook, which is in his own language, so that he can learn English."
+        },
+        {
+          "level": 2,
+          "fact": "They open the door and remove the guards, yet he refuses to escape.",
+          "source": "https://movies.fandom.com/wiki/The_Terminal",
+          "quote": "He tries to tempt Viktor to leave illegally by ordering guards away from the exit for five minutes, but it fails."
+        },
+        {
+          "level": 2,
+          "fact": "He gets free meals for helping a food worker win a girl.",
+          "source": "https://movies.fandom.com/wiki/The_Terminal",
+          "quote": "Enrique Cruz, a food service truck driver, provides Viktor with free meals in exchange for helping him woo Dolores Torres"
+        },
+        {
+          "level": 3,
+          "fact": "He rebuilds a wall, so they think he works there and pay him.",
+          "source": "https://movies.fandom.com/wiki/The_Terminal",
+          "quote": "Viktor shows skill at construction work when he remodels a wall in a terminal undergoing renovation. The airport contractors assume he is an employee and pay him under the table."
+        },
+        {
+          "level": 3,
+          "fact": "He helps a desperate traveller bring medicine to his dying father.",
+          "source": "https://movies.fandom.com/wiki/The_Terminal",
+          "quote": "a Russian man who is desperately attempting to bring medicine home to his dying father. Dixon is determined to refuse the man because of a paperwork issue, which Viktor helps the young man circumvent the rules"
+        },
+        {
+          "level": 4,
+          "fact": "A coup hits his country while he is still on the plane.",
+          "source": "https://movies.fandom.com/wiki/The_Terminal",
+          "quote": "learns that a coup d'état has occurred in his country while he was in the air"
+        },
+        {
+          "level": 4,
+          "fact": "His passport dies, so he can neither enter nor go home.",
+          "source": "https://movies.fandom.com/wiki/The_Terminal",
+          "quote": "rendering Viktor's passport invalid and leaving him unable to either enter the United States or return to Krakozhia"
+        },
+        {
+          "level": 5,
+          "fact": "Viktor makes an airport gate his home.",
+          "source": "https://movies.fandom.com/wiki/The_Terminal",
+          "quote": "Viktor finds a gate under renovation and makes it his home."
+        }
+      ]
+    },
+    {
+      "key": "transformers",
+      "titleEn": "Transformers",
+      "titleAr": "ترانسفورمرز",
+      "article": "https://en.wikipedia.org/wiki/Transformers_(film)",
+      "accepted": [
+        "Transformers",
+        "ترانسفورمرز",
+        "ترانسفورمر",
+        "ترانسفورميرز",
+        "ترانسفورمرس",
+        "المتحولون",
+        "المتحولين",
+        "Transformers 1",
+        "ترانسفورمرز 1",
+        "المتحولون 1"
+      ],
+      "giveaways": [
+        "Transformers",
+        "transform",
+        "ترانسفورمرز",
+        "ترانسفورمر",
+        "المتحولون",
+        "المتحولين",
+        "متحول"
+      ],
+      "people": [
+        "Michael Bay",
+        "مايكل باي",
+        "Shia LaBeouf",
+        "شيا لابوف",
+        "Megan Fox",
+        "ميغان فوكس",
+        "Josh Duhamel",
+        "جوش دوهاميل",
+        "Tyrese Gibson",
+        "تايريس غيبسون",
+        "Jon Voight",
+        "جون فويت"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "A student tries to sell his grandfather's glasses in class.",
+          "source": "https://movies.fandom.com/wiki/Transformers/Transcript",
+          "quote": "[They laughed again and the teacher raised the stop sign again.] Sam: Fifty dollars for this, which is a bargain. These are pretty cool. (gets out some glasses) These are my grandfather's glasses"
+        },
+        {
+          "level": 1,
+          "fact": "A car alarm smashes the glass of every car in the lot.",
+          "source": "https://movies.fandom.com/wiki/Transformers/Transcript",
+          "quote": "[The car sounded off an incredibly loud alarm, breaking every glass of every car."
+        },
+        {
+          "level": 2,
+          "fact": "He tells his friend: my car stole itself.",
+          "source": "https://movies.fandom.com/wiki/Transformers/Transcript",
+          "quote": "My car, it stole itself, okay?"
+        },
+        {
+          "level": 2,
+          "fact": "A monster shouts at him: is this your username?",
+          "source": "https://movies.fandom.com/wiki/Transformers/Transcript",
+          "quote": "Are you username LadiesMan217? Yeah. Where is eBay item 21153? Where are the glasses?"
+        },
+        {
+          "level": 3,
+          "fact": "Robots wreck the garden while he looks for the glasses.",
+          "source": "https://transformers.fandom.com/wiki/Sam_Witwicky",
+          "quote": "he and Mikaela searched for the glasses, but the Autobots totally wrecked his dad's backyard"
+        },
+        {
+          "level": 3,
+          "fact": "A frozen giant robot is hidden inside a dam.",
+          "source": "https://transformers.fandom.com/wiki/Transformers_(Movie)",
+          "quote": "are brought to Hoover Dam, where they are shown the frozen Megatron"
+        },
+        {
+          "level": 4,
+          "fact": "The car cannot speak, so it talks through the radio.",
+          "source": "https://transformers.fandom.com/wiki/Transformers_(Movie)",
+          "quote": "The Autobots never spoke in vehicle mode, except for Bumblebee, who used his radio to talk."
+        },
+        {
+          "level": 4,
+          "fact": "A teenager's first car turns out to be a robot.",
+          "source": "https://en.wikipedia.org/wiki/Transformers_(film)",
+          "quote": "Sam Witwicky, buys his first car, a 1975 Chevrolet Camaro which turns out to be the Autobot Bumblebee."
+        },
+        {
+          "level": 5,
+          "fact": "Optimus Prime introduces himself and the Autobots to Sam.",
+          "source": "https://movies.fandom.com/wiki/Transformers/Transcript",
+          "quote": "Optimus Prime: My name is Optimus Prime. We are autonomous robotic organisms from the planet Cybertron. Ratchet: But you can call us Autobots for short."
+        }
+      ]
+    },
+    {
+      "key": "the-terminator",
+      "titleEn": "The Terminator",
+      "titleAr": "المدمر",
+      "article": "https://en.wikipedia.org/wiki/The_Terminator",
+      "accepted": [
+        "The Terminator",
+        "المدمر",
+        "ذا تيرمنيتور",
+        "تيرمنيتور",
+        "ترمنيتور",
+        "تيرمينيتور",
+        "ذا تيرمينيتور",
+        "تيرميناتور",
+        "المبيد",
+        "Terminator 1",
+        "المدمر 1",
+        "تيرمنيتور 1",
+        "ترمنيتور 1",
+        "T1"
+      ],
+      "giveaways": [
+        "Terminator",
+        "المدمر",
+        "مدمر",
+        "تيرمنيتور",
+        "ترمنيتور",
+        "تيرمينيتور",
+        "المبيد"
+      ],
+      "people": [
+        "James Cameron",
+        "جيمس كاميرون",
+        "Arnold Schwarzenegger",
+        "أرنولد شوارزنيجر",
+        "Linda Hamilton",
+        "ليندا هاميلتون",
+        "Michael Biehn",
+        "مايكل بين"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "She hides in a nightclub from a man who is following her.",
+          "source": "https://en.wikipedia.org/wiki/The_Terminator",
+          "quote": "notices the second man following her. As she takes shelter in a nightclub"
+        },
+        {
+          "level": 1,
+          "fact": "A customer loads the gun in the shop and shoots the seller.",
+          "source": "https://en.wikiquote.org/wiki/The_Terminator",
+          "quote": "[sees the Terminator loading a shell into the shotgun] You can't do that. Terminator: Wrong. [shoots and kills the clerk]"
+        },
+        {
+          "level": 2,
+          "fact": "A naked man attacks street punks for their clothes.",
+          "source": "https://en.wikipedia.org/wiki/The_Terminator",
+          "quote": "an imposing man appears naked in an alley amid electric flashes and attacks some punks for clothes"
+        },
+        {
+          "level": 2,
+          "fact": "He copies her mother's voice on the phone to find her.",
+          "source": "https://en.wikipedia.org/wiki/The_Terminator",
+          "quote": "The Terminator locates Sarah by intercepting a telephone call intended for her mother, deceiving her into revealing her location with its voice-mimicking ability."
+        },
+        {
+          "level": 3,
+          "fact": "He hunts every woman with the same name in the phone book.",
+          "source": "https://terminator.fandom.com/wiki/The_Terminator_(film)",
+          "quote": "the T-800 finds a phone book and searches the listings for \"Sarah Connor\". He finds three women with that name listed and begins to track them down."
+        },
+        {
+          "level": 3,
+          "fact": "In a hotel room he removes his fake eye, and a red one glows.",
+          "source": "https://terminator.fandom.com/wiki/The_Terminator_(film)",
+          "quote": "sneaks into a hotel room to perform self-repairs on his right arm and his left eye, which is fake and removed, revealing a sophisticated electronic eye with a glowing red pupil"
+        },
+        {
+          "level": 4,
+          "fact": "He says I'll be back, then drives a car into the police station.",
+          "source": "https://terminator.fandom.com/wiki/The_Terminator_(film)",
+          "quote": "casually utters to the desk sergeant \"I'll be back\", before driving a car directly into the lobby"
+        },
+        {
+          "level": 4,
+          "fact": "A machine from the future hunts a mother before her son is born.",
+          "source": "https://en.wikipedia.org/wiki/The_Terminator",
+          "quote": "Skynet sent the Terminator back in time to assassinate Sarah and prevent John's birth."
+        },
+        {
+          "level": 5,
+          "fact": "Reese comes from the future to protect Sarah Connor.",
+          "source": "https://en.wikipedia.org/wiki/The_Terminator",
+          "quote": "The second man identifies himself as Sergeant Reese. He tells Sarah that the other man is a \"Terminator\", a cyborg assassin from the future, and he has also come from the future to protect her."
+        }
+      ]
+    },
+    {
+      "key": "terminator-2",
+      "titleEn": "Terminator 2: Judgment Day",
+      "titleAr": "المدمر 2: يوم الحساب",
+      "article": "https://en.wikipedia.org/wiki/Terminator_2:_Judgment_Day",
+      "accepted": [
+        "Terminator 2: Judgment Day",
+        "Terminator 2",
+        "T2",
+        "المدمر 2",
+        "المدمر 2 يوم الحساب",
+        "المدمر يوم الحساب",
+        "تيرمنيتور 2",
+        "ترمنيتور 2",
+        "تيرمينيتور 2",
+        "Judgment Day",
+        "Judgement Day",
+        "Terminator 2 Judgement Day",
+        "Terminator Judgment Day"
+      ],
+      "series": {
+        "names": [
+          "Terminator",
+          "المدمر",
+          "تيرمنيتور",
+          "ترمنيتور"
+        ],
+        "part": 2
+      },
+      "giveaways": [
+        "Terminator",
+        "Judgment Day",
+        "المدمر",
+        "مدمر",
+        "تيرمنيتور",
+        "ترمنيتور",
+        "تيرمينيتور",
+        "يوم الحساب",
+        "يوم القيامة",
+        "T2"
+      ],
+      "people": [
+        "James Cameron",
+        "جيمس كاميرون",
+        "Arnold Schwarzenegger",
+        "أرنولد شوارزنيجر",
+        "Linda Hamilton",
+        "ليندا هاميلتون",
+        "Edward Furlong",
+        "إدوارد فورلونغ",
+        "Robert Patrick",
+        "روبرت باتريك"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "A man hides a shotgun in a box full of roses.",
+          "source": "https://tropedia.fandom.com/wiki/Terminator_(franchise)",
+          "quote": "The T-800 carries a longbox that looks like it's full of roses. And it is, but it's also got a shotgun in it."
+        },
+        {
+          "level": 1,
+          "fact": "A kid orders a huge man to stand on one foot, and he does.",
+          "source": "https://movies.fandom.com/wiki/Terminator_2:_Judgment_Day/Transcript",
+          "quote": "Stand on one foot. [The Terminator stands on one foot.]"
+        },
+        {
+          "level": 2,
+          "fact": "A tow truck drives off a bridge to chase a boy.",
+          "source": "https://terminator.fandom.com/wiki/T-1000_(T2)",
+          "quote": "The T-1000 chases John Connor in a badly-damaged tow truck. The T-1000 was not to be deterred, however, and drove his truck off a bridge and into the embankment, once again initiating a chase"
+        },
+        {
+          "level": 2,
+          "fact": "A woman stabs a man through his milk carton.",
+          "source": "https://movies.fandom.com/wiki/Terminator_2:_Judgment_Day/Transcript",
+          "quote": "A liquid metal dagger pierces through the man's head via milk carton and his mouth. The dagger slinks back and morphs into an arm. Janelle then morphs into the T-1000."
+        },
+        {
+          "level": 3,
+          "fact": "He tells a biker: I need your clothes, boots and motorcycle.",
+          "source": "https://en.wikiquote.org/wiki/Terminator_2:_Judgment_Day",
+          "quote": "I need your clothes, your boots, and your motorcycle."
+        },
+        {
+          "level": 3,
+          "fact": "A boy makes the killer swear not to kill anyone.",
+          "source": "https://en.wikiquote.org/wiki/Terminator_2:_Judgment_Day",
+          "quote": "John: Just put up your hand and say, 'I swear I won't kill anyone.' Terminator: [raises hand] I swear I will not kill anyone."
+        },
+        {
+          "level": 4,
+          "fact": "A boy teaches the robot to say: Hasta la vista, baby.",
+          "source": "https://en.wikiquote.org/wiki/Terminator_2:_Judgment_Day",
+          "quote": "And if you want to shine them on, it's \"Hasta la vista, baby\". Terminator: Hasta la vista, baby? John: Yeah"
+        },
+        {
+          "level": 4,
+          "fact": "A liquid metal killer can take any shape it wants.",
+          "source": "https://en.wikipedia.org/wiki/Terminator_2:_Judgment_Day",
+          "quote": "an advanced, shape-shifting prototype Terminator made of virtually indestructible liquid metal"
+        },
+        {
+          "level": 5,
+          "fact": "The old killer machine returns, this time to protect young John Connor.",
+          "source": "https://en.wikipedia.org/wiki/Terminator_2:_Judgment_Day",
+          "quote": "back in time to kill resistance leader John Connor when he is a child. To protect John, the resistance sends back a reprogrammed T-800 Terminator"
+        }
+      ]
+    },
+    {
+      "key": "the-fast-and-the-furious",
+      "titleEn": "The Fast and the Furious",
+      "titleAr": "ذا فاست اند ذا فيوريس",
+      "article": "https://en.wikipedia.org/wiki/The_Fast_and_the_Furious_(2001_film)",
+      "accepted": [
+        "The Fast and the Furious",
+        "ذا فاست اند ذا فيوريس",
+        "Fast and Furious",
+        "فاست اند فيوريس",
+        "فاست اند فيوريوس",
+        "فاست اند فيوريس 1",
+        "فاست 1",
+        "Fast and Furious 1",
+        "Fast 1",
+        "Fast and the Furious 1",
+        "السرعة والغضب",
+        "السرعة والغضب 1",
+        "سريع وغاضب",
+        "سريع وغاضب 1",
+        "ذا فاست اند ذا فيوريوس",
+        "فاست اند فيوريوس 1"
+      ],
+      "giveaways": [
+        "Fast",
+        "Furious",
+        "فاست",
+        "فيوريس",
+        "فيوريوس",
+        "السرعة والغضب",
+        "سريع وغاضب",
+        "السريع والغاضب"
+      ],
+      "people": [
+        "Rob Cohen",
+        "روب كوهين",
+        "Vin Diesel",
+        "فين ديزل",
+        "Paul Walker",
+        "بول ووكر",
+        "Michelle Rodriguez",
+        "ميشيل رودريغيز",
+        "Jordana Brewster",
+        "جوردانا بروستر"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "They fight because he says he likes the tuna sandwich.",
+          "source": "https://en.wikiquote.org/wiki/The_Fast_and_the_Furious_(2001_film)",
+          "quote": "Brian: I like the tuna here. Vince: Bullshit, asshole. No one likes the tuna here! Brian: Yeah, well I do. [Vince shoves Brian against his truck, triggering a brawl between the two.]"
+        },
+        {
+          "level": 1,
+          "fact": "He has no cash, so he bets his own car.",
+          "source": "https://fastandfurious.fandom.com/wiki/The_Fast_and_the_Furious_(film)",
+          "quote": "Brian expresses that he does not have the cash to buy into the race but that he'll offer the pink slip to his Eclipse."
+        },
+        {
+          "level": 2,
+          "fact": "Three Hondas rob a truck while it is moving at night.",
+          "source": "https://en.wikipedia.org/wiki/The_Fast_and_the_Furious_(2001_film)",
+          "quote": "a heist crew driving three heavily modified Honda Civics hijack a semi-truck trailer carrying electronic goods and escape into the night"
+        },
+        {
+          "level": 2,
+          "fact": "They laugh at the wrecked Supra until the hood opens.",
+          "source": "https://fastandfurious.fandom.com/wiki/The_Fast_and_the_Furious_(film)",
+          "quote": "Dominic and his team laugh at the car, failing to recognize its potential until Dominic pops the hood"
+        },
+        {
+          "level": 3,
+          "fact": "He mocks the loser: you never had me, you never had your car.",
+          "source": "https://en.wikiquote.org/wiki/The_Fast_and_the_Furious_(2001_film)",
+          "quote": "You almost had me? You never had me! You never had your car!"
+        },
+        {
+          "level": 3,
+          "fact": "He presses the nitrous and the car floor falls out.",
+          "source": "https://fastandfurious.fandom.com/wiki/The_Fast_and_the_Furious_(film)",
+          "quote": "he engages the nitrous again, causing the floorboard to fall out"
+        },
+        {
+          "level": 4,
+          "fact": "An undercover cop joins a gang of street racers.",
+          "source": "https://en.wikipedia.org/wiki/The_Fast_and_the_Furious_(2001_film)",
+          "quote": "LAPD officer Brian O'Conner is sent undercover as part of a joint LAPD-FBI task force to locate the crew responsible."
+        },
+        {
+          "level": 4,
+          "fact": "He says he lives his life a quarter mile at a time.",
+          "source": "https://en.wikiquote.org/wiki/The_Fast_and_the_Furious_(2001_film)",
+          "quote": "I live my life a quarter mile at a time."
+        },
+        {
+          "level": 5,
+          "fact": "Dom Toretto shows Brian his old Dodge Charger in the garage.",
+          "source": "https://fastandfurious.fandom.com/wiki/The_Fast_and_the_Furious_(film)",
+          "quote": "Dominic takes Brian aside and drives him to his house where he reveals in the garage a pristine 1970 Dodge Charger R/T."
+        }
+      ]
+    },
+    {
+      "key": "john-wick",
+      "titleEn": "John Wick",
+      "titleAr": "جون ويك",
+      "article": "https://en.wikipedia.org/wiki/John_Wick_(film)",
+      "accepted": [
+        "John Wick",
+        "جون ويك",
+        "جون وك",
+        "John Wick 1",
+        "جون ويك 1"
+      ],
+      "giveaways": [
+        "John Wick",
+        "Wick",
+        "جون ويك",
+        "ويك"
+      ],
+      "people": [
+        "Chad Stahelski",
+        "تشاد ستاهلسكي",
+        "Keanu Reeves",
+        "كيانو ريفز",
+        "Michael Nyqvist",
+        "مايكل نيكفيست",
+        "Willem Dafoe",
+        "ويليم دافو",
+        "Ian McShane",
+        "إيان ماكشين",
+        "Alfie Allen",
+        "ألفي ألن"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "A stranger at the gas station wants his car and he refuses.",
+          "source": "https://johnwick.fandom.com/wiki/John_Wick",
+          "quote": "offered to buy John's Mustang at a gas station. John politely but flatly refuses the offer."
+        },
+        {
+          "level": 1,
+          "fact": "A warning shot wakes him before a woman kills him in bed.",
+          "source": "https://en.wikipedia.org/wiki/John_Wick_(film)",
+          "quote": "As John rests, a hitwoman, Ms. Perkins, sneaks into his room. Marcus sees Perkins from an adjacent building and fires a warning shot to alert John, who wakes up and subdues her."
+        },
+        {
+          "level": 2,
+          "fact": "The policeman sees bodies in the house and quietly leaves.",
+          "source": "https://johnwick.fandom.com/wiki/Jimmy",
+          "quote": "Jimmy came over to see what was happening because the neighbors called the police regarding a noise complaint and was met with numerous corpses in John's house. After a brief conversation, Jimmy left John in peace"
+        },
+        {
+          "level": 2,
+          "fact": "A garage owner recognises the stolen car and refuses to touch it.",
+          "source": "https://en.wikipedia.org/wiki/John_Wick_(film)",
+          "quote": "Iosef takes the Mustang to a chop shop to remove its identifying details, but the shop owner, Aurelio, recognizes it and refuses service."
+        },
+        {
+          "level": 3,
+          "fact": "He digs up his old guns and gold coins.",
+          "source": "https://en.wikipedia.org/wiki/John_Wick_(film)",
+          "quote": "recovers a concealed stash from his former career that includes weapons and gold coins"
+        },
+        {
+          "level": 3,
+          "fact": "In this hotel for killers, killing is forbidden.",
+          "source": "https://en.wikipedia.org/wiki/John_Wick_(film)",
+          "quote": "the Continental, a luxurious hotel that serves as neutral ground for the underworld and where conducting criminal business is strictly forbidden"
+        },
+        {
+          "level": 4,
+          "fact": "They say he killed three men in a bar with a pencil.",
+          "source": "https://johnwick.fandom.com/wiki/Viggo_Tarasov",
+          "quote": "I once saw him kill three men in a bar... with a pencil"
+        },
+        {
+          "level": 4,
+          "fact": "The mafia boss panics: my son angered Baba Yaga.",
+          "source": "https://en.wikipedia.org/wiki/John_Wick_(film)",
+          "quote": "Viggo berates Iosef for incurring John's wrath. He reveals John was once a hitman in his employ, and was renowned and feared in the criminal underworld as the \"Baba Yaga\""
+        },
+        {
+          "level": 5,
+          "fact": "They break into his home, kill his puppy and steal his car.",
+          "source": "https://en.wikipedia.org/wiki/John_Wick_(film)",
+          "quote": "they break into John's home, attack him, kill the puppy, and steal the car"
+        }
+      ]
+    },
+    {
+      "key": "taken",
+      "titleEn": "Taken",
+      "titleAr": "تيكن",
+      "article": "https://en.wikipedia.org/wiki/Taken_(film)",
+      "accepted": [
+        "Taken",
+        "تيكن",
+        "تايكن",
+        "المخطوفة",
+        "Taken 1",
+        "تيكن 1",
+        "المخطوفة 1"
+      ],
+      "giveaways": [
+        "Taken",
+        "تيكن",
+        "تايكن",
+        "مخطوفة",
+        "المخطوفة",
+        "خطف",
+        "اختطاف",
+        "مخطوف"
+      ],
+      "people": [
+        "Pierre Morel",
+        "بيير موريل",
+        "Liam Neeson",
+        "ليام نيسون",
+        "Maggie Grace",
+        "ماغي غريس",
+        "Famke Janssen",
+        "فامكي يانسن"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "He saves a famous singer from a man with a knife.",
+          "source": "https://en.wikipedia.org/wiki/Taken_(film)",
+          "quote": "While overseeing security at a concert for pop star Sheerah, Bryan saves her from a knife-wielding attacker."
+        },
+        {
+          "level": 1,
+          "fact": "A stranger drives two girls from the airport to their flat.",
+          "source": "https://en.wikipedia.org/wiki/Taken_(film)",
+          "quote": "Upon arriving at Charles de Gaulle Airport, Kim and Amanda meet Peter, who drives them to Amanda's cousins' apartment."
+        },
+        {
+          "level": 2,
+          "fact": "A worried father agrees to let his daughter visit Paris.",
+          "source": "https://en.wikipedia.org/wiki/Taken_(film)",
+          "quote": "Kim asks Bryan for permission to visit Paris with her friend, Amanda. Though concerned about Kim's safety, Bryan, pressured by Lenore, reluctantly agrees."
+        },
+        {
+          "level": 2,
+          "fact": "He sits with the gang and finds the man by his voice.",
+          "source": "https://en.wikipedia.org/wiki/Taken_(film)",
+          "quote": "When Bryan identifies Marko by his voice, the meeting erupts into a fight"
+        },
+        {
+          "level": 3,
+          "fact": "They tell him he has only 96 hours to find her.",
+          "source": "https://en.wikiquote.org/wiki/Taken_(film)",
+          "quote": "our analyst says you have a 96-hour window from the time she was grabbed."
+        },
+        {
+          "level": 3,
+          "fact": "He threatens to tear down the Eiffel Tower.",
+          "source": "https://en.wikiquote.org/wiki/Taken_(film)",
+          "quote": "I will tear down the Eiffel Tower if I have to."
+        },
+        {
+          "level": 4,
+          "fact": "She hides under the bed while her father listens on the phone.",
+          "source": "https://hero.fandom.com/wiki/Bryan_Mills",
+          "quote": "While talking to Bryan on the phone in the bathroom, Kim sees Amanda being kidnapped by intruders. Bryan instructs her to go to the nearest room and hide under a bed."
+        },
+        {
+          "level": 4,
+          "fact": "A retired agent's daughter disappears in Paris.",
+          "source": "https://en.wikiquote.org/wiki/Taken_(film)",
+          "quote": "But is being retired any more interesting? Bryan: It wasn't until my daughter disappeared in Paris yesterday."
+        },
+        {
+          "level": 5,
+          "fact": "He tells them on the phone: I will find you and kill you.",
+          "source": "https://en.wikiquote.org/wiki/Taken_(film)",
+          "quote": "I will look for you, I will find you... and I will kill you."
+        }
+      ]
+    },
+    {
+      "key": "gladiator",
+      "titleEn": "Gladiator",
+      "titleAr": "المصارع",
+      "article": "https://en.wikipedia.org/wiki/Gladiator_(2000_film)",
+      "accepted": [
+        "Gladiator",
+        "المصارع",
+        "غلادياتور",
+        "جلادياتور",
+        "قلادياتور",
+        "غلاديتور",
+        "جلاديتور",
+        "Gladiator 1",
+        "المصارع 1",
+        "غلادياتور 1",
+        "جلادياتور 1"
+      ],
+      "giveaways": [
+        "Gladiator",
+        "المصارع",
+        "مصارع",
+        "غلادياتور",
+        "جلادياتور",
+        "المجالد",
+        "مجالد"
+      ],
+      "people": [
+        "Ridley Scott",
+        "ريدلي سكوت",
+        "Russell Crowe",
+        "راسل كرو",
+        "Joaquin Phoenix",
+        "خواكين فينيكس",
+        "Connie Nielsen",
+        "كوني نيلسن",
+        "Oliver Reed",
+        "أوليفر ريد",
+        "Richard Harris",
+        "ريتشارد هاريس"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "A general wins the war and only wants to go home.",
+          "source": "https://en.wikipedia.org/wiki/Gladiator_(2000_film)",
+          "quote": "intends to return home after he leads the Roman army to victory against Germanic tribes"
+        },
+        {
+          "level": 1,
+          "fact": "A son kills his father because he chose another heir.",
+          "source": "https://en.wikipedia.org/wiki/Gladiator_(2000_film)",
+          "quote": "he wishes Maximus to succeed him, as regent, to restore the Roman Republic. Angered by this decision, Commodus secretly assassinates his father."
+        },
+        {
+          "level": 2,
+          "fact": "He rides home wounded and finds his wife and son dead.",
+          "source": "https://en.wikipedia.org/wiki/Gladiator_(2000_film)",
+          "quote": "wounded, rides for his home near Turgalium, where he finds his wife and son murdered"
+        },
+        {
+          "level": 2,
+          "fact": "Slave traders find the fallen commander and sell him.",
+          "source": "https://en.wikipedia.org/wiki/Gladiator_(2000_film)",
+          "quote": "He is found by slave traders, who take him to Zuccabar and sell him"
+        },
+        {
+          "level": 3,
+          "fact": "They release tigers on him in the middle of a duel.",
+          "source": "https://en.wikipedia.org/wiki/Gladiator_(2000_film)",
+          "quote": "Commodus arranges a duel between Maximus and Tigris of Gaul, an undefeated gladiator. Several tigers are set upon Maximus, but he prevails."
+        },
+        {
+          "level": 3,
+          "fact": "Slaves lock their shields together and flip the chariots.",
+          "source": "https://hero.fandom.com/wiki/Maximus_Decimus_Meridius",
+          "quote": "form a circular shield formation impenetrable to chariot attacks, then had them flip over one of the approaching chariots with their shields"
+        },
+        {
+          "level": 4,
+          "fact": "He shouts at the crowd: are you not entertained?",
+          "source": "https://en.wikiquote.org/wiki/Gladiator_(2000_film)",
+          "quote": "[addressing crowd after killing gladiator in solo fight] Are you not entertained?"
+        },
+        {
+          "level": 4,
+          "fact": "He takes off his helmet and promises the emperor revenge.",
+          "source": "https://en.wikipedia.org/wiki/Gladiator_(2000_film)",
+          "quote": "Maximus removes his helmet and declares he will seek vengeance on Commodus"
+        },
+        {
+          "level": 5,
+          "fact": "Maximus fights in Rome's Colosseum with his face covered.",
+          "source": "https://en.wikipedia.org/wiki/Gladiator_(2000_film)",
+          "quote": "Proximo takes his gladiators to fight in Rome's Colosseum. Disguised in a masked helmet, Maximus debuts in the arena"
+        }
+      ]
+    },
+    {
+      "key": "300",
+      "titleEn": "300",
+      "titleAr": "300",
+      "article": "https://en.wikipedia.org/wiki/300_(film)",
+      "accepted": [
+        "300",
+        "ثلاثمية",
+        "ثلاثمائة",
+        "ثلاثمئة",
+        "ثري هندرد",
+        "ثري هاندرد",
+        "300 سبارتان",
+        "300 Spartans",
+        "فيلم 300",
+        "Three Hundred"
+      ],
+      "giveaways": [
+        "300",
+        "ثلاثمية",
+        "ثلاثمائة",
+        "ثلاثمئة",
+        "three hundred",
+        "ثري هندرد"
+      ],
+      "people": [
+        "Zack Snyder",
+        "زاك سنايدر",
+        "Gerard Butler",
+        "جيرارد بتلر",
+        "Lena Headey",
+        "لينا هيدي",
+        "Rodrigo Santoro",
+        "رودريغو سانتورو",
+        "David Wenham",
+        "ديفيد وينهام",
+        "Michael Fassbender",
+        "مايكل فاسبندر"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "A boy left alone in the wild faces a huge wolf.",
+          "source": "https://movies.fandom.com/wiki/300",
+          "quote": "by age 15 is left out in the wilderness alone. It is alluded to that the rest of Sparta presumes him to be dead. It is at this point he's confronted by a large wolf and fearlessly defeats it."
+        },
+        {
+          "level": 1,
+          "fact": "A storm smashes the enemy's ships in front of them.",
+          "source": "https://movies.fandom.com/wiki/300",
+          "quote": "witness a powerful storm eradicate many Persian ships"
+        },
+        {
+          "level": 2,
+          "fact": "He asks the allied soldiers their jobs: a potter, a sculptor, a blacksmith.",
+          "source": "https://movies.fandom.com/wiki/300/Transcript",
+          "quote": "What is your profession? I'm a potter, sir. And you, Arcadian. What is your profession? - Sculptor, sir. - Sculptor. - And you? - Blacksmith."
+        },
+        {
+          "level": 2,
+          "fact": "Priests take gold to stop the king from going to war.",
+          "source": "https://movies.fandom.com/wiki/300",
+          "quote": "the Ephors are being bribed by Xerxes with gold in order to withhold Sparta from fully partaking in the war"
+        },
+        {
+          "level": 3,
+          "fact": "A hunchback wants to fight but cannot lift his shield.",
+          "source": "https://movies.fandom.com/wiki/300",
+          "quote": "Leonidas was forced to decline Ephialtes offer due to the fact that he could not sufficiently raise his shield"
+        },
+        {
+          "level": 3,
+          "fact": "Their arrows cover the sun, so we fight in the shade.",
+          "source": "https://movies.fandom.com/wiki/300/Transcript",
+          "quote": "Our arrows will blot out the sun. Then we will fight in the shade."
+        },
+        {
+          "level": 4,
+          "fact": "He tells his men: tonight we dine in hell.",
+          "source": "https://movies.fandom.com/wiki/300/Transcript",
+          "quote": "Ready your breakfast and eat hearty... ...for tonight we dine in hell!"
+        },
+        {
+          "level": 4,
+          "fact": "A king who calls himself a god asks them to kneel.",
+          "source": "https://movies.fandom.com/wiki/300/Transcript",
+          "quote": "But I am a generous god. I can make you rich beyond all measure. I will make you warlord of all Greece. You will carry my battle standard to the heart of Europa. Your Athenian rivals... ...will kneel at your feet... ...if you will but kneel at mine."
+        },
+        {
+          "level": 5,
+          "fact": "The king shouts at the Persian messenger: this is Sparta!",
+          "source": "https://movies.fandom.com/wiki/300/Transcript",
+          "quote": "Oh, I've chosen my words carefully, Persian. Perhaps you should have done the same. This is blasphemy. This is madness! Madness? This is Sparta!"
+        }
+      ]
+    },
+    {
+      "key": "a-quiet-place",
+      "titleEn": "A Quiet Place",
+      "titleAr": "مكان هادئ",
+      "article": "https://en.wikipedia.org/wiki/A_Quiet_Place",
+      "accepted": [
+        "A Quiet Place",
+        "مكان هادئ",
+        "مكان هادي",
+        "Quiet Place",
+        "كوايت بليس",
+        "اي كوايت بليس",
+        "كوايت بلايس",
+        "A Quiet Place 1",
+        "Quiet Place 1",
+        "مكان هادئ 1",
+        "كوايت بليس 1"
+      ],
+      "giveaways": [
+        "Quiet",
+        "Quiet Place",
+        "مكان هادئ",
+        "هادئ",
+        "هادي",
+        "هدوء",
+        "كوايت"
+      ],
+      "people": [
+        "John Krasinski",
+        "جون كراسينسكي",
+        "Emily Blunt",
+        "إيميلي بلنت",
+        "Millicent Simmonds",
+        "ميليسنت سيموندز",
+        "Noah Jupe",
+        "نوا جوب"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "A wife pulls her husband away from his work to dance.",
+          "source": "https://aquietplace.fandom.com/wiki/A_Quiet_Place",
+          "quote": "She drags him away from his work and the couple proceed to dance while listening to Harvest Moon by Neil Young."
+        },
+        {
+          "level": 1,
+          "fact": "A lamp falls during a Monopoly game and the noise terrifies them.",
+          "source": "https://aquietplace.fandom.com/wiki/A_Quiet_Place",
+          "quote": "Regan and Marcus play a game of Monopoly. In all the excitement, Marcus accidentally knocks over the oil lamp and causes a small fire that is quickly extinguished by Lee, however, they are reluctant to breathe a sigh of relief as the noise seemingly drew the creatures to their home."
+        },
+        {
+          "level": 2,
+          "fact": "A father takes the batteries out of his little son's toy.",
+          "source": "https://en.wikipedia.org/wiki/A_Quiet_Place",
+          "quote": "Beau finds a toy Space Shuttle, but Lee takes out the batteries and makes him leave it behind"
+        },
+        {
+          "level": 2,
+          "fact": "A brother and sister sink into a silo full of corn.",
+          "source": "https://en.wikipedia.org/wiki/A_Quiet_Place",
+          "quote": "Regan jumps in after him and guides him on to the fallen roof segment but then gets sucked into the corn."
+        },
+        {
+          "level": 3,
+          "fact": "A father takes his son to a waterfall so they can shout.",
+          "source": "https://aquietplace.fandom.com/wiki/A_Quiet_Place",
+          "quote": "Lee takes Marcus just beneath the waterfall, where he shouts loudly free of worry"
+        },
+        {
+          "level": 3,
+          "fact": "A mother in labour steps on a nail and must stay silent.",
+          "source": "https://en.wikipedia.org/wiki/A_Quiet_Place",
+          "quote": "Evelyn goes into labor. While heading to the basement, she accidentally steps on an upright nail and drops a photo frame, alerting a nearby alien, which enters the house. Struggling to stay silent amidst the pain"
+        },
+        {
+          "level": 4,
+          "fact": "They light fireworks so the mother can scream unheard.",
+          "source": "https://aquietplace.fandom.com/wiki/A_Quiet_Place",
+          "quote": "he sets off the fireworks, the explosions providing a loud enough noise for Evelyn to scream without being heard"
+        },
+        {
+          "level": 4,
+          "fact": "A family walks on sand and talks only with their hands.",
+          "source": "https://en.wikipedia.org/wiki/A_Quiet_Place",
+          "quote": "laying sand paths to avoid stepping on crunching leaves and using American Sign Language when communicating"
+        },
+        {
+          "level": 5,
+          "fact": "Blind monsters attack anyone who makes a sound.",
+          "source": "https://aquietplace.fandom.com/wiki/A_Quiet_Place",
+          "quote": "sightless extraterrestrial creatures with hypersensitive hearing. Boasting considerable size, speed and a seemingly impenetrable armored shell, they use their auditory acuity to locate and attack anything that makes any noise"
+        }
+      ]
+    },
+    {
+      "key": "saw",
+      "titleEn": "Saw",
+      "titleAr": "سو",
+      "article": "https://en.wikipedia.org/wiki/Saw_(2004_film)",
+      "accepted": [
+        "Saw",
+        "سو",
+        "المنشار",
+        "ساو",
+        "Saw 1",
+        "Saw I",
+        "المنشار 1",
+        "سو 1",
+        "ساو 1"
+      ],
+      "giveaways": [
+        "Saw",
+        "سو",
+        "ساو",
+        "المنشار",
+        "منشار",
+        "Jigsaw",
+        "جيجسو"
+      ],
+      "people": [
+        "James Wan",
+        "جيمس وان",
+        "Cary Elwes",
+        "كاري إلويس",
+        "Leigh Whannell",
+        "لي وانيل",
+        "Danny Glover",
+        "داني غلوفر",
+        "Tobin Bell",
+        "توبين بيل",
+        "Shawnee Smith",
+        "شوني سميث"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "They find two cigarettes and a phone that only receives calls.",
+          "source": "https://en.wikipedia.org/wiki/Saw_(2004_film)",
+          "quote": "Lawrence finds a box containing two cigarettes, a lighter, and a one-way cellphone."
+        },
+        {
+          "level": 1,
+          "fact": "A fired detective watches a house, obsessed with one case.",
+          "source": "https://en.wikipedia.org/wiki/Saw_(2004_film)",
+          "quote": "The house is simultaneously watched by Tapp who, after being discharged from the police following Sing's death, has become obsessed with the Jigsaw case"
+        },
+        {
+          "level": 2,
+          "fact": "A figure in a pig mask grabs him in a car park.",
+          "source": "https://en.wikipedia.org/wiki/Saw_(2004_film)",
+          "quote": "He recounts his abduction in a parking garage by a pig-masked figure."
+        },
+        {
+          "level": 2,
+          "fact": "They find the tools hidden inside the toilet tank.",
+          "source": "https://saw.fandom.com/wiki/Saw",
+          "quote": "Adam then finds a bag containing two hacksaws inside a toilet tank."
+        },
+        {
+          "level": 3,
+          "fact": "The tape orders him to kill the other man before six.",
+          "source": "https://en.wikipedia.org/wiki/Saw_(2004_film)",
+          "quote": "Lawrence's tape orders him to kill Adam by 6:00, or his wife, Alison, and daughter, Diana, will be murdered"
+        },
+        {
+          "level": 3,
+          "fact": "A doll on TV explains the trap locked on her head.",
+          "source": "https://saw.fandom.com/wiki/Amanda_Young",
+          "quote": "A mechanical ventriloquist puppet named Billy appeared on-screen and introduced her to her game. The doll described the device on her head"
+        },
+        {
+          "level": 4,
+          "fact": "They realise they must cut their feet, not the chains.",
+          "source": "https://en.wikiquote.org/wiki/Saw_(2004_film)",
+          "quote": "He doesn't want us to cut through our chains. He wants us to cut through our feet."
+        },
+        {
+          "level": 4,
+          "fact": "Two men wake up chained in a filthy bathroom.",
+          "source": "https://saw.fandom.com/wiki/Saw",
+          "quote": "awaken in a dilapidated bathroom, chained by their ankles to pipes on the opposite sides of the room"
+        },
+        {
+          "level": 5,
+          "fact": "The killer tells his victims: I want to play a game.",
+          "source": "https://en.wikiquote.org/wiki/Saw_(2004_film)",
+          "quote": "Hello, Amanda. You don't know me, but I know you. I want to play a game."
+        }
+      ]
+    },
+    {
+      "key": "the-hunger-games",
+      "titleEn": "The Hunger Games",
+      "titleAr": "ألعاب الجوع",
+      "article": "https://en.wikipedia.org/wiki/The_Hunger_Games_(film)",
+      "accepted": [
+        "The Hunger Games",
+        "ألعاب الجوع",
+        "مباريات الجوع",
+        "العاب الجوع 1",
+        "هنقر قيمز",
+        "هنغر غيمز",
+        "هانجر جيمز",
+        "هنجر جيمز",
+        "ذا هنقر قيمز",
+        "ذا هانغر غيمز",
+        "Hunger Games 1",
+        "هنقر قيمز 1"
+      ],
+      "giveaways": [
+        "Hunger",
+        "Hunger Games",
+        "ألعاب الجوع",
+        "مباريات الجوع",
+        "الجوع",
+        "جوع",
+        "هنقر",
+        "هانجر"
+      ],
+      "people": [
+        "Gary Ross",
+        "غاري روس",
+        "Jennifer Lawrence",
+        "جينيفر لورنس",
+        "Josh Hutcherson",
+        "جوش هتشرسون",
+        "Liam Hemsworth",
+        "ليام هيمسوورث",
+        "Woody Harrelson",
+        "وودي هارلسون",
+        "Elizabeth Banks",
+        "إليزابيث بانكس"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "She remembers the boy who gave her burnt bread.",
+          "source": "https://thehungergames.fandom.com/wiki/The_Hunger_Games_(film)",
+          "quote": "Katniss has a recurring memory of Peeta giving her a half-burnt loaf of bread from the back of the bakery"
+        },
+        {
+          "level": 1,
+          "fact": "She nearly steps on him because he is camouflaged.",
+          "source": "https://thehungergames.fandom.com/wiki/The_Hunger_Games_(film)",
+          "quote": "once Katniss finds him (by nearly stepping on his camouflaged body), she helps him to a riverside cave"
+        },
+        {
+          "level": 2,
+          "fact": "The judges ignore her, so she shoots an arrow at their apple.",
+          "source": "https://thehungergames.fandom.com/wiki/The_Hunger_Games_(film)",
+          "quote": "Out of frustration, Katniss sends an arrow at an apple near the Gamemakers which surprises them."
+        },
+        {
+          "level": 2,
+          "fact": "She drops a nest of killer wasps on people sleeping below.",
+          "source": "https://en.wikipedia.org/wiki/The_Hunger_Games_(film)",
+          "quote": "Katniss cuts off the branch and drops the nest on the sleeping Careers, killing Glimmer and forcing the rest to flee"
+        },
+        {
+          "level": 3,
+          "fact": "They enter the parade with capes of fire.",
+          "source": "https://thehungergames.fandom.com/wiki/The_Hunger_Games_(film)",
+          "quote": "Cinna dresses Katniss and Peeta in black suits with capes made of fire."
+        },
+        {
+          "level": 3,
+          "fact": "He confesses his love for her in a TV interview.",
+          "source": "https://en.wikipedia.org/wiki/The_Hunger_Games_(film)",
+          "quote": "During a televised interview with Hunger Games presenter Caesar Flickerman, Peeta confesses his love for Katniss"
+        },
+        {
+          "level": 4,
+          "fact": "She raises three fingers to the camera and a riot starts.",
+          "source": "https://en.wikipedia.org/wiki/The_Hunger_Games_(film)",
+          "quote": "then gives a three-finger salute to the camera. This triggers a riot in District 11"
+        },
+        {
+          "level": 4,
+          "fact": "Her little sister's name is drawn, so she volunteers instead.",
+          "source": "https://en.wikipedia.org/wiki/The_Hunger_Games_(film)",
+          "quote": "When Primrose is selected for the games, Katniss volunteers to take her place."
+        },
+        {
+          "level": 5,
+          "fact": "Every district sends a boy and a girl to fight to the death.",
+          "source": "https://en.wikipedia.org/wiki/The_Hunger_Games_(film)",
+          "quote": "the remaining twelve districts must annually select two tributes, one boy and one girl, to fight to the death in the Hunger Games, a nationally televised event"
+        }
+      ]
+    },
+    {
+      "key": "et-the-extra-terrestrial",
+      "titleEn": "E.T. the Extra-Terrestrial",
+      "titleAr": "إي تي",
+      "article": "https://en.wikipedia.org/wiki/E.T._the_Extra-Terrestrial",
+      "accepted": [
+        "E.T. the Extra-Terrestrial",
+        "E.T.",
+        "ET",
+        "إي تي",
+        "ايتي",
+        "إي تي الكائن الفضائي",
+        "إي تي من خارج الأرض",
+        "ET Extra Terrestrial",
+        "ET the Extraterrestrial",
+        "اكسترا تيريستريال"
+      ],
+      "giveaways": [
+        "E.T.",
+        "ET",
+        "إي تي",
+        "ايتي",
+        "Extra-Terrestrial",
+        "Extraterrestrial",
+        "الكائن الفضائي",
+        "من خارج الأرض"
+      ],
+      "people": [
+        "Steven Spielberg",
+        "ستيفن سبيلبرغ",
+        "Henry Thomas",
+        "هنري توماس",
+        "Drew Barrymore",
+        "درو باريمور",
+        "Dee Wallace",
+        "دي والاس",
+        "Peter Coyote",
+        "بيتر كويوتي"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "He heats the thermometer with a lamp to skip school.",
+          "source": "https://movies.fandom.com/wiki/E.T._the_Extra-Terrestrial/Transcript",
+          "quote": "Elliott quickly swings a lamp back over his head and heats the thermometer."
+        },
+        {
+          "level": 1,
+          "fact": "A student frees all the frogs before the class cuts them.",
+          "source": "https://hero.fandom.com/wiki/Elliott_(E.T.)",
+          "quote": "During science class, Elliott's connection made him release hundreds of frogs which were going to be dissected"
+        },
+        {
+          "level": 2,
+          "fact": "The little sister dresses him in girl clothes and a blonde wig.",
+          "source": "https://movies.fandom.com/wiki/E.T._the_Extra-Terrestrial/Transcript",
+          "quote": "Inside is E.T. dressed up in girl clothes with a blonde wig on his head."
+        },
+        {
+          "level": 3,
+          "fact": "A boy lures him to his house with a trail of sweets.",
+          "source": "https://en.wikipedia.org/wiki/E.T._the_Extra-Terrestrial",
+          "quote": "Elliott spends the following day leaving a trail of Reese's Pieces to lure the alien back to the Taylors' home"
+        },
+        {
+          "level": 3,
+          "fact": "They sneak him out on Halloween dressed as a ghost.",
+          "source": "https://hero.fandom.com/wiki/E.T.",
+          "quote": "On Halloween, Michael and Elliott dress E.T. as a ghost so they can sneak him out of the house."
+        },
+        {
+          "level": 4,
+          "fact": "His glowing finger heals the boy's cut.",
+          "source": "https://hero.fandom.com/wiki/E.T.",
+          "quote": "E.T. possesses the power to heal through his glowing finger. This is demonstrated when he was able to heal Elliott after he accidentally cuts his finger"
+        },
+        {
+          "level": 4,
+          "fact": "The bike flies across the front of the moon.",
+          "source": "https://movies.fandom.com/wiki/E.T._the_Extra-Terrestrial/Transcript",
+          "quote": "They ride across the front of the moon, the guiding light of magic."
+        },
+        {
+          "level": 5,
+          "fact": "Elliott hides a lost little alien who wants to phone home.",
+          "source": "https://movies.fandom.com/wiki/E.T._the_Extra-Terrestrial/Transcript",
+          "quote": "\"E.T. PHONE HOME\" says Elliott. \"He wants to call somebody,\" says Gertie."
+        }
+      ]
+    },
+    {
+      "key": "the-shawshank-redemption",
+      "titleEn": "The Shawshank Redemption",
+      "titleAr": "الخلاص من شاوشانك",
+      "article": "https://en.wikipedia.org/wiki/The_Shawshank_Redemption",
+      "accepted": [
+        "The Shawshank Redemption",
+        "الخلاص من شاوشانك",
+        "الخلاص من شاوشنك",
+        "شاوشانك",
+        "شاوشنك",
+        "شوشانك",
+        "Shawshank",
+        "ذا شاوشانك ريدمبشن",
+        "شاوشانك ريدمبشن",
+        "اصلاحية شاوشانك",
+        "سجن شاوشانك"
+      ],
+      "giveaways": [
+        "Shawshank",
+        "Redemption",
+        "شاوشانك",
+        "شاوشنك",
+        "شوشانك",
+        "الخلاص"
+      ],
+      "people": [
+        "Frank Darabont",
+        "فرانك دارابونت",
+        "Tim Robbins",
+        "تيم روبنز",
+        "Morgan Freeman",
+        "مورغان فريمان",
+        "Bob Gunton",
+        "بوب غانتون",
+        "Clancy Brown",
+        "كلانسي براون"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "An old man feeds a maggot to a bird hidden in his jacket.",
+          "source": "https://hero.fandom.com/wiki/Brooks_Hatlen",
+          "quote": "Andy gave it to him, and saw it was fed to a crow he was keeping in his jacket, which he named Jake."
+        },
+        {
+          "level": 1,
+          "fact": "He writes letters every week asking for money for a library.",
+          "source": "https://movies.fandom.com/wiki/The_Shawshank_Redemption",
+          "quote": "Andy writes weekly letters to the state legislature requesting funds to improve Shawshank's decaying library."
+        },
+        {
+          "level": 2,
+          "fact": "An old prisoner threatens a friend with a knife to avoid being freed.",
+          "source": "https://hero.fandom.com/wiki/Brooks_Hatlen",
+          "quote": "when Brooks was approved for parole because of good behavior, he held a knife to Heywood's throat, intending to kill him so he could stay in prison"
+        },
+        {
+          "level": 2,
+          "fact": "He solves a guard's tax problem and wins cold beer for his friends.",
+          "source": "https://hero.fandom.com/wiki/Andy_Dufresne",
+          "quote": "Andy offers to help Captain Hadley with his tax problems in exchange for the prisoners having some beer."
+        },
+        {
+          "level": 3,
+          "fact": "He plays opera to the whole prison over the loudspeakers.",
+          "source": "https://hero.fandom.com/wiki/Andy_Dufresne",
+          "quote": "plays an {{w|Sull'aria ... che soave zeffiretto|excerpt}} of {{w|The Marriage of Figaro}} on a record player projecting the sound over the entire prison via the PA system"
+        },
+        {
+          "level": 3,
+          "fact": "His friend smuggles him a small hammer and an actress poster.",
+          "source": "https://movies.fandom.com/wiki/The_Shawshank_Redemption",
+          "quote": "Red procures a [https://en.wikipedia.org/wiki/Geologist%27s_hammer rock hammer] and a large poster of Rita Hayworth for Andy."
+        },
+        {
+          "level": 4,
+          "fact": "The warden makes a prisoner launder his dirty money.",
+          "source": "https://movies.fandom.com/wiki/The_Shawshank_Redemption",
+          "quote": "He privately instructs Andy to launder the money, creating the alias \"Randall Stephens,\""
+        },
+        {
+          "level": 4,
+          "fact": "A banker gets life in prison for his wife's murder, and he is innocent.",
+          "source": "https://hero.fandom.com/wiki/Andy_Dufresne",
+          "quote": "He is a banker who is falsely convicted of murdering his wife and her lover and sentenced to [https://en.wikipedia.org/wiki/Back-to-back_life_sentences two consecutive life terms]"
+        },
+        {
+          "level": 5,
+          "fact": "Andy befriends Red, the man who smuggles anything into prison.",
+          "source": "https://movies.fandom.com/wiki/The_Shawshank_Redemption",
+          "quote": "Andy befriends Ellis \"Red\" Redding, a prison contraband smuggler serving a life imprisonment."
+        }
+      ]
+    },
+    {
+      "key": "phone-booth",
+      "titleEn": "Phone Booth",
+      "titleAr": "فون بوث",
+      "article": "https://en.wikipedia.org/wiki/Phone_Booth_(film)",
+      "accepted": [
+        "Phone Booth",
+        "فون بوث",
+        "فون بوذ",
+        "كابينة الهاتف",
+        "كبينة الهاتف",
+        "كبينة التلفون",
+        "كابينة التلفون",
+        "كشك الهاتف",
+        "حجرة الهاتف",
+        "Phonebooth"
+      ],
+      "giveaways": [
+        "Phone Booth",
+        "booth",
+        "كابينة",
+        "كبينة",
+        "كشك الهاتف",
+        "فون بوث",
+        "حجرة الهاتف",
+        "phone",
+        "هاتف",
+        "الهاتف",
+        "تلفون",
+        "تليفون"
+      ],
+      "people": [
+        "Joel Schumacher",
+        "جويل شوماخر",
+        "Colin Farrell",
+        "كولين فاريل",
+        "Kiefer Sutherland",
+        "كيفر ساذرلاند",
+        "Forest Whitaker",
+        "فورست ويتكر",
+        "Katie Holmes",
+        "كيتي هولمز",
+        "Radha Mitchell",
+        "رادها ميتشل"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "He takes off his wedding ring before calling another woman.",
+          "source": "https://en.wikiquote.org/wiki/Phone_Booth_(film)",
+          "quote": "I take off my wedding ring to call Pam."
+        },
+        {
+          "level": 1,
+          "fact": "A free pizza arrives for him, and he angrily sends it away.",
+          "source": "https://en.wikipedia.org/wiki/Phone_Booth_(film)",
+          "quote": "he is interrupted by a pizza delivery man who attempts to deliver a free pizza to him, but Stuart aggressively turns him away"
+        },
+        {
+          "level": 2,
+          "fact": "Angry women shout at him because he will not leave their spot.",
+          "source": "https://villains.fandom.com/wiki/The_Caller",
+          "quote": "Stu is harassed by prostitutes who regularly use the phone booth. Knowing that he will die if he leaves the booth, Stu tells them to go away and makes them more and more frustrated."
+        },
+        {
+          "level": 2,
+          "fact": "He secretly lets his wife hear the man threatening him.",
+          "source": "https://en.wikipedia.org/wiki/Phone_Booth_(film)",
+          "quote": "Stuart secretly uses his cell phone to call Kelly, allowing her to overhear his conversation with the caller"
+        },
+        {
+          "level": 3,
+          "fact": "A man attacking him is shot, and everyone thinks he did it.",
+          "source": "https://en.wikipedia.org/wiki/Phone_Booth_(film)",
+          "quote": "the caller shoots Leon dead. The prostitutes immediately blame Stuart, accusing him of having a gun"
+        },
+        {
+          "level": 3,
+          "fact": "The police surround him and ask him to come out, but he refuses.",
+          "source": "https://en.wikipedia.org/wiki/Phone_Booth_(film)",
+          "quote": "NYPD Captain Ed Ramey seals off the area and negotiates to make Stuart leave the booth, but he refuses."
+        },
+        {
+          "level": 4,
+          "fact": "He answers a call in the street, and the stranger knows his name.",
+          "source": "https://en.wikipedia.org/wiki/Phone_Booth_(film)",
+          "quote": "As soon as Stuart completes his call, the phone rings. Stuart answers; a man on the other end, who knows his name"
+        },
+        {
+          "level": 4,
+          "fact": "The voice forces him to confess to his wife in the street.",
+          "source": "https://en.wikipedia.org/wiki/Phone_Booth_(film)",
+          "quote": "As Kelly and Pam both arrive on the scene, the caller demands that Stuart tell Kelly the truth, which he does."
+        },
+        {
+          "level": 5,
+          "fact": "If he hangs up, he will be killed.",
+          "source": "https://en.wikiquote.org/wiki/Phone_Booth_(film)",
+          "quote": "picks up a ringing receiver in a phone booth is told that if he hangs up, he'll be killed."
+        },
+        {
+          "level": 5,
+          "fact": "A hidden sniper will shoot him if he steps outside.",
+          "source": "https://villains.fandom.com/wiki/The_Caller",
+          "quote": "telling him not to exit the phone booth or else he will be shot with a sniper rifle"
+        }
+      ]
+    },
+    {
+      "key": "rocky",
+      "titleEn": "Rocky",
+      "titleAr": "روكي",
+      "article": "https://en.wikipedia.org/wiki/Rocky",
+      "accepted": [
+        "Rocky",
+        "روكي",
+        "Rocky 1",
+        "روكي 1",
+        "Rocky I"
+      ],
+      "giveaways": [
+        "Rocky",
+        "روكي",
+        "بالبوا",
+        "Balboa"
+      ],
+      "people": [
+        "John G. Avildsen",
+        "جون أفيلدسن",
+        "Sylvester Stallone",
+        "سيلفستر ستالون",
+        "Talia Shire",
+        "تاليا شاير",
+        "Burt Young",
+        "بيرت يونغ",
+        "Carl Weathers",
+        "كارل ويذرز",
+        "Burgess Meredith",
+        "بيرجس ميريديث"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "He bribes the worker to open the empty ice rink for a date.",
+          "source": "https://en.wikipedia.org/wiki/Rocky",
+          "quote": "Rocky bribes a janitor to allow them to skate after closing hours on a deserted ice skating rink"
+        },
+        {
+          "level": 1,
+          "fact": "He collects debts for a loan shark to earn a living.",
+          "source": "https://en.wikipedia.org/wiki/Rocky",
+          "quote": "works as a debt collector for a Mafia loan shark"
+        },
+        {
+          "level": 2,
+          "fact": "He likes a shy girl who works at the pet shop.",
+          "source": "https://rocky.fandom.com/wiki/Adrian_Balboa",
+          "quote": "would visit from time to time to buy food and pet supplies for his turtles. When Rocky told Paulie that he intended to go out on a date with the shy, bookish, and bespectacled Adrian"
+        },
+        {
+          "level": 2,
+          "fact": "The champion picks him from a book because of his nickname.",
+          "source": "https://en.wikiquote.org/wiki/Rocky_(film)",
+          "quote": "[shows Jergens somebody in a local fight book] This is what I'm looking for. 'The Italian Stallion.'"
+        },
+        {
+          "level": 3,
+          "fact": "He drinks raw eggs to get stronger.",
+          "source": "https://tropedia.fandom.com/wiki/Rocky_(film)",
+          "quote": "Raw Eggs Make You Stronger: The famous \"[http://www.youtube.com/watch?v=NhkdLHSKo9s egg drinking scene]\""
+        },
+        {
+          "level": 3,
+          "fact": "He trains by punching hanging meat in a freezer.",
+          "source": "https://rocky.fandom.com/wiki/Rocky_Balboa",
+          "quote": "a meat-packing-plant worker, lets him practice his punches on the carcasses hanging in the freezers"
+        },
+        {
+          "level": 4,
+          "fact": "He runs up the museum steps in training.",
+          "source": "https://en.wikipedia.org/wiki/Rocky",
+          "quote": "running up the steps of the Philadelphia Museum of Art as part of his training regimen"
+        },
+        {
+          "level": 4,
+          "fact": "An unknown boxer gets a chance against the world champion.",
+          "source": "https://en.wikipedia.org/wiki/Rocky",
+          "quote": "Apollo decides to give a local contender a chance to challenge him"
+        },
+        {
+          "level": 5,
+          "fact": "He tells Adrian he only wants to last against Apollo Creed.",
+          "source": "https://en.wikipedia.org/wiki/Rocky",
+          "quote": "He confesses to Adrian that he does not believe he can win but strives to go the distance against Apollo, which no other fighter has done"
+        }
+      ]
+    },
+    {
+      "key": "top-gun",
+      "titleEn": "Top Gun",
+      "titleAr": "توب غان",
+      "article": "https://en.wikipedia.org/wiki/Top_Gun",
+      "accepted": [
+        "Top Gun",
+        "توب غان",
+        "توب جن",
+        "توب قن",
+        "توب غن",
+        "توب جان",
+        "توب قان",
+        "Top Gun 1",
+        "توب غان 1",
+        "توب قن 1",
+        "توب جن 1"
+      ],
+      "giveaways": [
+        "Top Gun",
+        "توب غان",
+        "توب جن",
+        "توب قن",
+        "توب غن",
+        "توب جان"
+      ],
+      "people": [
+        "Tony Scott",
+        "توني سكوت",
+        "Tom Cruise",
+        "توم كروز",
+        "Kelly McGillis",
+        "كيلي ماكغيليس",
+        "Val Kilmer",
+        "فال كيلمر",
+        "Anthony Edwards",
+        "أنتوني إدواردز",
+        "Meg Ryan",
+        "ميغ رايان"
+      ],
+      "scenes": [
+        {
+          "level": 1,
+          "fact": "He flirts with a woman, and next day she is his teacher.",
+          "source": "https://en.wikipedia.org/wiki/Top_Gun",
+          "quote": "Maverick unsuccessfully approaches a woman at a bar. He learns the next day she is an astrophysicist and civilian Top Gun instructor"
+        },
+        {
+          "level": 1,
+          "fact": "Two friends sing Great Balls of Fire at the piano.",
+          "source": "https://en.wikipedia.org/wiki/Top_Gun",
+          "quote": "Goose and Maverick singing \"Great Balls of Fire\" while seated at the piano"
+        },
+        {
+          "level": 2,
+          "fact": "The rivals play volleyball on the beach.",
+          "source": "https://topgun.fandom.com/wiki/Top_Gun",
+          "quote": "That afternoon the boys have a volleyball match out on the beach against Iceman, Slider, Hollywood, and Wolfman."
+        },
+        {
+          "level": 2,
+          "fact": "He flies past the tower and the commander spills his coffee.",
+          "source": "https://topgun.fandom.com/wiki/Top_Gun",
+          "quote": "Maverick and Goose buzz the tower and spill coffee all over Johnson who is the tower commander."
+        },
+        {
+          "level": 3,
+          "fact": "He flies upside down over the enemy while his friend takes a photo.",
+          "source": "https://topgun.fandom.com/wiki/Top_Gun",
+          "quote": "flies upside down, and flips the bird at him while Goose takes his picture"
+        },
+        {
+          "level": 3,
+          "fact": "Almost out of fuel, he goes back to guide his scared friend.",
+          "source": "https://en.wikipedia.org/wiki/Top_Gun",
+          "quote": "Maverick, despite being low on fuel, defies orders to land first, so he can shepherd him back to the carrier"
+        },
+        {
+          "level": 4,
+          "fact": "Two friends say together: I feel the need for speed.",
+          "source": "https://en.wikiquote.org/wiki/Top_Gun",
+          "quote": "Maverick: I feel the need... Maverick and Goose: ...the need for speed!"
+        },
+        {
+          "level": 4,
+          "fact": "Iceman tells his rival that his flying is dangerous.",
+          "source": "https://en.wikipedia.org/wiki/Top_Gun",
+          "quote": "Maverick's rival, Lieutenant Tom \"Iceman\" Kazansky, calls his behavior \"foolish,\" \"dangerous,\" and worse than the enemy"
+        },
+        {
+          "level": 5,
+          "fact": "Maverick and Goose are sent to the navy school for fighter pilots.",
+          "source": "https://en.wikipedia.org/wiki/Top_Gun",
+          "quote": "loses his opportunity to attend Top Gun, the Naval Fighter Weapons School at Naval Air Station Miramar. Maverick and Goose are sent in his place"
+        }
+      ]
+    }
+  ]
+}

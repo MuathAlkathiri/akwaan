@@ -14,6 +14,7 @@ import {
   type SongSoundFamilyKey,
 } from '../domain/song-sound';
 import { SongSoundQuestionService } from './song-sound-question.service';
+import { LaqathaFilmService } from './laqatha-film.service';
 import { SongFinderService } from './song-finder.service';
 import {
   BadRequestException,
@@ -35,6 +36,7 @@ import {
   ANSWER_MODE_COMPATIBLE_ITEM_MODES,
   ChallengeAnswerMode,
   FIRST_NOTE_SLUG,
+  LAQATHA_SLUG,
   MARHALA_CONSUMABLE_ITEM_MODES,
   MARHALA_SLUG,
   WorldContentStatus,
@@ -47,6 +49,7 @@ import {
   BudgetExceededError,
   CONTENT_ENGINE_ENABLED,
   ENGINE_AI_PROVIDER,
+  ENGINE_FACT_ASSESSMENT_MODEL,
   ENGINE_LIVE_PROVIDER_ENABLED,
   microsToSar,
   PricingUnavailableError,
@@ -421,6 +424,7 @@ export class EngineJobAdminService {
     @Optional() private readonly ownerTaste?: OwnerTasteService,
     @Optional() private readonly songSounds?: SongSoundQuestionService,
     @Optional() private readonly songFinder?: SongFinderService,
+    @Optional() private readonly laqathaFilms?: LaqathaFilmService,
   ) {}
 
   /**
@@ -839,6 +843,14 @@ export class EngineJobAdminService {
     judgePromptTokensPerCall: number;
     judgeMaxOutputTokensPerCall: number;
   } {
+    // القطها: any films of the list price the batch; which ones are drawn is
+    // the job's to decide.
+    const films =
+      generationSpec.mechanicKey === LAQATHA_SLUG
+        ? (this.laqathaFilms
+            ?.records(generationSpec.scopeKey)
+            .slice(0, generationSpec.targetCount) ?? [])
+        : null;
     const { prompt: generationPrompt, stable } = composeGenerationPromptParts(
       context,
       generationSpec.targetCount,
@@ -850,6 +862,7 @@ export class EngineJobAdminService {
         generationPlan,
         ownerTaste: taste?.taste,
         existingPrompts: taste?.avoid,
+        laqathaFilms: films,
       },
       () => resolveRyoMixedDifficultyTargets(this.config),
     );
@@ -923,19 +936,33 @@ export class EngineJobAdminService {
       0,
       generationSpec.targetCount - composedCount,
     );
-    const maxJudgeEstimatedMicros = this.budget.estimate({
-      provider: generationSpec.provider,
-      model: qualityModel,
-      callsExpected: authoredCount,
-      expected: {
-        promptTokens: judgePromptTokensPerCall,
-        cacheablePromptTokens: estimateQualityJudgePromptTokens(
-          context.mechanic ?? '',
-          '',
-        ),
-        maxOutputTokens: judgeMaxOutputTokensPerCall,
-      },
-    });
+    const filmChecksMicros =
+      films && this.laqathaFilms
+        ? this.laqathaFilms.checksEstimateMicros({
+            provider: generationSpec.provider,
+            writerModel: generationSpec.generationModel,
+            checkModel:
+              this.config.get<string>(ENGINE_FACT_ASSESSMENT_MODEL)?.trim() ||
+              qualityModel,
+            films,
+            writerOutputTokens: generationMaxOutputTokens,
+          })
+        : null;
+    const maxJudgeEstimatedMicros =
+      filmChecksMicros ??
+      this.budget.estimate({
+        provider: generationSpec.provider,
+        model: qualityModel,
+        callsExpected: authoredCount,
+        expected: {
+          promptTokens: judgePromptTokensPerCall,
+          cacheablePromptTokens: estimateQualityJudgePromptTokens(
+            context.mechanic ?? '',
+            '',
+          ),
+          maxOutputTokens: judgeMaxOutputTokensPerCall,
+        },
+      });
 
     // With retrieval switched off, claims stay UNRESOLVED and the orchestrator
     // still judges them (§30 Track B), so every candidate can reach the judge

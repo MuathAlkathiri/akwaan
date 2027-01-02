@@ -1277,6 +1277,21 @@ whole file into a prompt.
 
 ---
 
+### D-147 · القطها: خمسة مشاهد من الفيلم، من الأصعب للأسهل
+
+- date: 2027-01-02
+- provenance: owner, اعتماد شكل السؤال مع مثالين (منقولة من جلسة المراجعة)
+- applies: world=movies; scope=*; mechanic=laqatha; family=five-clue-movie-ladder
+- type: rule
+- status: active
+- supersedes: none؛ يحل محل وصف «تفصيلة يعرفها المتابع» وصورة الدليل الرابع والعنوان العربي أول في `WORLD_PLAN.md`
+- enforced: `laqatha-films.spec.ts`؛ `laqatha-films-lists.spec.ts`؛ `laqatha-generation.spec.ts`؛ human (المتعة)
+- decision: كل دليل شي يصير داخل الفيلم، 8 كلمات أو أقل، بسعودي بسيط، وأسماء الأفلام والشخصيات بالإنجليزي. بدون ممثل ولا مخرج ولا سنة ولا إيرادات ولا جوائز، وبدون الاسم ولا كلمة تكشفه، وبدون حرق النهاية. أغلب الناس يعرفونه عند الدليل الثالث أو الرابع، والخامس شبه واضح. نص بس، وكل دليل له مصدر.
+- limit: الفيلم ينسأل مرة وحدة في عالم الأفلام، وما ينسأل في القطها إذا القنبلة تسأل عن اسمه في نفس السكوب.
+- note: جزء من سلسلة له جوابه: اسمه أو السلسلة مع رقمه. «Harry Potter» لحالها ما تنحسب.
+
+---
+
 ## Open questions for the owner
 
 Collected by `python3 decisions.py --status open,conflict`. As of v2 (2026-12-03): none open. Decisions whose enforcement lags the repo are listed in `ai/content-skills/FOLLOW_UPS.md`.

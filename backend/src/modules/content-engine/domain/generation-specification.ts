@@ -90,6 +90,9 @@ export const MECHANIC_ANSWER_MODES = {
   // رسالة من المسافر: a place drawn from the Scope's checked list. The model
   // writes its clues and forbidden words only (`domain/travel-call-places.ts`).
   'travel-call': 'travel_call',
+  // القطها: a film drawn from the Scope's checked list, typed and matched by
+  // text. The model writes its five clues only (`domain/laqatha-films.ts`).
+  laqatha: 'match',
 } as const;
 
 export type GeneratorMechanicKey = keyof typeof MECHANIC_ANSWER_MODES;
@@ -129,6 +132,7 @@ const MECHANIC_PROMPT_VERSIONS: Partial<Record<GeneratorMechanicKey, string>> =
     marhala: 'marhala-v6',
     'moving-xo': 'moving-xo-v3',
     'qassa-athar': 'qassa-athar-v1',
+    laqatha: 'laqatha-v1',
   };
 
 /** The prompt/schema revision a mechanic is generated with, if it can be. */
