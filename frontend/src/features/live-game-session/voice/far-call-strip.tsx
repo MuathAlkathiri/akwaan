@@ -59,7 +59,8 @@ export function FarCallStrip({
           type="button"
           data-testid="far-call-enter"
           onClick={enter}
-          className={cn(styles.button, styles.enter)}
+          // Gold while the call waits for this press; quiet once it has its phone.
+          className={cn(styles.button, (far || !holder) && styles.enter)}
         >
           {far ? "ادخل المكالمة" : "خل جوالي للمكالمة"}
         </button>
