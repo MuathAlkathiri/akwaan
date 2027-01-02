@@ -2,7 +2,8 @@ import { micIsOpen, onMicChange } from "../match/components/stage/phone-sound";
 
 /**
  * When the call must be silent both ways: while this phone listens for an
- * answer or records a voice, and while a song or a clip plays on it. It is read
+ * answer or records a voice, and while a song or a clip plays on it, or in the
+ * copy of the TV standing in its page. It is read
  * from what is happening now, never counted, so nothing can leave it on.
  */
 
@@ -10,6 +11,15 @@ import { micIsOpen, onMicChange } from "../match/components/stage/phone-sound";
 const callSounds = new WeakSet<HTMLMediaElement>();
 export const markCallSound = (element: HTMLMediaElement) =>
   void callSounds.add(element);
+
+/** The copy of the TV in this page is playing a clip; it says so itself. */
+let copyPlays = false;
+const copyListeners = new Set<() => void>();
+export function setCopyPlays(plays: boolean) {
+  if (plays === copyPlays) return;
+  copyPlays = plays;
+  copyListeners.forEach((listener) => listener());
+}
 
 /** A clip that stands still this long is not playing, whatever it says. */
 export const CLIP_STUCK_MS = 4_000;
@@ -44,7 +54,7 @@ export function watchQuiet(onChange: (quiet: boolean) => void): () => void {
       if (heard(element, state)) clip = true;
       else if (element.paused || element.ended || element.error) forget(element);
     }
-    const next = micIsOpen() || clip;
+    const next = micIsOpen() || copyPlays || clip;
     // Looked at while there is something to look at, and no longer.
     if (clips.size && !timer) timer = setInterval(look, LOOK_MS);
     if (!clips.size && timer) {
@@ -83,12 +93,14 @@ export function watchQuiet(onChange: (quiet: boolean) => void): () => void {
   };
   document.addEventListener("play", onPlay, true);
   const stopMic = onMicChange(look);
+  copyListeners.add(look);
   look();
 
   return () => {
     if (prototype.play === through) prototype.play = play;
     document.removeEventListener("play", onPlay, true);
     stopMic();
+    copyListeners.delete(look);
     clearInterval(timer);
     for (const element of [...clips.keys()]) forget(element);
   };

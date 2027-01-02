@@ -20,7 +20,7 @@ import {
 } from "./call-mic";
 import { watchQuiet } from "./call-quiet";
 import { RelayedCall, type CallState, type VoiceCall } from "./voice-call";
-import type { VoiceTo } from "./voice-channel";
+import type { VoiceChannel, VoiceTo } from "./voice-channel";
 
 /** After a phone gives its microphone back, whether it really did. */
 export const MIC_SETTLE_MS = 2_500;
@@ -46,6 +46,15 @@ export interface RoomVoice {
   quiet: boolean;
   /** Who is talking, this player included. */
   talking: ReadonlySet<string>;
+  /** The bomb is typed while this is on: listening for it would take the mic. */
+  typed: boolean;
+}
+
+/** A call the player chose, and may be put out of: of a match with a TV. */
+export interface ChosenCall {
+  channel: VoiceChannel;
+  typed: boolean;
+  onEnd: () => void;
 }
 
 const VoiceContext = createContext<RoomVoice | undefined>(undefined);
@@ -78,8 +87,12 @@ const NOBODY: ReadonlySet<string> = new Set();
  */
 export function useVoiceCall(
   me: LiveSessionSnapshot["participants"][number] | undefined,
+  chosen?: ChosenCall,
 ): RoomVoice | undefined {
-  const { snapshot, voice: channel, connectionEpoch } = useLiveSession();
+  const { snapshot, voice, connectionEpoch } = useLiveSession();
+  const channel = chosen?.channel ?? voice;
+  const onEnd = useRef(chosen?.onEnd);
+  onEnd.current = chosen?.onEnd;
   const id = me?.teamId ? me.id : undefined;
   const room = snapshot?.sessionId;
   const [state, setState] = useState<CallState>("trying");
@@ -164,11 +177,18 @@ export function useVoiceCall(
 
   // One call for each connection: the server closes a phone's call with it.
   useEffect(() => {
-    if (!channel || !id) return;
+    if (!channel || !id) {
+      // The next one starts from its beginning.
+      setState("trying");
+      return;
+    }
     setState((before) =>
       before === "on" ? "connecting" : before === "off" ? "trying" : before,
     );
-    const opened = new RelayedCall(channel, id, setState);
+    const opened = new RelayedCall(channel, id, (next) => {
+      setState(next);
+      if (next === "off") onEnd.current?.();
+    });
     call.current = opened;
     if (track.current) opened.setMic(track.current);
     route();
@@ -313,8 +333,9 @@ export function useVoiceCall(
     setTo,
     // And while «فريقي بس» is chosen: a mate who left must not turn what this
     // player says into something the rival hears.
-    choosesTo: !isOnePlayerASide(snapshot) || to === "team",
+    choosesTo: !chosen && (!isOnePlayerASide(snapshot) || to === "team"),
     quiet,
     talking,
+    typed: chosen?.typed ?? true,
   };
 }

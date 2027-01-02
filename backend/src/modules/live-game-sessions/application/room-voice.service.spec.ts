@@ -1,6 +1,8 @@
 import { Logger } from '@nestjs/common';
 import { VOICE_CALL_MS, VOICE_PLAYER_PACE } from '../domain/room-voice';
+import { LiveSessionDomainError } from '../domain/live-session.errors';
 import {
+  FarCall,
   RoomVoiceService,
   VOICE_FORGET_MS,
   VOICE_SWEEP_MS,
@@ -67,15 +69,35 @@ const settle = async () => {
   for (let turn = 0; turn < 20; turn += 1) await Promise.resolve();
 };
 
-function setUp(
-  options: { on?: string; phones?: boolean; rivals?: number } = {},
-) {
+function setUp(options: { on?: string; far?: string; phones?: boolean } = {}) {
   const players = [
     { id: 'noura', teamId: 'blue' },
     { id: 'sara', teamId: 'blue' },
     { id: 'fahd', teamId: 'pink' },
   ];
   const state = { status: 'active' };
+  /** The far link of the room: its token is `link-1`, until it is off. */
+  const link = { id: 'link-1', open: true };
+  let turnedOff: (sessionId: string) => void = () => {};
+  const refuse = () =>
+    Promise.reject(new LiveSessionDomainError('VIEWER_LINK_UNAVAILABLE', ''));
+  const links = {
+    authenticate: jest.fn((token: string) =>
+      link.open && token === link.id
+        ? Promise.resolve({ kind: 'viewer', linkId: link.id, sessionId: 's1' })
+        : token === 'link-other'
+          ? Promise.resolve({ kind: 'viewer', linkId: 'x', sessionId: 's2' })
+          : refuse(),
+    ),
+    watch: jest.fn((actor: { linkId: string }) =>
+      link.open && actor.linkId === link.id && state.status === 'active'
+        ? Promise.resolve({})
+        : refuse(),
+    ),
+    onTurnedOff: (listener: (sessionId: string) => void) => {
+      turnedOff = listener;
+    },
+  };
   const carrier = new FakeCarrier();
   const voice = new RoomVoiceService(
     {
@@ -85,11 +107,17 @@ function setUp(
         activeTeamPlayers: () => players.map((one) => ({ ...one })),
       }),
     } as never,
-    { get: () => options.on ?? 'true' } as never,
+    {
+      get: (name: string) =>
+        name === 'MINI_VOICE_ENABLED' ? (options.on ?? 'true') : options.far,
+    } as never,
     carrier,
+    links as never,
   );
+  const rooms: FarCall[] = [];
+  voice.onFarCall((_, call) => rooms.push(call));
   const told: Record<string, VoiceNotice[]> = {};
-  const join = (who: string, phone = who, here = true) =>
+  const join = (who: string, phone = who, here = true, take = false) =>
     voice.join(
       's1',
       {
@@ -98,6 +126,7 @@ function setUp(
         tell: (notice) => (told[phone] ??= []).push(notice),
       },
       () => here,
+      take,
     );
   const publish = (who: string) =>
     voice.publish('s1', who, {
@@ -105,8 +134,8 @@ function setUp(
       mids: { all: '0', team: '1' },
     });
   /** In, speaking, and given every voice there is. */
-  const enter = async (who: string) => {
-    await join(who);
+  const enter = async (who: string, take = false) => {
+    await join(who, who, true, take);
     await publish(who);
   };
   const hear = async (who: string) => {
@@ -125,6 +154,13 @@ function setUp(
       .sort();
   return {
     voice,
+    links,
+    link,
+    turnOff: () => {
+      link.open = false;
+      turnedOff('s1');
+    },
+    rooms,
     carrier,
     players,
     state,
@@ -362,5 +398,182 @@ describe('RoomVoiceService', () => {
     expect(await voice.hear('s1', 'fahd')).toMatchObject({
       code: 'VOICE_AGAIN',
     });
+  });
+});
+
+describe('the call of a match with a TV', () => {
+  beforeEach(() => {
+    jest.spyOn(Logger.prototype, 'warn').mockImplementation();
+  });
+  afterEach(() => {
+    jest.useRealTimers();
+    jest.restoreAllMocks();
+  });
+
+  /** noura is the far friend; sara and fahd are in the room. */
+  async function withFar() {
+    const room = setUp({ on: 'false', far: 'true', phones: false });
+    await room.voice.farCall('s1', 'noura', 'link-1');
+    return room;
+  }
+
+  it('is opened by its own switch, and neither switch opens the other', async () => {
+    const mini = setUp({ on: 'true', phones: false });
+    expect(await mini.voice.farCall('s1', 'noura', 'link-1')).toEqual({
+      ok: false,
+      code: 'VOICE_OFF',
+    });
+    expect(await mini.join('noura')).toMatchObject({ ok: false });
+    for (const on of ['TRUE', '1', 'yes', undefined]) {
+      expect(setUp({ far: on }).voice.farEnabled).toBe(false);
+    }
+    const far = setUp({ on: 'false', far: 'true', phones: true });
+    expect(await far.join('noura')).toEqual({ ok: false, code: 'VOICE_OFF' });
+    const keyless = setUp({ far: 'true' });
+    keyless.carrier.ready = false;
+    expect(keyless.voice.farEnabled).toBe(false);
+  });
+
+  it('is there for nobody while no far friend plays', async () => {
+    const { voice, join, carrier, rooms } = setUp({
+      far: 'true',
+      phones: false,
+    });
+    expect(await voice.farCall('s1', 'sara')).toEqual({
+      ok: true,
+      open: false,
+      far: false,
+    });
+    expect(await join('sara', 'sara', true, true)).toEqual({
+      ok: false,
+      code: 'VOICE_NOT_SEATED',
+    });
+    expect(carrier.lines.size).toBe(0);
+    expect(rooms).toEqual([]);
+  });
+
+  it('believes the link alone, and only with a seat in its own match', async () => {
+    const { voice, rooms } = setUp({ far: 'true', phones: false });
+    for (const [who, token] of [
+      ['noura', 'made-up'],
+      ['noura', 'link-other'],
+      ['noura', { far: true }],
+      ['a-copy-of-the-tv', 'link-1'],
+    ] as const) {
+      expect(await voice.farCall('s1', who, token)).toMatchObject({
+        open: false,
+        far: false,
+      });
+    }
+    expect(rooms).toEqual([]);
+    expect(await voice.farCall('s1', 'noura', 'link-1')).toEqual({
+      ok: true,
+      open: true,
+      far: true,
+    });
+    expect(rooms).toEqual([{ open: true }]);
+    expect(await voice.farCall('s1', 'sara')).toMatchObject({
+      open: true,
+      far: false,
+    });
+  });
+
+  it('has one phone of the room, and the one that asks takes its place', async () => {
+    const { join, enter, told, rooms, carrier } = await withFar();
+    await enter('noura');
+    await enter('sara', true);
+    expect(rooms.at(-1)).toEqual({ open: true, phone: 'sara' });
+    // Back after a lost network, without a press: it takes nobody's place.
+    expect(await join('fahd')).toEqual({ ok: false, code: 'VOICE_TAKEN' });
+    expect(told.sara ?? []).not.toContain('elsewhere');
+    expect(await join('fahd', 'fahd', true, true)).toEqual({ ok: true });
+    expect(told.sara.at(-1)).toBe('elsewhere');
+    expect(told.noura ?? []).not.toContain('elsewhere');
+    expect(rooms.at(-1)).toEqual({ open: true, phone: 'fahd' });
+    const line = [...carrier.lines.keys()][1];
+    expect(carrier.closed).toEqual(
+      expect.arrayContaining([`${line}/0`, `${line}/1`]),
+    );
+    expect(await join('sara')).toEqual({ ok: false, code: 'VOICE_TAKEN' });
+  });
+
+  it('keeps one phone of the room when two ask at once', async () => {
+    const { voice, join, told, rooms } = await withFar();
+    await Promise.all([
+      join('sara', 'sara', true, true),
+      join('fahd', 'fahd', true, true),
+    ]);
+    const { phone } = rooms.at(-1)!;
+    const loser = phone === 'sara' ? 'fahd' : 'sara';
+    expect(told[loser]).toEqual(['elsewhere']);
+    expect(await voice.hear('s1', loser)).toMatchObject({ ok: false });
+  });
+
+  it('takes every far friend beside the room, and all hear all', async () => {
+    const { voice, enter, hear, carrier, names, given } = await withFar();
+    await voice.farCall('s1', 'fahd', 'link-1');
+    for (const [index, who] of ['noura', 'sara', 'fahd'].entries()) {
+      await enter(who, who === 'sara');
+      names.set([...carrier.lines.keys()][index], who);
+    }
+    for (const who of ['noura', 'sara', 'fahd']) await hear(who);
+    const [noura, sara, fahd] = carrier.lines.keys();
+    expect(given(noura)).toEqual(['fahd:all', 'sara:all']);
+    expect(given(sara)).toEqual(['fahd:all', 'noura:all']);
+    expect(given(fahd)).toEqual(['noura:all', 'sara:all']);
+  });
+
+  it('goes on through a change of sides', async () => {
+    const { voice, enter, players, told } = await withFar();
+    await enter('noura');
+    players[0].teamId = 'pink';
+    await voice.reseat('s1');
+    expect(told.noura ?? []).toEqual([]);
+  });
+
+  it('says so when the room has no phone in it any more', async () => {
+    const { voice, enter, rooms } = await withFar();
+    await enter('sara', true);
+    voice.leave('s1', 'sara');
+    expect(rooms.at(-1)).toEqual({ open: true });
+  });
+
+  it('closes when the link is turned off', async () => {
+    const { enter, turnOff, told, rooms, join } = await withFar();
+    await enter('noura');
+    await enter('sara', true);
+    turnOff();
+    await settle();
+    expect(told.noura.at(-1)).toBe('over');
+    expect(told.sara.at(-1)).toBe('over');
+    expect(rooms.at(-1)).toEqual({ open: false });
+    expect(await join('noura')).toMatchObject({ ok: false });
+  });
+
+  it('closes when its only far friend loses their seat', async () => {
+    const { voice, enter, players, told, rooms } = await withFar();
+    await enter('sara', true);
+    players.splice(0, 1);
+    await voice.reseat('s1');
+    expect(told.sara.at(-1)).toBe('over');
+    expect(rooms.at(-1)).toEqual({ open: false });
+  });
+
+  it('closes with the match, though nobody said it ended', async () => {
+    jest.useFakeTimers();
+    const { enter, state, told, rooms } = await withFar();
+    await enter('noura');
+    state.status = 'finished';
+    await jest.advanceTimersByTimeAsync(VOICE_SWEEP_MS);
+    expect(told.noura.at(-1)).toBe('over');
+    expect(rooms.at(-1)).toEqual({ open: false });
+  });
+
+  it('stays while the database is away', async () => {
+    const { voice, enter, links, told } = await withFar();
+    await enter('noura');
+    links.watch.mockRejectedValueOnce(new Error('down'));
+    await expect(voice.reseat('s1')).rejects.toThrow('down');
+    expect(told.noura ?? []).toEqual([]);
   });
 });

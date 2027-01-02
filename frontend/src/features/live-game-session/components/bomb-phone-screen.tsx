@@ -92,7 +92,8 @@ export function BombPhoneHolder({
   inputDisabled: boolean;
   submitDisabled: boolean;
   sending: boolean;
-  mic: BombMicState;
+  /** `none`: this phone is in a call, and its player types. */
+  mic: BombMicState | "none";
   onMic: () => void;
   micDisabled: boolean;
   onSkip: () => void;
@@ -195,22 +196,24 @@ export function BombPhoneHolder({
                   {...(closed ? { "data-answer": closed } : {})}
                 />
               </label>
-              <button
-                type="button"
-                aria-pressed={mic === "listening"}
-                data-testid="bomb-phone-voice"
-                data-mic={mic}
-                disabled={micDisabled || mic === "unsupported"}
-                onClick={onMic}
-              >
-                {mic === "listening" ? (
-                  <span role="status" data-testid="answer-listening">
-                    {MIC_WORDS.listening}
-                  </span>
-                ) : (
-                  MIC_WORDS[mic]
-                )}
-              </button>
+              {mic !== "none" && (
+                <button
+                  type="button"
+                  aria-pressed={mic === "listening"}
+                  data-testid="bomb-phone-voice"
+                  data-mic={mic}
+                  disabled={micDisabled || mic === "unsupported"}
+                  onClick={onMic}
+                >
+                  {mic === "listening" ? (
+                    <span role="status" data-testid="answer-listening">
+                      {MIC_WORDS.listening}
+                    </span>
+                  ) : (
+                    MIC_WORDS[mic]
+                  )}
+                </button>
+              )}
             </div>
           )}
         </QuestionSheet>

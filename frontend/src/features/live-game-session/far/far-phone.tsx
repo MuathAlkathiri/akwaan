@@ -20,6 +20,7 @@ import { cn } from "@/lib/utils";
 import { useLiveSessionClock } from "../hooks/live-session-clock-context";
 import { useLiveSession } from "../hooks/live-session-context";
 import { phoneCanAct } from "../match/phone-turn";
+import { setCopyPlays } from "../voice/call-quiet";
 import { micIsOpen, onMicChange } from "../match/components/stage/phone-sound";
 import type { ViewerClosed } from "../realtime/live-session-socket";
 import { copyControls, onCopyState, type CopyBoard } from "./copy-bridge";
@@ -154,11 +155,15 @@ function Copy({
         (state) => {
           if (state.audioLocked !== undefined)
             setAudioLocked(state.audioLocked);
+          if (state.plays !== undefined) setCopyPlays(state.plays);
           if (state.board !== undefined) setBoard(state.board ?? undefined);
           if (state.problem !== undefined) {
             setProblem(state.problem ?? undefined);
             // A closed link takes the picture with it.
-            if (state.problem) setBoard(undefined);
+            if (state.problem) {
+              setBoard(undefined);
+              setCopyPlays(false);
+            }
           }
           settle();
         },
@@ -169,6 +174,8 @@ function Copy({
     () => onMicChange((open) => copyControls(frame.current)?.holdCues(open)),
     [],
   );
+  // A copy that is taken away plays nothing.
+  useEffect(() => () => setCopyPlays(false), []);
   // The copy never takes a touch, so the phone's own taps let it sound. An
   // iPhone counts the end of a touch, not its beginning.
   useEffect(() => {

@@ -8,6 +8,7 @@ import {
 import type { GameplayRuntimeSnapshot } from "../model";
 import { useAudioLocked } from "../match/components/countdown-sound";
 import { unlockHostSound } from "../match/components/host-sound";
+import { watchQuiet } from "../voice/call-quiet";
 import type { ViewerClosed } from "../realtime/live-session-socket";
 import { holdPageCues, setPageMuted } from "./page-sound";
 import type { FarProblem } from "./use-watched-room";
@@ -44,6 +45,8 @@ export interface CopyState {
   board?: CopyBoard | null;
   audioLocked?: boolean;
   problem?: FarProblem | ViewerClosed | null;
+  /** A song, a voice or a video is heard from it now. */
+  plays?: boolean;
 }
 
 const FROM_COPY = "akwaan:copy";
@@ -79,6 +82,17 @@ export function useCopyBridge() {
     };
   }, []);
   useEffect(() => tell({ audioLocked }), [audioLocked]);
+  // The room's TV plays the same clip, and the room's phone hears it. So the
+  // call waits for it: the friend has it once, clean, from here.
+  useEffect(() => {
+    if (!onAPhone()) return;
+    tell({ plays: false });
+    const stop = watchQuiet((plays) => tell({ plays }));
+    return () => {
+      stop();
+      tell({ plays: false });
+    };
+  }, []);
 }
 
 /** The copy's side: the picture its stage is showing, while it is a question. */
