@@ -2330,6 +2330,7 @@ describe('automatic batches', () => {
     families = [family()] as object[],
     history = [made('a'), made('b')] as object[],
     status = 'COMPLETE',
+    approved = {} as Record<string, number>,
   } = {}) => {
     const { service, contexts } = build(MECHANIC);
     Object.assign(contexts, {
@@ -2349,7 +2350,12 @@ describe('automatic batches', () => {
           worldKey: 'puzzles',
           scopeKey: 'wordplay-letters',
           totals: {},
-          families: {},
+          families: Object.fromEntries(
+            Object.entries(approved).map(([key, humanApprovedCount]) => [
+              key,
+              { familyKey: key, humanApprovedCount },
+            ]),
+          ),
           warnings: [],
         }),
       } as never,
@@ -2435,6 +2441,49 @@ describe('automatic batches', () => {
     expect(
       plain.planned.mock.calls[0][0].scopeDiversityConstraints,
     ).toBeUndefined();
+  });
+
+  // Production, 2027-01-02: «أرقام من الشاشة» chosen alone came back as «not in
+  // this Scope» though it was active there, with every question approved.
+  it.each([
+    ['is full', { capacity: 5 }, 'ALL_FAMILIES_FULL', 'ممتلئة'],
+    ['is paused', { status: 'paused' }, 'ALL_FAMILIES_PAUSED', 'موقوفة'],
+  ])(
+    'says a family a person chose %s, not that it is missing',
+    async (_state, over, code, word) => {
+      const { service, submit } = setUp({
+        families: [
+          family(over),
+          family({ familyKey: 'other', name: 'منسية', status: 'paused' }),
+        ],
+        approved: { f: 5 },
+      });
+      const chosen = { ...request(MECHANIC), familyKeys: ['f'] };
+      const refused = await service.preflight(chosen);
+      expect(refused).toMatchObject({
+        submissionReady: false,
+        blockedCode: code,
+      });
+      expect(refused.blockedReason).toContain('عائلة لها بنك (f)');
+      expect(refused.blockedReason).toContain(word);
+      // Only what was chosen is spoken of, not every family of the Scope.
+      expect(refused.blockedReason).not.toContain('منسية');
+      expect(refused.blockedReason).not.toContain('كل العوائل');
+      await expect(service.submit(chosen)).rejects.toMatchObject({
+        response: { code },
+      });
+      expect(submit).not.toHaveBeenCalled();
+    },
+  );
+
+  it('still says a chosen family is not in the Scope when it is not', async () => {
+    const { service } = setUp({
+      families: [family({ capacity: 5 })],
+      approved: { f: 5 },
+    });
+    await expect(
+      service.preflight({ ...request(MECHANIC), familyKeys: ['nowhere'] }),
+    ).rejects.toMatchObject({ response: { code: 'FAMILY_KEYS_NOT_IN_SCOPE' } });
   });
 
   it('gives back what a service outage dropped', async () => {
