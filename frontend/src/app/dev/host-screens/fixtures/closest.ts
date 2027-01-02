@@ -342,6 +342,19 @@ export const closest: MechanicBenchFixture = {
       ]),
     ),
     "voice-stage-unjudged": voiceStage(4, VOICE_UNJUDGED),
+    // The ends of the scale, and two equal scores: nobody's stand is gold.
+    "voice-stage-ends": voiceStage(5, {
+      ...items[2],
+      answers: { "team-a": 100, "team-b": 0 },
+      voiceClips: { "team-a": "clip-a", "team-b": null },
+    }),
+    "voice-stage-equal": voiceStage(5, {
+      ...items[2],
+      answers: { "team-a": 70, "team-b": 70 },
+      winnerTeamId: null,
+      tie: true,
+      voiceClips: { "team-a": "clip-a", "team-b": "clip-b" },
+    }),
     "count-before": state(NUMBER_ITEM, { visibleFrom: at(3_250) }, { itemIndex: 0 }),
     count: state(NUMBER_ITEM, { visibleFrom: at(1_700) }, { itemIndex: 0 }),
     // Question 2 with a running clock; one team has locked its estimate.
@@ -436,6 +449,27 @@ export const closest: MechanicBenchFixture = {
           ...turn,
           availableActions: ["mode:submit-voice-mimic"],
           modeState: { ...turn.modeState, isAssignedActor: true, actorTeamId: "team-a" },
+        } as BenchRuntime;
+      })(),
+    },
+    // A phone that only waits: the other team's (next to record), a teammate's.
+    "voice-wait": {
+      participantId: "p-b2",
+      runtime: (() => {
+        const turn = voiceTurn(false);
+        return {
+          ...turn,
+          modeState: { ...turn.modeState, isAssignedActor: true, actorTeamId: "team-b" },
+        } as BenchRuntime;
+      })(),
+    },
+    "voice-wait-hear": {
+      participantId: "p-a2",
+      runtime: (() => {
+        const turn = voiceTurn(true);
+        return {
+          ...turn,
+          modeState: { ...turn.modeState, isAssignedActor: false, actorTeamId: "team-a" },
         } as BenchRuntime;
       })(),
     },

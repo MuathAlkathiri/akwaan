@@ -4,6 +4,7 @@ import {
   Controller,
   Get,
   Inject,
+  Logger,
   NotFoundException,
   Param,
   Post,
@@ -184,6 +185,8 @@ function takeSeconds(buffer: Buffer, declaredMs?: number): number | undefined {
 @UseInterceptors(RefusedCommandInterceptor)
 @Controller('live-game-sessions/:sessionId/closest')
 export class ClosestVoiceMimicController {
+  private readonly logger = new Logger(ClosestVoiceMimicController.name);
+
   constructor(
     @Inject(GAMEPLAY_RUNTIME_REPOSITORY)
     private readonly runtimes: GameplayRuntimeRepository,
@@ -373,6 +376,8 @@ export class ClosestVoiceMimicController {
 
     const clip = this.clips.get(sessionId, clipId);
     if (!clip) {
+      // A reveal that was silent for the room, with nobody's name or id.
+      this.logger.warn('A voice-mimic take was asked for and is not held');
       throw new NotFoundException('Voice mimic clip not found or expired');
     }
 

@@ -68,7 +68,8 @@ export const CLOSEST_COPY = {
   recording: "يسجّلون...",
   laughing: "يسمعون ويضحكون",
   bothCount: "النبرة والكلمات، الثنتين تنحسب",
-  yourTurn: "دوركم، قلّدوه!",
+  yourTurn: "دورك، التسجيل عندك!",
+  yourTurnNext: "بعدهم دورك",
   nextPhone: "السؤال اللي بعده",
   results: "شوفوا النتيجة",
   even: "تعادل",
@@ -143,6 +144,11 @@ export function closestVoiceTurnTitle(teamName: string): string {
   return `دور ${teamName} يقلّدون!`;
 }
 
+/** «دور سارة»: whose turn to record, over the room's screen. */
+export function closestVoicePersonTitle(name: string): string {
+  return `دور ${name}`;
+}
+
 /** «بعد المقطع، أول دور على معذه». */
 export function closestVoiceStartsLine(teamName: string): string {
   return `بعد المقطع، ${personPhrase("opening", teamName)}`;
@@ -158,7 +164,7 @@ export function closestGapLine(gap: string): string {
   return `بينهم وبينه ${gap}`;
 }
 
-/** «الحين معذه» / «بعدهم الفريق الثاني». */
+/** «الحين سارة» / «بعدهم معاذ»; a team's name where the player's is unknown. */
 export function closestVoiceNowChip(teamName: string): string {
   return `الحين ${teamName}`;
 }

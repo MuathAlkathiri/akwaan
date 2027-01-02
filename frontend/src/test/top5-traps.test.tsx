@@ -404,6 +404,31 @@ describe("the room's screen", () => {
     );
     expect(screen.getByTestId("top5-line")).toHaveTextContent("أسود الشمال");
   });
+
+  // Safari gives an `<svg>` with no width of its own all the room there is, and
+  // the trap covered the names on a real iPhone. Chromium hid it.
+  it("gives every trap on the phone's end screen a width of its own", () => {
+    render(
+      tree(
+        state("topic-end", {
+          remaining: 0,
+          lastTopic: true,
+          scoresJson: JSON.stringify({ [A]: 5, [B]: 2 }),
+          topicResultJson: JSON.stringify({
+            traps: { [A]: ["c6", "c7"], [B]: ["c7", "c1"] },
+            scores: { [A]: 5, [B]: 2 },
+            entries: JSON.parse(names({ c1: { rank: 1 } })),
+          }),
+        }),
+        "p-a",
+      ),
+    );
+    const traps = screen.getAllByTestId("top5-trap");
+    expect(traps.length).toBeGreaterThan(0);
+    for (const trap of traps) {
+      expect(Number(trap.getAttribute("width"))).toBeGreaterThan(0);
+    }
+  });
 });
 
 describe("two phones and no TV", () => {

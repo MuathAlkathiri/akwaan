@@ -62,10 +62,21 @@ export const VOICE_REVEAL_PHONE_LAG_MS = 500;
 const LOAD_MS = 1_000;
 
 /**
+ * Says on the console that a sound of the reveal was not heard, and why. Never
+ * who recorded it, its id or its address.
+ */
+export function warnVoiceReveal(
+  what: "original" | "take",
+  reason: string,
+): void {
+  console.warn(`[voice-reveal] ${what} not played: ${reason}`);
+}
+
+/**
  * Plays each stage's sound through one audio element, so two can never be
- * heard together. The server's clock moves the stages on whatever the sound
- * does; a take that ends early, is missing or will not play only lets its own
- * team's words out sooner.
+ * heard together. Only the server's clock moves the stages on: a take that is
+ * lost, blocked or broken is a silent stage, and its score still waits for its
+ * own.
  */
 export function useVoiceRevealPlayback({
   audioRef,
@@ -83,9 +94,10 @@ export function useVoiceRevealPlayback({
   takeUrls: Readonly<Record<string, string>>;
   failedTakes: Readonly<Record<string, boolean>>;
 }): {
-  /** This stage's sound is over, or will never play. */
+  /** This stage's sound is over, or is not playing: its bars rest. */
   over: boolean;
   onEnded: () => void;
+  onError: () => void;
 } {
   const step = moment?.step;
   const key = step ? `${step.stage}:${step.teamId ?? ""}:${step.at}` : "";
@@ -98,35 +110,56 @@ export function useVoiceRevealPlayback({
   const [overKey, setOverKey] = useState("");
   const now = useRef(serverNowMs);
   now.current = serverNowMs;
-  const current = useRef(key);
-  current.current = key;
+  const current = useRef({ key, stage: step?.stage });
+  current.current = { key, stage: step?.stage };
 
   useEffect(() => {
     const element = audioRef.current;
     if (!element || !url || !step) return;
     let left = false;
-    const giveUp = () => {
-      if (!left) setOverKey(key);
-    };
-    const isOriginal = step.stage === "original";
+    const what = step.stage === "original" ? "original" : "take";
     const stopAtLimit = () => {
       if (element.currentTime >= CLOSEST_VOICE_MIMIC_PLAY_MAX_SECONDS) {
         element.pause();
       }
     };
-    try {
-      element.src = url;
-      // Opened late, by a slow load or a reload: join it where it is, so it
-      // still ends when its stage does.
-      const lateMs = (now.current ?? 0) - Date.parse(step.at) - LOAD_MS;
-      element.currentTime = Math.max(0, lateMs / 1000);
-      if (isOriginal) element.addEventListener("timeupdate", stopAtLimit);
-      element.play()?.catch(giveUp);
-    } catch {
-      giveUp();
+    const unarm = () => {
+      document.removeEventListener("pointerdown", start);
+      document.removeEventListener("keydown", start);
+    };
+    const giveUp = (error: unknown) => {
+      if (left) return;
+      const reason = (error as { name?: string } | undefined)?.name ?? "error";
+      warnVoiceReveal(what, reason);
+      setOverKey(key);
+      // The browser wants a touch first: the next one starts what is left.
+      if (reason === "NotAllowedError") {
+        document.addEventListener("pointerdown", start);
+        document.addEventListener("keydown", start);
+      }
+    };
+    function start() {
+      unarm();
+      if (left || !element) return;
+      try {
+        // Opened late, by a slow load or a reload: join it where it is, so it
+        // still ends when its stage does.
+        const lateMs = (now.current ?? 0) - Date.parse(step!.at) - LOAD_MS;
+        element.currentTime = Math.max(0, lateMs / 1000);
+        setOverKey("");
+        element.play()?.catch(giveUp);
+      } catch (error) {
+        giveUp(error);
+      }
     }
+    element.src = url;
+    if (what === "original") {
+      element.addEventListener("timeupdate", stopAtLimit);
+    }
+    start();
     return () => {
       left = true;
+      unarm();
       element.removeEventListener("timeupdate", stopAtLimit);
       try {
         element.pause();
@@ -138,9 +171,20 @@ export function useVoiceRevealPlayback({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [audioRef, key, url]);
 
-  const onEnded = useCallback(() => setOverKey(current.current), []);
+  const onEnded = useCallback(() => setOverKey(current.current.key), []);
+  const onError = useCallback(() => {
+    const { key: failedKey, stage } = current.current;
+    if (stage === "original" || stage === "take") {
+      warnVoiceReveal(stage, "media error");
+    }
+    setOverKey(failedKey);
+  }, []);
   const lost = Boolean(
     step?.stage === "take" && step.teamId && failedTakes[step.teamId],
   );
-  return { over: lost || (key !== "" && overKey === key), onEnded };
+  return {
+    over: lost || (key !== "" && overKey === key),
+    onEnded,
+    onError,
+  };
 }

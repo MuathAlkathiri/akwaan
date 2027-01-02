@@ -54,7 +54,8 @@ export const CLOSEST_ITEM_COUNT = 3;
  *
  * Same contract as اقرأ خصمك's: the host, or the navigator from their phone,
  * can cut it short with `advance-closest-item`; otherwise the deadline
- * scheduler issues that same command when the hold ends.
+ * scheduler issues that same command when the hold ends. A staged voice reveal
+ * can be cut short only once its winner is up.
  */
 export const CLOSEST_REVEAL_HOLD_SECONDS = Number(
   process.env.CLOSEST_REVEAL_HOLD_SECONDS ?? 20,
@@ -322,6 +323,24 @@ function projectVoiceReveal(
     ...step,
     at: new Date(openedAt + startsAfterMs).toISOString(),
   }));
+}
+
+/**
+ * Whether the room is still on its way to the winner.
+ *
+ * A tap that came seconds after the judge used to end the item before anybody
+ * had heard a take. The refusal is as long as the plan and no longer: the
+ * winner stage starts before the deadline, so the scheduler's own advance is
+ * never refused, and an item with no plan is never held.
+ */
+function voiceRevealRunning(
+  runtime: GameplayModeState,
+  now: Date | undefined,
+): boolean {
+  const winner = projectVoiceReveal(runtime)?.find(
+    ({ stage }) => stage === 'winner',
+  );
+  return Boolean(winner && now && now.getTime() < Date.parse(winner.at));
 }
 
 function activeItemTimerSeconds(state: GameplayModeState): number {
@@ -1250,6 +1269,12 @@ function handle(
     throw new LiveSessionDomainError(
       'MODE_COMMAND_UNAVAILABLE',
       'Resolve the current item before continuing',
+    );
+  }
+  if (voiceRevealRunning(runtime, context.now)) {
+    throw new LiveSessionDomainError(
+      'MODE_COMMAND_UNAVAILABLE',
+      'The voice reveal is not over',
     );
   }
   const current = Number(runtime.currentItemIndex);
