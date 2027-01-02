@@ -1,0 +1,344 @@
+[
+  {
+    "key": "bq-dp-toystory-snake",
+    "variant": "name-the-movie",
+    "difficulty": "easy",
+    "brief": "«There's a snake in my boot» من فيلم «Toy Story».",
+    "subject": [
+      "حكاية لعبة",
+      "Toy Story"
+    ],
+    "prompt": "«There's a snake in my boot» من أي فيلم؟",
+    "options": [
+      "Toy Story",
+      "Cars",
+      "Tangled",
+      "Wreck-It Ralph"
+    ],
+    "reasons": [
+      "أجواء ريف وصحراء",
+      "فيه أحذية ومغامرة",
+      "فيه ألعاب تتكلم"
+    ],
+    "readings": [
+      {
+        "source": "Wikiquote",
+        "url": "https://en.wikiquote.org/wiki/Toy_Story",
+        "quote": "There's a snake in my boots."
+      },
+      {
+        "source": "Pixar Fandom",
+        "url": "https://pixar.fandom.com/wiki/Woody",
+        "quote": "There's a snake in my boot"
+      }
+    ]
+  },
+  {
+    "key": "bq-dp-ratatouille-cook",
+    "variant": "name-the-movie",
+    "difficulty": "easy",
+    "brief": "«Anyone can cook» من فيلم «Ratatouille».",
+    "subject": [
+      "الفأر الطباخ",
+      "Ratatouille"
+    ],
+    "prompt": "«Anyone can cook» من أي فيلم؟",
+    "options": [
+      "Ratatouille",
+      "Beauty and the Beast",
+      "Encanto",
+      "Coco"
+    ],
+    "reasons": [
+      "فيه أغنية كلها أكل",
+      "العايلة تطبخ علاج سحري",
+      "مطبخ العايلة حاضر دايم"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Ratatouille_(film)",
+        "quote": "Anyone can cook"
+      },
+      {
+        "source": "Pixar Fandom",
+        "url": "https://pixar.fandom.com/wiki/Auguste_Gusteau",
+        "quote": "\"Anyone can cook.\""
+      }
+    ]
+  },
+  {
+    "key": "bq-dp-lionking-scar",
+    "variant": "name-the-movie",
+    "difficulty": "medium",
+    "brief": "«Long live the king» من فيلم «The Lion King».",
+    "subject": [
+      "الأسد الملك",
+      "The Lion King"
+    ],
+    "prompt": "«Long live the king» من أي فيلم؟",
+    "options": [
+      "The Lion King",
+      "Aladdin",
+      "Frozen",
+      "Sleeping Beauty"
+    ],
+    "reasons": [
+      "وزير يبي مكان السلطان",
+      "أمير يطمع بالعرش",
+      "فيه ملك ومملكة ملعونة"
+    ],
+    "readings": [
+      {
+        "source": "Wikiquote",
+        "url": "https://en.wikiquote.org/wiki/The_Lion_King",
+        "quote": "Long live the king."
+      },
+      {
+        "source": "Disney Fandom",
+        "url": "https://disney.fandom.com/wiki/Scar",
+        "quote": "\"Long live the king.\""
+      }
+    ]
+  },
+  {
+    "key": "bq-dp-monsters-care",
+    "variant": "name-the-movie",
+    "difficulty": "medium",
+    "brief": "«We scare because we care» من فيلم «Monsters, Inc.».",
+    "subject": [
+      "شركة المرعبين المحدودة",
+      "Monsters, Inc.",
+      "Monsters, Inc"
+    ],
+    "prompt": "«We scare because we care» من أي فيلم؟",
+    "options": [
+      "Monsters, Inc.",
+      "Inside Out",
+      "Big Hero 6",
+      "Zootopia"
+    ],
+    "reasons": [
+      "فيه شعور اسمه الخوف",
+      "فيه روبوت شعاره العناية",
+      "فيه حيوانات تخوّف فجأة"
+    ],
+    "readings": [
+      {
+        "source": "Wikiquote",
+        "url": "https://en.wikiquote.org/wiki/Monsters,_Inc.",
+        "quote": "We Scare Because We Care"
+      },
+      {
+        "source": "Pixar Fandom",
+        "url": "https://pixar.fandom.com/wiki/Monsters,_Inc._(company)",
+        "quote": "\"We scare because we care\""
+      }
+    ]
+  },
+  {
+    "key": "bq-dp-aladdin-world",
+    "variant": "name-the-movie",
+    "difficulty": "easy",
+    "brief": "«A whole new world» من فيلم «Aladdin».",
+    "subject": [
+      "علاء الدين",
+      "Aladdin"
+    ],
+    "prompt": "«A whole new world» من أي فيلم؟",
+    "options": [
+      "Aladdin",
+      "Tangled",
+      "The Little Mermaid",
+      "Moana"
+    ],
+    "reasons": [
+      "بنت تشوف العالم أول مرة",
+      "تحلم بعالم غير عالمها",
+      "رحلة ورا المعروف"
+    ],
+    "readings": [
+      {
+        "source": "Wikiquote",
+        "url": "https://en.wikiquote.org/wiki/Aladdin_(1992_Disney_film)",
+        "quote": "A whole new world / A new fantastic point of view"
+      },
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Aladdin_(1992_Disney_film)",
+        "quote": "\"A Whole New World\""
+      }
+    ]
+  },
+  {
+    "key": "bq-dp-lilo-ohana",
+    "variant": "name-the-movie",
+    "difficulty": "easy",
+    "brief": "«Ohana means family» من فيلم «Lilo & Stitch».",
+    "subject": [
+      "ليلو وستيتش",
+      "Lilo & Stitch"
+    ],
+    "prompt": "«Ohana means family» من أي فيلم؟",
+    "options": [
+      "Lilo & Stitch",
+      "Moana",
+      "Encanto",
+      "Coco"
+    ],
+    "reasons": [
+      "أجواء جزيرة في المحيط",
+      "قصة عن العايلة",
+      "العايلة أهم شي فيه"
+    ],
+    "readings": [
+      {
+        "source": "Wikiquote",
+        "url": "https://en.wikiquote.org/wiki/Lilo_%26_Stitch",
+        "quote": "Ohana means family."
+      },
+      {
+        "source": "Disney Fandom",
+        "url": "https://disney.fandom.com/wiki/Lilo_Pelekai",
+        "quote": "Ohana means family."
+      }
+    ]
+  },
+  {
+    "key": "bq-dp-up-adventure",
+    "variant": "name-the-movie",
+    "difficulty": "medium",
+    "brief": "«Adventure is out there» من فيلم «Up».",
+    "subject": [
+      "فوق",
+      "Up"
+    ],
+    "prompt": "«Adventure is out there» من أي فيلم؟",
+    "options": [
+      "Up",
+      "Moana",
+      "Tarzan",
+      "Finding Nemo"
+    ],
+    "reasons": [
+      "مغامرة ورا البحر",
+      "مستكشفين في الغابة",
+      "رحلة بعيدة عن البيت"
+    ],
+    "readings": [
+      {
+        "source": "Wikiquote",
+        "url": "https://en.wikiquote.org/wiki/Up_(2009_film)",
+        "quote": "Adventure is out there!"
+      },
+      {
+        "source": "Pixar Fandom",
+        "url": "https://pixar.fandom.com/wiki/Charles_Muntz",
+        "quote": "\"Adventure is out there!\""
+      }
+    ]
+  },
+  {
+    "key": "bq-dp-moana-welcome",
+    "variant": "name-the-movie",
+    "difficulty": "medium",
+    "brief": "«What can I say except you're welcome» من فيلم «Moana».",
+    "subject": [
+      "موانا",
+      "Moana"
+    ],
+    "prompt": "«What can I say except you're welcome» من أي فيلم؟",
+    "options": [
+      "Moana",
+      "Hercules",
+      "Aladdin",
+      "Tangled"
+    ],
+    "reasons": [
+      "بطل خارق يتباهى بنفسه",
+      "الجني يتفاخر وهو يغني",
+      "بطل لسانه حلو ومغرور"
+    ],
+    "readings": [
+      {
+        "source": "Disney Fandom",
+        "url": "https://disney.fandom.com/wiki/You%27re_Welcome",
+        "quote": "What can I say except \"You're welcome\""
+      },
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Moana_(2016_film)",
+        "quote": "You're Welcome"
+      }
+    ]
+  },
+  {
+    "key": "bq-dp-cars-kachow",
+    "variant": "name-the-movie",
+    "difficulty": "easy",
+    "brief": "«Ka-chow» من فيلم «Cars».",
+    "subject": [
+      "سيارات",
+      "Cars"
+    ],
+    "prompt": "«Ka-chow» من أي فيلم؟",
+    "options": [
+      "Cars",
+      "The Incredibles",
+      "Wreck-It Ralph",
+      "Big Hero 6"
+    ],
+    "reasons": [
+      "أبطال سريعين ولهم حركات",
+      "فيه سباقات وصيحات",
+      "فيه أصوات قتالية مضحكة"
+    ],
+    "readings": [
+      {
+        "source": "Pixar Fandom",
+        "url": "https://pixar.fandom.com/wiki/Lightning_McQueen",
+        "quote": "\"Ka-chow!\""
+      },
+      {
+        "source": "Wikiquote",
+        "url": "https://en.wikiquote.org/wiki/Cars_(film)",
+        "quote": "Kachow!"
+      }
+    ]
+  },
+  {
+    "key": "bq-dp-snowwhite-mirror",
+    "variant": "name-the-movie",
+    "difficulty": "easy",
+    "brief": "«Magic mirror on the wall» من فيلم «Snow White and the Seven Dwarfs».",
+    "subject": [
+      "بياض الثلج",
+      "Snow White and the Seven Dwarfs",
+      "Snow White"
+    ],
+    "prompt": "«Magic mirror on the wall» من أي فيلم؟",
+    "options": [
+      "Snow White and the Seven Dwarfs",
+      "Beauty and the Beast",
+      "Sleeping Beauty",
+      "Cinderella"
+    ],
+    "reasons": [
+      "عندهم مراية سحرية",
+      "ساحرة تغار من أميرة",
+      "زوجة أب تغار من جمالها"
+    ],
+    "readings": [
+      {
+        "source": "Wikiquote",
+        "url": "https://en.wikiquote.org/wiki/Snow_White_and_the_Seven_Dwarfs_(1937_film)",
+        "quote": "Magic Mirror on the wall, who is the fairest one of all?"
+      },
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Snow_White_and_the_Seven_Dwarfs_(1937_film)",
+        "quote": "asks her Magic Mirror daily"
+      }
+    ]
+  }
+]

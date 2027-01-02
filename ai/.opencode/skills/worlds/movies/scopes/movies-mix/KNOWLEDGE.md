@@ -264,9 +264,9 @@ claim.
 | 1 | `five-clue-movie-ladder` | خمسة أدلة على الفيلم | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | `laqatha` |
 | 2 | `iconic-scene-decision` | وش صار في المشهد؟ (موقوفة) | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 3 | `prop-power-rule` | الأداة والقوة والقاعدة (موقوفة) | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
-| 4 | `actor-or-voice` | مين الممثل أو الصوت؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 4 | `actor-or-voice` | مين الممثل أو الصوت؟ (موقوفة) | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 5 | `secret-identity-alias` | الهوية الحقيقية واللقب (موقوفة) | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
-| 6 | `odd-movie-out` | الفيلم الدخيل | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 6 | `odd-movie-out` | الفيلم الدخيل (موقوفة) | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 7 | `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
 | 8 | `movie-timeline` | وين يقع على الخط؟ (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
 | 9 | `voice-mimic` | تقليد الصوت | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
@@ -284,13 +284,13 @@ claim.
 | 21 | `which-part` | في أي جزء؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 22 | `character-age` | كم عمره في الفيلم؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
 | 23 | `series-count` | كم جزء نزل؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
-| 24 | `film-length` | كم مدته؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
-| 25 | `film-in-drawings` | الفيلم بالرسمات | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
+| 24 | `film-length` | كم مدته؟ (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
+| 25 | `film-in-drawings` | الفيلم بالرسمات (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
 | 26 | `whose-shadow` | ظل مين؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
 
 ## Machine-Readable Family Catalog
 
-عوائل سكوب **أفلام عالمية (`movies.movies-mix`)** على لوح عالم الأفلام: القطها (التوقيع) واقرأ خصمك ومين أقرب والقنبلة. اختيارات المالك 2026-12-14: القنبلة خمس عوائل (صورة «وش اسم الفيلم؟» من قرار 2026-12-11، والوجه، والغرض، وبطاقتين نصيتين)، واقرأ خصمك خمس عوائل. البطاقتين النصيتين موقوفتين لين يجي بنكهم المتحقق. مقاطع تقليد الصوت من يوتيوب (`audioSource: game-youtube`): المراجع يختار المقطع وثانية البداية.
+عوائل سكوب **أفلام عالمية (`movies.movies-mix`)** على لوح عالم الأفلام: القطها (التوقيع) واقرأ خصمك ومين أقرب والقنبلة. اختيارات المالك 2026-12-14: القنبلة خمس عوائل (صورة «وش اسم الفيلم؟» من قرار 2026-12-11، والوجه، والغرض، وبطاقتين نصيتين)، واقرأ خصمك خمس عوائل. البطاقتين النصيتين موقوفتين لين يجي بنكهم المتحقق. مراجعة المالك 2027-01-02: توقفت «الفيلم بالرسمات» و«مين الممثل أو الصوت؟» و«كم مدته؟» و«الفيلم الدخيل»، وانتقلت «من أي فيلم؟» من القنبلة إلى اقرأ خصمك باختيارات، وانضافت «مين سوّاها؟» و«مين ما كان موجود؟». مقاطع تقليد الصوت من يوتيوب (`audioSource: game-youtube`): المراجع يختار المقطع وثانية البداية.
 
 ```akwaan-families
 {
@@ -408,7 +408,8 @@ claim.
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review of every family, 2027-01-02: who played it is trivia about actors, not about the film. «مين سوّاها؟» (who-did) asks about the characters instead.",
       "variants": [
         {
           "key": "who-plays",
@@ -468,7 +469,8 @@ claim.
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review of every family, 2027-01-02: the shared trait is trivia about directors, actors and studios. «مين ما كان موجود؟» (not-there) asks about the scene instead.",
       "variants": [
         {
           "key": "odd-one-out",
@@ -863,8 +865,14 @@ claim.
         {
           "key": "vehicle",
           "name": "مركبة",
-          "brief": "مركبة أو سيارة أيقونية",
+          "brief": "مركبة أو سيارة أيقونية، مو سفينة",
           "prompt": "وش اسم هالمركبة؟"
+        },
+        {
+          "key": "ship",
+          "name": "سفينة",
+          "brief": "سفينة أيقونية، في البحر أو في الفضاء",
+          "prompt": "وش اسم هالسفينة؟"
         },
         {
           "key": "artifact",
@@ -3424,7 +3432,7 @@ claim.
     {
       "familyKey": "who-said",
       "name": "مين قالها؟",
-      "description": "جملة مشهورة من فيلم، واللاعب يختار الشخصية اللي قالتها. الاختيارات من نفس الفيلم أو من أفلام تشبهه. السؤال وجوابه من bank بالحرف (content-sources/movies/movies-mix/who-said.json).",
+      "description": "جملة مشهورة من فيلم، واللاعب يختار الشخصية اللي قالتها. السؤال يسمّي الفيلم، والاختيارات كلها شخصيات من نفس الفيلم. السؤال وجوابه من bank بالحرف (content-sources/movies/movies-mix/who-said.json).",
       "playerSolve": "اسمع الجملة بصوت صاحبها.",
       "modality": "text",
       "evidenceType": "none",
@@ -5142,7 +5150,8 @@ claim.
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review of every family, 2027-01-02: nobody remembers how long a film is. The numbers people remember are inside the story, in the Scope's own «أرقام من الشاشة».",
       "variants": [
         {
           "key": "film-length",
@@ -5355,7 +5364,8 @@ claim.
       "answerModes": [
         "match"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review of every family, 2027-01-02: the drawings do not say the film.",
       "variants": [
         {
           "key": "drawings",

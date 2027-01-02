@@ -350,6 +350,167 @@
       ]
     },
     {
+      "key": "dp-n-planets",
+      "template": "how-years",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The planets align in eighteen years, when Hades can free the Titans.",
+      "subject": [
+        "هرقل",
+        "Hercules"
+      ],
+      "prompt": "كم سنة لين تصطف الكواكب في «Hercules»؟",
+      "value": 18,
+      "unit": "سنة",
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Hercules_(1997_film)",
+          "quote": "in eighteen years, a planetary alignment will allow him to free the Titans"
+        },
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/Hercules_(1997_film)",
+          "quote": "In 18 years precisely, The planets will align"
+        }
+      ]
+    },
+    {
+      "key": "dp-n-axiom",
+      "template": "how-years",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The Axiom was sold as a five-year cruise.",
+      "subject": [
+        "WALL-E"
+      ],
+      "prompt": "كم سنة المفروض تطول رحلة البشر في «WALL-E»؟",
+      "value": 5,
+      "unit": "سنة",
+      "sources": [
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/WALL-E",
+          "quote": "Spend your five-year cruise in style"
+        },
+        {
+          "source": "Disney Fandom",
+          "url": "https://disney.fandom.com/wiki/Axiom",
+          "quote": "Spend your five-year cruise in style"
+        }
+      ]
+    },
+    {
+      "key": "dp-n-incredibles-gap",
+      "template": "how-years",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Fifteen years pass after supers are forced into hiding.",
+      "subject": [
+        "الخارقون",
+        "The Incredibles"
+      ],
+      "prompt": "كم سنة مرّت بعد منع الأبطال في «The Incredibles»؟",
+      "value": 15,
+      "unit": "سنة",
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/The_Incredibles",
+          "quote": "Fifteen years later, Bob lives with Helen"
+        },
+        {
+          "source": "Pixar Fandom",
+          "url": "https://pixar.fandom.com/wiki/The_Incredibles",
+          "quote": "Fifteen years later, Mr. Incredible and Elastigirl"
+        }
+      ]
+    },
+    {
+      "key": "dp-n-elsa-crown",
+      "template": "how-years",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Elsa is crowned three years after her parents die.",
+      "subject": [
+        "فروزن",
+        "Frozen"
+      ],
+      "prompt": "كم سنة بين موت الأهل وتتويج Elsa في «Frozen»؟",
+      "value": 3,
+      "unit": "سنة",
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Elsa_(Frozen)",
+          "quote": "Three years after her parents die at sea, Elsa is crowned"
+        },
+        {
+          "source": "Disney Fandom",
+          "url": "https://disney.fandom.com/wiki/Arendelle",
+          "quote": "Three years after their deaths, on the day of Elsa's coronation"
+        }
+      ]
+    },
+    {
+      "key": "dp-n-beast-rose",
+      "template": "how-years",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The enchanted rose blooms until the Beast's 21st year.",
+      "subject": [
+        "الجميلة والوحش",
+        "Beauty and the Beast"
+      ],
+      "prompt": "بأي عمر تنتهي مهلة الوردة في «Beauty and the Beast»؟",
+      "value": 21,
+      "unit": "سنة",
+      "sources": [
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/Beauty_and_the_Beast_(1991_film)",
+          "quote": "which would bloom until his twenty-first year"
+        },
+        {
+          "source": "Disney Fandom",
+          "url": "https://disney.fandom.com/wiki/Enchanted_Rose",
+          "quote": "which would bloom until his twenty-first year"
+        }
+      ]
+    },
+    {
+      "key": "dp-n-bo-gap",
+      "template": "how-years",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Toy Story 4 opens nine years before the main story, when Bo Peep leaves.",
+      "subject": [
+        "حكاية لعبة 4",
+        "Toy Story 4"
+      ],
+      "prompt": "كم سنة غابت Bo Peep عن Woody في «Toy Story 4»؟",
+      "value": 9,
+      "unit": "سنة",
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Toy_Story_4",
+          "quote": "Nine years ago, Woody and Bo Peep rescue"
+        },
+        {
+          "source": "Pixar Fandom",
+          "url": "https://pixar.fandom.com/wiki/Bo_Peep",
+          "quote": "Nine years later, Bo encounters Woody again"
+        }
+      ]
+    },
+    {
       "key": "dp-d-ariel",
       "template": "how-many",
       "difficulty": "easy",
@@ -455,6 +616,60 @@
           "source": "DVDizzy",
           "url": "https://www.dvdizzy.com/101dalmatians.html",
           "quote": "To add to the happiness Pongo and his mate, Perdita become the proud parents of 15 puppies."
+        }
+      ]
+    },
+    {
+      "key": "dp-n-gusteau-stars",
+      "template": "how-many",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Gusteau's had five stars before Ego's review.",
+      "subject": [
+        "الفأر الطباخ",
+        "Ratatouille"
+      ],
+      "prompt": "كم نجمة كان عند مطعم Gusteau في «Ratatouille»؟",
+      "value": 5,
+      "unit": "نجمة",
+      "sources": [
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/Ratatouille",
+          "quote": "Gusteau's restaurant lost one of its five stars"
+        },
+        {
+          "source": "Pixar Fandom",
+          "url": "https://pixar.fandom.com/wiki/Auguste_Gusteau",
+          "quote": "lost one of its five stars"
+        }
+      ]
+    },
+    {
+      "key": "dp-n-bruce-weeks",
+      "template": "how-many",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Bruce says it has been three weeks since his last fish.",
+      "subject": [
+        "البحث عن نيمو",
+        "Finding Nemo"
+      ],
+      "prompt": "كم أسبوع ما أكل Bruce سمك في «Finding Nemo»؟",
+      "value": 3,
+      "unit": "أسبوع",
+      "sources": [
+        {
+          "source": "IMSDb",
+          "url": "https://imsdb.com/scripts/Finding-Nemo.html",
+          "quote": "It has been three weeks since my last fish"
+        },
+        {
+          "source": "Pixar Fandom",
+          "url": "https://pixar.fandom.com/wiki/Bruce",
+          "quote": "he had not eaten a fish in 3 weeks"
         }
       ]
     },

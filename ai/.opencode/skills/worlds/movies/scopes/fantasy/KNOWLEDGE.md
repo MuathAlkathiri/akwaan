@@ -190,6 +190,9 @@ unstable claim. Arabic fandom spellings must match established usage
 | كم سنة خدمة يطلبها ديفي جونز في «Pirates of the Caribbean 2»؟ | 100 سنة | 0 إلى 150 |
 | كل كم سنة ينزل ديفي جونز اليابسة في «Pirates of the Caribbean 2»؟ | 10 سنة | 0 إلى 150 |
 | كم سنة استمر شتا نارنيا في «Narnia 1»؟ | 100 سنة | 0 إلى 150 |
+| كم كان عمر Harry يوم عرف إنه ساحر؟ | 11 سنة | 0 إلى 150 |
+| كم أقل عمر يشارك بالمسابقة في «Harry Potter 4»؟ | 17 سنة | 0 إلى 150 |
+| قبل كم سنة خان Barbossa صاحبه Jack Sparrow؟ | 10 سنة | 0 إلى 150 |
 
 ### أرقام من الشاشة › كم واحد؟ (`fan-numbers` › `how-many`)
 
@@ -198,12 +201,16 @@ unstable claim. Arabic fandom spellings must match established usage
 | كم هدية جت دادلي بعيد ميلاده في «Harry Potter 1»؟ | 36 هدية | 0 إلى 40 |
 | كم عدد أسياد القراصنة في «Pirates of the Caribbean 3»؟ | 9 سيد | 0 إلى 40 |
 | كم لورد ضايع يدور عليهم كاسبيان في «Narnia 3»؟ | 7 لورد | 0 إلى 40 |
+| كم خاتم انعطى للبشر في «The Fellowship of the Ring»؟ | 9 خاتم | 0 إلى 40 |
+| كم قزم جا بيت Bilbo في «The Hobbit 1»؟ | 13 قزم | 0 إلى 40 |
+| كم روح عند كل لاعب في «Welcome to the Jungle»؟ | 3 روح | 0 إلى 40 |
 
 ### أرقام من الشاشة › كم يوم؟ (`fan-numbers` › `how-days-hours`)
 
 | السؤال | الجواب | المؤشر |
 |---|---|---|
 | كم يوم قعد جاك بالجزيرة المهجورة في «Pirates of the Caribbean 1»؟ | 3 يوم | 0 إلى 14 |
+| في أي يوم وعد Gandalf يرجع في «The Two Towers»؟ | 5 يوم | 0 إلى 14 |
 
 ### أرقام من الشاشة › الرقم الكبير (`fan-numbers` › `how-far-much`)
 
@@ -214,6 +221,7 @@ unstable claim. Arabic fandom spellings must match established usage
 | كم سنة ضاع الخاتم قبل غولوم في «The Fellowship of the Ring»؟ | 2500 سنة | 0 إلى 11000 |
 | كم سنة مرت على نارنيا لما رجعوا في «Narnia 2»؟ | 1300 سنة | 0 إلى 11000 |
 | كم قطعة ذهب ملعونة بالصندوق في «Pirates of the Caribbean 1»؟ | 882 قطعة | 0 إلى 11000 |
+| قبل كم سنة شاف Elrond الخاتم مع Isildur؟ | 3000 سنة | 0 إلى 11000 |
 
 ## Family matrix
 
@@ -224,9 +232,9 @@ unstable claim. Arabic fandom spellings must match established usage
 | 1 | `five-clue-movie-ladder` | خمسة أدلة على الفيلم | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | `laqatha` |
 | 2 | `iconic-scene-decision` | وش صار في المشهد؟ (موقوفة) | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 3 | `prop-power-rule` | الأداة والقوة والقاعدة (موقوفة) | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
-| 4 | `actor-or-voice` | مين الممثل أو الصوت؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 4 | `actor-or-voice` | مين الممثل أو الصوت؟ (موقوفة) | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 5 | `secret-identity-alias` | الهوية الحقيقية واللقب (موقوفة) | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
-| 6 | `odd-movie-out` | الفيلم الدخيل | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 6 | `odd-movie-out` | الفيلم الدخيل (موقوفة) | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 7 | `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
 | 8 | `movie-timeline` | وين يقع على الخط؟ (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
 | 9 | `voice-mimic` | تقليد الصوت | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
@@ -234,7 +242,7 @@ unstable claim. Arabic fandom spellings must match established usage
 | 11 | `character-face` | مين هذي الشخصية؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
 | 12 | `iconic-prop` | وش اسم هالغرض؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
 | 13 | `quote-missing-word` | الكلمة الناقصة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
-| 14 | `quote-to-movie` | من أي فيلم؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
+| 14 | `quote-to-movie` | من أي فيلم؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 15 | `fan-why` | ليش سواها؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 16 | `fan-moments` | وش صار بعدها؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 17 | `fan-rules` | قانون الفيلم | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
@@ -243,13 +251,15 @@ unstable claim. Arabic fandom spellings must match established usage
 | 20 | `which-part` | في أي جزء؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 21 | `character-age` | كم عمره في الفيلم؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
 | 22 | `series-count` | كم جزء نزل؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
-| 23 | `film-length` | كم مدته؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
-| 24 | `film-in-drawings` | الفيلم بالرسمات | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
+| 23 | `film-length` | كم مدته؟ (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
+| 24 | `film-in-drawings` | الفيلم بالرسمات (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
 | 25 | `whose-shadow` | ظل مين؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
+| 26 | `who-did` | مين سوّاها؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 27 | `not-there` | مين ما كان موجود؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 
 ## Machine-Readable Family Catalog
 
-عوائل سكوب **فانتازيا وسحر (`movies.fantasy`)** على لوح عالم الأفلام: القطها (التوقيع) واقرأ خصمك ومين أقرب والقنبلة. اختيارات المالك 2026-12-14: القنبلة خمس عوائل (صورة «وش اسم الفيلم؟» من قرار 2026-12-11، والوجه، والغرض، وبطاقتين نصيتين)، واقرأ خصمك خمس عوائل. البطاقتين النصيتين موقوفتين لين يجي بنكهم المتحقق. مقاطع تقليد الصوت من يوتيوب (`audioSource: game-youtube`): المراجع يختار المقطع وثانية البداية.
+عوائل سكوب **فانتازيا وسحر (`movies.fantasy`)** على لوح عالم الأفلام: القطها (التوقيع) واقرأ خصمك ومين أقرب والقنبلة. اختيارات المالك 2026-12-14: القنبلة خمس عوائل (صورة «وش اسم الفيلم؟» من قرار 2026-12-11، والوجه، والغرض، وبطاقتين نصيتين)، واقرأ خصمك خمس عوائل. البطاقتين النصيتين موقوفتين لين يجي بنكهم المتحقق. مراجعة المالك 2027-01-02: توقفت «الفيلم بالرسمات» و«مين الممثل أو الصوت؟» و«كم مدته؟» و«الفيلم الدخيل»، وانتقلت «من أي فيلم؟» من القنبلة إلى اقرأ خصمك باختيارات، وانضافت «مين سوّاها؟» و«مين ما كان موجود؟». مقاطع تقليد الصوت من يوتيوب (`audioSource: game-youtube`): المراجع يختار المقطع وثانية البداية.
 
 ```akwaan-families
 {
@@ -367,7 +377,8 @@ unstable claim. Arabic fandom spellings must match established usage
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review of every family, 2027-01-02: who played it is trivia about actors, not about the film. «مين سوّاها؟» (who-did) asks about the characters instead.",
       "variants": [
         {
           "key": "who-plays",
@@ -427,7 +438,8 @@ unstable claim. Arabic fandom spellings must match established usage
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review of every family, 2027-01-02: the shared trait is trivia about directors, actors and studios. «مين ما كان موجود؟» (not-there) asks about the scene instead.",
       "variants": [
         {
           "key": "odd-one-out",
@@ -795,8 +807,14 @@ unstable claim. Arabic fandom spellings must match established usage
         {
           "key": "vehicle",
           "name": "مركبة",
-          "brief": "مركبة أو سيارة أيقونية",
+          "brief": "مركبة أو سيارة أيقونية، مو سفينة",
           "prompt": "وش اسم هالمركبة؟"
+        },
+        {
+          "key": "ship",
+          "name": "سفينة",
+          "brief": "سفينة أيقونية، في البحر أو في الفضاء",
+          "prompt": "وش اسم هالسفينة؟"
         },
         {
           "key": "artifact",
@@ -967,157 +985,358 @@ unstable claim. Arabic fandom spellings must match established usage
     {
       "familyKey": "quote-to-movie",
       "name": "من أي فيلم؟",
-      "description": "بطاقة نصية يرسمها المحرك (D-140): 4 كلمات أو أقل من جملة مشهورة، واللاعب يكتب اسم الفيلم. جمل الأفلام الأصلية بالإنجليزي كما يعرفها الجمهور. السؤال «من أي فيلم هالمقولة؟» والجملة في `cardText`، والجملة ما فيها اسم الفيلم ولا اسم شخصية يكشفه (D-141).",
-      "playerSolve": "اعرف الفيلم من جملته.",
+      "description": "جملة قصيرة مشهورة داخل السؤال، واللاعب يختار فيلمها من أربعة أفلام تشبه بعض. الجملة ما فيها اسم الفيلم ولا اسم شخصية يكشفه. السؤال وجوابه من bank بالحرف (content-sources/movies/fantasy/quote-to-movie.json).",
+      "playerSolve": "اسمع الجملة، وتذكّر وين انقالت.",
       "modality": "text",
       "evidenceType": "none",
-      "scalability": "HIGH",
+      "scalability": "MEDIUM",
       "mechanicFit": {
         "laqatha": "DO_NOT_FORCE",
-        "read-your-opponent": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
         "closest": "DO_NOT_FORCE",
-        "bomb": "EXCELLENT"
+        "bomb": "DO_NOT_FORCE"
       },
       "answerModes": [
-        "match"
+        "multiple_choice"
       ],
       "status": "active",
       "variants": [
         {
           "key": "name-the-movie",
-          "name": "اسم الفيلم",
-          "brief": "جملة مشهورة والجواب اسم فيلمها",
-          "prompt": "من أي فيلم هالمقولة؟"
+          "name": "من أي فيلم؟",
+          "brief": "Which of four films a line everybody repeats is from.",
+          "evidenceType": "none",
+          "pausedFor": [
+            "bomb"
+          ],
+          "capacity": 9
         }
       ],
-      "capacity": 80,
+      "capacity": 9,
       "bank": [
-        {
-          "key": "bq-fn-lotr-one-ring",
-          "variant": "name-the-movie",
-          "cardText": "One ring to rule",
-          "brief": "«سيد الخواتم». نص البطاقة (cardText) حرفيًا: «One ring to rule». والجواب «سيد الخواتم». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
-          "subject": [
-            "سيد الخواتم",
-            "The Lord of the Rings"
-          ],
-          "readings": [
-            {
-              "source": "imdb.com",
-              "quote": "One Ring to rule them all — The Lord of the Rings."
-            },
-            {
-              "source": "en.wikipedia.org",
-              "quote": "One Ring to rule them all — opening verse of The Lord of the Rings."
-            }
-          ],
-          "accepted": [
-            "سيد الخواتم",
-            "The Lord of the Rings",
-            "لورد اوف ذا رينقز"
-          ],
-          "difficulty": "easy"
-        },
-        {
-          "key": "bq-fn-hp-expecto",
-          "variant": "name-the-movie",
-          "cardText": "Expecto Patronum",
-          "brief": "«هاري بوتر». نص البطاقة (cardText) حرفيًا: «Expecto Patronum». والجواب «هاري بوتر». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
-          "subject": [
-            "هاري بوتر",
-            "Harry Potter"
-          ],
-          "readings": [
-            {
-              "source": "imdb.com",
-              "quote": "Expecto Patronum! — Harry Potter and the Prisoner of Azkaban."
-            },
-            {
-              "source": "en.wikipedia.org",
-              "quote": "Expecto Patronum is the Patronus Charm in Harry Potter."
-            }
-          ],
-          "accepted": [
-            "هاري بوتر",
-            "Harry Potter"
-          ],
-          "difficulty": "easy"
-        },
         {
           "key": "bq-fn-pirates-jar-of-dirt",
           "variant": "name-the-movie",
-          "cardText": "jar of dirt",
-          "brief": "«قراصنة الكاريبي». نص البطاقة (cardText) حرفيًا: «jar of dirt». والجواب «قراصنة الكاريبي». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "difficulty": "medium",
+          "brief": "«I've got a jar of dirt» من «Dead Man's Chest».",
           "subject": [
-            "قراصنة الكاريبي",
-            "Pirates of the Caribbean"
+            "قراصنة الكاريبي: صندوق الرجل الميت",
+            "Pirates of the Caribbean: Dead Man's Chest",
+            "قراصنة الكاريبي 2",
+            "Dead Man's Chest"
+          ],
+          "prompt": "«I've got a jar of dirt» من أي فيلم؟",
+          "options": [
+            "Dead Man's Chest",
+            "The Curse of the Black Pearl",
+            "At World's End",
+            "On Stranger Tides"
+          ],
+          "reasons": [
+            "أول مغامرة مع Jack",
+            "فيه Jack وDavy Jones",
+            "Jack يتصرف بغرابة فيه"
           ],
           "readings": [
             {
-              "source": "imdb.com",
-              "quote": "I've got a jar of dirt! — Pirates of the Caribbean: Dead Man's Chest."
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Pirates_of_the_Caribbean:_Dead_Man's_Chest",
+              "quote": "Dirt. This is a jar of dirt."
             },
             {
-              "source": "en.wikipedia.org",
-              "quote": "Jack Sparrow's 'jar of dirt' line in Pirates of the Caribbean."
+              "source": "IMSDb",
+              "url": "https://imsdb.com/scripts/Pirates-of-the-Caribbean-Dead-Man's-Chest.html",
+              "quote": "Dirt. This is a jar of dirt."
             }
-          ],
-          "accepted": [
-            "قراصنة الكاريبي",
-            "Pirates of the Caribbean"
-          ],
-          "difficulty": "easy"
+          ]
         },
         {
-          "key": "bq-fn-narnia-wardrobe",
+          "key": "bq-fn-lotr-wizard-late",
           "variant": "name-the-movie",
-          "cardText": "For Aslan!",
-          "brief": "«سجلات نارنيا». نص البطاقة (cardText) حرفيًا: «For Aslan!». والجواب «نارنيا». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "difficulty": "easy",
+          "brief": "«A wizard is never late» من «The Fellowship of the Ring».",
           "subject": [
-            "نارنيا",
-            "Narnia"
+            "سيد الخواتم: زمالة الخاتم",
+            "The Lord of the Rings: The Fellowship of the Ring",
+            "سيد الخواتم 1",
+            "The Fellowship of the Ring"
+          ],
+          "prompt": "«A wizard is never late» من أي فيلم؟",
+          "options": [
+            "The Fellowship of the Ring",
+            "The Two Towers",
+            "An Unexpected Journey",
+            "The Lion, the Witch and the Wardrobe"
+          ],
+          "reasons": [
+            "Gandalf يرجع فيه متأخر",
+            "فيه Gandalf والأقزام",
+            "فيه عالم سحري وانتظار"
           ],
           "readings": [
             {
-              "source": "imdb.com",
-              "quote": "Peter: For Narnia, and for Aslan! — The Chronicles of Narnia."
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/The_Lord_of_the_Rings:_The_Fellowship_of_the_Ring",
+              "quote": "A wizard is never late, Frodo Baggins."
             },
             {
-              "source": "en.wikipedia.org",
-              "quote": "Aslan is the Great Lion of The Chronicles of Narnia."
+              "source": "IMSDb",
+              "url": "https://imsdb.com/scripts/Lord-of-the-Rings-Fellowship-of-the-Ring,-The.html",
+              "quote": "A Wizard is never late, Frodo Baggins,"
             }
+          ]
+        },
+        {
+          "key": "bq-fn-lotr-shall-not-pass",
+          "variant": "name-the-movie",
+          "difficulty": "easy",
+          "brief": "«You shall not pass» من «The Fellowship of the Ring».",
+          "subject": [
+            "سيد الخواتم: زمالة الخاتم",
+            "The Lord of the Rings: The Fellowship of the Ring",
+            "سيد الخواتم 1",
+            "The Fellowship of the Ring"
           ],
-          "accepted": [
-            "نارنيا",
-            "سجلات نارنيا",
-            "Narnia"
+          "prompt": "«You shall not pass» من أي فيلم؟",
+          "options": [
+            "The Fellowship of the Ring",
+            "The Return of the King",
+            "An Unexpected Journey",
+            "Prince Caspian"
           ],
-          "difficulty": "medium"
+          "reasons": [
+            "فيه معارك Gandalf الكبيرة",
+            "Gandalf يواجه وحوش فيه",
+            "فيه معارك عند الجسر"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/The_Lord_of_the_Rings:_The_Fellowship_of_the_Ring",
+              "quote": "You shall not pass!"
+            },
+            {
+              "source": "IMSDb",
+              "url": "https://imsdb.com/scripts/Lord-of-the-Rings-Fellowship-of-the-Ring,-The.html",
+              "quote": "You shall not pass!!"
+            }
+          ]
+        },
+        {
+          "key": "bq-fn-pirates-heard-of-me",
+          "variant": "name-the-movie",
+          "difficulty": "medium",
+          "brief": "«But you have heard of me» من «The Curse of the Black Pearl».",
+          "subject": [
+            "قراصنة الكاريبي: لعنة اللؤلؤة السوداء",
+            "Pirates of the Caribbean: The Curse of the Black Pearl",
+            "قراصنة الكاريبي 1",
+            "The Curse of the Black Pearl"
+          ],
+          "prompt": "«But you have heard of me» من أي فيلم؟",
+          "options": [
+            "The Curse of the Black Pearl",
+            "Dead Man's Chest",
+            "At World's End",
+            "On Stranger Tides"
+          ],
+          "reasons": [
+            "Jack مطارد فيه",
+            "Jack يقابل قراصنة كبار",
+            "Jack يدور على نبع"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Pirates_of_the_Caribbean:_The_Curse_of_the_Black_Pearl",
+              "quote": "But you have heard of me."
+            },
+            {
+              "source": "IMSDb",
+              "url": "https://imsdb.com/scripts/Pirates-of-the-Caribbean.html",
+              "quote": "Ah, but you have heard of me."
+            }
+          ]
         },
         {
           "key": "bq-fn-hp-mischief",
           "variant": "name-the-movie",
-          "cardText": "Mischief managed",
-          "brief": "«هاري بوتر». نص البطاقة (cardText) حرفيًا: «Mischief managed». والجواب «هاري بوتر». النص متحقق من مصدرين (readings)، فلا يتغير ولا حرف منه.",
+          "difficulty": "medium",
+          "brief": "«Mischief managed» من «Prisoner of Azkaban».",
           "subject": [
-            "هاري بوتر",
-            "Harry Potter"
+            "هاري بوتر وسجين أزكابان",
+            "Harry Potter and the Prisoner of Azkaban",
+            "هاري بوتر 3",
+            "Prisoner of Azkaban"
+          ],
+          "prompt": "«Mischief managed» من أي فيلم؟",
+          "options": [
+            "Prisoner of Azkaban",
+            "Philosopher's Stone",
+            "Chamber of Secrets",
+            "Half-Blood Prince"
+          ],
+          "reasons": [
+            "أول جولات الليل بالعباءة",
+            "أسرار مخفية بالقلعة",
+            "كتاب غامض وتسلل"
           ],
           "readings": [
             {
-              "source": "imdb.com",
-              "quote": "Mischief managed — The Marauder's Map in Harry Potter."
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Harry_Potter_and_the_Prisoner_of_Azkaban_(film)",
+              "quote": "Until then... mischief managed."
             },
             {
-              "source": "en.wikipedia.org",
-              "quote": "Mischief managed closes the Marauder's Map in Harry Potter."
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Marauder%27s_Map",
+              "quote": "\"Mischief managed.\""
             }
+          ]
+        },
+        {
+          "key": "bq-fn-hp-swish-flick",
+          "variant": "name-the-movie",
+          "difficulty": "easy",
+          "brief": "«Swish and flick» من «Philosopher's Stone».",
+          "subject": [
+            "هاري بوتر وحجر الفلاسفة",
+            "Harry Potter and the Philosopher's Stone",
+            "هاري بوتر 1",
+            "Philosopher's Stone"
           ],
-          "accepted": [
-            "هاري بوتر",
-            "Harry Potter"
+          "prompt": "«Swish and flick» من أي فيلم؟",
+          "options": [
+            "Philosopher's Stone",
+            "Chamber of Secrets",
+            "Goblet of Fire",
+            "Fantastic Beasts"
           ],
-          "difficulty": "easy"
+          "reasons": [
+            "فيه حصص سحر كثيرة",
+            "تعويذات قبل المسابقة",
+            "كله حركات عصا"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Harry_Potter_and_the_Philosopher's_Stone_(film)",
+              "quote": "The swish and flick."
+            },
+            {
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Levitation_Charm",
+              "quote": "\"swish and flick\" wand movement"
+            }
+          ]
+        },
+        {
+          "key": "bq-fn-hp-butterflies",
+          "variant": "name-the-movie",
+          "difficulty": "medium",
+          "brief": "«Why couldn't it be follow the butterflies» من «Chamber of Secrets».",
+          "subject": [
+            "هاري بوتر وحجرة الأسرار",
+            "Harry Potter and the Chamber of Secrets",
+            "هاري بوتر 2",
+            "Chamber of Secrets"
+          ],
+          "prompt": "«Why couldn't it be follow the butterflies» من أي فيلم؟",
+          "options": [
+            "Chamber of Secrets",
+            "Philosopher's Stone",
+            "Prisoner of Azkaban",
+            "Goblet of Fire"
+          ],
+          "reasons": [
+            "فيه جولة بالغابة المحرمة",
+            "فيه مخلوقات بالغابة",
+            "متاهة ومخلوقات مخيفة"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Harry_Potter_and_the_Chamber_of_Secrets_(film)",
+              "quote": "Why spiders? Why couldn't it be \"follow the butterflies?\""
+            },
+            {
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Chamber_of_Secrets_(film)",
+              "quote": "Ron asks why they have to follow spiders and why it could not be \"Follow the butterflies\"."
+            }
+          ]
+        },
+        {
+          "key": "bq-fn-hp-tell-lies",
+          "variant": "name-the-movie",
+          "difficulty": "medium",
+          "brief": "«I must not tell lies» من «Order of the Phoenix».",
+          "subject": [
+            "هاري بوتر وجماعة العنقاء",
+            "Harry Potter and the Order of the Phoenix",
+            "هاري بوتر 5",
+            "Order of the Phoenix"
+          ],
+          "prompt": "«I must not tell lies» من أي فيلم؟",
+          "options": [
+            "Order of the Phoenix",
+            "Goblet of Fire",
+            "Prisoner of Azkaban",
+            "Half-Blood Prince"
+          ],
+          "reasons": [
+            "ما أحد يصدق Harry فيه",
+            "فيه تحقيق وعقوبات",
+            "Harry يخبي كتابه"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Harry_Potter_and_the_Order_of_the_Phoenix_(film)",
+              "quote": "But I must not tell lies."
+            },
+            {
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Order_of_the_Phoenix_(film)",
+              "quote": "\"I must not tell lies\""
+            }
+          ]
+        },
+        {
+          "key": "bq-fn-hobbit-adventure",
+          "variant": "name-the-movie",
+          "difficulty": "medium",
+          "brief": "«I'm going on an adventure» من «An Unexpected Journey».",
+          "subject": [
+            "الهوبيت: رحلة غير متوقعة",
+            "The Hobbit: An Unexpected Journey",
+            "الهوبيت 1",
+            "An Unexpected Journey"
+          ],
+          "prompt": "«I'm going on an adventure» من أي فيلم؟",
+          "options": [
+            "An Unexpected Journey",
+            "The Fellowship of the Ring",
+            "The Desolation of Smaug",
+            "Welcome to the Jungle"
+          ],
+          "reasons": [
+            "يطلع Bilbo ويبدأ الرحلة",
+            "فيه Bilbo والتنين",
+            "كله مغامرة داخل لعبة"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/The_Hobbit:_An_Unexpected_Journey",
+              "quote": "I'm going on an adventure!"
+            },
+            {
+              "source": "www.gamesradar.com",
+              "url": "https://www.gamesradar.com/the-hobbit-an-unexpected-journey-50-best-moments",
+              "quote": "I’m going on an adventure!"
+            }
+          ]
         }
       ]
     },
@@ -3015,7 +3234,7 @@ unstable claim. Arabic fandom spellings must match established usage
           "brief": "أعمار ومدد بالسنين انقالت في الفيلم؛ السؤال من bank بالحرف.",
           "closestSliderMode": "numeric-range",
           "evidenceType": "none",
-          "capacity": 8
+          "capacity": 11
         },
         {
           "key": "how-many",
@@ -3023,7 +3242,7 @@ unstable claim. Arabic fandom spellings must match established usage
           "brief": "أعداد صغيرة انقالت أو انعدت في الفيلم؛ السؤال من bank بالحرف.",
           "closestSliderMode": "numeric-range",
           "evidenceType": "none",
-          "capacity": 3
+          "capacity": 6
         },
         {
           "key": "how-days-hours",
@@ -3031,7 +3250,7 @@ unstable claim. Arabic fandom spellings must match established usage
           "brief": "مدد بالأيام انقالت في الفيلم؛ السؤال من bank بالحرف.",
           "closestSliderMode": "numeric-range",
           "evidenceType": "none",
-          "capacity": 1
+          "capacity": 2
         },
         {
           "key": "how-far-much",
@@ -3039,7 +3258,7 @@ unstable claim. Arabic fandom spellings must match established usage
           "brief": "جيوش وسنين وكنوز بأرقام كبيرة انقالت في الفيلم؛ السؤال من bank بالحرف.",
           "closestSliderMode": "numeric-range",
           "evidenceType": "none",
-          "capacity": 5
+          "capacity": 6
         }
       ],
       "bank": [
@@ -3298,6 +3517,102 @@ unstable claim. Arabic fandom spellings must match established usage
           }
         },
         {
+          "key": "fan-num-harry-age",
+          "variant": "how-old-long",
+          "difficulty": "easy",
+          "brief": "Harry learns he is a wizard on his eleventh birthday. (sources in content-sources/movies/fantasy/fan-numbers.json). Text question, no picture.",
+          "subject": [
+            "هاري بوتر وحجر الفلاسفة",
+            "Harry Potter and the Philosopher's Stone",
+            "هاري بوتر 1",
+            "Philosopher's Stone"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Philosopher's_Stone_(film)",
+              "quote": "until his eleventh birthday approaches"
+            },
+            {
+              "source": "www.filmsite.org",
+              "url": "https://www.filmsite.org/series-harrypotter.html",
+              "quote": "On the stroke of midnight when Harry turned"
+            }
+          ],
+          "prompt": "كم كان عمر Harry يوم عرف إنه ساحر؟",
+          "correctValue": 11,
+          "slider": {
+            "min": 0,
+            "max": 150,
+            "step": 1,
+            "unit": "سنة"
+          }
+        },
+        {
+          "key": "fan-num-goblet-age",
+          "variant": "how-old-long",
+          "difficulty": "medium",
+          "brief": "Students under 17 may not enter the Triwizard Tournament. (sources in content-sources/movies/fantasy/fan-numbers.json). Text question, no picture.",
+          "subject": [
+            "هاري بوتر وكأس النار",
+            "Harry Potter and the Goblet of Fire",
+            "هاري بوتر 4",
+            "Goblet of Fire"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Harry_Potter_and_the_Goblet_of_Fire_(film)",
+              "quote": "no student under the age of 17 shall be allowed to put forth their name"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Goblet_of_Fire_(film)",
+              "quote": "students under the age of seventeen are ineligible"
+            }
+          ],
+          "prompt": "كم أقل عمر يشارك بالمسابقة في «Harry Potter 4»؟",
+          "correctValue": 17,
+          "slider": {
+            "min": 0,
+            "max": 150,
+            "step": 1,
+            "unit": "سنة"
+          }
+        },
+        {
+          "key": "fan-num-mutiny",
+          "variant": "how-old-long",
+          "difficulty": "hard",
+          "brief": "Ten years have passed since Barbossa's mutiny against Jack. (sources in content-sources/movies/fantasy/fan-numbers.json). Text question, no picture.",
+          "subject": [
+            "قراصنة الكاريبي: لعنة اللؤلؤة السوداء",
+            "Pirates of the Caribbean: The Curse of the Black Pearl",
+            "قراصنة الكاريبي 1",
+            "The Curse of the Black Pearl"
+          ],
+          "readings": [
+            {
+              "source": "www.filmsite.org",
+              "url": "https://www.filmsite.org/series-piratesofcaribbean.html",
+              "quote": "Will learned that ten years earlier, Captain Jack was formerly"
+            },
+            {
+              "source": "pirates Fandom",
+              "url": "https://pirates.fandom.com/wiki/Hector_Barbossa",
+              "quote": "Ten years you carry that pistol, and now you waste your shot."
+            }
+          ],
+          "prompt": "قبل كم سنة خان Barbossa صاحبه Jack Sparrow؟",
+          "correctValue": 10,
+          "slider": {
+            "min": 0,
+            "max": 150,
+            "step": 1,
+            "unit": "سنة"
+          }
+        },
+        {
           "key": "dudley-presents",
           "variant": "how-many",
           "difficulty": "medium",
@@ -3394,6 +3709,101 @@ unstable claim. Arabic fandom spellings must match established usage
           }
         },
         {
+          "key": "fan-num-men-rings",
+          "variant": "how-many",
+          "difficulty": "medium",
+          "brief": "Nine rings were gifted to the race of Men. (sources in content-sources/movies/fantasy/fan-numbers.json). Text question, no picture.",
+          "subject": [
+            "سيد الخواتم: زمالة الخاتم",
+            "The Lord of the Rings: The Fellowship of the Ring",
+            "سيد الخواتم 1",
+            "The Fellowship of the Ring"
+          ],
+          "readings": [
+            {
+              "source": "IMSDb",
+              "url": "https://imsdb.com/scripts/Lord-of-the-Rings-Fellowship-of-the-Ring,-The.html",
+              "quote": "rings were gifted to the"
+            },
+            {
+              "source": "lotr Fandom",
+              "url": "https://lotr.fandom.com/wiki/The_Lord_of_the_Rings:_The_Fellowship_of_the_Ring",
+              "quote": "nine rings were gifted to the race of Men"
+            }
+          ],
+          "prompt": "كم خاتم انعطى للبشر في «The Fellowship of the Ring»؟",
+          "correctValue": 9,
+          "slider": {
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "خاتم"
+          }
+        },
+        {
+          "key": "fan-num-dwarves",
+          "variant": "how-many",
+          "difficulty": "medium",
+          "brief": "Thirteen dwarves make up Thorin's company. (sources in content-sources/movies/fantasy/fan-numbers.json). Text question, no picture.",
+          "subject": [
+            "الهوبيت: رحلة غير متوقعة",
+            "The Hobbit: An Unexpected Journey",
+            "الهوبيت 1",
+            "An Unexpected Journey"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/The_Hobbit:_An_Unexpected_Journey",
+              "quote": "accompany thirteen Dwarves"
+            },
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/The_Hobbit:_An_Unexpected_Journey",
+              "quote": "Thirteen Dwarves and a wizard named Gandalf the Grey"
+            }
+          ],
+          "prompt": "كم قزم جا بيت Bilbo في «The Hobbit 1»؟",
+          "correctValue": 13,
+          "slider": {
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "قزم"
+          }
+        },
+        {
+          "key": "fan-num-jumanji-lives",
+          "variant": "how-many",
+          "difficulty": "easy",
+          "brief": "Each player has three lives. (sources in content-sources/movies/fantasy/fan-numbers.json). Text question, no picture.",
+          "subject": [
+            "جومانجي: مرحباً في الأدغال",
+            "Jumanji: Welcome to the Jungle",
+            "Welcome to the Jungle"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Jumanji:_Welcome_to_the_Jungle",
+              "quote": "We each have three lives, guys."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Jumanji:_Welcome_to_the_Jungle",
+              "quote": "Three marks on their arms denote their lives in the game"
+            }
+          ],
+          "prompt": "كم روح عند كل لاعب في «Welcome to the Jungle»؟",
+          "correctValue": 3,
+          "slider": {
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "روح"
+          }
+        },
+        {
           "key": "jack-island",
           "variant": "how-days-hours",
           "difficulty": "medium",
@@ -3418,6 +3828,38 @@ unstable claim. Arabic fandom spellings must match established usage
           ],
           "prompt": "كم يوم قعد جاك بالجزيرة المهجورة في «Pirates of the Caribbean 1»؟",
           "correctValue": 3,
+          "slider": {
+            "min": 0,
+            "max": 14,
+            "step": 1,
+            "unit": "يوم"
+          }
+        },
+        {
+          "key": "fan-num-gandalf-day",
+          "variant": "how-days-hours",
+          "difficulty": "medium",
+          "brief": "Gandalf says to look for him at first light on the fifth day. (sources in content-sources/movies/fantasy/fan-numbers.json). Text question, no picture.",
+          "subject": [
+            "سيد الخواتم: البرجان",
+            "The Lord of the Rings: The Two Towers",
+            "سيد الخواتم 2",
+            "The Two Towers"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/The_Lord_of_the_Rings:_The_Two_Towers",
+              "quote": "Look to my coming at first light on the fifth day."
+            },
+            {
+              "source": "IMSDb",
+              "url": "https://imsdb.com/scripts/Lord-of-the-Rings-The-Two-Towers.html",
+              "quote": "the fifth day. At"
+            }
+          ],
+          "prompt": "في أي يوم وعد Gandalf يرجع في «The Two Towers»؟",
+          "correctValue": 5,
           "slider": {
             "min": 0,
             "max": 14,
@@ -3584,14 +4026,46 @@ unstable claim. Arabic fandom spellings must match established usage
             "step": 2,
             "unit": "قطعة"
           }
+        },
+        {
+          "key": "fan-num-elrond",
+          "variant": "how-far-much",
+          "difficulty": "medium",
+          "brief": "Elrond was there three thousand years ago when Isildur took the Ring. (sources in content-sources/movies/fantasy/fan-numbers.json). Text question, no picture.",
+          "subject": [
+            "سيد الخواتم: زمالة الخاتم",
+            "The Lord of the Rings: The Fellowship of the Ring",
+            "سيد الخواتم 1",
+            "The Fellowship of the Ring"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/The_Lord_of_the_Rings:_The_Fellowship_of_the_Ring",
+              "quote": "I was there three thousand years ago, when Isildur took the Ring."
+            },
+            {
+              "source": "lotr Fandom",
+              "url": "https://lotr.fandom.com/wiki/Elrond",
+              "quote": "I was there three thousand years ago, when Isildur took the ring."
+            }
+          ],
+          "prompt": "قبل كم سنة شاف Elrond الخاتم مع Isildur؟",
+          "correctValue": 3000,
+          "slider": {
+            "min": 0,
+            "max": 11000,
+            "step": 2,
+            "unit": "سنة"
+          }
         }
       ],
-      "capacity": 17
+      "capacity": 25
     },
     {
       "familyKey": "who-said",
       "name": "مين قالها؟",
-      "description": "جملة مشهورة من فيلم، واللاعب يختار الشخصية اللي قالتها. الاختيارات من نفس الفيلم أو من أفلام تشبهه. السؤال وجوابه من bank بالحرف (content-sources/movies/fantasy/who-said.json).",
+      "description": "جملة مشهورة من فيلم، واللاعب يختار الشخصية اللي قالتها. السؤال يسمّي الفيلم، والاختيارات كلها شخصيات من نفس الفيلم. السؤال وجوابه من bank بالحرف (content-sources/movies/fantasy/who-said.json).",
       "playerSolve": "اسمع الجملة بصوت صاحبها.",
       "modality": "text",
       "evidenceType": "none",
@@ -3612,22 +4086,22 @@ unstable claim. Arabic fandom spellings must match established usage
           "name": "مين قالها؟",
           "brief": "Which character said a line everybody repeats.",
           "evidenceType": "none",
-          "capacity": 17
+          "capacity": 16
         }
       ],
-      "capacity": 17,
+      "capacity": 16,
       "bank": [
         {
           "key": "fan-said-leviosa",
           "variant": "who-said",
           "difficulty": "easy",
-          "brief": "Hermione قال «It's Leviosa, not Leviosar» في «Harry Potter and the Philosopher's Stone».",
+          "brief": "Hermione قال «It's Leviosa, not Leviosar» في «Harry Potter 1».",
           "subject": [
             "Hermione",
             "هيرمايوني",
             "Hermione Granger"
           ],
-          "prompt": "مين قال «It's Leviosa, not Leviosar»؟",
+          "prompt": "مين قال «It's Leviosa, not Leviosar» في «Harry Potter 1»؟",
           "options": [
             "Hermione",
             "Professor Flitwick",
@@ -3656,13 +4130,13 @@ unstable claim. Arabic fandom spellings must match established usage
           "key": "fan-said-expelled",
           "variant": "who-said",
           "difficulty": "medium",
-          "brief": "Hermione قال «Or worse, expelled» في «Harry Potter and the Philosopher's Stone».",
+          "brief": "Hermione قال «Or worse, expelled» في «Harry Potter 1».",
           "subject": [
             "Hermione",
             "هيرمايوني",
             "Hermione Granger"
           ],
-          "prompt": "مين قال «Or worse, expelled»؟",
+          "prompt": "مين قال «Or worse, expelled» في «Harry Potter 1»؟",
           "options": [
             "Hermione",
             "Ron",
@@ -3686,23 +4160,23 @@ unstable claim. Arabic fandom spellings must match established usage
           "key": "fan-said-shouldnt-have",
           "variant": "who-said",
           "difficulty": "easy",
-          "brief": "Hagrid قال «I shouldn't have said that» في «Harry Potter and the Philosopher's Stone».",
+          "brief": "Hagrid قال «I shouldn't have said that» في «Harry Potter 1».",
           "subject": [
             "Hagrid",
             "هاغريد",
             "Rubeus Hagrid"
           ],
-          "prompt": "مين قال «I shouldn't have said that»؟",
+          "prompt": "مين قال «I shouldn't have said that» في «Harry Potter 1»؟",
           "options": [
             "Hagrid",
-            "Ron",
-            "Dobby",
+            "Quirrell",
+            "Dumbledore",
             "Neville"
           ],
           "reasons": [
-            "لسانه يسبقه",
-            "يندم كل ما تكلم",
-            "دايم متوتر"
+            "مرتبك ويتلعثم دايم",
+            "يعرف أسرار المدرسة",
+            "لسانه يخونه من الخوف"
           ],
           "readings": [
             {
@@ -3716,13 +4190,13 @@ unstable claim. Arabic fandom spellings must match established usage
           "key": "fan-said-page-394",
           "variant": "who-said",
           "difficulty": "easy",
-          "brief": "Snape قال «Turn to page 394» في «Harry Potter and the Prisoner of Azkaban».",
+          "brief": "Snape قال «Turn to page 394» في «Harry Potter 3».",
           "subject": [
             "Snape",
             "سنيب",
             "Severus Snape"
           ],
-          "prompt": "مين قال «Turn to page 394»؟",
+          "prompt": "مين قال «Turn to page 394» في «Harry Potter 3»؟",
           "options": [
             "Snape",
             "Lupin",
@@ -3746,13 +4220,13 @@ unstable claim. Arabic fandom spellings must match established usage
           "key": "fan-said-name-in-goblet",
           "variant": "who-said",
           "difficulty": "easy",
-          "brief": "Dumbledore قال «Did you put your name in the Goblet?» في «Harry Potter and the Goblet of Fire».",
+          "brief": "Dumbledore قال «Did you put your name» في «Harry Potter 4».",
           "subject": [
             "Dumbledore",
             "دمبلدور",
             "Albus Dumbledore"
           ],
-          "prompt": "مين سأل Harry: «Did you put your name»؟",
+          "prompt": "مين سأل Harry «Did you put your name» في «Harry Potter 4»؟",
           "options": [
             "Dumbledore",
             "Snape",
@@ -3776,13 +4250,13 @@ unstable claim. Arabic fandom spellings must match established usage
           "key": "fan-said-not-my-daughter",
           "variant": "who-said",
           "difficulty": "medium",
-          "brief": "Molly Weasley قال «Not my daughter» في «Harry Potter and the Deathly Hallows – Part 2».",
+          "brief": "Molly Weasley قال «Not my daughter» في «Harry Potter 8».",
           "subject": [
             "Molly Weasley",
             "مولي ويزلي",
             "أم Ron"
           ],
-          "prompt": "مين قال «Not my daughter»؟",
+          "prompt": "مين قال «Not my daughter» في «Harry Potter 8»؟",
           "options": [
             "Molly Weasley",
             "Narcissa Malfoy",
@@ -3796,9 +4270,9 @@ unstable claim. Arabic fandom spellings must match established usage
           ],
           "readings": [
             {
-              "source": "harrypotter Fandom",
+              "source": "Harry Potter Wiki",
               "url": "https://harrypotter.fandom.com/wiki/Molly_Weasley",
-              "quote": "favourite line in the films is \"Not my daughter, you bitch!\" from Deathly Hallows: Part 2"
+              "quote": "favourite line in the films is \"Not my daughter"
             }
           ]
         },
@@ -3806,12 +4280,12 @@ unstable claim. Arabic fandom spellings must match established usage
           "key": "fan-said-mordor",
           "variant": "who-said",
           "difficulty": "easy",
-          "brief": "Boromir قال «One does not simply walk into Mordor» في «The Lord of the Rings: The Fellowship of the Ring».",
+          "brief": "Boromir قال «One does not simply walk into Mordor» في «The Fellowship of the Ring».",
           "subject": [
             "Boromir",
             "بورومير"
           ],
-          "prompt": "مين قال «One does not simply walk into Mordor»؟",
+          "prompt": "مين قال «One does not simply walk into Mordor» في «The Fellowship of the Ring»؟",
           "options": [
             "Boromir",
             "Aragorn",
@@ -3835,12 +4309,12 @@ unstable claim. Arabic fandom spellings must match established usage
           "key": "fan-said-isengard",
           "variant": "who-said",
           "difficulty": "easy",
-          "brief": "Legolas قال «They're taking the Hobbits to Isengard» في «The Lord of the Rings: The Two Towers».",
+          "brief": "Legolas قال «They're taking the Hobbits to Isengard» في «The Two Towers».",
           "subject": [
             "Legolas",
             "ليغولاس"
           ],
-          "prompt": "مين قال «They're taking the Hobbits to Isengard»؟",
+          "prompt": "مين قال «They're taking the Hobbits to Isengard» في «The Two Towers»؟",
           "options": [
             "Legolas",
             "Aragorn",
@@ -3864,12 +4338,12 @@ unstable claim. Arabic fandom spellings must match established usage
           "key": "fan-said-only-counts-one",
           "variant": "who-said",
           "difficulty": "medium",
-          "brief": "Gimli قال «That still only counts as one» في «The Lord of the Rings: The Return of the King».",
+          "brief": "Gimli قال «That still only counts as one» في «The Return of the King».",
           "subject": [
             "Gimli",
             "غيملي"
           ],
-          "prompt": "مين قال «That still only counts as one»؟",
+          "prompt": "مين قال «That still only counts as one» في «The Return of the King»؟",
           "options": [
             "Gimli",
             "Legolas",
@@ -3893,13 +4367,13 @@ unstable claim. Arabic fandom spellings must match established usage
           "key": "fan-said-potatoes",
           "variant": "who-said",
           "difficulty": "medium",
-          "brief": "Sam قال «Po-ta-toes!» في «The Lord of the Rings: The Two Towers».",
+          "brief": "Sam قال «Po-ta-toes» في «The Two Towers».",
           "subject": [
             "Sam",
             "سام",
             "Samwise Gamgee"
           ],
-          "prompt": "مين قال «Po-ta-toes»؟",
+          "prompt": "مين قال «Po-ta-toes» في «The Two Towers»؟",
           "options": [
             "Sam",
             "Gollum",
@@ -3923,13 +4397,13 @@ unstable claim. Arabic fandom spellings must match established usage
           "key": "fan-said-second-breakfast",
           "variant": "who-said",
           "difficulty": "medium",
-          "brief": "Pippin قال «What about second breakfast?» في «The Lord of the Rings: The Fellowship of the Ring».",
+          "brief": "Pippin قال «What about second breakfast?» في «The Fellowship of the Ring».",
           "subject": [
             "Pippin",
             "بيبين",
             "Peregrin Took"
           ],
-          "prompt": "مين قال «What about second breakfast?»؟",
+          "prompt": "مين قال «What about second breakfast?» في «The Fellowship of the Ring»؟",
           "options": [
             "Pippin",
             "Merry",
@@ -3953,13 +4427,13 @@ unstable claim. Arabic fandom spellings must match established usage
           "key": "fan-said-carry-you",
           "variant": "who-said",
           "difficulty": "easy",
-          "brief": "Sam قال «I can carry you» في «The Lord of the Rings: The Return of the King».",
+          "brief": "Sam قال «I can carry you» في «The Return of the King».",
           "subject": [
             "Sam",
             "سام",
             "Samwise Gamgee"
           ],
-          "prompt": "مين قال لـFrodo «I can carry you»؟",
+          "prompt": "مين قال لـFrodo «I can carry you» في «The Return of the King»؟",
           "options": [
             "Sam",
             "Aragorn",
@@ -3983,22 +4457,22 @@ unstable claim. Arabic fandom spellings must match established usage
           "key": "fan-said-no-man",
           "variant": "who-said",
           "difficulty": "medium",
-          "brief": "Éowyn قال «I am no man» في «The Lord of the Rings: The Return of the King».",
+          "brief": "Éowyn قال «I am no man» في «The Return of the King».",
           "subject": [
             "Éowyn",
             "إيوين"
           ],
-          "prompt": "مين قال «I am no man»؟",
+          "prompt": "مين قال «I am no man» في «The Return of the King»؟",
           "options": [
             "Éowyn",
             "Arwen",
             "Galadriel",
-            "Tauriel"
+            "Merry"
           ],
           "reasons": [
-            "أشهر حبيبة Aragorn",
-            "ملكة قوية",
-            "محاربة من أفلام The Hobbit"
+            "محاربة وحبيبة Aragorn",
+            "ملكة قوية ومهيبة",
+            "كان جنبها بالمعركة"
           ],
           "readings": [
             {
@@ -4012,12 +4486,12 @@ unstable claim. Arabic fandom spellings must match established usage
           "key": "fan-said-bow-to-no-one",
           "variant": "who-said",
           "difficulty": "medium",
-          "brief": "Aragorn قال «You bow to no one» في «The Lord of the Rings: The Return of the King».",
+          "brief": "Aragorn قال «You bow to no one» في «The Return of the King».",
           "subject": [
             "Aragorn",
             "أراغورن"
           ],
-          "prompt": "مين قال «You bow to no one»؟",
+          "prompt": "مين قال «You bow to no one» في «The Return of the King»؟",
           "options": [
             "Aragorn",
             "Gandalf",
@@ -4038,55 +4512,26 @@ unstable claim. Arabic fandom spellings must match established usage
           ]
         },
         {
-          "key": "fan-said-rum-gone",
-          "variant": "who-said",
-          "difficulty": "easy",
-          "brief": "Jack Sparrow قال «Why is the rum gone?» في «Pirates of the Caribbean: The Curse of the Black Pearl».",
-          "subject": [
-            "Jack Sparrow",
-            "جاك سبارو"
-          ],
-          "prompt": "مين قال «Why is the rum gone?»؟",
-          "options": [
-            "Jack Sparrow",
-            "Barbossa",
-            "Will Turner",
-            "Joshamee Gibbs"
-          ],
-          "reasons": [
-            "قبطان ثاني",
-            "بطل نفس الأفلام",
-            "صاحبه اللي يحب الشرب"
-          ],
-          "readings": [
-            {
-              "source": "pirates Fandom",
-              "url": "https://pirates.fandom.com/wiki/Rum",
-              "quote": "But why is the rum gone?\" ―Elizabeth Swann and Jack Sparrow"
-            }
-          ]
-        },
-        {
           "key": "fan-said-ghost-stories",
           "variant": "who-said",
           "difficulty": "medium",
-          "brief": "Barbossa قال «You best start believing in ghost stories» في «Pirates of the Caribbean: The Curse of the Black Pearl».",
+          "brief": "Barbossa قال «You best start believing in ghost stories» في «Pirates of the Caribbean 1».",
           "subject": [
             "Barbossa",
             "باربوسا",
             "Hector Barbossa"
           ],
-          "prompt": "مين قال «You best start believing in ghost stories»؟",
+          "prompt": "مين قال «You best start believing in ghost stories» في «Pirates of the Caribbean 1»؟",
           "options": [
             "Barbossa",
-            "Davy Jones",
             "Jack Sparrow",
-            "Blackbeard"
+            "Joshamee Gibbs",
+            "Pintel"
           ],
           "reasons": [
-            "قبطان سفينة أشباح",
-            "قبطان ويحب التخويف",
-            "قرصان مرعب"
+            "يحب يستعرض بالكلام",
+            "يحكي قصص القراصنة المخيفة",
+            "من طاقم السفينة الملعونة"
           ],
           "readings": [
             {
@@ -4100,22 +4545,22 @@ unstable claim. Arabic fandom spellings must match established usage
           "key": "fan-said-fear-death",
           "variant": "who-said",
           "difficulty": "easy",
-          "brief": "Davy Jones قال «Do you fear death?» في «Pirates of the Caribbean: Dead Man's Chest».",
+          "brief": "Davy Jones قال «Do you fear death?» في «Pirates of the Caribbean 2».",
           "subject": [
             "Davy Jones",
             "ديفي جونز"
           ],
-          "prompt": "مين قال «Do you fear death?»؟",
+          "prompt": "مين قال «Do you fear death?» في «Pirates of the Caribbean 2»؟",
           "options": [
             "Davy Jones",
-            "Barbossa",
-            "Blackbeard",
-            "Salazar"
+            "Jack Sparrow",
+            "Bootstrap Bill",
+            "Tia Dalma"
           ],
           "reasons": [
-            "كان هو نفسه ملعون",
-            "قرصان مرعب",
-            "قبطان أشباح"
+            "يخوف الناس بأسئلته",
+            "بحار من طاقم Jones",
+            "تتكلم بغموض عن الموت"
           ],
           "readings": [
             {
@@ -5147,7 +5592,8 @@ unstable claim. Arabic fandom spellings must match established usage
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review of every family, 2027-01-02: nobody remembers how long a film is. The numbers people remember are inside the story, in the Scope's own «أرقام من الشاشة».",
       "variants": [
         {
           "key": "film-length",
@@ -5385,7 +5831,8 @@ unstable claim. Arabic fandom spellings must match established usage
       "answerModes": [
         "match"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review of every family, 2027-01-02: the drawings do not say the film.",
       "variants": [
         {
           "key": "drawings",
@@ -5488,6 +5935,1103 @@ unstable claim. Arabic fandom spellings must match established usage
             "ديفي جونز"
           ],
           "search": "Davy Jones black silhouette"
+        }
+      ]
+    },
+    {
+      "familyKey": "who-did",
+      "name": "مين سوّاها؟",
+      "description": "شي مشهور صار قدامنا على الشاشة، واللاعب يختار مين سوّاه. الاختيارات كلها شخصيات من نفس الفيلم، وما ينكشف فيها حرق نهاية. السؤال وجوابه من bank بالحرف (content-sources/movies/fantasy/who-did.json).",
+      "playerSolve": "رجّع المشهد في راسك، وشوف مين كان فيه.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "laqatha": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "who-did",
+          "name": "مين سوّاها؟",
+          "brief": "Which character of the film did a famous thing on screen.",
+          "evidenceType": "none",
+          "capacity": 14
+        }
+      ],
+      "capacity": 14,
+      "bank": [
+        {
+          "key": "fan-did-punch-draco",
+          "variant": "who-did",
+          "difficulty": "easy",
+          "brief": "Hermione punches Draco in the face.",
+          "subject": [
+            "هاري بوتر وسجين أزكابان",
+            "Harry Potter and the Prisoner of Azkaban",
+            "هاري بوتر 3",
+            "Prisoner of Azkaban"
+          ],
+          "prompt": "مين عطى Draco بوكس في «Harry Potter 3»؟",
+          "options": [
+            "Hermione",
+            "Harry",
+            "Ron",
+            "Hagrid"
+          ],
+          "reasons": [
+            "Draco عدوه اللدود",
+            "دايم يتهاوش مع Draco",
+            "زعلان على Buckbeak"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Harry_Potter_and_the_Prisoner_of_Azkaban_(film)",
+              "quote": "immediately punches him in the face"
+            },
+            {
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Prisoner_of_Azkaban_(film)",
+              "quote": "and then punches him in the face"
+            }
+          ]
+        },
+        {
+          "key": "fan-did-chess",
+          "variant": "who-did",
+          "difficulty": "easy",
+          "brief": "Ron sacrifices himself in the giant chess match.",
+          "subject": [
+            "هاري بوتر وحجر الفلاسفة",
+            "Harry Potter and the Philosopher's Stone",
+            "هاري بوتر 1",
+            "Philosopher's Stone"
+          ],
+          "prompt": "مين ضحى بنفسه بالشطرنج في «Harry Potter 1»؟",
+          "options": [
+            "Ron",
+            "Harry",
+            "Hermione",
+            "Neville"
+          ],
+          "reasons": [
+            "البطل ويحب يضحي",
+            "أذكى وحدة فيهم",
+            "معروف إنه شجع أصحابه"
+          ],
+          "readings": [
+            {
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Philosopher's_Stone_(film)",
+              "quote": "Ron uses his skill at chess to win the chess match. However, Ron is nearly killed"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Philosopher's_Stone_(film)",
+              "quote": "a giant enchanted chessboard, which leaves Ron incapacitated"
+            }
+          ]
+        },
+        {
+          "key": "fan-did-troll",
+          "variant": "who-did",
+          "difficulty": "medium",
+          "brief": "Ron uses the levitation charm to knock out the troll with its own club.",
+          "subject": [
+            "هاري بوتر وحجر الفلاسفة",
+            "Harry Potter and the Philosopher's Stone",
+            "هاري بوتر 1",
+            "Philosopher's Stone"
+          ],
+          "prompt": "مين طيّح الترول بهراوته في «Harry Potter 1»؟",
+          "options": [
+            "Ron",
+            "Harry",
+            "Hermione",
+            "Quirrell"
+          ],
+          "reasons": [
+            "ركب فوق الترول",
+            "أشطر وحدة بالتعويذات",
+            "أستاذ يعرف التعامل معه"
+          ],
+          "readings": [
+            {
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Philosopher's_Stone_(film)",
+              "quote": "subsequently knocked the mountain troll out cold with its own club"
+            },
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Harry_Potter_and_the_Philosopher's_Stone_(film)",
+              "quote": "Ron: [correctly punctuating the words] Wingardium Leviosa! [Flick! The troll's club is lifted out of its hand"
+            }
+          ]
+        },
+        {
+          "key": "fan-did-gillyweed",
+          "variant": "who-did",
+          "difficulty": "medium",
+          "brief": "In the film Neville gives Harry the Gillyweed before the second task (in the book it is Dobby).",
+          "subject": [
+            "هاري بوتر وكأس النار",
+            "Harry Potter and the Goblet of Fire",
+            "هاري بوتر 4",
+            "Goblet of Fire"
+          ],
+          "prompt": "مين عطى Harry عشبة الغوص في «Harry Potter 4»؟",
+          "options": [
+            "Neville",
+            "Hermione",
+            "Dobby",
+            "Mad-Eye Moody"
+          ],
+          "reasons": [
+            "تدور له حل بالمكتبة",
+            "هو اللي سواها بالكتاب",
+            "يساعده بالمسابقة بالسر"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Goblet_of_Fire_(film)",
+              "quote": "Neville Longbottom gives Harry gillyweed to help him breathe underwater."
+            },
+            {
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Goblet_of_Fire_(film)",
+              "quote": "Neville gives Harry the Gillyweed"
+            }
+          ]
+        },
+        {
+          "key": "fan-did-yule-date",
+          "variant": "who-did",
+          "difficulty": "easy",
+          "brief": "Viktor Krum is Hermione's date to the Yule Ball.",
+          "subject": [
+            "هاري بوتر وكأس النار",
+            "Harry Potter and the Goblet of Fire",
+            "هاري بوتر 4",
+            "Goblet of Fire"
+          ],
+          "prompt": "مين أخذ Hermione لحفلة الرقص في «Harry Potter 4»؟",
+          "options": [
+            "Viktor Krum",
+            "Ron",
+            "Cedric",
+            "Neville"
+          ],
+          "reasons": [
+            "غار عليها كثير",
+            "بطل من Hogwarts",
+            "طيب وقريب منها"
+          ],
+          "readings": [
+            {
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Goblet_of_Fire_(film)",
+              "quote": "Hermione had a date with Viktor Krum"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Goblet_of_Fire_(film)",
+              "quote": "Hermione goes with Viktor, provoking Ron's jealousy"
+            }
+          ]
+        },
+        {
+          "key": "fan-did-locket",
+          "variant": "who-did",
+          "difficulty": "medium",
+          "brief": "Ron destroys the locket Horcrux with the sword of Gryffindor.",
+          "subject": [
+            "هاري بوتر ومقدسات الموت: الجزء الأول",
+            "Harry Potter and the Deathly Hallows – Part 1",
+            "هاري بوتر 7",
+            "Deathly Hallows Part 1"
+          ],
+          "prompt": "مين كسر قلادة Voldemort بالسيف في «Harry Potter 7»؟",
+          "options": [
+            "Ron",
+            "Harry",
+            "Hermione",
+            "Dobby"
+          ],
+          "reasons": [
+            "هو اللي يدمر عادةً",
+            "صاحبة فكرة السيف",
+            "يطلع وقت الشدة"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Deathly_Hallows_–_Part_1",
+              "quote": "Ron then destroys the locket"
+            },
+            {
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Ronald_Weasley",
+              "quote": "Ron used Godric Gryffindor's sword to destroy Salazar Slytherin's Locket"
+            }
+          ]
+        },
+        {
+          "key": "fan-did-nagini",
+          "variant": "who-did",
+          "difficulty": "easy",
+          "brief": "Neville beheads Nagini, the last Horcrux.",
+          "subject": [
+            "Harry Potter and the Deathly Hallows – Part 2",
+            "هاري بوتر ومقدسات الموت 2"
+          ],
+          "prompt": "مين قطع راس أفعى Voldemort في «Harry Potter 8»؟",
+          "options": [
+            "Neville",
+            "Harry",
+            "Ron",
+            "Hermione"
+          ],
+          "reasons": [
+            "هو المطلوب منه ينهيهم",
+            "جرب يلاحق الأفعى",
+            "كانت تهاجمها"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Deathly_Hallows_–_Part_2",
+              "quote": "Neville beheads Nagini"
+            },
+            {
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Neville_Longbottom",
+              "quote": "when he beheaded the snake Nagini"
+            }
+          ]
+        },
+        {
+          "key": "fan-did-arwen-ride",
+          "variant": "who-did",
+          "difficulty": "medium",
+          "brief": "In the film Arwen carries the wounded Frodo to Rivendell on horseback (in the book it is Glorfindel).",
+          "subject": [
+            "سيد الخواتم: زمالة الخاتم",
+            "The Lord of the Rings: The Fellowship of the Ring",
+            "سيد الخواتم 1",
+            "The Fellowship of the Ring"
+          ],
+          "prompt": "مين وصّل Frodo المجروح بالحصان في «The Fellowship of the Ring»؟",
+          "options": [
+            "Arwen",
+            "Aragorn",
+            "Gandalf",
+            "Legolas"
+          ],
+          "reasons": [
+            "كان معه وقت الإصابة",
+            "عنده أسرع حصان",
+            "إلف وفارس ماهر"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings:_The_Fellowship_of_the_Ring",
+              "quote": "Arwen, Strider's Elf beloved, finds them, rescues Frodo, and takes him to Rivendell"
+            },
+            {
+              "source": "lotr Fandom",
+              "url": "https://lotr.fandom.com/wiki/The_Lord_of_the_Rings:_The_Fellowship_of_the_Ring",
+              "quote": "Frodo is taken by the Elf Arwen to the Elven haven of Rivendell"
+            }
+          ]
+        },
+        {
+          "key": "fan-did-toss-gimli",
+          "variant": "who-did",
+          "difficulty": "medium",
+          "brief": "Aragorn tosses Gimli across the gap at Helm's Deep.",
+          "subject": [
+            "سيد الخواتم: البرجان",
+            "The Lord of the Rings: The Two Towers",
+            "سيد الخواتم 2",
+            "The Two Towers"
+          ],
+          "prompt": "مين رمى Gimli للجسر في «The Two Towers»؟",
+          "options": [
+            "Aragorn",
+            "Legolas",
+            "Théoden",
+            "Haldir"
+          ],
+          "reasons": [
+            "صاحبه ومنافسه",
+            "ملك القلعة",
+            "قائد الإلف المساعد"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/The_Lord_of_the_Rings:_The_Two_Towers",
+              "quote": "you'll have to toss me!... Don't tell the Elf."
+            },
+            {
+              "source": "IMSDb",
+              "url": "https://imsdb.com/scripts/Lord-of-the-Rings-The-Two-Towers.html",
+              "quote": "[He tosses Gimli to the head of the"
+            }
+          ]
+        },
+        {
+          "key": "fan-did-beacon",
+          "variant": "who-did",
+          "difficulty": "easy",
+          "brief": "Pippin lights the beacon of Minas Tirith.",
+          "subject": [
+            "سيد الخواتم: عودة الملك",
+            "The Lord of the Rings: The Return of the King",
+            "سيد الخواتم 3",
+            "The Return of the King"
+          ],
+          "prompt": "مين ولع نار الاستغاثة في «The Return of the King»؟",
+          "options": [
+            "Pippin",
+            "Gandalf",
+            "Merry",
+            "Faramir"
+          ],
+          "reasons": [
+            "هو اللي طلب تولع",
+            "صاحب المغامرات بين الهوبيت",
+            "من أهل Gondor"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings:_The_Return_of_the_King",
+              "quote": "Pippin triggers the lighting of the beacons"
+            },
+            {
+              "source": "lotr Fandom",
+              "url": "https://lotr.fandom.com/wiki/The_Lord_of_the_Rings:_The_Return_of_the_King",
+              "quote": "Pippin climbs up to the Minas Tirith signal beacon"
+            }
+          ]
+        },
+        {
+          "key": "fan-did-goblin-king",
+          "variant": "who-did",
+          "difficulty": "hard",
+          "brief": "Gandalf kills the Great Goblin.",
+          "subject": [
+            "الهوبيت: رحلة غير متوقعة",
+            "The Hobbit: An Unexpected Journey",
+            "الهوبيت 1",
+            "An Unexpected Journey"
+          ],
+          "prompt": "مين ذبح ملك الـGoblins في «The Hobbit 1»؟",
+          "options": [
+            "Gandalf",
+            "Thorin",
+            "Bilbo",
+            "Balin"
+          ],
+          "reasons": [
+            "قائد الأقزام المحارب",
+            "عنده سيف جديد",
+            "أكبر الأقزام خبرة"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/The_Hobbit:_An_Unexpected_Journey",
+              "quote": "Gandalf arrives, helps the Dwarves escape, and kills the Great Goblin."
+            },
+            {
+              "source": "lotr Fandom",
+              "url": "https://lotr.fandom.com/wiki/The_Hobbit:_An_Unexpected_Journey",
+              "quote": "slaying the Great Goblin in the process"
+            }
+          ]
+        },
+        {
+          "key": "fan-did-marry",
+          "variant": "who-did",
+          "difficulty": "medium",
+          "brief": "Barbossa marries Will and Elizabeth during the maelstrom battle.",
+          "subject": [
+            "قراصنة الكاريبي: نهاية العالم",
+            "Pirates of the Caribbean: At World's End",
+            "قراصنة الكاريبي 3",
+            "At World's End"
+          ],
+          "prompt": "مين زوّج Will وElizabeth في «Pirates of the Caribbean 3»؟",
+          "options": [
+            "Barbossa",
+            "Jack Sparrow",
+            "Joshamee Gibbs",
+            "Tia Dalma"
+          ],
+          "reasons": [
+            "قبطان ويقدر يزوج",
+            "خادم Jack الوفي",
+            "عندها طقوس غريبة"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Pirates_of_the_Caribbean:_At_World's_End",
+              "quote": "Elizabeth and Will are wed by Barbossa."
+            },
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Pirates_of_the_Caribbean:_At_World's_End",
+              "quote": "[to Barbossa] Marry us!"
+            }
+          ]
+        },
+        {
+          "key": "fan-did-witch-wand",
+          "variant": "who-did",
+          "difficulty": "medium",
+          "brief": "Edmund breaks the White Witch's wand.",
+          "subject": [
+            "نارنيا: الأسد والساحرة وخزانة الملابس",
+            "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe",
+            "نارنيا 1",
+            "The Lion, the Witch and the Wardrobe"
+          ],
+          "prompt": "مين كسر عصا الساحرة في «Narnia 1»؟",
+          "options": [
+            "Edmund",
+            "Peter",
+            "Aslan",
+            "Susan"
+          ],
+          "reasons": [
+            "قائد الجيش وبيده السيف",
+            "هو اللي ينهي الساحرة",
+            "ترمي سهامها من بعيد"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/The_Chronicles_of_Narnia:_The_Lion,_the_Witch_and_the_Wardrobe",
+              "quote": "breaking Jadis' wand"
+            },
+            {
+              "source": "narnia Fandom",
+              "url": "https://narnia.fandom.com/wiki/White_Witch",
+              "quote": "Edmund, now a prince, smashed through several of her guards and destroyed the wand"
+            }
+          ]
+        },
+        {
+          "key": "fan-did-maugrim",
+          "variant": "who-did",
+          "difficulty": "medium",
+          "brief": "Peter kills Maugrim.",
+          "subject": [
+            "نارنيا: الأسد والساحرة وخزانة الملابس",
+            "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe",
+            "نارنيا 1",
+            "The Lion, the Witch and the Wardrobe"
+          ],
+          "prompt": "مين قتل ذيب الساحرة Maugrim في «Narnia 1»؟",
+          "options": [
+            "Peter",
+            "Edmund",
+            "Susan",
+            "Aslan"
+          ],
+          "reasons": [
+            "تعلم السيف وانقلب بطل",
+            "معها قوس وسهام",
+            "أقوى واحد بـNarnia"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/The_Chronicles_of_Narnia:_The_Lion,_the_Witch_and_the_Wardrobe",
+              "quote": "Peter kills Maugrim"
+            },
+            {
+              "source": "narnia Fandom",
+              "url": "https://narnia.fandom.com/wiki/Maugrim",
+              "quote": "he was able to successfully impale him"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "not-there",
+      "name": "مين ما كان موجود؟",
+      "description": "مشهد أو فريق أو معركة مشهورة، واللاعب يختار الشخصية اللي ما كانت فيها. الثلاثة الباقين مؤكد إنهم كانوا موجودين. السؤال وجوابه من bank بالحرف (content-sources/movies/fantasy/not-there.json).",
+      "playerSolve": "عدّ اللي كانوا في المشهد، واللي يبقى هو الجواب.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "laqatha": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "not-there",
+          "name": "مين ما كان موجود؟",
+          "brief": "Which of four characters was not in a famous scene, team or fight.",
+          "evidenceType": "none",
+          "capacity": 14
+        }
+      ],
+      "capacity": 14,
+      "bank": [
+        {
+          "key": "fan-absent-fellowship",
+          "variant": "not-there",
+          "difficulty": "easy",
+          "brief": "The Fellowship is the nine named at the council; Faramir first appears in the second film.",
+          "subject": [
+            "سيد الخواتم: زمالة الخاتم",
+            "The Lord of the Rings: The Fellowship of the Ring",
+            "سيد الخواتم 1",
+            "The Fellowship of the Ring"
+          ],
+          "prompt": "مين ما كان من رفقة الخاتم في «The Fellowship of the Ring»؟",
+          "options": [
+            "Faramir",
+            "Boromir",
+            "Legolas",
+            "Gimli"
+          ],
+          "reasons": [
+            "من Gondor وحاول على الخاتم",
+            "انضم بالمجلس بقوسه",
+            "انضم بالمجلس بفأسه"
+          ],
+          "readings": [
+            {
+              "source": "lotr Fandom",
+              "url": "https://lotr.fandom.com/wiki/The_Lord_of_the_Rings:_The_Fellowship_of_the_Ring",
+              "quote": "Aragorn, Legolas, Gimli and Boromir to Frodo Baggins"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings:_The_Fellowship_of_the_Ring",
+              "quote": "Faramir, who appears in the second film"
+            }
+          ]
+        },
+        {
+          "key": "fan-absent-council",
+          "variant": "not-there",
+          "difficulty": "hard",
+          "brief": "Arwen is not seated at the Council of Elrond in the film; Gimli, Legolas and Boromir all speak there.",
+          "subject": [
+            "سيد الخواتم: زمالة الخاتم",
+            "The Lord of the Rings: The Fellowship of the Ring",
+            "سيد الخواتم 1",
+            "The Fellowship of the Ring"
+          ],
+          "prompt": "مين ما جلس بمجلس Elrond في «The Fellowship of the Ring»؟",
+          "options": [
+            "Arwen",
+            "Gimli",
+            "Legolas",
+            "Boromir"
+          ],
+          "reasons": [
+            "قزم حاول يكسر الخاتم",
+            "إلف وقف يدافع عن Aragorn",
+            "تكلم عن دخول Mordor"
+          ],
+          "readings": [
+            {
+              "source": "lotr Fandom",
+              "url": "https://lotr.fandom.com/wiki/The_Lord_of_the_Rings:_The_Fellowship_of_the_Ring",
+              "quote": "Aragorn, Legolas, Gimli and Boromir to Frodo Baggins"
+            },
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/The_Lord_of_the_Rings:_The_Fellowship_of_the_Ring",
+              "quote": "One does not simply walk into Mordor."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings:_The_Fellowship_of_the_Ring",
+              "quote": "leads the Council of Elrond"
+            }
+          ]
+        },
+        {
+          "key": "fan-absent-helms",
+          "variant": "not-there",
+          "difficulty": "medium",
+          "brief": "Merry spends the film with Treebeard and attacks Isengard, far from Helm's Deep.",
+          "subject": [
+            "سيد الخواتم: البرجان",
+            "The Lord of the Rings: The Two Towers",
+            "سيد الخواتم 2",
+            "The Two Towers"
+          ],
+          "prompt": "مين ما حارب في Helm's Deep في «The Two Towers»؟",
+          "options": [
+            "Merry",
+            "Gimli",
+            "Legolas",
+            "Théoden"
+          ],
+          "reasons": [
+            "قزم يعد قتلاه هناك",
+            "إلف نزل الدرج على درع",
+            "ملك القلعة"
+          ],
+          "readings": [
+            {
+              "source": "lotr Fandom",
+              "url": "https://lotr.fandom.com/wiki/The_Lord_of_the_Rings:_The_Two_Towers",
+              "quote": "Merry and Pippin escape from the Orcs and must convince the Ents to join the battle against evil."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings:_The_Two_Towers",
+              "quote": "before joining king Théoden to fight Saruman's army at the Battle of Helm's Deep"
+            }
+          ]
+        },
+        {
+          "key": "fan-absent-dwarf",
+          "variant": "not-there",
+          "difficulty": "medium",
+          "brief": "The thirteen dwarves of the company are named in the film; Gimli (son of Glóin) is not one of them.",
+          "subject": [
+            "الهوبيت: رحلة غير متوقعة",
+            "The Hobbit: An Unexpected Journey",
+            "الهوبيت 1",
+            "An Unexpected Journey"
+          ],
+          "prompt": "مين ما كان من أقزام Thorin في «The Hobbit 1»؟",
+          "options": [
+            "Gimli",
+            "Balin",
+            "Kíli",
+            "Bofur"
+          ],
+          "reasons": [
+            "العجوز الحكيم بالرحلة",
+            "الشاب رامي السهام",
+            "صاحب الطاقية الغريبة"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/The_Hobbit:_An_Unexpected_Journey",
+              "quote": "Thorin and his company of Dwarves: Balin, Dwalin, Fíli, Kíli, Dori, Nori, Ori, Óin, Glóin, Bifur, Bofur, and Bombur."
+            },
+            {
+              "source": "lotr Fandom",
+              "url": "https://lotr.fandom.com/wiki/The_Hobbit:_An_Unexpected_Journey",
+              "quote": "including Balin, Dwalin, Fíli, Kíli, Dori, Nori, Ori, Óin, Glóin, Bifur, Bofur, and Bombur"
+            }
+          ]
+        },
+        {
+          "key": "fan-absent-chess",
+          "variant": "not-there",
+          "difficulty": "medium",
+          "brief": "Neville is stopped with a body-bind spell in the common room; only Harry, Ron and Hermione go down.",
+          "subject": [
+            "هاري بوتر وحجر الفلاسفة",
+            "Harry Potter and the Philosopher's Stone",
+            "هاري بوتر 1",
+            "Philosopher's Stone"
+          ],
+          "prompt": "مين ما نزل يحمي الحجر في «Harry Potter 1»؟",
+          "options": [
+            "Neville",
+            "Harry",
+            "Ron",
+            "Hermione"
+          ],
+          "reasons": [
+            "هو اللي قابل Quirrell",
+            "لعب الشطرنج وضحى",
+            "عرفت تفك فخ النبتة"
+          ],
+          "readings": [
+            {
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Philosopher's_Stone_(film)",
+              "quote": "Ron uses his skill at chess to win the chess match. However, Ron is nearly killed in the chess match and Hermione stays with him as Harry goes on ahead alone."
+            },
+            {
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Philosopher's_Stone_(film)",
+              "quote": "ten points to Neville for the bravery of standing up to his friends"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Philosopher's_Stone_(film)",
+              "quote": "a giant enchanted chessboard, which leaves Ron incapacitated"
+            }
+          ]
+        },
+        {
+          "key": "fan-absent-forest",
+          "variant": "not-there",
+          "difficulty": "hard",
+          "brief": "In the film Ron serves the detention in Neville's place (book differs).",
+          "subject": [
+            "هاري بوتر وحجر الفلاسفة",
+            "Harry Potter and the Philosopher's Stone",
+            "هاري بوتر 1",
+            "Philosopher's Stone"
+          ],
+          "prompt": "مين ما انعاقب بالغابة المحرمة في «Harry Potter 1»؟",
+          "options": [
+            "Neville",
+            "Draco",
+            "Hermione",
+            "Ron"
+          ],
+          "reasons": [
+            "خاف وانحاش من الغابة",
+            "كانت من المعاقبين",
+            "يخاف بس دايم معهم"
+          ],
+          "readings": [
+            {
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Philosopher's_Stone_(film)",
+              "quote": "Ron serving detention in Neville's place for the film"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Philosopher's_Stone_(film)",
+              "quote": "in the film, all three protagonists receive detention after Malfoy finds them"
+            }
+          ]
+        },
+        {
+          "key": "fan-absent-ministry",
+          "variant": "not-there",
+          "difficulty": "medium",
+          "brief": "Only Hermione, Ron, Luna, Neville and Ginny fly with Harry; Cho has fallen out with him by then.",
+          "subject": [
+            "هاري بوتر وجماعة العنقاء",
+            "Harry Potter and the Order of the Phoenix",
+            "هاري بوتر 5",
+            "Order of the Phoenix"
+          ],
+          "prompt": "مين ما راح وزارة السحر في «Harry Potter 5»؟",
+          "options": [
+            "Cho",
+            "Luna",
+            "Neville",
+            "Ginny"
+          ],
+          "reasons": [
+            "تشوف الخيول وراحت معهم",
+            "تدرب معه وتحمس",
+            "أخت Ron وقوية"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Order_of_the_Phoenix_(film)",
+              "quote": "Harry, Hermione, Ron, Luna, Neville and Ginny fly to the Ministry of Magic on Thestrals"
+            },
+            {
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Order_of_the_Phoenix_(film)",
+              "quote": "Harry and Hermione meet up with Ron, Luna Lovegood, Neville, and Ginny Weasley"
+            }
+          ]
+        },
+        {
+          "key": "fan-absent-seven",
+          "variant": "not-there",
+          "difficulty": "medium",
+          "brief": "The six decoys are Fred, George, Mundungus, Fleur, Ron and Hermione.",
+          "subject": [
+            "هاري بوتر ومقدسات الموت: الجزء الأول",
+            "Harry Potter and the Deathly Hallows – Part 1",
+            "هاري بوتر 7",
+            "Deathly Hallows Part 1"
+          ],
+          "prompt": "مين ما تحوّل لنسخة من Harry في «Harry Potter 7»؟",
+          "options": [
+            "Ginny",
+            "Hermione",
+            "Fred",
+            "Fleur"
+          ],
+          "reasons": [
+            "أول من يتطوع دايم",
+            "توأم يحب المغامرة",
+            "جت مع Bill تساعد"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Harry_Potter_and_the_Deathly_Hallows_–_Part_1",
+              "quote": "[Fred, George, Mundungus, Fleur, Hermione, and Ron take a sip of the Polyjuice Potion and transform into the six Potters]"
+            },
+            {
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Seven_Potters",
+              "quote": "The seven Potters left to right: Fred, George, Mundungus, Fleur, Ron and Hermione"
+            }
+          ]
+        },
+        {
+          "key": "fan-absent-car-rescue",
+          "variant": "not-there",
+          "difficulty": "easy",
+          "brief": "Only Ron, Fred and George are in the car at the window.",
+          "subject": [
+            "هاري بوتر وحجرة الأسرار",
+            "Harry Potter and the Chamber of Secrets",
+            "هاري بوتر 2",
+            "Chamber of Secrets"
+          ],
+          "prompt": "مين ما جا بالسيارة الطايرة ينقذ Harry في «Harry Potter 2»؟",
+          "options": [
+            "Percy",
+            "Ron",
+            "Fred",
+            "George"
+          ],
+          "reasons": [
+            "أقرب صديق لـHarry",
+            "توأم وراه المقالب",
+            "التوأم الثاني شريكه"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Harry_Potter_and_the_Chamber_of_Secrets_(film)",
+              "quote": "Ron, Fred, George, what are you all doing here?"
+            },
+            {
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Ronald_Weasley",
+              "quote": "Ron, Fred and George Weasley, in a planned scheme to rescue him"
+            }
+          ]
+        },
+        {
+          "key": "fan-absent-worldcup",
+          "variant": "not-there",
+          "difficulty": "hard",
+          "brief": "Molly only gets a mention in this film and is not on the trip.",
+          "subject": [
+            "هاري بوتر وكأس النار",
+            "Harry Potter and the Goblet of Fire",
+            "هاري بوتر 4",
+            "Goblet of Fire"
+          ],
+          "prompt": "مين ما راح كأس العالم في «Harry Potter 4»؟",
+          "options": [
+            "Molly Weasley",
+            "Ginny",
+            "Fred",
+            "Cedric"
+          ],
+          "reasons": [
+            "أخت Ron وكانت معهم",
+            "التوأم راح مع أبوه",
+            "مشى معهم للبوابة"
+          ],
+          "readings": [
+            {
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Goblet_of_Fire_(film)",
+              "quote": "Molly Weasley (Mentioned only)"
+            },
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Harry_Potter_and_the_Goblet_of_Fire_(film)",
+              "quote": "Fred, George! Ginny is your responsibility."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Goblet_of_Fire_(film)",
+              "quote": "Harry attends the Quidditch World Cup with the Weasleys, Hermione Granger, Cedric Diggory and his father Amos"
+            }
+          ]
+        },
+        {
+          "key": "fan-absent-triwizard",
+          "variant": "not-there",
+          "difficulty": "easy",
+          "brief": "The goblet picks only Fleur, Krum, Cedric and Harry.",
+          "subject": [
+            "هاري بوتر وكأس النار",
+            "Harry Potter and the Goblet of Fire",
+            "هاري بوتر 4",
+            "Goblet of Fire"
+          ],
+          "prompt": "مين ما شارك بالبطولة في «Harry Potter 4»؟",
+          "options": [
+            "Draco",
+            "Cedric",
+            "Fleur",
+            "Viktor Krum"
+          ],
+          "reasons": [
+            "اختارته الكأس من Hogwarts",
+            "بطلة المدرسة الفرنسية",
+            "نجم الكويدتش المشهور"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Goblet_of_Fire_(film)",
+              "quote": "The Goblet selects Fleur Delacour for Beauxbatons, Viktor Krum for Durmstrang, and Cedric for Hogwarts."
+            },
+            {
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Goblet_of_Fire_(film)",
+              "quote": "selects Fleur Delacour, Viktor Krum and Cedric Diggory"
+            }
+          ]
+        },
+        {
+          "key": "fan-absent-cursed",
+          "variant": "not-there",
+          "difficulty": "medium",
+          "brief": "Gibbs is Jack's mate recruited in Tortuga, not part of Barbossa's cursed crew.",
+          "subject": [
+            "قراصنة الكاريبي: لعنة اللؤلؤة السوداء",
+            "Pirates of the Caribbean: The Curse of the Black Pearl",
+            "قراصنة الكاريبي 1",
+            "The Curse of the Black Pearl"
+          ],
+          "prompt": "مين ما كان ملعون في «Pirates of the Caribbean 1»؟",
+          "options": [
+            "Joshamee Gibbs",
+            "Barbossa",
+            "Pintel",
+            "Ragetti"
+          ],
+          "reasons": [
+            "قائد الملعونين",
+            "يطارد Elizabeth مع صاحبه",
+            "صاحب العين الخشب"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Pirates_of_the_Caribbean:_The_Curse_of_the_Black_Pearl",
+              "quote": "Lee Arenberg as Pintel: A dimwitted member of the cursed crew."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Pirates_of_the_Caribbean:_The_Curse_of_the_Black_Pearl",
+              "quote": "Mackenzie Crook as Ragetti: A member of the cursed crew"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Pirates_of_the_Caribbean:_The_Curse_of_the_Black_Pearl",
+              "quote": "Joshamee Gibbs: Jack's loyal first mate who once served in the Royal Navy."
+            },
+            {
+              "source": "pirates Fandom",
+              "url": "https://pirates.fandom.com/wiki/Pirates_of_the_Caribbean:_The_Curse_of_the_Black_Pearl",
+              "quote": "When the crew questions if the curse was lifted, Barbossa shoots Pintel, which has no effect on him"
+            }
+          ]
+        },
+        {
+          "key": "fan-absent-gift",
+          "variant": "not-there",
+          "difficulty": "medium",
+          "brief": "Edmund is with the White Witch when Father Christmas meets the other three.",
+          "subject": [
+            "نارنيا: الأسد والساحرة وخزانة الملابس",
+            "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe",
+            "نارنيا 1",
+            "The Lion, the Witch and the Wardrobe"
+          ],
+          "prompt": "مين ما أخذ سلاح هدية في «Narnia 1»؟",
+          "options": [
+            "Edmund",
+            "Peter",
+            "Susan",
+            "Lucy"
+          ],
+          "reasons": [
+            "أخذ سيف ودرع",
+            "أخذت قوس وبوق",
+            "أخذت خنجر وقارورة تشفي"
+          ],
+          "readings": [
+            {
+              "source": "narnia Fandom",
+              "url": "https://narnia.fandom.com/wiki/The_Chronicles_of_Narnia:_The_Lion,_the_Witch_and_the_Wardrobe",
+              "quote": "Susan a bow and arrow and a magical horn; and Peter a sword and shield."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/The_Chronicles_of_Narnia:_The_Lion,_the_Witch_and_the_Wardrobe",
+              "quote": "Lucy receives a dagger and a cordial that can heal any injury"
+            }
+          ]
+        },
+        {
+          "key": "fan-absent-avatar",
+          "variant": "not-there",
+          "difficulty": "hard",
+          "brief": "Ming Fleetfoot is a new avatar introduced in the sequel The Next Level.",
+          "subject": [
+            "جومانجي: مرحباً في الأدغال",
+            "Jumanji: Welcome to the Jungle",
+            "Welcome to the Jungle"
+          ],
+          "prompt": "مين ما كان بلعبة «Welcome to the Jungle»؟",
+          "options": [
+            "Ming Fleetfoot",
+            "Ruby Roundhouse",
+            "Shelly Oberon",
+            "Mouse Finbar"
+          ],
+          "reasons": [
+            "مقاتلة اختارتها Martha",
+            "خبير الخرايط اللي صارته Bethany",
+            "الصغير اللي صاره Fridge"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Jumanji:_Welcome_to_the_Jungle",
+              "quote": "Fridge as diminutive zoologist Franklin \"Mouse\" Finbar, Bethany as male, overweight cartographer"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Jumanji:_Welcome_to_the_Jungle",
+              "quote": "Martha as sultry martial arts expert Ruby Roundhouse"
+            },
+            {
+              "source": "jumanji Fandom",
+              "url": "https://jumanji.fandom.com/wiki/Jumanji:_Welcome_to_the_Jungle",
+              "quote": "Franklin \"Mouse\" Finbar"
+            }
+          ]
         }
       ]
     }

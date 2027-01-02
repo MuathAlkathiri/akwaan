@@ -71,12 +71,15 @@ const APPROVED_TEXT = [
   'film-length',
 ];
 /** disney-pixar has no series long enough to count. */
+/** Who did it, and who was not there (owner, 2027-01-02). */
+const ABOUT_THE_SCENE = ['who-did', 'not-there'];
 const approved = (scope: string) => [
   ...APPROVED_TEXT.filter(
     (key) => !(scope === 'disney-pixar' && key === 'series-count'),
   ),
   'film-in-drawings',
   'whose-shadow',
+  ...ABOUT_THE_SCENE,
 ];
 const EXPECTED: Record<string, string[]> = {
   superheroes: [
@@ -119,7 +122,9 @@ const MECHANIC_OF: Record<string, string> = {
   'character-face': 'bomb',
   'iconic-prop': 'bomb',
   'quote-missing-word': 'bomb',
-  'quote-to-movie': 'bomb',
+  'quote-to-movie': 'read-your-opponent',
+  'who-did': 'read-your-opponent',
+  'not-there': 'read-your-opponent',
   'who-said': 'read-your-opponent',
   'which-part': 'read-your-opponent',
   'character-age': 'closest',
@@ -243,31 +248,86 @@ describe.each(SCOPES)('the Movies Scope %s', (scope) => {
     }
   });
 
-  it('makes both quote families Bomb text cards, active on their verified two-source bank', () => {
-    const prompts: Record<string, [string, string]> = {
-      'quote-missing-word': ['missing-word', 'وش الكلمة الناقصة؟'],
-      'quote-to-movie': ['name-the-movie', 'من أي فيلم هالمقولة؟'],
-    };
-    for (const [key, [variant, prompt]] of Object.entries(prompts)) {
+  it('makes the missing word a Bomb text card, active on its verified two-source bank', () => {
+    const f = family('quote-missing-word');
+    expect(f).toMatchObject({
+      modality: 'text',
+      evidenceType: 'none',
+      status: 'active',
+    });
+    expect(f.pausedReason).toBeUndefined();
+    // D-140: a card's line only ever comes from a bank read in two sources.
+    expect(f.bank!.length).toBeGreaterThanOrEqual(5);
+    for (const entry of f.bank!) {
+      expect([entry.key, entry.variant]).toEqual([entry.key, 'missing-word']);
+      expect(entry.readings!.length).toBeGreaterThanOrEqual(2);
+    }
+    expect(f.variants).toEqual([
+      expect.objectContaining({
+        key: 'missing-word',
+        prompt: 'وش الكلمة الناقصة؟',
+      }),
+    ]);
+    expect(
+      isBombTextCard({ mechanicKey: 'bomb', familyModality: f.evidenceType }),
+    ).toBe(true);
+  });
+
+  /** Owner, 2027-01-02. */
+  it('stops the families about actors, lengths, drawings and shared traits', () => {
+    for (const key of ['film-in-drawings', 'actor-or-voice', 'film-length'])
+      expect([key, family(key).status]).toEqual([key, 'paused']);
+    const odd = family('odd-movie-out');
+    if (scope !== 'disney-pixar') expect(odd.status).toBe('paused');
+    else {
+      expect(odd.status).toBe('active');
+      expect(odd.description).toContain('من بيكسار أو لا');
+    }
+  });
+
+  it('asks for a ship as a ship, not as a vehicle', () => {
+    const prompts = Object.fromEntries(
+      family('iconic-prop').variants!.map((v) => [v.key, v.prompt]),
+    );
+    expect(prompts.ship).toBe('وش اسم هالسفينة؟');
+    expect(prompts.vehicle).toBe('وش اسم هالمركبة؟');
+  });
+
+  it('asks who said it, which film, who did it and who was absent with four whole options', () => {
+    for (const key of ['who-said', 'quote-to-movie', ...ABOUT_THE_SCENE]) {
       const f = family(key);
-      expect(f).toMatchObject({
-        modality: 'text',
-        evidenceType: 'none',
-        status: 'active',
-      });
-      expect(f.pausedReason).toBeUndefined();
-      // D-140: a card's line only ever comes from a bank read in two sources.
-      expect(f.bank!.length).toBeGreaterThanOrEqual(5);
+      expect([key, f.status, f.evidenceType]).toEqual([key, 'active', 'none']);
+      expect(f.capacity).toBe(f.bank!.length);
       for (const entry of f.bank!) {
-        expect([entry.key, entry.variant]).toEqual([entry.key, variant]);
-        expect(entry.readings!.length).toBeGreaterThanOrEqual(2);
+        expect([entry.key, new Set(entry.options).size]).toEqual([
+          entry.key,
+          4,
+        ]);
+        expect([entry.key, entry.reasons?.length]).toEqual([entry.key, 3]);
+        expect([entry.key, entry.prompt!.includes(entry.options![0])]).toEqual([
+          entry.key,
+          false,
+        ]);
+        // One short question: an English title or line counts as one word.
+        const asked = entry.prompt!.replace(/«[^»]*[A-Za-z][^»]*»/g, 'T');
+        expect([entry.key, asked.split(' ').length <= 9]).toEqual([
+          entry.key,
+          true,
+        ]);
+        // The film is named, unless its name gives the answer.
+        if (key === 'quote-to-movie')
+          expect(f.variants![0].pausedFor).toEqual(['bomb']);
+        else if (key === 'who-said')
+          expect([
+            entry.key,
+            /«[^»]+» في «[^»]+»( الأول)?؟$/.test(entry.prompt!),
+          ]).toEqual([entry.key, true]);
+        if (ABOUT_THE_SCENE.includes(key))
+          expect([
+            entry.key,
+            new Set(entry.readings!.map((r) => r.source)).size >= 2,
+          ]).toEqual([entry.key, true]);
       }
-      expect(f.variants).toEqual([
-        expect.objectContaining({ key: variant, prompt }),
-      ]);
-      expect(
-        isBombTextCard({ mechanicKey: 'bomb', familyModality: f.evidenceType }),
-      ).toBe(true);
     }
   });
 
@@ -280,7 +340,7 @@ describe.each(SCOPES)('the Movies Scope %s', (scope) => {
     else expect(alias?.status).toBe('paused');
   });
 
-  it('banks only the verified families: the timeline, the two quote cards, the researched four and the new text families', () => {
+  it('banks only the verified families: the timeline, the two quote families, the researched four and the new text families', () => {
     const banked = catalog.families
       .filter((f) => f.bank?.length)
       .map((f) => f.familyKey)

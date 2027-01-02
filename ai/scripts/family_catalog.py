@@ -148,7 +148,9 @@ def _row(header: list[str], family: Family, number: int, sample: str, media: str
         elif FAMILY_HEADER.match(title):
             cells.append(f"`{family['familyKey']}`")
         elif NAME_HEADER.match(title):
-            cells.append(family["name"])
+            # A row already marked as paused keeps its mark while the family is.
+            marked = PAUSED_MARK in sample and family.get("status") == "paused"
+            cells.append(family["name"] + (PAUSED_MARK if marked else ""))
         elif STATUS_HEADER.match(title):
             cells.append(family.get("status", "active"))
         elif MODES_HEADER.match(title):
