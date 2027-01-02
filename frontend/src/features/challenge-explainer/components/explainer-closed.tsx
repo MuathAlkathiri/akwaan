@@ -1,15 +1,17 @@
 "use client";
 
 import { BookOpen } from "lucide-react";
-import { Spark, STICKER } from "@/components/akwaan/sticker";
-import { cn } from "@/lib/utils";
+import { Spark } from "@/components/akwaan/sticker";
+import { LookButton } from "@/components/look/look-button";
+import { LookStage } from "@/components/look/look-stage";
+import { KeyWordTitle } from "@/features/live-game-session/match/components/key-word-title";
 
 /**
  * The pre-challenge screen when the explainer is not playing.
  *
  * The room has met this challenge before, or there is no example to play, and
  * the screen still belongs to the challenge that is about to start: the same
- * lavender card the scene lives in, with the challenge named, its one line, and
+ * charcoal card the scene lives in, with the challenge named, its one line, and
  * the way back to the rules. Without it the page is a band, a stray button and a
  * lot of nothing.
  */
@@ -28,46 +30,40 @@ export function ExplainerClosed({
   note?: string;
 }) {
   return (
-    <section
-      dir="rtl"
+    <LookStage
       data-testid="explainer-closed"
-      className={cn(
-        "flex min-h-[320px] flex-1 flex-col items-center justify-center gap-5 rounded-[26px] bg-brand-lavender px-8 py-9 text-center",
-        STICKER.base,
-      )}
+      className="flex min-h-[320px] flex-1 flex-col items-center justify-center gap-5 rounded-[26px] px-8 py-9 text-center"
     >
       <span
         aria-hidden
-        className="grid size-24 place-items-center rounded-full border-[3px] border-brand-navy bg-brand-gold shadow-[4px_5px_0_hsl(var(--brand-navy))]"
+        className="grid size-24 place-items-center rounded-full bg-[var(--look-gold)] text-[color:var(--look-ink)]"
       >
         <Spark className="size-12" />
       </span>
-      <h2 className="font-display text-h2 font-black text-brand-navy">
-        {challengeName}
-      </h2>
-      <p className="max-w-[46rem] text-lead font-semibold text-brand-slate">
+      <KeyWordTitle as="h2" text={challengeName} />
+      <p className="max-w-[46rem] text-lead font-semibold text-[color:var(--look-on)]">
         {line ?? "جاهزين؟ اضغطوا «ابدأ التحدي» من الشاشة الرئيسية."}
       </p>
       {note && (
         <p
           role="status"
-          className="text-small font-bold text-brand-slate"
+          className="text-small font-bold text-[color:var(--look-on-soft)]"
           data-testid="explainer-closed-note"
         >
           {note}
         </p>
       )}
       {onReplay && (
-        <button
-          type="button"
+        <LookButton
+          tone="quiet"
           data-testid="explainer-replay"
           onClick={onReplay}
-          className="inline-flex min-h-[60px] items-center gap-2.5 rounded-full border-[3px] border-brand-navy bg-white px-7 font-display text-h3 font-extrabold text-brand-navy shadow-[4px_5px_0_hsl(var(--brand-navy))] transition-transform hover:-translate-y-0.5"
+          className="gap-2.5"
         >
           <BookOpen className="size-5" aria-hidden />
           ذكّرني بالقواعد
-        </button>
+        </LookButton>
       )}
-    </section>
+    </LookStage>
   );
 }
