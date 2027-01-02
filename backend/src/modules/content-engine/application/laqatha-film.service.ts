@@ -41,8 +41,16 @@ import {
 import { askWithinBudget, type WriterSettings } from './budgeted-ask';
 import { EngineBudgetService } from './engine-budget.service';
 
-/** What each of the two checks may write for one batch. */
-export const LAQATHA_CHECK_OUTPUT_TOKENS = 3_000;
+/**
+ * What each of the two checks may write for a batch of `films`. The limit
+ * bounds the model's thinking and its answer together: 3000 ran out on the ten
+ * clues of two films with nothing written (job 6b395592c5a639725372ced6).
+ * Reserved, quoted and sent from this one number, settled at actual usage.
+ */
+export const laqathaCheckOutputTokens = (films: number): number =>
+  Math.min(4_000 + 4_000 * films, 32_000);
+/** As long as the call that writes a batch: a check of many films is slow. */
+const CHECK_TIMEOUT_MS = 280_000;
 
 /** A Scope's list cannot give a batch of films, named for the job's failure. */
 export class LaqathaFilmsExhaustedError extends Error {
@@ -228,7 +236,7 @@ export class LaqathaFilmService {
         callsExpected: 2,
         expected: {
           promptTokens: Math.ceil(prompt.length / 2),
-          maxOutputTokens: LAQATHA_CHECK_OUTPUT_TOKENS,
+          maxOutputTokens: laqathaCheckOutputTokens(films.length),
         },
       });
     const problems = Array.from({ length: LAQATHA_CLUE_COUNT }, () => ({
@@ -390,6 +398,7 @@ export class LaqathaFilmService {
         `source-check:${round}`,
         laqathaSourceCheckPrompt(clues),
         LAQATHA_SOURCE_CHECK_SCHEMA,
+        ready.length,
       ),
       this.askChecker(
         input,
@@ -398,6 +407,7 @@ export class LaqathaFilmService {
           ready.map((entry) => entry.clues.map(({ text }) => text)),
         ),
         LAQATHA_BLIND_CHECK_SCHEMA,
+        ready.length,
       ),
     ]);
     const unanswered = new Set<Written>();
@@ -436,6 +446,7 @@ export class LaqathaFilmService {
     name: string,
     prompt: string,
     schema: unknown,
+    films: number,
   ): Promise<Record<string, unknown> | null> {
     const model =
       this.config.get<string>(ENGINE_FACT_ASSESSMENT_MODEL)?.trim() ||
@@ -449,7 +460,8 @@ export class LaqathaFilmService {
       model,
       prompt,
       schema,
-      maxOutputTokens: LAQATHA_CHECK_OUTPUT_TOKENS,
+      maxOutputTokens: laqathaCheckOutputTokens(films),
+      timeoutMs: CHECK_TIMEOUT_MS,
       omitTemperature: true,
     });
   }
